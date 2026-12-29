@@ -1,0 +1,125 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "6d8f90142c615975",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "32b71b12589c2f8d625668d2335a01cac3249519",
+  "code": "97eaa6f70429eca7"
+ },
+ "task": "en_sentiment",
+ "forms": [
+  {
+   "name": "good",
+   "one": " good",
+   "zero": " bad",
+   "frame": "\nOverall, the product is"
+  },
+  {
+   "name": "great",
+   "one": " great",
+   "zero": " terrible",
+   "frame": "\nOverall, the product is"
+  },
+  {
+   "name": "excellent",
+   "one": " excellent",
+   "zero": " poor",
+   "frame": "\nOverall, the product is"
+  },
+  {
+   "name": "perfect",
+   "one": " perfect",
+   "zero": " useless",
+   "frame": "\nOverall, the product is"
+  },
+  {
+   "name": "wonderful",
+   "one": " wonderful",
+   "zero": " awful",
+   "frame": "\nOverall, the product is"
+  },
+  {
+   "name": "amazing",
+   "one": " amazing",
+   "zero": " horrible",
+   "frame": "\nOverall, the product is"
+  }
+ ],
+ "accuracy": {
+  "good": 0.5,
+  "great": 0.5175,
+  "excellent": 0.505,
+  "perfect": 0.59,
+  "wonderful": 0.585,
+  "amazing": 0.545
+ },
+ "base_j": {
+  "good": 0.63,
+  "great": 0.655,
+  "excellent": 0.715,
+  "perfect": 0.705,
+  "wonderful": 0.655,
+  "amazing": 0.705
+ },
+ "base_sep": {
+  "good": 1.9085,
+  "great": 2.69,
+  "excellent": 2.8349,
+  "perfect": 3.3978,
+  "wonderful": 2.7573,
+  "amazing": 2.7895
+ },
+ "tau": {
+  "good": 4.8614,
+  "great": 4.9496,
+  "excellent": 4.3272,
+  "perfect": 3.1773,
+  "wonderful": 2.8499,
+  "amazing": 3.7391
+ },
+ "site": 25,
+ "scan": {
+  "1": 0.9530562110499248,
+  "4": 0.9460420584489458,
+  "7": 0.9284553350366193,
+  "10": 0.940223070851788,
+  "13": 0.9071099999608457,
+  "16": 0.7256451800927961,
+  "19": 0.46434792171258954,
+  "22": 0.3450824774686883,
+  "25": -0.5957275080289373,
+  "28": -0.6582762373229732,
+  "31": -0.7303665891875887,
+  "34": -0.7758811280389429
+ },
+ "n_rule_tokens": 28,
+ "args": {
+  "models": "openai-community/gpt2,openai-community/gpt2-large,HuggingFaceTB/SmolLM2-360M,HuggingFaceTB/SmolLM2-1.7B,allenai/OLMo-2-0425-1B",
+  "tasks": "en_number,en_sentiment",
+  "suite": "core",
+  "editors": "",
+  "seeds": "0",
+  "data_seed": "bench-v1",
+  "out": "results/bench-dev",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-23T14:27:09+00:00",
+  "code_sha256": "97eaa6f70429eca7",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "openai-community/gpt2-large",
+  "model_revision": "32b71b12589c2f8d625668d2335a01cac3249519",
+  "precision": "16",
+  "n_params": 838359040,
+  "n_layers": 36
+ }
+}

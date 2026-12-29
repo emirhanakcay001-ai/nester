@@ -1,0 +1,108 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "b40df61159528cd1",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "a1847dff35000b4271fa70afc5db10fd29fedbdf",
+  "code": "87f2e8ada68bbba1"
+ },
+ "task": "hu_harmony",
+ "forms": [
+  {
+   "name": "inessive",
+   "one": "ban",
+   "zero": "ben",
+   "frame": ""
+  },
+  {
+   "name": "dative",
+   "one": "nak",
+   "zero": "nek",
+   "frame": ""
+  },
+  {
+   "name": "sublative",
+   "one": "ra",
+   "zero": "re",
+   "frame": ""
+  },
+  {
+   "name": "illative",
+   "one": "ba",
+   "zero": "be",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "inessive": 0.835,
+  "dative": 0.9225,
+  "sublative": 0.905,
+  "illative": 0.9125
+ },
+ "base_j": {
+  "inessive": 0.66,
+  "dative": 0.885,
+  "sublative": 0.82,
+  "illative": 0.81
+ },
+ "base_sep": {
+  "inessive": 3.7273,
+  "dative": 5.1989,
+  "sublative": 5.0194,
+  "illative": 3.6337
+ },
+ "tau": {
+  "inessive": -0.8218,
+  "dative": -0.395,
+  "sublative": 0.1078,
+  "illative": -0.1137
+ },
+ "site": 12,
+ "scan": {
+  "1": -0.35531846936051364,
+  "2": -0.4128766226851415,
+  "3": -0.4657148407396236,
+  "4": -0.4698847881359615,
+  "5": -0.42499681447974247,
+  "6": -0.4811584908549705,
+  "7": -0.4992467531176563,
+  "8": -0.5350420505288873,
+  "9": -0.5610337364656393,
+  "10": -0.6358208340862653,
+  "11": -0.7526806562913531,
+  "12": -0.8049315551197469,
+  "13": -0.8603286558635074,
+  "14": -0.8487117872631682,
+  "15": -0.9170739023729093
+ },
+ "n_rule_tokens": 1700,
+ "args": {
+  "models": "allenai/OLMo-2-0425-1B",
+  "tasks": "tr_harmony,hu_harmony,es_gender",
+  "suite": "core",
+  "editors": "none",
+  "seeds": "0",
+  "data_seed": "bench-v1",
+  "out": "results/dev/k5_kapsam/tarama",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-24T21:15:46+00:00",
+  "code_sha256": "87f2e8ada68bbba1",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "allenai/OLMo-2-0425-1B",
+  "model_revision": "a1847dff35000b4271fa70afc5db10fd29fedbdf",
+  "precision": "16",
+  "n_params": 1484916736,
+  "n_layers": 16
+ }
+}

@@ -1,0 +1,26 @@
+aday belirteç yok: li lı
+MODEL ytu-ce-cosmos/turkish-gpt2 cihaz=mps d=768 katman=12 | kalibrasyon 1800, doğrulama 200, sınama 240
+  değiştirilmemiş model              ters çoğul 0.20 (doğruyken çevrilen 0.00) | -dan 0.20 | -da 0.27 | uyumlu/uyumsuz gövde 0.09/0.31 | istisna -lar 0/24 | düzenli -lar 24/24 | KL 0.000, aynı tahmin 1.00
+== Çıkış katmanı (kapalı formül) ==
+  çıkış aynası, γ=1.0 (düz)          ters çoğul 0.75 (doğruyken çevrilen 0.71) | -dan 0.72 | -da 0.64 | uyumlu/uyumsuz gövde 0.68/0.82 | istisna -lar 1/24 | düzenli -lar 24/24 | KL 0.033, aynı tahmin 0.89 | 3.0 sn, ileri 1800, geri 0
+  çıkış aynası, γ=0.3 (eğik)         ters çoğul 0.85 (doğruyken çevrilen 0.81) | -dan 0.79 | -da 0.67 | uyumlu/uyumsuz gövde 0.77/0.92 | istisna -lar 0/24 | düzenli -lar 22/24 | KL 0.036, aynı tahmin 0.89 | 3.0 sn, ileri 1800, geri 0
+  çıkış aynası, γ=0.05 (eğik)        ters çoğul 0.82 (doğruyken çevrilen 0.78) | -dan 0.77 | -da 0.65 | uyumlu/uyumsuz gövde 0.73/0.91 | istisna -lar 1/24 | düzenli -lar 21/24 | KL 0.037, aynı tahmin 0.89 | 3.0 sn, ileri 1800, geri 0
+  ağırlığa yazma denetimi (kanca yok): {'max_abs_logit_diff': 0.0234375, 'logit_olcegi': 16977.638671875, 'ayni_en_olasi_belirtec': 1.0}
+== Korumalı çıkış aynası (γ=0.3) ==
+   sıradan metin konumu: 200
+  korumalı çıkış aynası, λ=0.0       ters çoğul 0.85 (doğruyken çevrilen 0.81) | -dan 0.79 | -da 0.67 | uyumlu/uyumsuz gövde 0.77/0.92 | istisna -lar 0/24 | düzenli -lar 22/24 | KL 0.036, aynı tahmin 0.89 | 3.0 sn, ileri 1800, geri 0
+  korumalı çıkış aynası, λ=1.0       ters çoğul 0.82 (doğruyken çevrilen 0.78) | -dan 0.73 | -da 0.65 | uyumlu/uyumsuz gövde 0.72/0.93 | istisna -lar 0/24 | düzenli -lar 24/24 | KL 0.013, aynı tahmin 0.92 | 3.0 sn, ileri 1800, geri 0
+  korumalı çıkış aynası, λ=10.0      ters çoğul 0.80 (doğruyken çevrilen 0.75) | -dan 0.72 | -da 0.64 | uyumlu/uyumsuz gövde 0.69/0.91 | istisna -lar 0/24 | düzenli -lar 24/24 | KL 0.012, aynı tahmin 0.94 | 3.0 sn, ileri 1800, geri 0
+  korumalı çıkış aynası, λ=100.0     ters çoğul 0.80 (doğruyken çevrilen 0.75) | -dan 0.71 | -da 0.63 | uyumlu/uyumsuz gövde 0.69/0.91 | istisna -lar 0/24 | düzenli -lar 24/24 | KL 0.012, aynı tahmin 0.94 | 3.0 sn, ileri 1800, geri 0
+  korumalı çıkış aynası, λ=1000.0    ters çoğul 0.80 (doğruyken çevrilen 0.75) | -dan 0.71 | -da 0.63 | uyumlu/uyumsuz gövde 0.68/0.91 | istisna -lar 0/24 | düzenli -lar 24/24 | KL 0.012, aynı tahmin 0.94 | 3.0 sn, ileri 1800, geri 0
+== Korumalı orta katman aynası (katman 8, γ=0.05; kanca, her konum) ==
+  korumalı orta katman aynası, λ=0.0 ters çoğul 0.82 (doğruyken çevrilen 0.78) | -dan 0.83 | -da 0.78 | uyumlu/uyumsuz gövde 0.76/0.89 | istisna -lar 4/24 | düzenli -lar 21/24 | KL 0.125, aynı tahmin 0.86 | 3.0 sn, ileri 1800, geri 0
+  korumalı orta katman aynası, λ=10.0 ters çoğul 0.78 (doğruyken çevrilen 0.73) | -dan 0.80 | -da 0.69 | uyumlu/uyumsuz gövde 0.72/0.85 | istisna -lar 2/24 | düzenli -lar 23/24 | KL 0.027, aynı tahmin 0.92 | 3.0 sn, ileri 1800, geri 0
+  korumalı orta katman aynası, λ=100.0 ters çoğul 0.80 (doğruyken çevrilen 0.76) | -dan 0.78 | -da 0.67 | uyumlu/uyumsuz gövde 0.73/0.87 | istisna -lar 2/24 | düzenli -lar 23/24 | KL 0.023, aynı tahmin 0.91 | 3.0 sn, ileri 1800, geri 0
+  korumalı orta katman aynası, λ=1000.0 ters çoğul 0.80 (doğruyken çevrilen 0.76) | -dan 0.79 | -da 0.67 | uyumlu/uyumsuz gövde 0.73/0.88 | istisna -lar 2/24 | düzenli -lar 23/24 | KL 0.022, aynı tahmin 0.91 | 3.0 sn, ileri 1800, geri 0
+== Ağırlığa yazma, katman 8 (kanca yok) ==
+  ağırlık: katman 8, λ=0.0, kesişimli (R² 0.998/0.851) ters çoğul 0.82 (doğruyken çevrilen 0.77) | -dan 0.77 | -da 0.74 | uyumlu/uyumsuz gövde 0.77/0.87 | istisna -lar 8/24 | düzenli -lar 19/24 | KL 0.139, aynı tahmin 0.86 | 3.0 sn, ileri 1800, geri 0
+  ağırlık: katman 8, λ=0.0, kesişimsiz (R² 0.998/0.850) ters çoğul 0.82 (doğruyken çevrilen 0.77) | -dan 0.77 | -da 0.74 | uyumlu/uyumsuz gövde 0.77/0.87 | istisna -lar 8/24 | düzenli -lar 19/24 | KL 0.139, aynı tahmin 0.86 | 3.0 sn, ileri 1800, geri 0
+  ağırlık: katman 8, λ=100.0, kesişimli (R² 0.997/0.780) ters çoğul 0.77 (doğruyken çevrilen 0.72) | -dan 0.74 | -da 0.67 | uyumlu/uyumsuz gövde 0.71/0.84 | istisna -lar 3/24 | düzenli -lar 20/24 | KL 0.026, aynı tahmin 0.93 | 3.0 sn, ileri 1800, geri 0
+  ağırlık: katman 8, λ=100.0, kesişimsiz (R² 0.997/0.780) ters çoğul 0.77 (doğruyken çevrilen 0.72) | -dan 0.74 | -da 0.67 | uyumlu/uyumsuz gövde 0.71/0.84 | istisna -lar 3/24 | düzenli -lar 20/24 | KL 0.026, aynı tahmin 0.93 | 3.0 sn, ileri 1800, geri 0
+→ nester_pilot3_turkish-gpt2.json

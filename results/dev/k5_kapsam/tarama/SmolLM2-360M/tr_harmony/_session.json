@@ -1,0 +1,119 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "9482f8709f35ee87",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+  "code": "87f2e8ada68bbba1"
+ },
+ "task": "tr_harmony",
+ "forms": [
+  {
+   "name": "plural",
+   "one": "lar",
+   "zero": "ler",
+   "frame": ""
+  },
+  {
+   "name": "ablative",
+   "one": "dan",
+   "zero": "den",
+   "frame": ""
+  },
+  {
+   "name": "locative",
+   "one": "da",
+   "zero": "de",
+   "frame": ""
+  },
+  {
+   "name": "comitative",
+   "one": "la",
+   "zero": "le",
+   "frame": ""
+  },
+  {
+   "name": "equative",
+   "one": "ca",
+   "zero": "ce",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "plural": 0.865,
+  "ablative": 0.8775,
+  "locative": 0.89,
+  "comitative": 0.875,
+  "equative": 0.7925
+ },
+ "base_j": {
+  "plural": 0.0,
+  "ablative": 0.0,
+  "locative": 0.0,
+  "comitative": 0.0,
+  "equative": 0.0
+ },
+ "base_sep": {
+  "plural": NaN,
+  "ablative": NaN,
+  "locative": NaN,
+  "comitative": NaN,
+  "equative": NaN
+ },
+ "tau": {
+  "plural": NaN,
+  "ablative": NaN,
+  "locative": NaN,
+  "comitative": NaN,
+  "equative": NaN
+ },
+ "site": 23,
+ "scan": {
+  "1": -0.11922713572224004,
+  "3": -0.3559701710042624,
+  "5": -0.5200909732390342,
+  "7": -0.7169986265880748,
+  "9": -0.7184522555760056,
+  "11": -0.747757044612992,
+  "13": -0.8246652079092764,
+  "15": -0.8303359635411819,
+  "17": -0.8376659504091998,
+  "19": -0.8545899270055068,
+  "21": -0.8608316306729633,
+  "23": -0.9194550395266361,
+  "25": -1.0055158388984726,
+  "27": -1.000946602612902,
+  "29": -1.0001412982650735,
+  "31": -1.11524207023873
+ },
+ "n_rule_tokens": 784,
+ "args": {
+  "models": "HuggingFaceTB/SmolLM2-360M",
+  "tasks": "tr_harmony,hu_harmony",
+  "suite": "core",
+  "editors": "none",
+  "seeds": "0",
+  "data_seed": "bench-v1",
+  "out": "results/dev/k5_kapsam/tarama",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-24T21:12:10+00:00",
+  "code_sha256": "87f2e8ada68bbba1",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "HuggingFaceTB/SmolLM2-360M",
+  "model_revision": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+  "precision": "16",
+  "n_params": 409007040,
+  "n_layers": 32
+ }
+}

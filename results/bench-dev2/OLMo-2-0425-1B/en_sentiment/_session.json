@@ -1,0 +1,128 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "6d8f90142c615975",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "a1847dff35000b4271fa70afc5db10fd29fedbdf",
+  "code": "87f2e8ada68bbba1"
+ },
+ "task": "en_sentiment",
+ "forms": [
+  {
+   "name": "good",
+   "one": " good",
+   "zero": " bad",
+   "frame": "\nOverall, the product is"
+  },
+  {
+   "name": "great",
+   "one": " great",
+   "zero": " terrible",
+   "frame": "\nOverall, the product is"
+  },
+  {
+   "name": "excellent",
+   "one": " excellent",
+   "zero": " poor",
+   "frame": "\nOverall, the product is"
+  },
+  {
+   "name": "perfect",
+   "one": " perfect",
+   "zero": " useless",
+   "frame": "\nOverall, the product is"
+  },
+  {
+   "name": "wonderful",
+   "one": " wonderful",
+   "zero": " awful",
+   "frame": "\nOverall, the product is"
+  },
+  {
+   "name": "amazing",
+   "one": " amazing",
+   "zero": " horrible",
+   "frame": "\nOverall, the product is"
+  }
+ ],
+ "accuracy": {
+  "good": 0.5,
+  "great": 0.5125,
+  "excellent": 0.685,
+  "perfect": 0.85,
+  "wonderful": 0.6875,
+  "amazing": 0.7575
+ },
+ "base_j": {
+  "good": 0.765,
+  "great": 0.78,
+  "excellent": 0.865,
+  "perfect": 0.835,
+  "wonderful": 0.81,
+  "amazing": 0.89
+ },
+ "base_sep": {
+  "good": 2.5854,
+  "great": 3.5744,
+  "excellent": 4.0153,
+  "perfect": 5.1182,
+  "wonderful": 3.5811,
+  "amazing": 3.9877
+ },
+ "tau": {
+  "good": 4.055,
+  "great": 4.6077,
+  "excellent": 2.5602,
+  "perfect": 1.4595,
+  "wonderful": 2.1757,
+  "amazing": 1.889
+ },
+ "site": 11,
+ "scan": {
+  "1": 0.995836927511809,
+  "2": 1.0464090383779057,
+  "3": 0.9806548126052788,
+  "4": 0.9529382012469836,
+  "5": 0.9384478390527825,
+  "6": 0.9760796565510405,
+  "7": 0.8731365213044757,
+  "8": 0.8381912786282404,
+  "9": 0.06266434630321885,
+  "10": -0.17229294622010233,
+  "11": -0.7846397740752632,
+  "12": -0.8265874756976151,
+  "13": -0.8325604739038075,
+  "14": -0.9559084725020724,
+  "15": -0.967203151384416
+ },
+ "n_rule_tokens": 28,
+ "args": {
+  "models": "allenai/OLMo-2-0425-1B",
+  "tasks": "en_sentiment",
+  "suite": "core",
+  "editors": "",
+  "seeds": "2-4",
+  "data_seed": "bench-v1",
+  "out": "results/bench-dev2",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-24T23:56:55+00:00",
+  "code_sha256": "87f2e8ada68bbba1",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "allenai/OLMo-2-0425-1B",
+  "model_revision": "a1847dff35000b4271fa70afc5db10fd29fedbdf",
+  "precision": "16",
+  "n_params": 1484916736,
+  "n_layers": 16
+ }
+}

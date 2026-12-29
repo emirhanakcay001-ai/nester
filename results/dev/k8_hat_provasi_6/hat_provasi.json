@@ -1,0 +1,353 @@
+{
+ "what": "resmî deney hattının mekanik provası; resmî deney değildir",
+ "git": "00aaf6fa5b2edc21fce72b37bbaa34cab4abb939",
+ "model": "ytu-ce-cosmos/turkish-gpt2",
+ "task": "tr_harmony",
+ "started_utc": "2026-12-27T19:31:54+00:00",
+ "seconds": 5208.1,
+ "device": "arm64",
+ "steps": [
+  {
+   "step": "denetle: kilide hazır",
+   "command": "python araclar/resmi_deney.py denetle",
+   "exit": 0,
+   "expected": 0,
+   "ok": true,
+   "seconds": 2.2,
+   "tail": [
+    "Tamam. Sıradaki adım: python araclar/resmi_deney.py kilitle"
+   ]
+  },
+  {
+   "step": "kilitle, kimin çalıştırdığı söylenmeden: reddedilmeli",
+   "command": "python araclar/resmi_deney.py kilitle",
+   "exit": 1,
+   "expected": 1,
+   "ok": true,
+   "seconds": 1.7,
+   "tail": [
+    "--kim gerekli: bu adımı kim çalıştırıyor? (--kim ajan: yapay zekâ aracı; --kim sahip: proje sahibi). Kayda doğru yazılır."
+   ]
+  },
+  {
+   "step": "baslat, kilitten önce: reddedilmeli",
+   "command": "python araclar/resmi_deney.py baslat --kim ajan",
+   "exit": 1,
+   "expected": 1,
+   "ok": true,
+   "seconds": 1.7,
+   "tail": [
+    "Eksikler:",
+    "- önce kilitle: on-kayit-1 etiketi yok",
+    "- kura.deger boş: kaynaktaki değeri oku ve yaz"
+   ]
+  },
+  {
+   "step": "kilitle (etiket yalnız kopyada)",
+   "command": "python araclar/resmi_deney.py kilitle --kim ajan",
+   "exit": 0,
+   "expected": 0,
+   "ok": true,
+   "seconds": 1.8,
+   "tail": [
+    " 2 files changed, 10 insertions(+), 155 deletions(-)",
+    "Kilitlendi: on-kayit-1 = 8c0cf733b7c6b25fad830e565c78b5905f2d1803",
+    "Şimdi: git push origin main on-kayit-1",
+    "Sonra kura anını bekle, değeri kura.deger alanına yaz ve 'baslat' çalıştır."
+   ]
+  },
+  {
+   "step": "baslat, kura değeri boşken: reddedilmeli",
+   "command": "python araclar/resmi_deney.py baslat --kim ajan",
+   "exit": 1,
+   "expected": 1,
+   "ok": true,
+   "seconds": 1.7,
+   "tail": [
+    "Eksikler:",
+    "- kura.deger boş: kaynaktaki değeri oku ve yaz"
+   ]
+  },
+  {
+   "step": "baslat: 1. evrenin komutları",
+   "command": "python araclar/resmi_deney.py baslat --kim ajan",
+   "exit": 0,
+   "expected": 0,
+   "ok": true,
+   "seconds": 1.7,
+   "tail": [
+    "python experiments/k7_doz.py --model ytu-ce-cosmos/turkish-gpt2 --task tr_harmony --seeds 100-102 --data-seed 4d5272d8d479044a308af8edc3e3e8fdd823db4012dfc6ff970ca4eeda4cc2e8 --out results/bench-confirm/doz --panel-tasks hu_harmony,en_number --evre ongoru --prova 0.75",
+    "python experiments/k7_doz.py --model ytu-ce-cosmos/turkish-gpt2 --task tr_harmony --seeds 100-102 --data-seed 4d5272d8d479044a308af8edc3e3e8fdd823db4012dfc6ff970ca4eeda4cc2e8 --out results/bench-confirm/doz_beta0 --panel-tasks hu_harmony,en_number --spec lora:beta=0 --evre ongoru --prova 0.75",
+    "python experiments/k7_doz.py --model datificate/gpt2-small-spanish --task es_number --seeds 100-102 --data-seed 4d5272d8d479044a308af8edc3e3e8fdd823db4012dfc6ff970ca4eeda4cc2e8 --out results/bench-confirm/doz --panel-tasks en_number,es_gender,tr_harmony --evre ongoru --prova 0.75",
+    "Bitince: python araclar/colab.py al  →  git add results/bench-confirm/doz results/bench-confirm/doz_beta0 results/bench-confirm/_baslatma.json && git commit -m 'Öngörüler (eğitimden önce)' && git push  →  python araclar/resmi_deney.py egit"
+   ]
+  },
+  {
+   "step": "egit, öngörüler yokken: reddedilmeli",
+   "command": "python araclar/resmi_deney.py egit --kim ajan",
+   "exit": 1,
+   "expected": 1,
+   "ok": true,
+   "seconds": 1.6,
+   "tail": [
+    "Eksikler:",
+    "- doz öngörüleri yok (results/bench-confirm/doz/turkish-gpt2_tr_harmony_ters.json …): önce 1. evreyi çalıştır ve sonuçları indir; hücre 1. evrede koşamadıysa 'kosamadi' ile bildir"
+   ]
+  },
+  {
+   "step": "1. evre, doz öngörüsü 1/3",
+   "command": "python experiments/k7_doz.py --model ytu-ce-cosmos/turkish-gpt2 --task tr_harmony --seeds 100-102 --data-seed 4d5272d8d479044a308af8edc3e3e8fdd823db4012dfc6ff970ca4eeda4cc2e8 --out results/bench-confirm/doz --panel-tasks hu_harmony,en_number --evre ongoru --prova 0.75",
+   "exit": 0,
+   "expected": 0,
+   "ok": true,
+   "seconds": 226.8,
+   "tail": [
+    "  s100 | öngörü kaydedildi",
+    "  s101 | öngörü kaydedildi",
+    "  s102 | öngörü kaydedildi",
+    "yazıldı: results/bench-confirm/doz/turkish-gpt2_tr_harmony_ters.json (evre: ongoru; sha256 e4a0222131958257)"
+   ]
+  },
+  {
+   "step": "1. evre, doz öngörüsü 2/3",
+   "command": "python experiments/k7_doz.py --model ytu-ce-cosmos/turkish-gpt2 --task tr_harmony --seeds 100-102 --data-seed 4d5272d8d479044a308af8edc3e3e8fdd823db4012dfc6ff970ca4eeda4cc2e8 --out results/bench-confirm/doz_beta0 --panel-tasks hu_harmony,en_number --spec lora:beta=0 --evre ongoru --prova 0.75",
+   "exit": 0,
+   "expected": 0,
+   "ok": true,
+   "seconds": 232.8,
+   "tail": [
+    "  s100 | öngörü kaydedildi",
+    "  s101 | öngörü kaydedildi",
+    "  s102 | öngörü kaydedildi",
+    "yazıldı: results/bench-confirm/doz_beta0/turkish-gpt2_tr_harmony_ters.json (evre: ongoru; sha256 179e7f795ca35af6)"
+   ]
+  },
+  {
+   "step": "1. evre, doz öngörüsü 3/3",
+   "command": "python experiments/k7_doz.py --model datificate/gpt2-small-spanish --task es_number --seeds 100-102 --data-seed 4d5272d8d479044a308af8edc3e3e8fdd823db4012dfc6ff970ca4eeda4cc2e8 --out results/bench-confirm/doz --panel-tasks en_number,es_gender,tr_harmony --evre ongoru --prova 0.75",
+   "exit": 0,
+   "expected": 0,
+   "ok": true,
+   "seconds": 299.5,
+   "tail": [
+    "----------------------------------------+------------+--+-",
+    "transformer.h.{0...11}.attn.masked_bias | UNEXPECTED |  | ",
+    "Notes:",
+    "- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch."
+   ]
+  },
+  {
+   "step": "egit, öngörüler depoya girmeden: reddedilmeli",
+   "command": "python araclar/resmi_deney.py egit --kim ajan",
+   "exit": 1,
+   "expected": 1,
+   "ok": true,
+   "seconds": 2.0,
+   "tail": [
+    "Eksikler:",
+    "- doz öngörüleri depoya kaydedilmemiş: git add results/bench-confirm/doz results/bench-confirm/doz_beta0 && git commit -m 'Doz öngörüleri (eğitimden önce)' && git push"
+   ]
+  },
+  {
+   "step": "öngörüleri kopyada kaydet",
+   "command": "git add results/bench-confirm && git commit -q -m 'Öngörüler (eğitimden önce) [prova]' && git rev-parse HEAD",
+   "exit": 0,
+   "expected": 0,
+   "ok": true,
+   "seconds": 0.2,
+   "tail": [
+    "58e67797e707b91d90767d618d95e06fa325852b"
+   ]
+  },
+  {
+   "step": "egit: 2. evrenin komutları",
+   "command": "python araclar/resmi_deney.py egit --kim ajan",
+   "exit": 0,
+   "expected": 0,
+   "ok": true,
+   "seconds": 1.8,
+   "tail": [
+    "python -m nester.bench.run --models ytu-ce-cosmos/turkish-gpt2 --tasks tr_harmony --suite core --seeds 100-104 --data-seed 4d5272d8d479044a308af8edc3e3e8fdd823db4012dfc6ff970ca4eeda4cc2e8 --status confirmatory --out results/bench-confirm --full-precision",
+    "python experiments/k7_doz.py --model ytu-ce-cosmos/turkish-gpt2 --task tr_harmony --seeds 100-102 --data-seed 4d5272d8d479044a308af8edc3e3e8fdd823db4012dfc6ff970ca4eeda4cc2e8 --out results/bench-confirm/doz --panel-tasks hu_harmony,en_number --evre yol",
+    "python experiments/k7_doz.py --model ytu-ce-cosmos/turkish-gpt2 --task tr_harmony --seeds 100-102 --data-seed 4d5272d8d479044a308af8edc3e3e8fdd823db4012dfc6ff970ca4eeda4cc2e8 --out results/bench-confirm/doz_beta0 --panel-tasks hu_harmony,en_number --spec lora:beta=0 --evre yol",
+    "python experiments/k7_doz.py --model datificate/gpt2-small-spanish --task es_number --seeds 100-102 --data-seed 4d5272d8d479044a308af8edc3e3e8fdd823db4012dfc6ff970ca4eeda4cc2e8 --out results/bench-confirm/doz --panel-tasks en_number,es_gender,tr_harmony --evre yol"
+   ]
+  },
+  {
+   "step": "2. evre, ana sınama takımı (gerçek koşu)",
+   "command": "python -m nester.bench.run --models ytu-ce-cosmos/turkish-gpt2 --tasks tr_harmony --suite core --seeds 100-104 --data-seed 4d5272d8d479044a308af8edc3e3e8fdd823db4012dfc6ff970ca4eeda4cc2e8 --status confirmatory --out results/bench-confirm --full-precision",
+   "exit": 0,
+   "expected": 0,
+   "ok": true,
+   "seconds": 2680.8,
+   "tail": [
+    "  lora:k=16,guard=locative         s104 | adım 160 | J dokunulan -0.93 | kardeşler ablative:-0.90 locative*:-0.57 comitati:-0.92 equative:-0.89 plural_d:-0.92 | φ +0.84 | metin 0.009 | 79 sn",
+    "  lora:k=16,guard=comitative       s104 | adım 160 | J dokunulan -0.93 | kardeşler ablative:-0.92 locative:-0.93 comitati*:-0.75 equative:-0.83 plural_d:-0.91 | φ +1.03 | metin 0.008 | 102 sn",
+    "  lora:k=16,guard=equative         s104 | adım 160 | J dokunulan -0.93 | kardeşler ablative:-0.92 locative:-0.95 comitati:-0.92 equative*:-0.12 plural_d:-0.91 | φ +1.17 | metin 0.007 | 123 sn",
+    "  lora:k=16,guard=plural_dative    s104 | adım 160 | J dokunulan -0.94 | kardeşler ablative:-0.93 locative:-0.93 comitati:-0.93 equative:-0.89 plural_d*:-0.88 | φ +1.29 | metin 0.008 | 86 sn"
+   ]
+  },
+  {
+   "step": "çözümleme: ana sınama takımının raporu",
+   "command": "python -m nester.bench.report results/bench-confirm > /dev/null && test -s results/bench-confirm/karsitlik.csv && echo 'karşıtlık tablosu yazıldı'",
+   "exit": 0,
+   "expected": 0,
+   "ok": true,
+   "seconds": 3.9,
+   "tail": [
+    "karşıtlık tablosu yazıldı"
+   ]
+  },
+  {
+   "step": "2. evre, doz yolu 1/3",
+   "command": "python experiments/k7_doz.py --model ytu-ce-cosmos/turkish-gpt2 --task tr_harmony --seeds 100-102 --data-seed 4d5272d8d479044a308af8edc3e3e8fdd823db4012dfc6ff970ca4eeda4cc2e8 --out results/bench-confirm/doz --panel-tasks hu_harmony,en_number --evre yol",
+   "exit": 0,
+   "expected": 0,
+   "ok": true,
+   "seconds": 519.1,
+   "tail": [
+    "  s100 | doz: 1:0.03 2:0.11 3:0.24 4:0.42 5:0.63 6:0.83 7:1.01 8:1.13 10:1.25 12:1.35 15:1.52 20:1.93 25:2.19 30:2.68 40:3.33 50:3.36 60:3.38 80:3.80 120:4.65 160:4.36",
+    "  s101 | doz: 1:0.02 2:0.10 3:0.24 4:0.43 5:0.66 6:0.87 7:1.06 8:1.21 10:1.33 12:1.39 15:1.49 20:1.67 25:1.93 30:2.19 40:2.91 50:3.55 60:3.72 80:4.07 120:4.88 160:4.91",
+    "  s102 | doz: 1:0.03 2:0.11 3:0.25 4:0.41 5:0.59 6:0.77 7:0.94 8:1.06 10:1.20 12:1.25 15:1.33 20:1.67 25:1.88 30:2.43 40:3.17 50:3.31 60:3.41 80:3.83 120:4.28 160:4.31",
+    "yazıldı: results/bench-confirm/doz/turkish-gpt2_tr_harmony_ters.json (evre: yol; sha256 4832a00238dcf445)"
+   ]
+  },
+  {
+   "step": "2. evre, doz yolu 2/3",
+   "command": "python experiments/k7_doz.py --model ytu-ce-cosmos/turkish-gpt2 --task tr_harmony --seeds 100-102 --data-seed 4d5272d8d479044a308af8edc3e3e8fdd823db4012dfc6ff970ca4eeda4cc2e8 --out results/bench-confirm/doz_beta0 --panel-tasks hu_harmony,en_number --spec lora:beta=0 --evre yol",
+   "exit": 0,
+   "expected": 0,
+   "ok": true,
+   "seconds": 504.1,
+   "tail": [
+    "  s100 | doz: 1:0.03 2:0.11 3:0.24 4:0.42 5:0.63 6:0.83 7:1.01 8:1.13 10:1.25 12:1.40 15:1.70 20:2.24 25:2.72 30:3.01 40:3.67 50:3.94 60:3.99 80:4.53 120:4.95 160:4.80",
+    "  s101 | doz: 1:0.02 2:0.10 3:0.24 4:0.43 5:0.66 6:0.87 7:1.06 8:1.21 10:1.34 12:1.40 15:1.51 20:1.71 25:1.98 30:2.42 40:3.38 50:3.20 60:3.43 80:4.20 120:3.70 160:5.04",
+    "  s102 | doz: 1:0.03 2:0.11 3:0.25 4:0.41 5:0.59 6:0.77 7:0.94 8:1.07 10:1.20 12:1.24 15:1.38 20:1.70 25:1.91 30:2.43 40:3.01 50:2.99 60:3.46 80:4.76 120:5.20 160:5.34",
+    "yazıldı: results/bench-confirm/doz_beta0/turkish-gpt2_tr_harmony_ters.json (evre: yol; sha256 b734937d5b1dd2aa)"
+   ]
+  },
+  {
+   "step": "2. evre, doz yolu 3/3",
+   "command": "python experiments/k7_doz.py --model datificate/gpt2-small-spanish --task es_number --seeds 100-102 --data-seed 4d5272d8d479044a308af8edc3e3e8fdd823db4012dfc6ff970ca4eeda4cc2e8 --out results/bench-confirm/doz --panel-tasks en_number,es_gender,tr_harmony --evre yol",
+   "exit": 0,
+   "expected": 0,
+   "ok": true,
+   "seconds": 570.2,
+   "tail": [
+    "----------------------------------------+------------+--+-",
+    "transformer.h.{0...11}.attn.masked_bias | UNEXPECTED |  | ",
+    "Notes:",
+    "- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch."
+   ]
+  },
+  {
+   "step": "çözümleme: doz.py",
+   "command": "python analysis/doz.py results/bench-confirm/doz > /dev/null",
+   "exit": 0,
+   "expected": 0,
+   "ok": true,
+   "seconds": 3.8,
+   "tail": []
+  },
+  {
+   "step": "çözümleme: kilitli sınama",
+   "command": "python analysis/doz.py kilitli results/dev/k7_doz_tam results/bench-confirm/doz > /dev/null && sed -n 9,10p results/bench-confirm/doz/kilitli_sinama.md",
+   "exit": 0,
+   "expected": 0,
+   "ok": true,
+   "seconds": 14.6,
+   "tail": [
+    "| yanlış oranı (puan) | 6,5 | 6,2 | 6,0 | 15,5 | 1,7 | -2,9 | 2 / 10 | 0,82 |",
+    "| kuraldan yiten pay | 0,05 | 0,15 | 0,08 | 0,50 | 0,02 | -0,04 | 7 / 10 | 0,95 |"
+   ]
+  },
+  {
+   "step": "çözümleme: denetim hücresiyle karşılaştırma",
+   "command": "python analysis/doz.py karsilastir results/bench-confirm/doz results/bench-confirm/doz_beta0 > /dev/null && sed -n 6,7p results/bench-confirm/doz_beta0/tarif_karsilastirma.md",
+   "exit": 0,
+   "expected": 0,
+   "ok": true,
+   "seconds": 2.3,
+   "tail": [
+    "|---|---|---|---|---|---|---|---|---|---|---|",
+    "| turkish-gpt2 | tr_harmony [plural] | kardes | kardes | 36 / 36 | 81 / 83 | 77 / 78 | 80 / 83 | 4,07 / 4,70 | 43 / 43 | 4,5 / 5,1 |"
+   ]
+  },
+  {
+   "step": "bütünlük denetimi",
+   "command": "python analysis/kilit_denetim.py results/dev/k7_doz_tam results/bench-confirm/doz 58e67797e707b91d90767d618d95e06fa325852b > /dev/null && python -c \"import json; k = json.load(open('results/bench-confirm/doz/kilitli_denetim.json')); assert k['ok'] and k['order']['n_chain_known'] == k['order']['n_cells'] == 2, k['order']; print('bütünlük: tamam')\"",
+   "exit": 0,
+   "expected": 0,
+   "ok": true,
+   "seconds": 30.2,
+   "tail": [
+    "bütünlük: tamam"
+   ]
+  },
+  {
+   "step": "araç raporu",
+   "command": "python araclar/denetim.py rapor results/bench-confirm/doz/turkish-gpt2_tr_harmony_ters.json",
+   "exit": 0,
+   "expected": 0,
+   "ok": true,
+   "seconds": 2.3,
+   "tail": [
+    "yazıldı: results/bench-confirm/doz/raporlar/turkish-gpt2_tr_harmony_ters.html"
+   ]
+  },
+  {
+   "step": "sonuç zinciri: koşudan sonraki bütün çözümleme tek komutla",
+   "command": "python araclar/resmi_sonuc.py > /dev/null && python -c \"import json; k = json.load(open('results/bench-confirm/_zincir.json')); names = [s['step'] for s in k['steps']]; assert k['ok'] and all(w in names for w in ['kilitli sınama', 'bütünlük denetimi', 'bağımsız yeniden hesap', 'dört göz tablosu', 'dört göz görseli', 'ana sınama takımının raporu']), names; print('zincir:', len(names), 'adım')\"",
+   "exit": 0,
+   "expected": 0,
+   "ok": true,
+   "seconds": 90.3,
+   "tail": [
+    "zincir: 13 adım"
+   ]
+  },
+  {
+   "step": "egit, 2. evre koşmuşken yeniden: kabul edilmeli (yarıda kesilen koşu sürdürülebilsin)",
+   "command": "python araclar/resmi_deney.py egit --kim ajan > /dev/null && echo 'kabul edildi'",
+   "exit": 0,
+   "expected": 0,
+   "ok": true,
+   "seconds": 2.0,
+   "tail": [
+    "kabul edildi"
+   ]
+  },
+  {
+   "step": "baslat, yeniden: ilk başlatmanın kaydı silinmemeli",
+   "command": "python araclar/resmi_deney.py baslat --kim ajan > /dev/null && python -c \"import json; k = json.load(open('results/bench-confirm/_baslatma.json')); assert len(k['onceki']) == 1 and k['onceki'][0]['veri_tohumu'] == k['veri_tohumu'] and 'yapay zekâ aracı' in k['baslatan'] and len(k['egitim']) == 2, k; print('önceki başlatma kaydı duruyor; kimin başlattığı yazılı')\"",
+   "exit": 0,
+   "expected": 0,
+   "ok": true,
+   "seconds": 3.5,
+   "tail": [
+    "önceki başlatma kaydı duruyor; kimin başlattığı yazılı"
+   ]
+  },
+  {
+   "step": "kilitten sonra kod değişince egit: reddedilmeli",
+   "command": "python araclar/resmi_deney.py egit --kim ajan",
+   "exit": 1,
+   "expected": 1,
+   "ok": true,
+   "seconds": 2.2,
+   "tail": [
+    "Eksikler:",
+    "- kilitten sonra değişen dosyalar var: ['experiments/k7_doz.py']; nedenini resmi/sapmalar.md dosyasına yaz ve yeni etiket at"
+   ]
+  }
+ ],
+ "quad_model": "datificate/gpt2-small-spanish",
+ "bench": true,
+ "cpu": true,
+ "ok": true,
+ "real_repo_tags_after": [
+  "on-kayit-1",
+  "yedek-2026-12-27-yarisma-yazilari-oncesi"
+ ],
+ "real_bench_confirm_exists": false
+}

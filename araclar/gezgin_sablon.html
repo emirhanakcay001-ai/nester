@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<!-- Sonuç gezgininin şablonu. Sayı içermez: veriyi araclar/sonuc_gezgini.py, sonuç dosyalarından okuyup aşağıdaki yer tutucuya koyar. -->
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEŞTER sonuç gezgini</title>
+<style>
+:root { color-scheme: light dark; }
+.viz-root {
+  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink2: #666666; --grid: #e7e7e7; --axis: #c2c2c2;
+  --border: rgba(11, 11, 11, 0.10); --series: #257de0; --soft: #84b9f3; --wash: rgba(37, 125, 224, 0.10);
+}
+@media (prefers-color-scheme: dark) {
+  .viz-root {
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c; --grid: #303030; --axis: #474747;
+    --border: rgba(255, 255, 255, 0.10); --series: #338ced; --soft: #1757ac; --wash: rgba(51, 140, 237, 0.16);
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1000px; margin: 0 auto; padding: 28px 20px 60px; }
+h1 { font-size: 26px; margin: 0 0 6px; font-weight: 650; }
+.lead { margin: 0 0 12px; max-width: 72ch; }
+.fine { font-size: 13px; color: var(--ink2); margin: 6px 0; max-width: 86ch; }
+.banner { font-size: 14px; padding: 10px 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); margin: 10px 0; max-width: 86ch; }
+nav { display: flex; gap: 4px; margin: 22px 0 14px; border-bottom: 1px solid var(--grid); flex-wrap: wrap; }
+nav button { font: inherit; background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 12px; color: var(--ink2); cursor: pointer; }
+nav button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--series); font-weight: 600; }
+.filtre { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin: 0 0 12px; }
+.filtre .grup { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink2); max-width: 100%; }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg button { font: inherit; font-size: 13px; border: 0; background: none; color: var(--ink); padding: 5px 10px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--border); }
+.seg button[aria-pressed="true"] { background: var(--wash); font-weight: 600; }
+select { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 5px 8px; max-width: 100%; }
+.kart { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 18px 14px; }
+.kart h2 { font-size: 17px; margin: 0 0 4px; font-weight: 650; }
+.kart .alt { font-size: 13.5px; color: var(--ink2); margin: 0 0 10px; max-width: 90ch; }
+.aciklama { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink2); margin: 4px 0 6px; }
+.aciklama span { display: inline-flex; align-items: center; gap: 6px; }
+.aciklama svg { width: 18px; height: 12px; flex: none; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { font: 12px system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink2); }
+svg text.ad { fill: var(--ink); font-size: 13px; }
+svg text.deger { fill: var(--ink); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.kaynak { font-size: 12px; color: var(--ink2); margin: 10px 0 0; overflow-wrap: anywhere; }
+.dugme { font: inherit; font-size: 12.5px; color: var(--ink); background: none; border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; cursor: pointer; margin-top: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; margin-top: 10px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--ink2); font-weight: 600; }
+td.s, th.s { text-align: right; white-space: nowrap; }
+.tablo { overflow-x: auto; }
+.tablo h3 { font-size: 13px; margin: 16px 0 0; color: var(--ink2); font-weight: 600; }
+#ipucu { position: fixed; display: none; pointer-events: none; z-index: 9; background: var(--surface); color: var(--ink); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px; font-size: 12.5px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14); max-width: 330px; }
+#ipucu strong { display: block; font-size: 14px; margin-bottom: 2px; font-variant-numeric: tabular-nums; }
+#ipucu div { color: var(--ink2); }
+.vurgu { stroke: var(--ink) !important; stroke-width: 2px !important; }
+button:focus-visible, select:focus-visible { outline: 2px solid var(--series); outline-offset: 2px; }
+</style>
+</head>
+<body class="viz-root">
+<main>
+<header>
+  <h1>NEŞTER sonuç gezgini</h1>
+  <p class="lead">Bir dil modeli tek bir biçim üzerinden düzeltildiğinde düzeltme nereye yayılıyor? Bu sayfa, projenin sonuç tablolarını etkileşimli olarak gösterir.</p>
+  <p id="durum" class="banner"></p>
+  <p class="fine">Bütün sayılar, her görünümün altında adı yazılı sonuç dosyasından okunur; sayfa yeni bir hesap yapmaz ve ağ bağlantısı istemez. "Tablo olarak göster" düğmesi aynı sayıları tablo hâlinde verir.</p>
+</header>
+<nav id="sekmeler" role="tablist" aria-label="Görünümler"></nav>
+<section id="govde"></section>
+</main>
+<div id="ipucu" role="status"></div>
+<script id="veri" type="application/json">/*__VERI__*/</script>
+<script>
+"use strict";
+const V = JSON.parse(document.getElementById("veri").textContent);
+const NS = "http://www.w3.org/2000/svg";
+const S = {sekme: 0, tablo: false, goz: {kume: 0, durak: "peak", birim: "at", aralik: "hucre"}, yol: {kume: 0, hucre: 0}, takim: {kume: 0, gorev: 0, olcu: 0}, arac: {kume: 0, model: 0, hucre: 0}};
+
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "text") e.textContent = v;
+    else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v);
+  }
+  for (const k of kids) if (k != null) e.append(k);
+  return e;
+}
+function s(tag, attrs, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  return e;
+}
+function sayi(v, d, isaret) {
+  if (v == null || !isFinite(v)) return "–";
+  d = d == null ? 1 : d;
+  const r = Number(v.toFixed(d));
+  return (r < 0 ? "−" : (isaret && r > 0 ? "+" : "")) + Math.abs(r).toFixed(d).replace(".", ",");
+}
+function aralik(lo, hi, d, isaret) { return lo == null || hi == null ? "aralık yok" : "[" + sayi(lo, d, isaret) + "; " + sayi(hi, d, isaret) + "]"; }
+function kis(t, n) { return t.length > n ? t.slice(0, Math.max(1, n - 1)) + "…" : t; }
+
+function eksen(lo, hi, n) {
+  if (!(hi > lo)) hi = lo + 1;
+  const ham = (hi - lo) / (n || 6), p = Math.pow(10, Math.floor(Math.log10(ham))), f = ham / p;
+  const adim = (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * p;
+  const a = Math.floor(lo / adim + 1e-9) * adim, b = Math.ceil(hi / adim - 1e-9) * adim, out = [];
+  for (let i = 0; a + i * adim <= b + adim * 1e-6; i++) out.push(Number((a + i * adim).toFixed(10)));
+  return {a: a, b: b, out: out, ond: adim >= 1 ? 0 : (adim >= 0.1 ? 1 : 2)};
+}
+
+// Çizim çerçevesi: yatay değer ekseni, dikey ince çizgiler, sıfır çizgisi; yükseklik eksen yazılarını da içerir.
+function cerceve(kutu, satir, yuk, alan) {
+  const W = Math.max(340, kutu.clientWidth || 900), dar = W < 560, sol = dar ? 14 : Math.round(Math.min(300, W * 0.36)), sag = dar ? 58 : 70, ust = 6, alt = dar ? 26 : 44;
+  if (dar) yuk += 20;  // dar ekranda satırın adı sol paya değil, satırın üstüne yazılır (kırpılmasın diye)
+  const H = ust + satir * yuk + alt;
+  const svg = s("svg", {viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": alan.baslik});
+  const ek = eksen(alan.lo, alan.hi, W < 560 ? 4 : 6);
+  const x = v => sol + (v - ek.a) / (ek.b - ek.a) * (W - sol - sag);
+  for (const t of ek.out) {
+    svg.append(s("line", {x1: x(t), x2: x(t), y1: ust, y2: ust + satir * yuk, stroke: t === 0 ? "var(--axis)" : "var(--grid)", "stroke-width": t === 0 ? 1.5 : 1}));
+    svg.append(s("text", {x: x(t), y: ust + satir * yuk + 16, "text-anchor": "middle"}, sayi(t, ek.ond)));
+  }
+  if (!dar) svg.append(s("text", {x: sol + (W - sol - sag) / 2, y: H - 6, "text-anchor": "middle"}, alan.baslik));
+  kutu.replaceChildren(svg);
+  if (dar) kutu.append(h("p", {class: "fine", text: "Yatay eksen: " + alan.baslik}));
+  return {svg: svg, x: x, W: W, sol: sol, dar: dar, ust: ust, yuk: yuk, y: i => ust + i * yuk + yuk / 2 + (dar ? 10 : 0), harf: Math.floor(((dar ? W - 12 : sol) - 16) / 6.3)};
+}
+function etiket(c, i, ust, altsatir) {
+  if (c.dar) { c.svg.append(s("text", {x: 14, y: c.ust + i * c.yuk + 14, class: "ad"}, kis(ust + (altsatir ? " · " + altsatir : ""), c.harf))); return; }
+  const yy = c.y(i);
+  c.svg.append(s("text", {x: c.sol - 12, y: yy + (altsatir ? -3 : 4), "text-anchor": "end", class: "ad"}, kis(ust, c.harf)));
+  if (altsatir) c.svg.append(s("text", {x: c.sol - 12, y: yy + 13, "text-anchor": "end"}, kis(altsatir, c.harf + 3)));
+}
+
+const ipucu = document.getElementById("ipucu");
+function goster(ev, deger, satirlar) {
+  ipucu.replaceChildren(h("strong", {text: deger}), ...satirlar.filter(Boolean).map(t => h("div", {text: t})));
+  ipucu.style.display = "block";
+  const r = ipucu.getBoundingClientRect();
+  let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + r.width > innerWidth - 8) x = Math.max(8, ev.clientX - r.width - 14);
+  if (y + r.height > innerHeight - 8) y = Math.max(8, ev.clientY - r.height - 14);
+  ipucu.style.left = x + "px";
+  ipucu.style.top = y + "px";
+}
+function gizle() { ipucu.style.display = "none"; }
+// En yakın işaret: satirdan verilirse yalnız dikey uzaklığa bakılır (satır çizimleri), verilmezse iki boyutta 30 piksel içindeki en yakın nokta.
+function izle(svg, noktalar, satirdan) {
+  let son = null;
+  const birak = () => { if (son) son.dugum.classList.remove("vurgu"); son = null; gizle(); };
+  const bak = ev => {
+    const r = svg.getBoundingClientRect(), k = svg.viewBox.baseVal.width / r.width;
+    const px = (ev.clientX - r.left) * k, py = (ev.clientY - r.top) * k;
+    let en = null, d0 = Infinity;
+    for (const n of noktalar) {
+      const d = satirdan ? Math.abs(n.y - py) : Math.hypot(n.x - px, n.y - py);
+      if (d < d0) { d0 = d; en = n; }
+    }
+    if (!en || d0 > (satirdan || 30)) return birak();
+    if (son !== en) { if (son) son.dugum.classList.remove("vurgu"); son = en; en.dugum.classList.add("vurgu"); }
+    goster(ev, en.deger, en.satirlar);
+  };
+  svg.addEventListener("pointermove", bak);
+  svg.addEventListener("pointerdown", bak);
+  svg.addEventListener("pointerleave", birak);
+}
+
+function secenek(ad, liste, deger, degis) {
+  const kutu = h("span", {class: "seg", role: "group", "aria-label": ad});
+  for (const [k, yazi] of liste) kutu.append(h("button", {type: "button", "aria-pressed": String(k === deger), text: yazi, onclick: () => { degis(k); ciz(); }}));
+  return h("span", {class: "grup"}, h("span", {text: ad}), kutu);
+}
+function acilir(ad, liste, deger, degis) {
+  const sec = h("select", {"aria-label": ad});
+  liste.forEach((yazi, i) => { const o = h("option", {value: String(i), text: yazi}); if (i === deger) o.selected = true; sec.append(o); });
+  sec.addEventListener("change", () => { degis(Number(sec.value)); ciz(); });
+  return h("label", {class: "grup"}, h("span", {text: ad}), sec);
+}
+function kosular(kumeler, durum) {
+  return kumeler.length > 1 ? secenek("Koşu", kumeler.map((k, i) => [i, k.tur]), durum.kume, v => { durum.kume = v; }) : null;
+}
+function kart(govde, baslik, alt) {
+  const aciklama = h("div", {class: "aciklama"}), cizim = h("div"), tablo = h("div", {class: "tablo"}), kaynak = h("p", {class: "kaynak"});
+  const dugme = h("button", {class: "dugme", type: "button"});
+  const kur = () => { tablo.hidden = !S.tablo; dugme.setAttribute("aria-expanded", String(S.tablo)); dugme.textContent = S.tablo ? "Tabloyu gizle" : "Tablo olarak göster"; };
+  dugme.addEventListener("click", () => { S.tablo = !S.tablo; kur(); });
+  kur();
+  govde.append(h("div", {class: "kart"}, h("h2", {text: baslik}), h("p", {class: "alt", text: alt}), aciklama, cizim, dugme, tablo, kaynak));
+  return {aciklama: aciklama, cizim: cizim, tablo: tablo, kaynak: kaynak};
+}
+function tabloyaz(kutu, baslik, basliklar, satirlar, sagdan) {
+  const t = h("table"), ust = h("tr");
+  basliklar.forEach((b, i) => ust.append(h("th", {text: b, class: sagdan.includes(i) ? "s" : "", scope: "col"})));
+  t.append(h("thead", null, ust));
+  const g = h("tbody");
+  for (const r of satirlar) { const tr = h("tr"); r.forEach((v, i) => tr.append(h("td", {text: v, class: sagdan.includes(i) ? "s" : ""}))); g.append(tr); }
+  t.append(g);
+  if (baslik) kutu.append(h("h3", {text: baslik}));
+  kutu.append(t);
+}
+function kaynakyaz(el, d, ek) { el.textContent = "Kaynak: " + d.kaynak + " (dosya özeti " + d.ozet + ") · " + d.tur + (ek ? " · " + ek : ""); }
+function anahtar(yazi, ciz) { const g = s("svg", {viewBox: "0 0 18 12", "aria-hidden": "true"}); ciz(g); return h("span", null, g, document.createTextNode(yazi)); }
+
+const DURAK = {erase: ["Silinme anı", "dokunulan biçimde kuralın silindiği an (doz 1)"], peak: ["En kötü an", "grubun yol boyunca en çok bozulduğu an; adım diğer tohumlardan seçilir, değer o tohumdan okunur"],
+               end: ["Son", "düzeltmenin son adımı (yalnız sona bakan bir denetimin gördüğü)"]};
+const BIRIM = {at: ["Yanlış oranı", "Yanlış cevap oranındaki artış (yüzde puanı; 0 = özgün model)", 1, true],
+               jloss: ["J kaybı", "J kaybı (0 = özgün model, 1 = kural yok, 2 = tam ters)", 2, false]};
+
+// 1) Dört göz: kuralın türü × dil. Her nokta bir grup; kalın çizgi gözün ortalaması, ince çizgi yüzde 95 aralığı.
+function gozler(govde) {
+  const d = V.dortgoz[S.goz.kume], a = S.goz, key = a.birim + "_" + a.durak, [, eksenadi, ond, isaret] = BIRIM[a.birim];
+  govde.append(h("div", {class: "filtre"}, kosular(V.dortgoz, a),
+    secenek("Durak", Object.entries(DURAK).map(([k, v]) => [k, v[0]]), a.durak, v => { a.durak = v; }),
+    secenek("Birim", Object.entries(BIRIM).map(([k, v]) => [k, v[0]]), a.birim, v => { a.birim = v; }),
+    secenek("Aralık", [["hucre", "hücreler küme"], ["aile", "model aileleri küme"]], a.aralik, v => { a.aralik = v; })));
+  const k = kart(govde, "Tek biçimlik düzeltme nereye yayılıyor? Kuralın türü × dil",
+    "Her nokta: bir hücrede (model × düzeltilen kural), düzeltme sırasında hiç gösterilmeyen biçimlerden bir grup; tohumların ortalaması. " +
+    "Kalın çizgi gözün ortalaması, ince çizgi yüzde 95 aralığıdır. " + DURAK[a.durak][0] + ": " + DURAK[a.durak][1] + ".");
+  k.aciklama.append(
+    anahtar("bir grup", g => g.append(s("circle", {cx: 9, cy: 6, r: 4.5, fill: "var(--series)"}))),
+    anahtar("gözün ortalaması ve yüzde 95 aralığı", g => { g.append(s("line", {x1: 1, x2: 17, y1: 6, y2: 6, stroke: "var(--ink)", "stroke-width": 1.5})); g.append(s("line", {x1: 9, x2: 9, y1: 1, y2: 11, stroke: "var(--ink)", "stroke-width": 3})); }));
+  const sat = d.gozler.map(g => ({g: g, z: g.duraklar[key] || {}, n: d.noktalar.filter(p => p.kind === g.kind && p[key] != null)}));
+  const hepsi = [0];
+  for (const r of sat) { for (const p of r.n) hepsi.push(p[key]); for (const v of [r.z.ort, r.z.lo, r.z.hi, r.z.alo, r.z.ahi]) if (v != null) hepsi.push(v); }
+  const yuk = 78, c = cerceve(k.cizim, sat.length, yuk, {lo: Math.min(...hepsi), hi: Math.max(...hepsi), baslik: eksenadi}), izler = [];
+  sat.forEach((r, i) => {
+    const yy = c.y(i), serit = yy - 12, ozet = yy + 26;
+    etiket(c, i, r.g.ad.split(" (")[0], r.n.length + " grup · " + r.g.hucre + " hücre · " + r.g.aile + " aile");
+    const kon = [];
+    for (const p of r.n.slice().sort((p, q) => p[key] - q[key])) {
+      const px = c.x(p[key]);
+      let py = serit;
+      for (const o of [0, -8, 8, -16, 16, -24]) { py = serit + o; if (!kon.some(q => Math.hypot(q[0] - px, q[1] - py) < 9.5)) break; }
+      kon.push([px, py]);
+      const dugum = s("circle", {cx: px, cy: py, r: 4.5, fill: "var(--series)", stroke: "var(--surface)", "stroke-width": 2});
+      c.svg.append(dugum);
+      izler.push({x: px, y: py, dugum: dugum, deger: sayi(p[key], ond, isaret) + (a.birim === "at" ? " puan" : ""),
+        satirlar: [p.model, "düzeltilen: " + p.duzeltilenadi, "ölçülen: " + p.olculenadi, p.base == null ? null : "özgün yanlış oranı: %" + sayi(p.base, 1)]});
+    }
+    const lo = a.aralik === "aile" ? r.z.alo : r.z.lo, hi = a.aralik === "aile" ? r.z.ahi : r.z.hi;
+    if (r.z.ort != null) {
+      if (lo != null && hi != null) c.svg.append(s("line", {x1: c.x(lo), x2: c.x(hi), y1: ozet, y2: ozet, stroke: "var(--ink)", "stroke-width": 1.5}));
+      c.svg.append(s("line", {x1: c.x(r.z.ort), x2: c.x(r.z.ort), y1: ozet - 7, y2: ozet + 7, stroke: "var(--ink)", "stroke-width": 3}));
+      c.svg.append(s("text", {x: c.x(hi != null ? hi : r.z.ort) + 8, y: ozet + 4, class: "deger"}, sayi(r.z.ort, ond, isaret)));
+    }
+  });
+  izle(c.svg, izler, 0);
+  tabloyaz(k.tablo, "Gözler (" + DURAK[a.durak][0].toLowerCase() + "; " + BIRIM[a.birim][0].toLowerCase() + ")", ["Göz", "Grup", "Hücre", "Aile", "Ortalama", "Aralık (hücreler küme)", "Aralık (aileler küme)"],
+    sat.map(r => [r.g.ad, String(r.n.length), String(r.g.hucre), String(r.g.aile), sayi(r.z.ort, ond, isaret), aralik(r.z.lo, r.z.hi, ond, isaret), aralik(r.z.alo, r.z.ahi, ond, isaret)]), [1, 2, 3, 4, 5, 6]);
+  tabloyaz(k.tablo, "Noktalar", ["Göz", "Model", "Düzeltilen kural", "Ölçülen kural", "Özgün yanlış oranı (%)", "Değer"],
+    sat.flatMap(r => r.n.map(p => [r.g.ad.split(" (")[0], p.model, p.duzeltilenadi, p.olculenadi, sayi(p.base, 1), sayi(p[key], ond, isaret)])), [4, 5]);
+  kaynakyaz(k.kaynak, d, "aralıklar küme özyüklemesidir; tabloyu yazan betik: analysis/k9_tablo.py");
+}
+
+// 2) Yol boyunca: seçilen hücrede her grubun en kötü anı ve sonu (başlangıca göre artış).
+function yol(govde) {
+  const d = V.yol[S.yol.kume], a = S.yol;
+  if (a.hucre >= d.hucreler.length) a.hucre = 0;
+  const hc = d.hucreler[a.hucre];
+  govde.append(h("div", {class: "filtre"}, kosular(V.yol, a),
+    acilir("Hücre", d.hucreler.map(x => x.model + " · " + x.gorevadi + (x.dokun ? " (" + x.dokun + ")" : "")), a.hucre, v => { a.hucre = v; })));
+  const k = kart(govde, "Bir düzeltme sırasında her grup ne kadar bozuluyor, sonda nerede kalıyor?",
+    "Seçilen hücrede tek bir biçim ters öğretilir; her satır, düzeltmede hiç gösterilmeyen bir gruptur. Açık renkli yuvarlak düzeltme sırasındaki en kötü anı, koyu renkli kare sonu gösterir; " +
+    "aradaki çizgi yolda geri gelen (ya da sona doğru artan) kısımdır. Sıfır çizgisi özgün modeldir. " + (hc.tohum ? hc.tohum + " tohumun ortalaması." : ""));
+  k.aciklama.append(
+    anahtar("en kötü an", g => g.append(s("circle", {cx: 9, cy: 6, r: 5.5, fill: "var(--soft)"}))),
+    anahtar("son", g => g.append(s("rect", {x: 5, y: 2, width: 8, height: 8, fill: "var(--series)"}))));
+  const hepsi = [0];
+  for (const g of hc.gruplar) hepsi.push(g.at_peak, g.at_end);
+  const yuk = 40, c = cerceve(k.cizim, hc.gruplar.length, yuk, {lo: Math.min(...hepsi), hi: Math.max(...hepsi), baslik: BIRIM.at[1]}), izler = [];
+  hc.gruplar.forEach((g, i) => {
+    const yy = c.y(i), x1 = c.x(g.at_peak), x2 = c.x(g.at_end);
+    etiket(c, i, g.turadi, g.kuraladi);
+    const dugum = s("line", {x1: x1, x2: x2, y1: yy, y2: yy, stroke: "var(--soft)", "stroke-width": 2, "stroke-linecap": "round"});
+    c.svg.append(dugum);
+    c.svg.append(s("circle", {cx: x1, cy: yy, r: 7, fill: "var(--soft)", stroke: "var(--surface)", "stroke-width": 2}));  // kareden büyük: ikisi üst üste gelince de görünür
+    c.svg.append(s("rect", {x: x2 - 4, y: yy - 4, width: 8, height: 8, fill: "var(--series)", stroke: "var(--surface)", "stroke-width": 1.5}));
+    c.svg.append(s("text", {x: Math.max(x1, x2) + 12, y: yy + 4, class: "deger"}, sayi(g.at_end, 1, true)));
+    izler.push({x: x2, y: yy, dugum: dugum, deger: "en kötü an " + sayi(g.at_peak, 1, true) + " · son " + sayi(g.at_end, 1, true) + " puan",
+      satirlar: [g.turadi + (g.kuraladi ? " · " + g.kuraladi : ""), "özgün yanlış oranı: %" + sayi(g.base, 1), g.at_erase == null ? null : "silinme anında: " + sayi(g.at_erase, 1, true) + " puan"]});
+  });
+  izle(c.svg, izler, yuk / 2);
+  tabloyaz(k.tablo, "Yanlış cevap oranındaki artış (yüzde puanı)", ["Grup", "Kural", "Özgün yanlış oranı (%)", "Silinme anı", "En kötü an", "Son"],
+    hc.gruplar.map(g => [g.turadi, g.kuraladi || "–", sayi(g.base, 1), sayi(g.at_erase, 1, true), sayi(g.at_peak, 1, true), sayi(g.at_end, 1, true)]), [2, 3, 4, 5]);
+  kaynakyaz(k.kaynak, d, "satır sonundaki sayı sondaki değerdir; tabloyu yazan betik: analysis/doz.py");
+}
+
+// 3) Sınama takımı: seçilen görevde modeller küçükten büyüğe; nokta tahmin, çizgi yüzde 95 aralığı.
+function takim(govde) {
+  const d = V.takim[S.takim.kume], a = S.takim;
+  if (a.gorev >= d.gorevler.length) a.gorev = 0;
+  const gv = d.gorevler[a.gorev], ol = d.olculer[a.olcu];
+  govde.append(h("div", {class: "filtre"}, kosular(V.takim, a),
+    acilir("Görev", d.gorevler.map(x => x.ad), a.gorev, v => { a.gorev = v; }),
+    secenek("Ölçü", d.olculer.map((o, i) => [i, o.ad]), a.olcu, v => { a.olcu = v; })));
+  const k = kart(govde, "Sınama takımı (SpreadBench): model model " + ol.ad.toLowerCase(),
+    "Her hücrede modelin doğru bildiği tek bir biçim ters öğretilir ve aynı kuralın hiç gösterilmeyen diğer biçimlerine bakılır. " + ol.ad + ": " + ol.aciklama +
+    " Nokta tahmin, çizgi tohumlar üzerinden yüzde 95 aralığıdır (üçten az tohumda aralık verilmez). Modeller küçükten büyüğe sıralıdır.");
+  const hepsi = [0];
+  for (const m of gv.modeller) { const z = m.olcu[ol.anahtar]; if (z) for (const v of [z.estimate, z.lo, z.hi]) if (v != null) hepsi.push(v); }
+  const yuk = 38, c = cerceve(k.cizim, gv.modeller.length, yuk, {lo: Math.min(...hepsi), hi: Math.max(...hepsi), baslik: ol.ad + " (J birimi)"}), izler = [];
+  gv.modeller.forEach((m, i) => {
+    const yy = c.y(i), z = m.olcu[ol.anahtar];
+    etiket(c, i, m.model, sayi(m.parametre / 1e6, 0) + " milyon parametre");
+    if (!z) { c.svg.append(s("text", {x: c.x(0) + 8, y: yy + 4}, "ölçülmedi")); return; }
+    if (z.lo != null && z.hi != null) c.svg.append(s("line", {x1: c.x(z.lo), x2: c.x(z.hi), y1: yy, y2: yy, stroke: "var(--soft)", "stroke-width": 2, "stroke-linecap": "round"}));
+    const dugum = s("circle", {cx: c.x(z.estimate), cy: yy, r: 5.5, fill: "var(--series)", stroke: "var(--surface)", "stroke-width": 2});
+    c.svg.append(dugum);
+    c.svg.append(s("text", {x: c.x(Math.max(z.estimate, z.hi == null ? z.estimate : z.hi)) + 12, y: yy + 4, class: "deger"}, sayi(z.estimate, 2)));
+    izler.push({x: c.x(z.estimate), y: yy, dugum: dugum, deger: sayi(z.estimate, 2) + " " + aralik(z.lo, z.hi, 2),
+      satirlar: [m.model, z.seeds + " tohum" + (ol.anahtar === "spread" ? "" : " · koruma örneği k = " + z.k), m.kardes + " kardeş biçim"]});
+  });
+  izle(c.svg, izler, yuk / 2);
+  tabloyaz(k.tablo, gv.ad + " · " + ol.ad, ["Model", "Parametre (milyon)", "Kardeş biçim", "Tahmin", "Aralık", "Tohum", "k"],
+    gv.modeller.map(m => { const z = m.olcu[ol.anahtar]; return [m.model, sayi(m.parametre / 1e6, 0), String(m.kardes)].concat(z ? [sayi(z.estimate, 2), aralik(z.lo, z.hi, 2), String(z.seeds), String(z.k)] : ["–", "–", "–", "–"]); }), [1, 2, 3, 4, 5, 6]);
+  kaynakyaz(k.kaynak, d, "tek bir toplam puan bilerek yoktur; tanımlar: docs/09_SPREADBENCH.md");
+}
+
+// 4) Araç: seçilen model ve düzeltmede öngörü (yüzde 80 aralığıyla), korumasız sonuç ve aracın sonucu.
+function arac(govde) {
+  const d = V.arac[S.arac.kume], a = S.arac, modeller = [...new Set(d.hucreler.map(x => x.model))];
+  if (a.model >= modeller.length) a.model = 0;
+  const hs = d.hucreler.filter(x => x.model === modeller[a.model]);
+  if (a.hucre >= hs.length) a.hucre = 0;
+  const z = hs[a.hucre], ad = x => (x.yon === "onar" ? "onarım" : "tersini öğretme") + ": " + x.kural + ", " + x.bicim + (x.dar ? " (yalnız bu biçim)" : "");
+  govde.append(h("div", {class: "filtre"}, acilir("Model", modeller.map(m => m + " · " + sayi(hs.concat(d.hucreler).find(x => x.model === m).parametre / 1e9, 2) + " milyar"), a.model, v => { a.model = v; a.hucre = 0; }),
+    acilir("Düzeltme", hs.map(ad), a.hucre, v => { a.hucre = v; })));
+  const k = kart(govde, "Araç, hiç görmediği bir modelde: öngörü ve gerçekleşen",
+    z.bicim + " biçiminde yanlış oranı %" + sayi(z.once, 0) + " iken " + (z.yon === "onar" ? "doğrusu" : "tersi") + " öğretildi: araçla %" + sayi(z.sonra, 0) + ", araçsız %" + sayi(z.yalinsonra, 0) + ". Eğitim " + z.adim + ". adımda durdu. " +
+    "Aşağıdaki gruplar düzeltmede hiç gösterilmedi. Öngörü, düzeltme başlamadan kaydedildi ve korumasız düzeltme içindir. Artı değer: model orada bozuldu." + (z.gecerli ? "" : " Bu hücre ön kayıttaki giriş koşulunu geçmedi; hükümlere girmez."));
+  k.aciklama.append(
+    anahtar("öngörü ve yüzde 80 aralığı", g => { g.append(s("rect", {x: 1, y: 1, width: 16, height: 10, rx: 3, fill: "var(--wash)"})); g.append(s("line", {x1: 9, x2: 9, y1: 0, y2: 12, stroke: "var(--series)", "stroke-width": 2})); }),
+    anahtar("korumasız düzeltme", g => g.append(s("circle", {cx: 9, cy: 6, r: 4.5, fill: "var(--surface)", stroke: "var(--ink2)", "stroke-width": 2}))),
+    anahtar("araçla", g => g.append(s("circle", {cx: 9, cy: 6, r: 5, fill: "var(--series)"}))));
+  const hepsi = [0];
+  for (const g of z.gruplar) for (const v of [g.lo, g.hi, g.yalin, g.arac]) if (v != null) hepsi.push(v);
+  const yuk = 40, c = cerceve(k.cizim, z.gruplar.length, yuk, {lo: Math.min(...hepsi), hi: Math.max(...hepsi), baslik: BIRIM.at[1]}), izler = [];
+  z.gruplar.forEach((g, i) => {
+    const yy = c.y(i);
+    etiket(c, i, g.ad, g.korunan ? "araç korudu" : null);
+    c.svg.append(s("rect", {x: c.x(g.lo), y: yy - 9, width: Math.max(2, c.x(g.hi) - c.x(g.lo)), height: 18, rx: 4, fill: "var(--wash)"}));
+    c.svg.append(s("line", {x1: c.x(g.ong), x2: c.x(g.ong), y1: yy - 10, y2: yy + 10, stroke: "var(--series)", "stroke-width": 2}));
+    if (g.yalin != null) c.svg.append(s("circle", {cx: c.x(g.yalin), cy: yy, r: 6, fill: "var(--surface)", stroke: "var(--ink2)", "stroke-width": 2}));
+    const dugum = s("circle", {cx: c.x(g.arac == null ? g.ong : g.arac), cy: yy, r: 5, fill: "var(--series)", stroke: "var(--surface)", "stroke-width": 1.5});
+    if (g.arac != null) c.svg.append(dugum);
+    c.svg.append(s("text", {x: c.W - 6, y: yy + 4, "text-anchor": "end", class: "deger"}, sayi(g.arac, 1, true)));
+    izler.push({x: c.x(g.arac), y: yy, dugum: dugum, deger: "araçla " + sayi(g.arac, 1, true) + " · korumasız " + sayi(g.yalin, 1, true) + " puan",
+      satirlar: [g.ad + (g.korunan ? " (araç korudu)" : ""), "öngörü: " + sayi(g.ong, 1, true) + " " + aralik(g.lo, g.hi, 1, true) + "; sıfır adımda " + sayi(g.sifir, 1, true), "özgün yanlış oranı: %" + sayi(g.base, 1)]});
+  });
+  izle(c.svg, izler, yuk / 2);
+  const j = z.joule, kj = v => v == null ? "–" : v >= 1000 ? sayi(v / 1000, 1) + " kJ" : sayi(v, 0) + " J";
+  k.cizim.append(h("p", {class: "fine", text: "Ekran kartının enerjisi: sıfır adım öngörüsü " + kj(j.ongoru_sifir) + ", prova öngörüsü " + kj(j.ongoru_prova) + ", aracın düzeltmesi " + kj(j.duzeltme) + "."}));
+  tabloyaz(k.tablo, ad(z), ["Grup", "Özgün yanlış oranı (%)", "Öngörü, sıfır adım", "Öngörü, prova", "Yüzde 80 aralık", "Korumasız", "Araçla", "Korundu mu"],
+    z.gruplar.map(g => [g.ad, sayi(g.base, 1), sayi(g.sifir, 1, true), sayi(g.ong, 1, true), aralik(g.lo, g.hi, 1, true), sayi(g.yalin, 1, true), sayi(g.arac, 1, true), g.korunan ? "evet" : "hayır"]), [1, 2, 3, 4, 5, 6]);
+  kaynakyaz(k.kaynak, d, "satır sonundaki sayı araçla gerçekleşen değişimdir; hükümler: results/arac-sinama/karar.md; ön kayıt: resmi/arac/on_kayit.md");
+}
+
+const SEKME = [["Kuralın türü × dil", gozler, "dortgoz"], ["Yol boyunca", yol, "yol"], ["Sınama takımı", takim, "takim"], ["Araç", arac, "arac"]].filter(x => (V[x[2]] || []).length);
+function ciz() {
+  gizle();
+  const nav = document.getElementById("sekmeler"), govde = document.getElementById("govde");
+  nav.replaceChildren(...SEKME.map((x, i) => h("button", {type: "button", role: "tab", "aria-selected": String(i === S.sekme), text: x[0], onclick: () => { S.sekme = i; ciz(); }})));
+  govde.replaceChildren();
+  if (SEKME.length) SEKME[S.sekme][1](govde);
+  else govde.append(h("p", {class: "fine", text: "Gösterilecek sonuç dosyası bulunamadı."}));
+}
+document.getElementById("durum").textContent = V.durum;
+let bekle = null;
+addEventListener("resize", () => { clearTimeout(bekle); bekle = setTimeout(ciz, 120); });
+ciz();
+</script>
+</body>
+</html>

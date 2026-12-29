@@ -1,0 +1,60 @@
+{
+ "a": "results/dev/k9_kural_dil",
+ "b": "results/dev/k9_esdeger/tek",
+ "cells": {
+  "Qwen3-0.6B-Base_en_number_ters": {
+   "base": {
+    "arrays": 13,
+    "numbers": 20248,
+    "max_abs_diff": 0.0,
+    "shape_mismatch": 0
+   },
+   "lora": {
+    "arrays": 312,
+    "numbers": 485952,
+    "max_abs_diff": 0.0,
+    "shape_mismatch": 0
+   },
+   "ray": {
+    "arrays": 65,
+    "numbers": 101240,
+    "max_abs_diff": 0.0,
+    "shape_mismatch": 0
+   },
+   "path": {
+    "arrays": 780,
+    "numbers": 1214880,
+    "max_abs_diff": 0.0,
+    "shape_mismatch": 0
+   },
+   "only_a": 0,
+   "only_b": 0
+  }
+ },
+ "summary": {
+  "base": {
+   "cells": 1,
+   "numbers": 20248,
+   "max_abs_diff": 0.0,
+   "identical": true
+  },
+  "lora": {
+   "cells": 1,
+   "numbers": 485952,
+   "max_abs_diff": 0.0,
+   "identical": true
+  },
+  "path": {
+   "cells": 1,
+   "numbers": 1214880,
+   "max_abs_diff": 0.0,
+   "identical": true
+  },
+  "ray": {
+   "cells": 1,
+   "numbers": 101240,
+   "max_abs_diff": 0.0,
+   "identical": true
+  }
+ }
+}

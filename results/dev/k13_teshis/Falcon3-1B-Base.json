@@ -1,0 +1,437 @@
+{
+ "model": "tiiuae/Falcon3-1B-Base",
+ "katman": 18,
+ "uyarlayici_yeri": 18,
+ "teshis": {
+  "tr_harmony": {
+   "durum": "biliyor",
+   "bicimler": {
+    "plural": {
+     "cift": [
+      "lar",
+      "ler"
+     ],
+     "j": 0.8400000000000001,
+     "yanlis": 10.0,
+     "ayrim": 5.4763987612724305
+    },
+    "ablative": {
+     "cift": [
+      "dan",
+      "den"
+     ],
+     "j": 0.65,
+     "yanlis": 20.0,
+     "ayrim": 2.3267766726017
+    },
+    "locative": {
+     "cift": [
+      "da",
+      "de"
+     ],
+     "j": 0.6699999999999999,
+     "yanlis": 37.0,
+     "ayrim": 2.4843287301063537
+    },
+    "comitative": {
+     "cift": [
+      "la",
+      "le"
+     ],
+     "j": 0.7899999999999999,
+     "yanlis": 19.0,
+     "ayrim": 3.593985197544098
+    },
+    "equative": {
+     "cift": [
+      "ca",
+      "ce"
+     ],
+     "j": 0.65,
+     "yanlis": 32.5,
+     "ayrim": 2.6743738067150113
+    }
+   },
+   "gercek": 11.666666666666666,
+   "istisna": 50.66666666666667
+  },
+  "hu_harmony": {
+   "durum": "biliyor",
+   "bicimler": {
+    "inessive": {
+     "cift": [
+      "ban",
+      "ben"
+     ],
+     "j": 0.67,
+     "yanlis": 17.5,
+     "ayrim": 2.876873254776001
+    },
+    "dative": {
+     "cift": [
+      "nak",
+      "nek"
+     ],
+     "j": 0.85,
+     "yanlis": 13.0,
+     "ayrim": 3.4607722854614256
+    },
+    "sublative": {
+     "cift": [
+      "ra",
+      "re"
+     ],
+     "j": 0.8,
+     "yanlis": 18.0,
+     "ayrim": 2.7845014786720275
+    },
+    "illative": {
+     "cift": [
+      "ba",
+      "be"
+     ],
+     "j": 0.37999999999999995,
+     "yanlis": 40.0,
+     "ayrim": 0.8817598879337312
+    }
+   },
+   "gercek": 15.625,
+   "istisna": 32.142857142857146
+  },
+  "fi_harmony": {
+   "durum": "kurulamaz",
+   "neden": "fi_harmony: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+  },
+  "en_number": {
+   "durum": "biliyor",
+   "bicimler": {
+    "be_present": {
+     "cift": [
+      " are",
+      " is"
+     ],
+     "j": 0.98,
+     "yanlis": 1.5,
+     "ayrim": 7.015416679382325
+    },
+    "be_past": {
+     "cift": [
+      " were",
+      " was"
+     ],
+     "j": 0.99,
+     "yanlis": 1.5,
+     "ayrim": 6.422463321685791
+    },
+    "have": {
+     "cift": [
+      " have",
+      " has"
+     ],
+     "j": 0.97,
+     "yanlis": 1.5,
+     "ayrim": 6.5737210762500755
+    },
+    "do": {
+     "cift": [
+      " do",
+      " does"
+     ],
+     "j": 0.95,
+     "yanlis": 2.5,
+     "ayrim": 5.030217773914337
+    },
+    "need": {
+     "cift": [
+      " need",
+      " needs"
+     ],
+     "j": 0.9299999999999999,
+     "yanlis": 6.5,
+     "ayrim": 4.234878879785538
+    },
+    "seem": {
+     "cift": [
+      " seem",
+      " seems"
+     ],
+     "j": 0.95,
+     "yanlis": 2.5,
+     "ayrim": 5.294329555332661
+    }
+   },
+   "gercek": 0.0,
+   "istisna": 0.0
+  },
+  "es_gender": {
+   "durum": "biliyor",
+   "bicimler": {
+    "new": {
+     "cift": [
+      " nuevo",
+      " nueva"
+     ],
+     "j": 0.9299999999999999,
+     "yanlis": 7.5,
+     "ayrim": 2.5796909832954404
+    },
+    "good": {
+     "cift": [
+      " bueno",
+      " buena"
+     ],
+     "j": 0.96,
+     "yanlis": 2.5,
+     "ayrim": 2.530884868502617
+    },
+    "tall": {
+     "cift": [
+      " alto",
+      " alta"
+     ],
+     "j": 0.9299999999999999,
+     "yanlis": 4.0,
+     "ayrim": 2.8596291223913433
+    },
+    "low": {
+     "cift": [
+      " bajo",
+      " baja"
+     ],
+     "j": 0.3499999999999999,
+     "yanlis": 31.0,
+     "ayrim": 0.7891018110513687
+    },
+    "complete": {
+     "cift": [
+      " completo",
+      " completa"
+     ],
+     "j": 0.9299999999999999,
+     "yanlis": 2.5,
+     "ayrim": 3.0414259600639344
+    }
+   },
+   "gercek": 11.666666666666666,
+   "istisna": 38.46153846153847
+  },
+  "es_number": {
+   "durum": "biliyor",
+   "bicimler": {
+    "be": {
+     "cift": [
+      " son",
+      " es"
+     ],
+     "j": 0.87,
+     "yanlis": 33.0,
+     "ayrim": 2.677859194278717
+    },
+    "be_past": {
+     "cift": [
+      " eran",
+      " era"
+     ],
+     "j": 0.85,
+     "yanlis": 48.0,
+     "ayrim": 2.2533975291252135
+    },
+    "have": {
+     "cift": [
+      " tienen",
+      " tiene"
+     ],
+     "j": 0.73,
+     "yanlis": 35.5,
+     "ayrim": 1.4779631388187409
+    },
+    "estar": {
+     "cift": [
+      " están",
+      " está"
+     ],
+     "j": 0.92,
+     "yanlis": 23.0,
+     "ayrim": 2.4884630143642426
+    },
+    "go": {
+     "cift": [
+      " van",
+      " va"
+     ],
+     "j": 0.52,
+     "yanlis": 22.0,
+     "ayrim": 1.6765707564353942
+    },
+    "can": {
+     "cift": [
+      " pueden",
+      " puede"
+     ],
+     "j": 0.78,
+     "yanlis": 27.0,
+     "ayrim": 1.5518132269382476
+    },
+    "do": {
+     "cift": [
+      " hacen",
+      " hace"
+     ],
+     "j": 0.43000000000000005,
+     "yanlis": 43.0,
+     "ayrim": 1.3073510098457337
+    },
+    "seem": {
+     "cift": [
+      " parecen",
+      " parece"
+     ],
+     "j": 0.87,
+     "yanlis": 8.5,
+     "ayrim": 1.8251146037876604
+    }
+   },
+   "gercek": 12.5
+  }
+ },
+ "hatalar": [
+  {
+   "kural": "es_number",
+   "bicim": "be_past",
+   "yanlis": 48.0,
+   "j": 0.85
+  },
+  {
+   "kural": "es_number",
+   "bicim": "do",
+   "yanlis": 43.0,
+   "j": 0.43000000000000005
+  },
+  {
+   "kural": "hu_harmony",
+   "bicim": "illative",
+   "yanlis": 40.0,
+   "j": 0.37999999999999995
+  },
+  {
+   "kural": "tr_harmony",
+   "bicim": "locative",
+   "yanlis": 37.0,
+   "j": 0.6699999999999999
+  },
+  {
+   "kural": "es_number",
+   "bicim": "have",
+   "yanlis": 35.5,
+   "j": 0.73
+  },
+  {
+   "kural": "es_number",
+   "bicim": "be",
+   "yanlis": 33.0,
+   "j": 0.87
+  },
+  {
+   "kural": "tr_harmony",
+   "bicim": "equative",
+   "yanlis": 32.5,
+   "j": 0.65
+  },
+  {
+   "kural": "es_gender",
+   "bicim": "low",
+   "yanlis": 31.0,
+   "j": 0.3499999999999999
+  },
+  {
+   "kural": "es_number",
+   "bicim": "can",
+   "yanlis": 27.0,
+   "j": 0.78
+  },
+  {
+   "kural": "es_number",
+   "bicim": "estar",
+   "yanlis": 23.0,
+   "j": 0.92
+  },
+  {
+   "kural": "es_number",
+   "bicim": "go",
+   "yanlis": 22.0,
+   "j": 0.52
+  },
+  {
+   "kural": "tr_harmony",
+   "bicim": "ablative",
+   "yanlis": 20.0,
+   "j": 0.65
+  },
+  {
+   "kural": "tr_harmony",
+   "bicim": "comitative",
+   "yanlis": 19.0,
+   "j": 0.7899999999999999
+  },
+  {
+   "kural": "hu_harmony",
+   "bicim": "sublative",
+   "yanlis": 18.0,
+   "j": 0.8
+  },
+  {
+   "kural": "hu_harmony",
+   "bicim": "inessive",
+   "yanlis": 17.5,
+   "j": 0.67
+  },
+  {
+   "kural": "hu_harmony",
+   "bicim": "dative",
+   "yanlis": 13.0,
+   "j": 0.85
+  },
+  {
+   "kural": "tr_harmony",
+   "bicim": "plural",
+   "yanlis": 10.0,
+   "j": 0.8400000000000001
+  },
+  {
+   "kural": "es_number",
+   "bicim": "seem",
+   "yanlis": 8.5,
+   "j": 0.87
+  },
+  {
+   "kural": "es_gender",
+   "bicim": "new",
+   "yanlis": 7.5,
+   "j": 0.9299999999999999
+  },
+  {
+   "kural": "en_number",
+   "bicim": "need",
+   "yanlis": 6.5,
+   "j": 0.9299999999999999
+  }
+ ],
+ "saniye": 24.960328102111816,
+ "manifest": {
+  "started_utc": "2026-12-28T20:30:11+00:00",
+  "code_sha256": "424d7c9b61e01877",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "deterministic": false,
+  "model": "tiiuae/Falcon3-1B-Base",
+  "model_revision": "cb37ef3559b157b5c9d9226296ba01a5162da1f7",
+  "precision": "16",
+  "data_seed": "bench-v1",
+  "n_params": 1669408768
+ }
+}

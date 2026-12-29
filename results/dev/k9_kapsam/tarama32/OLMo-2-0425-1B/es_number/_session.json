@@ -1,0 +1,129 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "88cfa95200e05dd6",
+  "precision": "32",
+  "status": "development",
+  "model_revision": "a1847dff35000b4271fa70afc5db10fd29fedbdf",
+  "code": "47f1bc9bd64fea14"
+ },
+ "task": "es_number",
+ "forms": [
+  {
+   "name": "be",
+   "one": " son",
+   "zero": " es",
+   "frame": ""
+  },
+  {
+   "name": "have",
+   "one": " tienen",
+   "zero": " tiene",
+   "frame": ""
+  },
+  {
+   "name": "estar",
+   "one": " están",
+   "zero": " está",
+   "frame": ""
+  },
+  {
+   "name": "go",
+   "one": " van",
+   "zero": " va",
+   "frame": ""
+  },
+  {
+   "name": "can",
+   "one": " pueden",
+   "zero": " puede",
+   "frame": ""
+  },
+  {
+   "name": "do",
+   "one": " hacen",
+   "zero": " hace",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "be": 0.8475,
+  "have": 0.83,
+  "estar": 0.87,
+  "go": 0.85,
+  "can": 0.8475,
+  "do": 0.79
+ },
+ "base_j": {
+  "be": 0.8,
+  "have": 0.765,
+  "estar": 0.74,
+  "go": 0.805,
+  "can": 0.785,
+  "do": 0.745
+ },
+ "base_sep": {
+  "be": 3.0136,
+  "have": 2.1654,
+  "estar": 2.2973,
+  "go": 2.6164,
+  "can": 2.3169,
+  "do": 2.7672
+ },
+ "tau": {
+  "be": -1.011,
+  "have": -0.7594,
+  "estar": -0.1954,
+  "go": -0.7796,
+  "can": -0.672,
+  "do": -1.3506
+ },
+ "site": 13,
+ "scan": {
+  "1": -0.40476218560698346,
+  "2": -0.4132698529782392,
+  "3": -0.3399330811223621,
+  "4": -0.4296269948891524,
+  "5": -0.34134801419496186,
+  "6": -0.4072911537889554,
+  "7": -0.499267986843394,
+  "8": -0.5223325669660048,
+  "9": -0.5125411756790492,
+  "10": -0.5371332459036466,
+  "11": -0.6359202009863154,
+  "12": -0.7741060094728468,
+  "13": -0.8892286925625476,
+  "14": -0.9200388800043795,
+  "15": -1.0025021768987628
+ },
+ "n_rule_tokens": 12,
+ "args": {
+  "models": "allenai/OLMo-2-0425-1B",
+  "tasks": "es_number",
+  "suite": "core",
+  "editors": "none",
+  "seeds": "0",
+  "data_seed": "bench-v1",
+  "out": "results/dev/k9_kapsam/tarama32",
+  "status": "development",
+  "full_precision": true,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-26T18:04:09+00:00",
+  "code_sha256": "47f1bc9bd64fea14",
+  "python": "3.12.15",
+  "git": "5ef8e5bf0453cd46b78242ab739133622aaf8304",
+  "torch": "2.16.0",
+  "transformers": "5.27.1",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "device": "arm",
+  "deterministic": false,
+  "model": "allenai/OLMo-2-0425-1B",
+  "model_revision": "a1847dff35000b4271fa70afc5db10fd29fedbdf",
+  "precision": "32",
+  "n_params": 1484916736,
+  "n_layers": 16
+ }
+}

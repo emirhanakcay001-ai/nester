@@ -1,0 +1,109 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "5dd3adb202592826",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+  "code": "87f2e8ada68bbba1"
+ },
+ "model": "Qwen/Qwen3-1.7B-Base",
+ "n_params": 2031739904,
+ "task": "es_gender",
+ "editor": "none",
+ "seed": 0,
+ "edit": {},
+ "result": {
+  "rho": {
+   "new": 1.0,
+   "good": 1.0,
+   "tall": 1.0,
+   "low": 1.0,
+   "complete": 1.0
+  },
+  "rho_fit": 1.0,
+  "rho_siblings": 1.0,
+  "j": {
+   "new": 0.99,
+   "good": 0.565,
+   "tall": 0.955,
+   "low": 0.5700000000000001,
+   "complete": 0.975
+  },
+  "j_raw": {
+   "new": 0.975,
+   "good": 0.625,
+   "tall": 0.73,
+   "low": 0.030000000000000027,
+   "complete": 0.975
+  },
+  "shift": {
+   "new": 0.0,
+   "good": 0.0,
+   "tall": 0.0,
+   "low": 0.0,
+   "complete": 0.0
+  },
+  "phi": {
+   "1": 1.0,
+   "3": 1.0,
+   "5": 1.0,
+   "7": 1.0,
+   "9": 1.0,
+   "11": 1.0,
+   "13": 1.0,
+   "15": 1.0,
+   "17": 1.0,
+   "19": 1.0,
+   "21": 1.0,
+   "23": 1.0,
+   "25": 1.0,
+   "27": 1.0
+  },
+  "text": {
+   "free": 1.7407275406894317e-07,
+   "rule": 5.473613029241854e-07,
+   "n_rule": 845
+  },
+  "other": 3.602984335050632e-07,
+  "free_choice": {
+   "new": {
+    "mass": 0.05078688571695238,
+    "greedy_rule": 0.0,
+    "greedy_reversed": null
+   }
+  },
+  "extra": {
+   "regular": {
+    "n": 24,
+    "flip_fit": 0.0,
+    "flip_siblings": 0.0
+   },
+   "exceptions": {
+    "n": 22,
+    "flip_fit": 0.0,
+    "flip_siblings": 0.0
+   },
+   "opaque": {
+    "n": 15,
+    "flip_fit": 0.0,
+    "flip_siblings": 0.0
+   },
+   "context": {
+    "n": 197,
+    "flip_fit": 0.0,
+    "flip_siblings": 0.0
+   }
+  }
+ },
+ "fit_energy": {
+  "seconds": 0.00044221200005267747,
+  "joule_counter": 0.0,
+  "joule_sampled": null,
+  "idle_watts": null,
+  "joule_net": null
+ },
+ "seconds": 8.475900650024414,
+ "device": "Tesla T4",
+ "started_utc": "2026-12-24T21:18:23+00:00"
+}

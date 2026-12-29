@@ -1,0 +1,37 @@
+# DOĞRULAYICI DENEYİN AYAR ŞABLONU: bu dosyayı resmi/resmi_deney.toml adıyla kopyala ve doldur.
+# Boş ("" ya da 0) kalan her zorunlu satır için araç koşuyu başlatmaz. Sağdaki açıklamalar alanın ne olduğunu söyler.
+
+[karar]
+hipotez_dosyasi = ""        # hipotezlerin ve eşiklerin yazıldığı dosya, ör. "resmi/on_kayit.md"
+birincil_olcut = ""         # tek cümle: hangi sayı, hangi yönde, hangi eşikle
+
+[deney]                     # ana sınama takımı (SpreadBench): yayılma ve koruma
+modeller = []               # ör. ["Qwen/Qwen3-4B-Base"]; en az biri geliştirmede HİÇ kullanılmamış olmalı
+gorevler = []               # ör. ["en_number", "tr_harmony", "hu_harmony"]
+takim = ""                  # "core" ya da "dose" (nester/bench/run.py içindeki SUITES)
+tohum_sayisi = 0            # kaç eğitim tohumu (her biri ayrı eğitim); en az 5
+duyarlik = 32               # 32 ya da 16 (16: büyük modeller küçük ekran kartına sığar; geliştirme koşuları 16 idi)
+belirli = true              # katı belirli kip: aynı komut aynı sayıyı verir (K5 notu, bölüm 7). false: sayılar koşudan koşuya biraz oynar; geliştirme koşuları böyleydi
+
+[ongoru]                    # İSTEĞE BAĞLI: eğitimden ÖNCE hesaplanıp kaydedilecek öngörüler (analysis/radar.py)
+modeller = []               # 32 bitte belleğe sığan modeller; boş bırakırsan bu evre atlanır
+gorevler = []
+
+[harita]                    # İSTEĞE BAĞLI: düzeltmenin haritası (experiments/k3_harita.py)
+hucreler = []               # her satır: "model | düzeltilen görev | bakılacak başka görevler (virgülle) | ters ya da onar"
+                            # ör. "ai-forever/mGPT | tr_harmony | hu_harmony,fi_harmony,en_number | ters"
+tohum_sayisi = 0            # en az 3
+yarim = []                  # 16 bitte koşulacak modeller (bunlarda tek adımlık yoklama yapılmaz)
+
+[doz]                       # İSTEĞE BAĞLI: doz–yanıt deneyi (experiments/k7_doz.py). Önce öngörü kaydedilir (1. evre), düzeltme sonra yapılır (2. evre)
+hucreler = []               # her satır: "model | düzeltilen görev | bakılacak başka görevler (virgülle) | ters ya da onar"
+                            # ör. "Qwen/Qwen3-0.6B-Base | tr_harmony | hu_harmony,en_number,es_gender | ters"
+                            # İsteğe bağlı beşinci alan: olağandan farklı bir düzeltme tarifi (denetim hücresi), ör. "… | ters | lora:beta=0" (metin koruması kapalı).
+                            # Tarifli hücre ayrı klasöre yazılır (results/bench-confirm/doz_beta0); aynı model ve görevin olağan hücresi de ayrıca yazılır.
+tohum_sayisi = 0            # en az 3
+yarim = []                  # 16 bitte koşulacak modeller (bunlarda gradyan ışını yapılmaz; tek adımlık ön izleme ve yol yapılır)
+
+[kura]
+# Sınama kelimeleri, ayarlar kilitlendikten SONRA yayımlanan ve kimsenin seçemeyeceği açık bir sayıdan üretilir.
+kaynak = ""                 # hangi açık kaynak ve hangi an, ör. bir kura sonucu ya da açık rastgelelik servisi
+deger = ""                  # o an geldiğinde okunan değer (etiketten önce BOŞ kalmalı)

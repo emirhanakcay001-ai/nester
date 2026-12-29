@@ -1,0 +1,118 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "5dd3adb202592826",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "a1847dff35000b4271fa70afc5db10fd29fedbdf",
+  "code": "87f2e8ada68bbba1"
+ },
+ "task": "es_gender",
+ "forms": [
+  {
+   "name": "new",
+   "one": " nuevo",
+   "zero": " nueva",
+   "frame": ""
+  },
+  {
+   "name": "good",
+   "one": " bueno",
+   "zero": " buena",
+   "frame": ""
+  },
+  {
+   "name": "tall",
+   "one": " alto",
+   "zero": " alta",
+   "frame": ""
+  },
+  {
+   "name": "low",
+   "one": " bajo",
+   "zero": " baja",
+   "frame": ""
+  },
+  {
+   "name": "complete",
+   "one": " completo",
+   "zero": " completa",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "new": 0.6875,
+  "good": 0.87,
+  "tall": 0.73,
+  "low": 0.6225,
+  "complete": 0.9425
+ },
+ "base_j": {
+  "new": 0.74,
+  "good": 0.76,
+  "tall": 0.865,
+  "low": 0.565,
+  "complete": 0.885
+ },
+ "base_sep": {
+  "new": 2.0734,
+  "good": 2.0114,
+  "tall": 2.5264,
+  "low": 1.4899,
+  "complete": 3.3633
+ },
+ "tau": {
+  "new": 1.263,
+  "good": 0.3371,
+  "tall": 1.3363,
+  "low": 1.2755,
+  "complete": 0.2396
+ },
+ "site": 11,
+ "scan": {
+  "1": -0.38082405035812356,
+  "2": -0.38643283918805277,
+  "3": -0.36567286798059684,
+  "4": -0.3481298041056578,
+  "5": -0.402388317167815,
+  "6": -0.4042272246476719,
+  "7": -0.40205663973007716,
+  "8": -0.4049933460905346,
+  "9": -0.4035258893129866,
+  "10": -0.4721967417425283,
+  "11": -0.6096521556253529,
+  "12": -0.634248739923506,
+  "13": -0.7065174340514329,
+  "14": -0.7533111786805096,
+  "15": -0.8492871651699518
+ },
+ "n_rule_tokens": 383,
+ "args": {
+  "models": "allenai/OLMo-2-0425-1B",
+  "tasks": "tr_harmony,hu_harmony,es_gender",
+  "suite": "core",
+  "editors": "none",
+  "seeds": "0",
+  "data_seed": "bench-v1",
+  "out": "results/dev/k5_kapsam/tarama",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-24T21:15:46+00:00",
+  "code_sha256": "87f2e8ada68bbba1",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "allenai/OLMo-2-0425-1B",
+  "model_revision": "a1847dff35000b4271fa70afc5db10fd29fedbdf",
+  "precision": "16",
+  "n_params": 1484916736,
+  "n_layers": 16
+ }
+}

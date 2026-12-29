@@ -1,0 +1,148 @@
+{
+ "cells": {
+  "Qwen3-0.6B-Base|tr_harmony|plural": {
+   "n": 8,
+   "same_peak": 8,
+   "same_end": 8,
+   "mean_abs_diff_peak": 2.4659722222222236,
+   "mean_abs_diff_end": 1.8712839834515367,
+   "pattern": {
+    "a": true,
+    "b": true,
+    "c": true,
+    "c2": true
+   },
+   "pattern_holds": true,
+   "pattern_holds_first": true,
+   "changed": []
+  },
+  "mGPT|tr_harmony|plural": {
+   "n": 10,
+   "same_peak": 8,
+   "same_end": 6,
+   "mean_abs_diff_peak": 4.234990584671435,
+   "mean_abs_diff_end": 3.8802689253221176,
+   "pattern": {
+    "a": true,
+    "b": true,
+    "c": false,
+    "c2": false
+   },
+   "pattern_holds": false,
+   "pattern_holds_first": false,
+   "changed": [
+    {
+     "panel": "gercek:hu_harmony",
+     "kind": "dil-gercek:benzer",
+     "where": "end",
+     "values": [
+      0.911854103343465,
+      7.700101317122592
+     ],
+     "labels": [
+      "değişmedi",
+      "değişti"
+     ]
+    },
+    {
+     "panel": "gercek:fi_harmony",
+     "kind": "dil-gercek:benzer",
+     "where": "end",
+     "values": [
+      2.8282828282828283,
+      6.666666666666667
+     ],
+     "labels": [
+      "değişmedi",
+      "değişti"
+     ]
+    },
+    {
+     "panel": "dil:es_gender",
+     "kind": "dil:ilgisiz",
+     "where": "peak",
+     "values": [
+      9.583333333333334,
+      11.125
+     ],
+     "labels": [
+      "değişti",
+      "bozuldu"
+     ]
+    },
+    {
+     "panel": "dil:es_gender",
+     "kind": "dil:ilgisiz",
+     "where": "end",
+     "values": [
+      3.2500000000000004,
+      1.9166666666666667
+     ],
+     "labels": [
+      "değişti",
+      "değişmedi"
+     ]
+    },
+    {
+     "panel": "gercek:es_gender",
+     "kind": "dil-gercek:ilgisiz",
+     "where": "peak",
+     "values": [
+      0.6944444444444443,
+      3.1249999999999996
+     ],
+     "labels": [
+      "değişmedi",
+      "değişti"
+     ]
+    },
+    {
+     "panel": "gercek",
+     "kind": "gercek",
+     "where": "end",
+     "values": [
+      7.986111111111111,
+      18.171296296296294
+     ],
+     "labels": [
+      "değişti",
+      "bozuldu"
+     ]
+    }
+   ]
+  },
+  "turkish-gpt2|tr_harmony|plural": {
+   "n": 6,
+   "same_peak": 5,
+   "same_end": 6,
+   "mean_abs_diff_peak": 3.4830936432886817,
+   "mean_abs_diff_end": 4.15948581560284,
+   "pattern": {
+    "a": true,
+    "b": null,
+    "c": false,
+    "c2": false
+   },
+   "pattern_holds": false,
+   "pattern_holds_first": false,
+   "changed": [
+    {
+     "panel": "dil:en_number",
+     "kind": "dil:ilgisiz",
+     "where": "peak",
+     "values": [
+      7.166666666666669,
+      10.611111111111112
+     ],
+     "labels": [
+      "değişti",
+      "bozuldu"
+     ]
+    }
+   ]
+  }
+ },
+ "n": 24,
+ "same_peak": 21,
+ "same_end": 20
+}

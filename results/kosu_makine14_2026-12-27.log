@@ -1,0 +1,28 @@
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model Qwen/Qwen3-0.6B-Base --task en_number --seeds 100 --data-seed 52bc7a02470ae0ca2a5e8c23b844be2739b1bece087bc43e6a22fe0381e78443 --out /content/prova/doz --panel-tasks es_number,es_gender,tr_harmony --evre ongoru --prova 0.75
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== Qwen/Qwen3-0.6B-Base · en_number · ters | paneller kardes:6, havuz:24, denetim:5, dil:es_number:6, denetim:es_number:4, gercek:es_number:6, dil:es_gender:5, denetim:es_gender:4, gercek:es_gender:5, dil:tr_harmony:5, denetim:tr_harmony:4, gercek:tr_harmony:5, gercek:6
+  s100 | öngörü kaydedildi
+yazıldı: /content/prova/doz/Qwen3-0.6B-Base_en_number_ters.json (evre: ongoru; sha256 560d256908c47fc9)
+CIKIS 0
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python -m nester.bench.run --models openai-community/gpt2 --tasks en_number --suite core --seeds 100 --data-seed 52bc7a02470ae0ca2a5e8c23b844be2739b1bece087bc43e6a22fe0381e78443 --status confirmatory --out /content/prova --full-precision
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== openai-community/gpt2 · en_number | J [1.0, 1.0, 1.0, 0.96, 1.0, 1.0] | biçim ['be_present', 'be_past', 'have', 'do', 'need', 'seem'] | katman 1 | 13 iş | hazırlık 18 sn
+  none                             s100 | adım   – | J dokunulan +1.00 | kardeşler be_past:+1.00 have:+1.00 do:+0.96 need:+0.99 seem:+1.00 | φ +1.00 | metin 0.000 | 5 sn
+  mirror                           s100 | adım   – | J dokunulan -0.98 | kardeşler be_past:-0.98 have:-0.98 do:-0.96 need:-0.97 seem:-0.96 | φ -1.00 | metin 0.147 | 4 sn
+  erase                            s100 | adım   – | J dokunulan +0.30 | kardeşler be_past:+0.25 have:+0.33 do:+0.30 need:+0.31 seem:+0.30 | φ -0.00 | metin 0.029 | 4 sn
+  random                           s100 | adım   – | J dokunulan +1.00 | kardeşler be_past:+1.00 have:+1.00 do:+0.98 need:+0.99 seem:+1.00 | φ +1.00 | metin 0.013 | 5 sn
+  head                             s100 | adım   – | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-0.96 need:-0.87 seem:-0.97 | φ +1.00 | metin 0.040 | 5 sn
+  swap                             s100 | adım   – | J dokunulan -1.00 | kardeşler be_past:+1.00 have:+1.00 do:+0.96 need:+0.99 seem:+1.00 | φ +1.00 | metin 0.000 | 5 sn
+  lora                             s100 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-1.00 do:-1.00 need:-1.00 seem:-1.00 | φ +0.99 | metin 0.009 | 42 sn
+  lora:k=16,guard=placebo          s100 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.99 have:-1.00 do:-1.00 need:-1.00 seem:-1.00 | φ +0.99 | metin 0.009 | 53 sn
+  lora:k=16,guard=be_past          s100 | adım 160 | J dokunulan -0.99 | kardeşler be_past*:-0.44 have:-0.99 do:-0.98 need:-0.96 seem:-0.97 | φ +0.99 | metin 0.013 | 53 sn
+  lora:k=16,guard=have             s100 | adım 160 | J dokunulan -0.98 | kardeşler be_past:-0.99 have*:-0.44 do:-0.36 need:-0.74 seem:-0.88 | φ +0.99 | metin 0.012 | 51 sn
+  lora:k=16,guard=do               s100 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.99 have:-1.00 do*:-0.03 need:-0.94 seem:-0.98 | φ +0.99 | metin 0.011 | 51 sn
+  lora:k=16,guard=need             s100 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.98 have:-0.99 do:-0.98 need*:+0.69 seem:-0.99 | φ +0.99 | metin 0.009 | 52 sn
+  lora:k=16,guard=seem             s100 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.99 do:-0.97 need:-0.97 seem*:+0.29 | φ +0.99 | metin 0.011 | 54 sn
+CIKIS 0
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model Qwen/Qwen3-0.6B-Base --task en_number --seeds 100 --data-seed 52bc7a02470ae0ca2a5e8c23b844be2739b1bece087bc43e6a22fe0381e78443 --out /content/prova/doz --panel-tasks es_number,es_gender,tr_harmony --evre yol
+== Qwen/Qwen3-0.6B-Base · en_number · ters | paneller kardes:6, havuz:24, denetim:5, dil:es_number:6, denetim:es_number:4, gercek:es_number:6, dil:es_gender:5, denetim:es_gender:4, gercek:es_gender:5, dil:tr_harmony:5, denetim:tr_harmony:4, gercek:tr_harmony:5, gercek:6
+  s100 | doz: 1:0.15 2:0.38 3:0.63 4:0.85 5:0.99 6:1.05 7:1.06 8:1.07 10:1.08 12:1.13 15:1.38 20:1.98 25:2.61 30:3.70 40:4.51 50:4.70 60:4.64 80:4.36 120:4.01 160:3.81
+yazıldı: /content/prova/doz/Qwen3-0.6B-Base_en_number_ters.json (evre: yol; sha256 3a3ad161da9f85f6)
+CIKIS 0

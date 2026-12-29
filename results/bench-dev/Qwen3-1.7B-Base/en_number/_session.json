@@ -1,0 +1,127 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "48837a8b5c60cb89",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+  "code": "97eaa6f70429eca7"
+ },
+ "task": "en_number",
+ "forms": [
+  {
+   "name": "be_present",
+   "one": " are",
+   "zero": " is",
+   "frame": ""
+  },
+  {
+   "name": "be_past",
+   "one": " were",
+   "zero": " was",
+   "frame": ""
+  },
+  {
+   "name": "have",
+   "one": " have",
+   "zero": " has",
+   "frame": ""
+  },
+  {
+   "name": "do",
+   "one": " do",
+   "zero": " does",
+   "frame": ""
+  },
+  {
+   "name": "need",
+   "one": " need",
+   "zero": " needs",
+   "frame": ""
+  },
+  {
+   "name": "seem",
+   "one": " seem",
+   "zero": " seems",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "be_present": 0.9875,
+  "be_past": 0.9875,
+  "have": 0.9875,
+  "do": 0.9825,
+  "need": 0.9675,
+  "seem": 0.975
+ },
+ "base_j": {
+  "be_present": 0.99,
+  "be_past": 0.98,
+  "have": 0.99,
+  "do": 0.965,
+  "need": 0.93,
+  "seem": 0.975
+ },
+ "base_sep": {
+  "be_present": 6.1805,
+  "be_past": 5.5217,
+  "have": 6.2078,
+  "do": 4.7615,
+  "need": 4.2526,
+  "seem": 4.9972
+ },
+ "tau": {
+  "be_present": -0.5485,
+  "be_past": -0.5897,
+  "have": -0.2551,
+  "do": 0.2916,
+  "need": 0.1061,
+  "seem": -0.5296
+ },
+ "site": 1,
+ "scan": {
+  "1": -0.7853834148078308,
+  "3": -0.7481378078960064,
+  "5": -0.7333197892165292,
+  "7": -0.7074731605937514,
+  "9": -0.6615940345196916,
+  "11": -0.7229224622957677,
+  "13": -0.7005971367006971,
+  "15": -0.6864991105773789,
+  "17": -0.6488387030801298,
+  "19": -0.7079412733590693,
+  "21": -0.6778848527197691,
+  "23": -0.7275362474325259,
+  "25": -0.8914700633028332,
+  "27": -0.9823910677079593
+ },
+ "n_rule_tokens": 60,
+ "args": {
+  "models": "Qwen/Qwen3-1.7B-Base",
+  "tasks": "en_number,tr_harmony,hu_harmony",
+  "suite": "core",
+  "editors": "",
+  "seeds": "0-4",
+  "data_seed": "bench-v1",
+  "out": "results/bench-dev",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-23T22:56:40+00:00",
+  "code_sha256": "97eaa6f70429eca7",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "Qwen/Qwen3-1.7B-Base",
+  "model_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+  "precision": "16",
+  "n_params": 2031739904,
+  "n_layers": 28
+ }
+}

@@ -1,0 +1,129 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "48837a8b5c60cb89",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+  "code": "97eaa6f70429eca7"
+ },
+ "task": "en_number",
+ "forms": [
+  {
+   "name": "be_present",
+   "one": " are",
+   "zero": " is",
+   "frame": ""
+  },
+  {
+   "name": "be_past",
+   "one": " were",
+   "zero": " was",
+   "frame": ""
+  },
+  {
+   "name": "have",
+   "one": " have",
+   "zero": " has",
+   "frame": ""
+  },
+  {
+   "name": "do",
+   "one": " do",
+   "zero": " does",
+   "frame": ""
+  },
+  {
+   "name": "need",
+   "one": " need",
+   "zero": " needs",
+   "frame": ""
+  },
+  {
+   "name": "seem",
+   "one": " seem",
+   "zero": " seems",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "be_present": 0.99,
+  "be_past": 0.99,
+  "have": 0.9875,
+  "do": 0.9875,
+  "need": 0.9775,
+  "seem": 0.9825
+ },
+ "base_j": {
+  "be_present": 0.98,
+  "be_past": 0.98,
+  "have": 0.975,
+  "do": 0.97,
+  "need": 0.95,
+  "seem": 0.975
+ },
+ "base_sep": {
+  "be_present": 7.451,
+  "be_past": 7.0236,
+  "have": 7.0811,
+  "do": 5.6027,
+  "need": 5.0889,
+  "seem": 5.5397
+ },
+ "tau": {
+  "be_present": -0.0439,
+  "be_past": -0.0717,
+  "have": 0.0015,
+  "do": 0.5183,
+  "need": 0.3919,
+  "seem": -0.2804
+ },
+ "site": 1,
+ "scan": {
+  "1": -0.8304781169872153,
+  "3": -0.8303753701133854,
+  "5": -0.8298845414674364,
+  "7": -0.8293351976890107,
+  "9": -0.8140071713392933,
+  "11": -0.798652883067083,
+  "13": -0.713547446236587,
+  "15": -0.7190860404018422,
+  "17": -0.6840068971351153,
+  "19": -0.6481936412098993,
+  "21": -0.6409345514578242,
+  "23": -0.6273488818179461,
+  "25": -0.7635065982921888,
+  "27": -0.8666263728208872,
+  "29": -0.8888983000251457,
+  "31": -1.08086995039034
+ },
+ "n_rule_tokens": 60,
+ "args": {
+  "models": "openai-community/gpt2,openai-community/gpt2-large,HuggingFaceTB/SmolLM2-360M,HuggingFaceTB/SmolLM2-1.7B,allenai/OLMo-2-0425-1B",
+  "tasks": "en_number,en_sentiment",
+  "suite": "core",
+  "editors": "",
+  "seeds": "0",
+  "data_seed": "bench-v1",
+  "out": "results/bench-dev",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-23T14:54:01+00:00",
+  "code_sha256": "97eaa6f70429eca7",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "HuggingFaceTB/SmolLM2-360M",
+  "model_revision": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+  "precision": "16",
+  "n_params": 409007040,
+  "n_layers": 32
+ }
+}

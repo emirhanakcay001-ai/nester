@@ -1,0 +1,88 @@
+{
+ "a": "/Volumes/SSD/Nester/Emirhan/results/dev/k9_kural_dil",
+ "b": "/Volumes/SSD/Nester/Emirhan/results/dev/k10_kart_denetimi_a100_80gb",
+ "cells": {
+  "Qwen3-0.6B-Base_en_number_ters": {
+   "base": {
+    "arrays": 13,
+    "numbers": 20248,
+    "max_abs_diff": 0.0,
+    "shape_mismatch": 0
+   },
+   "lora": {
+    "arrays": 312,
+    "numbers": 485952,
+    "max_abs_diff": 0.0,
+    "shape_mismatch": 0
+   },
+   "ray": {
+    "arrays": 65,
+    "numbers": 101240,
+    "max_abs_diff": 0.0,
+    "shape_mismatch": 0
+   },
+   "path": {
+    "arrays": 780,
+    "numbers": 1214880,
+    "max_abs_diff": 0.0,
+    "shape_mismatch": 0
+   },
+   "only_a": 0,
+   "only_b": 0
+  },
+  "mGPT_en_number_ters": {
+   "base": {
+    "arrays": 13,
+    "numbers": 20496,
+    "max_abs_diff": 0.0,
+    "shape_mismatch": 0
+   },
+   "lora": {
+    "arrays": 312,
+    "numbers": 491904,
+    "max_abs_diff": 0.0,
+    "shape_mismatch": 0
+   },
+   "ray": {
+    "arrays": 65,
+    "numbers": 102480,
+    "max_abs_diff": 0.0,
+    "shape_mismatch": 0
+   },
+   "path": {
+    "arrays": 780,
+    "numbers": 1229760,
+    "max_abs_diff": 0.0,
+    "shape_mismatch": 0
+   },
+   "only_a": 0,
+   "only_b": 0
+  }
+ },
+ "summary": {
+  "base": {
+   "cells": 2,
+   "numbers": 40744,
+   "max_abs_diff": 0.0,
+   "identical": true
+  },
+  "lora": {
+   "cells": 2,
+   "numbers": 977856,
+   "max_abs_diff": 0.0,
+   "identical": true
+  },
+  "path": {
+   "cells": 2,
+   "numbers": 2444640,
+   "max_abs_diff": 0.0,
+   "identical": true
+  },
+  "ray": {
+   "cells": 2,
+   "numbers": 203720,
+   "max_abs_diff": 0.0,
+   "identical": true
+  }
+ }
+}

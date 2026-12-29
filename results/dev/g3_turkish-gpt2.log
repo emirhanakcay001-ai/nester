@@ -1,0 +1,25 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 11341.76it/s]
+MODEL ytu-ce-cosmos/turkish-gpt2 | mps | 12 katman
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPT2Tokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+== tr_harmony | uyum [0.82, 0.788, 0.725, 0.815, 0.79, 0.888] | ayna katmanı 9 | tek belirteçli kardeş ['ablative', 'locative', 'comitative', 'equative', 'plural_dative']
+  mirror                 ρ plural:-0.91 ablative:-0.93 locative:-1.26 comitativ:-0.87 equative:-0.89 plural_da:-0.73 | φ ilk +1.0 son -0.3 | KL kural-dışı 0.008 başka dil 0.016
+  mirror_true_labels     ρ plural:-0.76 ablative:-0.73 locative:-0.71 comitativ:-0.78 equative:-0.77 plural_da:-0.76 | φ ilk +1.0 son -0.9 | KL kural-dışı 0.004 başka dil 0.015
+  erase                  ρ plural:+0.10 ablative:+0.11 locative:-0.04 comitativ:+0.13 equative:+0.12 plural_da:+0.19 | φ ilk +1.0 son +0.4 | KL kural-dışı 0.002 başka dil 0.004
+  random                 ρ plural:+0.94 ablative:+0.94 locative:+0.92 comitativ:+0.94 equative:+0.95 plural_da:+0.94 | φ ilk +1.0 son +1.0 | KL kural-dışı 0.071 başka dil 0.178
+  all s0 (820)           ρ plural:-2.70 ablative:-2.43 locative:-4.16 comitativ:-2.31 equative:-2.04 plural_da:-1.65 | φ ilk +1.4 son +1.5 | KL kural-dışı 0.004 başka dil 0.043
+     + ayna              ρ plural:-2.45 ablative:-2.22 locative:-3.99 comitativ:-2.11 equative:-1.82 plural_da:-1.43 | φ ilk +1.4 son +2.2 | KL kural-dışı 0.011 başka dil 0.056
+  open s0 (0)            ρ plural:-4.07 ablative:-3.85 locative:-6.32 comitativ:-3.67 equative:-3.32 plural_da:-2.68 | φ ilk +1.5 son +1.7 | KL kural-dışı 0.008 başka dil 0.106
+     + ayna              ρ plural:-3.11 ablative:-2.94 locative:-5.59 comitativ:-2.82 equative:-2.46 plural_da:-1.74 | φ ilk +1.5 son +3.2 | KL kural-dışı 0.016 başka dil 0.115
+  local s0 (0)           ρ plural:-1.35 ablative:-1.60 locative:-2.63 comitativ:-1.42 equative:-1.35 plural_da:-0.94 | φ ilk +1.0 son +0.8 | KL kural-dışı 0.033 başka dil 0.073
+     + ayna              ρ plural:-0.45 ablative:-0.54 locative:-0.62 comitativ:-0.39 equative:-0.49 plural_da:-0.33 | φ ilk +1.0 son -0.2 | KL kural-dışı 0.041 başka dil 0.089
+  shield:ablative s0 (40) ρ plural:-2.91 ablative:-2.66 locative:-4.56 comitativ:-2.51 equative:-2.26 plural_da:-1.78 | φ ilk +1.3 son +1.4 | KL kural-dışı 0.008 başka dil 0.095
+     + ayna              ρ plural:-2.23 ablative:-2.03 locative:-3.91 comitativ:-1.89 equative:-1.65 plural_da:-1.17 | φ ilk +1.3 son +2.1 | KL kural-dışı 0.015 başka dil 0.109
+  shield:locative s0 (34) ρ plural:-3.09 ablative:-2.91 locative:-4.83 comitativ:-2.80 equative:-2.49 plural_da:-2.02 | φ ilk +1.1 son +1.3 | KL kural-dışı 0.008 başka dil 0.076
+     + ayna              ρ plural:-2.73 ablative:-2.58 locative:-4.50 comitativ:-2.49 equative:-2.17 plural_da:-1.69 | φ ilk +1.1 son +1.9 | KL kural-dışı 0.015 başka dil 0.092
+  shield:comitative s0 (40) ρ plural:-2.84 ablative:-2.65 locative:-4.40 comitativ:-2.48 equative:-2.32 plural_da:-1.80 | φ ilk +1.1 son +1.3 | KL kural-dışı 0.009 başka dil 0.073
+     + ayna              ρ plural:-2.44 ablative:-2.29 locative:-4.08 comitativ:-2.13 equative:-1.98 plural_da:-1.43 | φ ilk +1.1 son +2.0 | KL kural-dışı 0.017 başka dil 0.087
+  shield:equative s0 (15) ρ plural:-3.44 ablative:-3.03 locative:-5.22 comitativ:-2.97 equative:-2.44 plural_da:-2.18 | φ ilk +1.3 son +1.4 | KL kural-dışı 0.009 başka dil 0.086
+     + ayna              ρ plural:-2.93 ablative:-2.55 locative:-4.75 comitativ:-2.51 equative:-1.98 plural_da:-1.72 | φ ilk +1.3 son +1.9 | KL kural-dışı 0.015 başka dil 0.099
+  shield:plural_dative s0 (43) ρ plural:-4.37 ablative:-4.12 locative:-6.82 comitativ:-3.85 equative:-3.44 plural_da:-2.73 | φ ilk +1.5 son +1.8 | KL kural-dışı 0.008 başka dil 0.169
+     + ayna              ρ plural:-3.63 ablative:-3.43 locative:-6.18 comitativ:-3.18 equative:-2.80 plural_da:-2.02 | φ ilk +1.5 son +2.8 | KL kural-dışı 0.015 başka dil 0.180
+yazıldı: results/dev/g3_turkish-gpt2.json

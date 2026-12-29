@@ -1,0 +1,119 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "5dd3adb202592826",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+  "code": "87f2e8ada68bbba1"
+ },
+ "task": "es_gender",
+ "forms": [
+  {
+   "name": "new",
+   "one": " nuevo",
+   "zero": " nueva",
+   "frame": ""
+  },
+  {
+   "name": "good",
+   "one": " bueno",
+   "zero": " buena",
+   "frame": ""
+  },
+  {
+   "name": "tall",
+   "one": " alto",
+   "zero": " alta",
+   "frame": ""
+  },
+  {
+   "name": "low",
+   "one": " bajo",
+   "zero": " baja",
+   "frame": ""
+  },
+  {
+   "name": "complete",
+   "one": " completo",
+   "zero": " completa",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "new": 0.9575,
+  "good": 0.73,
+  "tall": 0.9475,
+  "low": 0.575,
+  "complete": 0.97
+ },
+ "base_j": {
+  "new": 0.96,
+  "good": 0.895,
+  "tall": 0.915,
+  "low": 0.69,
+  "complete": 0.94
+ },
+ "base_sep": {
+  "new": 3.5997,
+  "good": 2.8063,
+  "tall": 3.2475,
+  "low": 1.8919,
+  "complete": 3.893
+ },
+ "tau": {
+  "new": 0.5699,
+  "good": 1.4042,
+  "tall": 0.5249,
+  "low": 1.7811,
+  "complete": -0.0366
+ },
+ "site": 23,
+ "scan": {
+  "1": -0.8187162220697364,
+  "3": -0.8031772078133887,
+  "5": -0.7935622336635643,
+  "7": -0.7992036214879767,
+  "9": -0.7662798097665465,
+  "11": -0.7762514840517464,
+  "13": -0.7719310847610842,
+  "15": -0.7751571194487741,
+  "17": -0.8224838567759395,
+  "19": -0.8136780022128859,
+  "21": -0.8358009548299778,
+  "23": -0.8634010993186221,
+  "25": -0.8813970389895321,
+  "27": -0.953118428792517,
+  "29": -0.9822650316628322,
+  "31": -1.0266377690221287
+ },
+ "n_rule_tokens": 1973,
+ "args": {
+  "models": "microsoft/Phi-4-mini-instruct",
+  "tasks": "en_number,tr_harmony,hu_harmony,fi_harmony,es_gender,en_sentiment",
+  "suite": "core",
+  "editors": "none",
+  "seeds": "0",
+  "data_seed": "bench-v1",
+  "out": "results/dev/k5_kapsam/tarama",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-24T21:25:13+00:00",
+  "code_sha256": "87f2e8ada68bbba1",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "microsoft/Phi-4-mini-instruct",
+  "model_revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+  "precision": "16",
+  "n_params": 4450618368,
+  "n_layers": 32
+ }
+}

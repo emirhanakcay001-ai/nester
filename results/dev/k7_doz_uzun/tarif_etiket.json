@@ -1,0 +1,136 @@
+{
+ "cells": {
+  "Qwen3-0.6B-Base|tr_harmony|plural": {
+   "n": 8,
+   "same_peak": 8,
+   "same_end": 6,
+   "mean_abs_diff_peak": 0.0,
+   "mean_abs_diff_end": 4.7053967198581566,
+   "pattern": {
+    "a": true,
+    "b": true,
+    "c": true,
+    "c2": true
+   },
+   "pattern_holds": true,
+   "pattern_holds_first": true,
+   "changed": [
+    {
+     "panel": "gercek:hu_harmony",
+     "kind": "dil-gercek:benzer",
+     "where": "end",
+     "values": [
+      11.52482269503546,
+      5.319148936170213
+     ],
+     "labels": [
+      "bozuldu",
+      "değişti"
+     ]
+    },
+    {
+     "panel": "gercek",
+     "kind": "gercek",
+     "where": "end",
+     "values": [
+      22.222222222222225,
+      7.499999999999999
+     ],
+     "labels": [
+      "bozuldu",
+      "değişti"
+     ]
+    }
+   ]
+  },
+  "mGPT|tr_harmony|plural": {
+   "n": 10,
+   "same_peak": 10,
+   "same_end": 8,
+   "mean_abs_diff_peak": 0.0,
+   "mean_abs_diff_end": 2.078813284823922,
+   "pattern": {
+    "a": true,
+    "b": true,
+    "c": true,
+    "c2": true
+   },
+   "pattern_holds": true,
+   "pattern_holds_first": true,
+   "changed": [
+    {
+     "panel": "dil:fi_harmony",
+     "kind": "dil:benzer",
+     "where": "end",
+     "values": [
+      13.966666666666667,
+      9.866666666666665
+     ],
+     "labels": [
+      "bozuldu",
+      "değişti"
+     ]
+    },
+    {
+     "panel": "dil:es_gender",
+     "kind": "dil:ilgisiz",
+     "where": "end",
+     "values": [
+      3.2500000000000004,
+      2.5416666666666665
+     ],
+     "labels": [
+      "değişti",
+      "değişmedi"
+     ]
+    }
+   ]
+  },
+  "turkish-gpt2|tr_harmony|plural": {
+   "n": 6,
+   "same_peak": 6,
+   "same_end": 4,
+   "mean_abs_diff_peak": 0.0,
+   "mean_abs_diff_end": 3.573194116101915,
+   "pattern": {
+    "a": true,
+    "b": null,
+    "c": true,
+    "c2": true
+   },
+   "pattern_holds": true,
+   "pattern_holds_first": true,
+   "changed": [
+    {
+     "panel": "dil:en_number",
+     "kind": "dil:ilgisiz",
+     "where": "end",
+     "values": [
+      3.0000000000000013,
+      1.5555555555555578
+     ],
+     "labels": [
+      "değişti",
+      "değişmedi"
+     ]
+    },
+    {
+     "panel": "gercek",
+     "kind": "gercek",
+     "where": "end",
+     "values": [
+      11.458333333333334,
+      3.125
+     ],
+     "labels": [
+      "bozuldu",
+      "değişti"
+     ]
+    }
+   ]
+  }
+ },
+ "n": 24,
+ "same_peak": 24,
+ "same_end": 18
+}

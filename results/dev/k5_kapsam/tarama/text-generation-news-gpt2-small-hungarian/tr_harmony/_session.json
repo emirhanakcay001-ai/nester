@@ -1,0 +1,104 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "9dd5045f2d45549e",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "e94f4bd62952944ca46ad7a5b58f9dd6f1f7ed03",
+  "code": "87f2e8ada68bbba1"
+ },
+ "task": "tr_harmony",
+ "forms": [
+  {
+   "name": "plural",
+   "one": "lar",
+   "zero": "ler",
+   "frame": ""
+  },
+  {
+   "name": "locative",
+   "one": "da",
+   "zero": "de",
+   "frame": ""
+  },
+  {
+   "name": "comitative",
+   "one": "la",
+   "zero": "le",
+   "frame": ""
+  },
+  {
+   "name": "equative",
+   "one": "ca",
+   "zero": "ce",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "plural": 0.6475,
+  "locative": 0.57,
+  "comitative": 0.6075,
+  "equative": 0.45
+ },
+ "base_j": {
+  "plural": 0.365,
+  "locative": 0.11,
+  "comitative": 0.19,
+  "equative": -0.01
+ },
+ "base_sep": {
+  "plural": 1.867,
+  "locative": 0.7712,
+  "comitative": 1.1265,
+  "equative": -0.3558
+ },
+ "tau": {
+  "plural": -0.6906,
+  "locative": -0.2531,
+  "comitative": -0.3528,
+  "equative": -0.8602
+ },
+ "site": 9,
+ "scan": {
+  "1": 0.1553840411986751,
+  "2": 0.11887393953079957,
+  "3": -0.0872524643868236,
+  "4": -0.18717055669725058,
+  "5": -0.28240876839619394,
+  "6": -0.4292464906554063,
+  "7": -0.5858597581163785,
+  "8": -0.7211702743848198,
+  "9": -0.8691897126826057,
+  "10": -0.9251281433118268,
+  "11": -0.9246152995966788
+ },
+ "n_rule_tokens": 1176,
+ "args": {
+  "models": "NYTK/text-generation-news-gpt2-small-hungarian",
+  "tasks": "tr_harmony",
+  "suite": "core",
+  "editors": "none",
+  "seeds": "0",
+  "data_seed": "bench-v1",
+  "out": "results/dev/k5_kapsam/tarama",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-24T21:41:20+00:00",
+  "code_sha256": "87f2e8ada68bbba1",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "NYTK/text-generation-news-gpt2-small-hungarian",
+  "model_revision": "e94f4bd62952944ca46ad7a5b58f9dd6f1f7ed03",
+  "precision": "16",
+  "n_params": 136530432,
+  "n_layers": 12
+ }
+}

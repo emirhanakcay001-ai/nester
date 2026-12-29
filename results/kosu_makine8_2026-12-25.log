@@ -1,0 +1,7 @@
+>>> export PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8; python analysis/radar.py gram --models Qwen/Qwen3-0.6B-Base --tasks tr_harmony,hu_harmony --half --out results/dev/k6_tekrar/rx2; python analysis/radar.py gram --models Qwen/Qwen3-0.6B-Base --tasks tr_harmony,hu_harmony --half --out results/dev/k6_tekrar/ry2
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Qwen/Qwen3-0.6B-Base · tr_harmony: 15 vektör, 88080384 ağırlık, GPU tepe 4.5 GB
+Qwen/Qwen3-0.6B-Base · hu_harmony: 12 vektör, 88080384 ağırlık, GPU tepe 5.3 GB
+Qwen/Qwen3-0.6B-Base · tr_harmony: 15 vektör, 88080384 ağırlık, GPU tepe 4.5 GB
+Qwen/Qwen3-0.6B-Base · hu_harmony: 12 vektör, 88080384 ağırlık, GPU tepe 5.3 GB
+CIKIS 0

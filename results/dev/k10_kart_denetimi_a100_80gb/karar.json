@@ -1,0 +1,67 @@
+{
+ "ne": "kart denetimi (geliştirme hücreleri; deney değil)",
+ "kart": "a100_80gb",
+ "an_utc": "2026-12-27T23:42:01+00:00",
+ "taban": "results/dev/k9_kural_dil",
+ "klasor": "results/dev/k10_kart_denetimi_a100_80gb",
+ "kartlar": [
+  "NVIDIA A100-SXM4-80GB"
+ ],
+ "esik_puan": 2.3,
+ "gecerlilik": [
+  {
+   "olcut": "Qwen3-0.6B-Base_en_number_ters: aynı koşullarla ve eksiksiz koştu",
+   "tamam": true,
+   "ayrinti": "tohumlar ['0', '1', '2']; kod özeti 47f1bc9bd64fea14 (A100: 47f1bc9bd64fea14); duyarlık 32; belirli kip True; kelime tohumu bench-v1; kart NVIDIA A100-SXM4-80GB (A100 kaydında: NVIDIA A100-SXM4-40GB)"
+  },
+  {
+   "olcut": "mGPT_en_number_ters: aynı koşullarla ve eksiksiz koştu",
+   "tamam": true,
+   "ayrinti": "tohumlar ['0', '1', '2']; kod özeti 47f1bc9bd64fea14 (A100: 47f1bc9bd64fea14); duyarlık 32; belirli kip True; kelime tohumu bench-v1; kart NVIDIA A100-SXM4-80GB (A100 kaydında: NVIDIA A100-SXM4-40GB)"
+  }
+ ],
+ "kosullar": [
+  {
+   "olcut": "2. örüntü (a, b, c′) iki hücrede de yineleniyor",
+   "tamam": true,
+   "ayrinti": "Qwen3-0.6B-Base|en_number|be_present: evet {'a': True, 'b': True, 'c': True, 'c2': True}; mGPT|en_number|be_present: evet {'a': True, 'b': True, 'c': True, 'c2': True}"
+  },
+  {
+   "olcut": "3. üye grupların iki kart arasındaki ortalama mutlak farkı en kötü anda ve sonda en çok 2,30 puan",
+   "tamam": true,
+   "ayrinti": "Qwen3-0.6B-Base|en_number|be_present: en kötü an 0,00, son 0,00; mGPT|en_number|be_present: en kötü an 0,00, son 0,00"
+  },
+  {
+   "olcut": "4. öngörü hatası iki kart arasında 2,30 puandan az ayrışıyor",
+   "tamam": true,
+   "ayrinti": "lora1@0.5 · Qwen3-0.6B-Base|en_number|be_present: 5,34 / 5,34; lora1@0.5 · mGPT|en_number|be_present: 8,74 / 8,74; prova@0.75 · Qwen3-0.6B-Base|en_number|be_present: 4,90 / 4,90; prova@0.75 · mGPT|en_number|be_present: 8,67 / 8,67"
+  }
+ ],
+ "ham": {
+  "base": {
+   "cells": 2,
+   "numbers": 40744,
+   "max_abs_diff": 0.0,
+   "identical": true
+  },
+  "lora": {
+   "cells": 2,
+   "numbers": 977856,
+   "max_abs_diff": 0.0,
+   "identical": true
+  },
+  "path": {
+   "cells": 2,
+   "numbers": 2444640,
+   "max_abs_diff": 0.0,
+   "identical": true
+  },
+  "ray": {
+   "cells": 2,
+   "numbers": 203720,
+   "max_abs_diff": 0.0,
+   "identical": true
+  }
+ },
+ "gecti": true
+}

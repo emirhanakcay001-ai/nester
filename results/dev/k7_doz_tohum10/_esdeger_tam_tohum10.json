@@ -1,0 +1,88 @@
+{
+ "a": "results/dev/k7_doz_tam",
+ "b": "results/dev/k7_doz_tohum10",
+ "cells": {
+  "Qwen3-0.6B-Base_tr_harmony_ters": {
+   "base": {
+    "arrays": 12,
+    "numbers": 9492,
+    "max_abs_diff": 0.0,
+    "shape_mismatch": 0
+   },
+   "lora": {
+    "arrays": 276,
+    "numbers": 218316,
+    "max_abs_diff": 0.0,
+    "shape_mismatch": 0
+   },
+   "ray": {
+    "arrays": 60,
+    "numbers": 47460,
+    "max_abs_diff": 0.0,
+    "shape_mismatch": 0
+   },
+   "path": {
+    "arrays": 720,
+    "numbers": 569520,
+    "max_abs_diff": 0.0,
+    "shape_mismatch": 0
+   },
+   "only_a": 0,
+   "only_b": 2340
+  },
+  "turkish-gpt2_tr_harmony_ters": {
+   "base": {
+    "arrays": 8,
+    "numbers": 6748,
+    "max_abs_diff": 0.0,
+    "shape_mismatch": 0
+   },
+   "lora": {
+    "arrays": 192,
+    "numbers": 161952,
+    "max_abs_diff": 0.0,
+    "shape_mismatch": 0
+   },
+   "ray": {
+    "arrays": 40,
+    "numbers": 33740,
+    "max_abs_diff": 0.0,
+    "shape_mismatch": 0
+   },
+   "path": {
+    "arrays": 480,
+    "numbers": 404880,
+    "max_abs_diff": 0.0,
+    "shape_mismatch": 0
+   },
+   "only_a": 0,
+   "only_b": 1568
+  }
+ },
+ "summary": {
+  "base": {
+   "cells": 2,
+   "numbers": 16240,
+   "max_abs_diff": 0.0,
+   "identical": true
+  },
+  "lora": {
+   "cells": 2,
+   "numbers": 380268,
+   "max_abs_diff": 0.0,
+   "identical": true
+  },
+  "path": {
+   "cells": 2,
+   "numbers": 974400,
+   "max_abs_diff": 0.0,
+   "identical": true
+  },
+  "ray": {
+   "cells": 2,
+   "numbers": 81200,
+   "max_abs_diff": 0.0,
+   "identical": true
+  }
+ }
+}

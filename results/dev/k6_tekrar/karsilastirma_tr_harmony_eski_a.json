@@ -1,0 +1,28 @@
+{
+ "old": "results/bench-dev/Qwen3-0.6B-Base/tr_harmony",
+ "new": "results/dev/k6_tekrar/a/Qwen3-0.6B-Base/tr_harmony",
+ "key_diff": {
+  "code": [
+   "97eaa6f70429eca7",
+   "87f2e8ada68bbba1"
+  ]
+ },
+ "base": {
+  "shape": [
+   400,
+   5
+  ],
+  "max_abs_diff": 0.0,
+  "labels_equal": true
+ },
+ "jobs": {
+  "lora__s0": {
+   "max_abs_score_diff": 24.274770736694336,
+   "score_std": 7.307525314859744,
+   "sign_agreement": 0.939,
+   "max_abs_j_diff": 0.10499999999999998,
+   "val_trace_equal": false
+  }
+ },
+ "identical": false
+}

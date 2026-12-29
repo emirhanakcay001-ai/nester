@@ -1,0 +1,560 @@
+# Araç sınamasının ayarları. Hücre listesini `python araclar/arac_sinamasi.py sec` yazar (kural: on_kayit.md, bölüm 3); elle değiştirilmez.
+tohum = "0"
+cikti = "results/arac-sinama"
+
+# alınmadı: h2oai/h2o-danube2-1.8b-base: en az iki kural bilmiyor (hiçbiri)
+# alınmadı: tiiuae/Falcon3-1B-Base: aynı aileden tiiuae/Falcon3-3B-Base alındı
+# alınmadı: Finnish-NLP/Ahma-3B: en az iki kural bilmiyor (en_number)
+# alınmadı: ibm-granite/granite-3.3-2b-base: aynı aileden ibm-granite/granite-4.1-3b-base alındı
+
+[[hucre]]
+model = "flax-community/gpt-2-spanish"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+
+[[hucre]]
+model = "flax-community/gpt-2-spanish"
+kural = "es_gender"
+bicim = "new"
+yon = "ters"
+
+[[hucre]]
+model = "flax-community/gpt-2-spanish"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+kapsam = "bicim"
+
+[[hucre]]
+model = "flax-community/gpt-2-spanish"
+kural = "es_gender"
+bicim = "low"
+yon = "onar"
+
+[[hucre]]
+model = "DeepESP/gpt2-spanish-medium"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+
+[[hucre]]
+model = "DeepESP/gpt2-spanish-medium"
+kural = "es_number"
+bicim = "be"
+yon = "ters"
+
+[[hucre]]
+model = "DeepESP/gpt2-spanish-medium"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+kapsam = "bicim"
+
+[[hucre]]
+model = "DeepESP/gpt2-spanish-medium"
+kural = "en_number"
+bicim = "be_present"
+yon = "onar"
+
+[[hucre]]
+model = "DeepESP/gpt2-spanish-medium"
+kural = "es_number"
+bicim = "have"
+yon = "onar"
+
+[[hucre]]
+model = "TinyLlama/TinyLlama_v1.1"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+
+[[hucre]]
+model = "TinyLlama/TinyLlama_v1.1"
+kural = "es_gender"
+bicim = "new"
+yon = "ters"
+
+[[hucre]]
+model = "TinyLlama/TinyLlama_v1.1"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+kapsam = "bicim"
+
+[[hucre]]
+model = "TinyLlama/TinyLlama_v1.1"
+kural = "es_number"
+bicim = "go"
+yon = "onar"
+
+[[hucre]]
+model = "TinyLlama/TinyLlama_v1.1"
+kural = "es_gender"
+bicim = "tall"
+yon = "onar"
+
+[[hucre]]
+model = "amd/AMD-OLMo-1B"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+
+[[hucre]]
+model = "amd/AMD-OLMo-1B"
+kural = "tr_harmony"
+bicim = "plural"
+yon = "ters"
+
+[[hucre]]
+model = "amd/AMD-OLMo-1B"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+kapsam = "bicim"
+
+[[hucre]]
+model = "amd/AMD-OLMo-1B"
+kural = "es_number"
+bicim = "go"
+yon = "onar"
+
+[[hucre]]
+model = "amd/AMD-OLMo-1B"
+kural = "tr_harmony"
+bicim = "equative"
+yon = "onar"
+
+[[hucre]]
+model = "PleIAs/Pleias-1.2b-Preview"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+
+[[hucre]]
+model = "PleIAs/Pleias-1.2b-Preview"
+kural = "tr_harmony"
+bicim = "plural"
+yon = "ters"
+
+[[hucre]]
+model = "PleIAs/Pleias-1.2b-Preview"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+kapsam = "bicim"
+
+[[hucre]]
+model = "PleIAs/Pleias-1.2b-Preview"
+kural = "es_number"
+bicim = "have"
+yon = "onar"
+
+[[hucre]]
+model = "PleIAs/Pleias-1.2b-Preview"
+kural = "fi_harmony"
+bicim = "adessive"
+yon = "onar"
+
+[[hucre]]
+model = "stabilityai/stablelm-2-1_6b"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+
+[[hucre]]
+model = "stabilityai/stablelm-2-1_6b"
+kural = "tr_harmony"
+bicim = "plural"
+yon = "ters"
+
+[[hucre]]
+model = "stabilityai/stablelm-2-1_6b"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+kapsam = "bicim"
+
+[[hucre]]
+model = "stabilityai/stablelm-2-1_6b"
+kural = "es_number"
+bicim = "go"
+yon = "onar"
+
+[[hucre]]
+model = "stabilityai/stablelm-2-1_6b"
+kural = "es_gender"
+bicim = "low"
+yon = "onar"
+
+[[hucre]]
+model = "Qwen/Qwen3.5-2B-Base"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+
+[[hucre]]
+model = "Qwen/Qwen3.5-2B-Base"
+kural = "tr_harmony"
+bicim = "plural"
+yon = "ters"
+
+[[hucre]]
+model = "Qwen/Qwen3.5-2B-Base"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+kapsam = "bicim"
+
+[[hucre]]
+model = "Qwen/Qwen3.5-2B-Base"
+kural = "es_number"
+bicim = "have"
+yon = "onar"
+
+[[hucre]]
+model = "Qwen/Qwen3.5-2B-Base"
+kural = "fi_harmony"
+bicim = "essive"
+yon = "onar"
+
+[[hucre]]
+model = "HPLT/hplt2c_fin_checkpoints"
+kural = "tr_harmony"
+bicim = "plural"
+yon = "ters"
+
+[[hucre]]
+model = "HPLT/hplt2c_fin_checkpoints"
+kural = "hu_harmony"
+bicim = "inessive"
+yon = "ters"
+
+[[hucre]]
+model = "HPLT/hplt2c_fin_checkpoints"
+kural = "tr_harmony"
+bicim = "plural"
+yon = "ters"
+kapsam = "bicim"
+
+[[hucre]]
+model = "HPLT/hplt2c_fin_checkpoints"
+kural = "es_gender"
+bicim = "low"
+yon = "onar"
+
+[[hucre]]
+model = "HPLT/hplt2c_fin_checkpoints"
+kural = "tr_harmony"
+bicim = "locative"
+yon = "onar"
+
+[[hucre]]
+model = "HPLT/hplt2c_hun_checkpoints"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+
+[[hucre]]
+model = "HPLT/hplt2c_hun_checkpoints"
+kural = "tr_harmony"
+bicim = "plural"
+yon = "ters"
+
+[[hucre]]
+model = "HPLT/hplt2c_hun_checkpoints"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+kapsam = "bicim"
+
+[[hucre]]
+model = "HPLT/hplt2c_hun_checkpoints"
+kural = "es_number"
+bicim = "seem"
+yon = "onar"
+
+[[hucre]]
+model = "HPLT/hplt2c_hun_checkpoints"
+kural = "es_gender"
+bicim = "low"
+yon = "onar"
+
+[[hucre]]
+model = "HPLT/hplt2c_spa_checkpoints"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+
+[[hucre]]
+model = "HPLT/hplt2c_spa_checkpoints"
+kural = "hu_harmony"
+bicim = "inessive"
+yon = "ters"
+
+[[hucre]]
+model = "HPLT/hplt2c_spa_checkpoints"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+kapsam = "bicim"
+
+[[hucre]]
+model = "HPLT/hplt2c_spa_checkpoints"
+kural = "hu_harmony"
+bicim = "elative"
+yon = "onar"
+
+[[hucre]]
+model = "HPLT/hplt2c_spa_checkpoints"
+kural = "es_number"
+bicim = "can"
+yon = "onar"
+
+[[hucre]]
+model = "HPLT/hplt2c_tur_checkpoints"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+
+[[hucre]]
+model = "HPLT/hplt2c_tur_checkpoints"
+kural = "tr_harmony"
+bicim = "plural"
+yon = "ters"
+
+[[hucre]]
+model = "HPLT/hplt2c_tur_checkpoints"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+kapsam = "bicim"
+
+[[hucre]]
+model = "HPLT/hplt2c_tur_checkpoints"
+kural = "es_number"
+bicim = "seem"
+yon = "onar"
+
+[[hucre]]
+model = "HPLT/hplt2c_tur_checkpoints"
+kural = "fi_harmony"
+bicim = "inessive"
+yon = "onar"
+
+[[hucre]]
+model = "HuggingFaceTB/SmolLM3-3B-Base"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+
+[[hucre]]
+model = "HuggingFaceTB/SmolLM3-3B-Base"
+kural = "tr_harmony"
+bicim = "plural"
+yon = "ters"
+
+[[hucre]]
+model = "HuggingFaceTB/SmolLM3-3B-Base"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+kapsam = "bicim"
+
+[[hucre]]
+model = "HuggingFaceTB/SmolLM3-3B-Base"
+kural = "es_number"
+bicim = "can"
+yon = "onar"
+
+[[hucre]]
+model = "HuggingFaceTB/SmolLM3-3B-Base"
+kural = "tr_harmony"
+bicim = "comitative"
+yon = "onar"
+
+[[hucre]]
+model = "tiiuae/Falcon3-3B-Base"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+
+[[hucre]]
+model = "tiiuae/Falcon3-3B-Base"
+kural = "tr_harmony"
+bicim = "plural"
+yon = "ters"
+
+[[hucre]]
+model = "tiiuae/Falcon3-3B-Base"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+kapsam = "bicim"
+
+[[hucre]]
+model = "tiiuae/Falcon3-3B-Base"
+kural = "es_number"
+bicim = "be_past"
+yon = "onar"
+
+[[hucre]]
+model = "tiiuae/Falcon3-3B-Base"
+kural = "tr_harmony"
+bicim = "equative"
+yon = "onar"
+
+[[hucre]]
+model = "mistralai/Ministral-3-3B-Base-2512"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+
+[[hucre]]
+model = "mistralai/Ministral-3-3B-Base-2512"
+kural = "tr_harmony"
+bicim = "plural"
+yon = "ters"
+
+[[hucre]]
+model = "mistralai/Ministral-3-3B-Base-2512"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+kapsam = "bicim"
+
+[[hucre]]
+model = "mistralai/Ministral-3-3B-Base-2512"
+kural = "es_number"
+bicim = "do"
+yon = "onar"
+
+[[hucre]]
+model = "mistralai/Ministral-3-3B-Base-2512"
+kural = "tr_harmony"
+bicim = "equative"
+yon = "onar"
+
+[[hucre]]
+model = "ibm-granite/granite-4.1-3b-base"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+
+[[hucre]]
+model = "ibm-granite/granite-4.1-3b-base"
+kural = "tr_harmony"
+bicim = "plural"
+yon = "ters"
+
+[[hucre]]
+model = "ibm-granite/granite-4.1-3b-base"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+kapsam = "bicim"
+
+[[hucre]]
+model = "ibm-granite/granite-4.1-3b-base"
+kural = "es_number"
+bicim = "have"
+yon = "onar"
+
+[[hucre]]
+model = "ibm-granite/granite-4.1-3b-base"
+kural = "es_gender"
+bicim = "good"
+yon = "onar"
+
+[[hucre]]
+model = "swiss-ai/Apertus-v1.1-4B"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+
+[[hucre]]
+model = "swiss-ai/Apertus-v1.1-4B"
+kural = "tr_harmony"
+bicim = "plural"
+yon = "ters"
+
+[[hucre]]
+model = "swiss-ai/Apertus-v1.1-4B"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+kapsam = "bicim"
+
+[[hucre]]
+model = "swiss-ai/Apertus-v1.1-4B"
+kural = "es_number"
+bicim = "have"
+yon = "onar"
+
+[[hucre]]
+model = "swiss-ai/Apertus-v1.1-4B"
+kural = "fi_harmony"
+bicim = "essive"
+yon = "onar"
+
+[[hucre]]
+model = "Nanbeige/Nanbeige4-3B-Base"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+
+[[hucre]]
+model = "Nanbeige/Nanbeige4-3B-Base"
+kural = "es_number"
+bicim = "be"
+yon = "ters"
+
+[[hucre]]
+model = "Nanbeige/Nanbeige4-3B-Base"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+kapsam = "bicim"
+
+[[hucre]]
+model = "Nanbeige/Nanbeige4-3B-Base"
+kural = "es_number"
+bicim = "have"
+yon = "onar"
+
+[[hucre]]
+model = "Nanbeige/Nanbeige4-3B-Base"
+kural = "es_gender"
+bicim = "tall"
+yon = "onar"
+
+[[hucre]]
+model = "google/gemma-4-E2B"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+
+[[hucre]]
+model = "google/gemma-4-E2B"
+kural = "tr_harmony"
+bicim = "plural"
+yon = "ters"
+
+[[hucre]]
+model = "google/gemma-4-E2B"
+kural = "en_number"
+bicim = "be_present"
+yon = "ters"
+kapsam = "bicim"
+
+[[hucre]]
+model = "google/gemma-4-E2B"
+kural = "es_number"
+bicim = "have"
+yon = "onar"
+
+[[hucre]]
+model = "google/gemma-4-E2B"
+kural = "tr_harmony"
+bicim = "locative"
+yon = "onar"

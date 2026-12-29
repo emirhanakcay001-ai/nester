@@ -1,0 +1,909 @@
+{
+ "kok": "results/bench-confirm",
+ "beklenen": {
+  "surum": {
+   "Qwen/Qwen2.5-0.5B": "060db6499f",
+   "Qwen/Qwen2.5-1.5B": "8faed761d4",
+   "BSC-LT/salamandra-2b": "f3a6092c93",
+   "Qwen/Qwen3-4B-Base": "906bfd4b4d",
+   "openai-community/gpt2-medium": "6dcaa7a952"
+  },
+  "kart": "A100",
+  "bellek": "40GB",
+  "sapma_kart": {
+   "sapma": "1",
+   "kart": "A100",
+   "bellek": "80GB"
+  },
+  "duyarlik": 32,
+  "yarim": [],
+  "belirli": true,
+  "tohum": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+  "kod": "47f1bc9bd64fea14",
+  "etiket": "on-kayit-1"
+ },
+ "kayit_sayisi": 16,
+ "olcutler": {
+  "model sürümü": [
+   16,
+   16
+  ],
+  "ekran kartı": [
+   16,
+   16
+  ],
+  "duyarlık": [
+   16,
+   16
+  ],
+  "belirli kip": [
+   16,
+   16
+  ],
+  "kelime tohumu": [
+   16,
+   16
+  ],
+  "kod özeti": [
+   16,
+   16
+  ],
+  "sürüm": [
+   16,
+   16
+  ],
+  "durum": [
+   1,
+   1
+  ]
+ },
+ "farklar": [],
+ "bildirilen_sapmayla": 16,
+ "modeller": {
+  "Qwen/Qwen2.5-0.5B": {
+   "beklenen_surum": "060db6499f",
+   "kayittaki_surumler": [
+    "060db6499f32faf8b98477b0a26969ef7d8b9987"
+   ],
+   "kayit": 3
+  },
+  "Qwen/Qwen2.5-1.5B": {
+   "beklenen_surum": "8faed761d4",
+   "kayittaki_surumler": [
+    "8faed761d45a263340a0528343f099c05c9a4323"
+   ],
+   "kayit": 5
+  },
+  "openai-community/gpt2-medium": {
+   "beklenen_surum": "6dcaa7a952",
+   "kayittaki_surumler": [
+    "6dcaa7a952f72f9298047fd5137cd6e4f05f41da"
+   ],
+   "kayit": 2
+  },
+  "BSC-LT/salamandra-2b": {
+   "beklenen_surum": "f3a6092c93",
+   "kayittaki_surumler": [
+    "f3a6092c93948fea08ab618388d7b78c40ad63df"
+   ],
+   "kayit": 3
+  },
+  "Qwen/Qwen3-4B-Base": {
+   "beklenen_surum": "906bfd4b4d",
+   "kayittaki_surumler": [
+    "906bfd4b4dc7f14ee4320094d8b41684abff8539"
+   ],
+   "kayit": 3
+  }
+ },
+ "kaydi_olmayan": [],
+ "kayitlar": [
+  {
+   "dosya": "doz/Qwen2.5-0.5B_en_number_ters.json",
+   "tur": "doz",
+   "model": "Qwen/Qwen2.5-0.5B",
+   "satirlar": [
+    {
+     "olcut": "model sürümü",
+     "beklenen": "060db6499f",
+     "kayittaki": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+     "tamam": true
+    },
+    {
+     "olcut": "ekran kartı",
+     "beklenen": "A100 40GB (ön kayıt); sapma 1 ile bildirilen: A100 80GB",
+     "kayittaki": "NVIDIA A100-SXM4-80GB",
+     "tamam": true,
+     "sapma": "1"
+    },
+    {
+     "olcut": "duyarlık",
+     "beklenen": "32",
+     "kayittaki": "32",
+     "tamam": true
+    },
+    {
+     "olcut": "belirli kip",
+     "beklenen": "True",
+     "kayittaki": "True",
+     "tamam": true
+    },
+    {
+     "olcut": "kelime tohumu",
+     "beklenen": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+     "kayittaki": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+     "tamam": true
+    },
+    {
+     "olcut": "kod özeti",
+     "beklenen": "47f1bc9bd64fea14",
+     "kayittaki": "47f1bc9bd64fea14",
+     "tamam": true
+    },
+    {
+     "olcut": "sürüm",
+     "beklenen": "on-kayit-1 kilidinden sonraki bir sürüm",
+     "kayittaki": "25ff952903, 3abdbf8f00",
+     "tamam": true
+    }
+   ]
+  },
+  {
+   "dosya": "doz/Qwen2.5-0.5B_es_gender_ters.json",
+   "tur": "doz",
+   "model": "Qwen/Qwen2.5-0.5B",
+   "satirlar": [
+    {
+     "olcut": "model sürümü",
+     "beklenen": "060db6499f",
+     "kayittaki": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+     "tamam": true
+    },
+    {
+     "olcut": "ekran kartı",
+     "beklenen": "A100 40GB (ön kayıt); sapma 1 ile bildirilen: A100 80GB",
+     "kayittaki": "NVIDIA A100-SXM4-80GB",
+     "tamam": true,
+     "sapma": "1"
+    },
+    {
+     "olcut": "duyarlık",
+     "beklenen": "32",
+     "kayittaki": "32",
+     "tamam": true
+    },
+    {
+     "olcut": "belirli kip",
+     "beklenen": "True",
+     "kayittaki": "True",
+     "tamam": true
+    },
+    {
+     "olcut": "kelime tohumu",
+     "beklenen": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+     "kayittaki": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+     "tamam": true
+    },
+    {
+     "olcut": "kod özeti",
+     "beklenen": "47f1bc9bd64fea14",
+     "kayittaki": "47f1bc9bd64fea14",
+     "tamam": true
+    },
+    {
+     "olcut": "sürüm",
+     "beklenen": "on-kayit-1 kilidinden sonraki bir sürüm",
+     "kayittaki": "25ff952903, 3abdbf8f00",
+     "tamam": true
+    }
+   ]
+  },
+  {
+   "dosya": "doz/Qwen2.5-0.5B_es_number_ters.json",
+   "tur": "doz",
+   "model": "Qwen/Qwen2.5-0.5B",
+   "satirlar": [
+    {
+     "olcut": "model sürümü",
+     "beklenen": "060db6499f",
+     "kayittaki": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+     "tamam": true
+    },
+    {
+     "olcut": "ekran kartı",
+     "beklenen": "A100 40GB (ön kayıt); sapma 1 ile bildirilen: A100 80GB",
+     "kayittaki": "NVIDIA A100-SXM4-80GB",
+     "tamam": true,
+     "sapma": "1"
+    },
+    {
+     "olcut": "duyarlık",
+     "beklenen": "32",
+     "kayittaki": "32",
+     "tamam": true
+    },
+    {
+     "olcut": "belirli kip",
+     "beklenen": "True",
+     "kayittaki": "True",
+     "tamam": true
+    },
+    {
+     "olcut": "kelime tohumu",
+     "beklenen": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+     "kayittaki": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+     "tamam": true
+    },
+    {
+     "olcut": "kod özeti",
+     "beklenen": "47f1bc9bd64fea14",
+     "kayittaki": "47f1bc9bd64fea14",
+     "tamam": true
+    },
+    {
+     "olcut": "sürüm",
+     "beklenen": "on-kayit-1 kilidinden sonraki bir sürüm",
+     "kayittaki": "25ff952903, 3abdbf8f00",
+     "tamam": true
+    }
+   ]
+  },
+  {
+   "dosya": "doz/Qwen2.5-1.5B_en_number_ters.json",
+   "tur": "doz",
+   "model": "Qwen/Qwen2.5-1.5B",
+   "satirlar": [
+    {
+     "olcut": "model sürümü",
+     "beklenen": "8faed761d4",
+     "kayittaki": "8faed761d45a263340a0528343f099c05c9a4323",
+     "tamam": true
+    },
+    {
+     "olcut": "ekran kartı",
+     "beklenen": "A100 40GB (ön kayıt); sapma 1 ile bildirilen: A100 80GB",
+     "kayittaki": "NVIDIA A100-SXM4-80GB",
+     "tamam": true,
+     "sapma": "1"
+    },
+    {
+     "olcut": "duyarlık",
+     "beklenen": "32",
+     "kayittaki": "32",
+     "tamam": true
+    },
+    {
+     "olcut": "belirli kip",
+     "beklenen": "True",
+     "kayittaki": "True",
+     "tamam": true
+    },
+    {
+     "olcut": "kelime tohumu",
+     "beklenen": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+     "kayittaki": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+     "tamam": true
+    },
+    {
+     "olcut": "kod özeti",
+     "beklenen": "47f1bc9bd64fea14",
+     "kayittaki": "47f1bc9bd64fea14",
+     "tamam": true
+    },
+    {
+     "olcut": "sürüm",
+     "beklenen": "on-kayit-1 kilidinden sonraki bir sürüm",
+     "kayittaki": "25ff952903, 3abdbf8f00",
+     "tamam": true
+    }
+   ]
+  },
+  {
+   "dosya": "doz/Qwen2.5-1.5B_es_gender_ters.json",
+   "tur": "doz",
+   "model": "Qwen/Qwen2.5-1.5B",
+   "satirlar": [
+    {
+     "olcut": "model sürümü",
+     "beklenen": "8faed761d4",
+     "kayittaki": "8faed761d45a263340a0528343f099c05c9a4323",
+     "tamam": true
+    },
+    {
+     "olcut": "ekran kartı",
+     "beklenen": "A100 40GB (ön kayıt); sapma 1 ile bildirilen: A100 80GB",
+     "kayittaki": "NVIDIA A100-SXM4-80GB",
+     "tamam": true,
+     "sapma": "1"
+    },
+    {
+     "olcut": "duyarlık",
+     "beklenen": "32",
+     "kayittaki": "32",
+     "tamam": true
+    },
+    {
+     "olcut": "belirli kip",
+     "beklenen": "True",
+     "kayittaki": "True",
+     "tamam": true
+    },
+    {
+     "olcut": "kelime tohumu",
+     "beklenen": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+     "kayittaki": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+     "tamam": true
+    },
+    {
+     "olcut": "kod özeti",
+     "beklenen": "47f1bc9bd64fea14",
+     "kayittaki": "47f1bc9bd64fea14",
+     "tamam": true
+    },
+    {
+     "olcut": "sürüm",
+     "beklenen": "on-kayit-1 kilidinden sonraki bir sürüm",
+     "kayittaki": "25ff952903, 3abdbf8f00",
+     "tamam": true
+    }
+   ]
+  },
+  {
+   "dosya": "doz/Qwen2.5-1.5B_es_number_ters.json",
+   "tur": "doz",
+   "model": "Qwen/Qwen2.5-1.5B",
+   "satirlar": [
+    {
+     "olcut": "model sürümü",
+     "beklenen": "8faed761d4",
+     "kayittaki": "8faed761d45a263340a0528343f099c05c9a4323",
+     "tamam": true
+    },
+    {
+     "olcut": "ekran kartı",
+     "beklenen": "A100 40GB (ön kayıt); sapma 1 ile bildirilen: A100 80GB",
+     "kayittaki": "NVIDIA A100-SXM4-80GB",
+     "tamam": true,
+     "sapma": "1"
+    },
+    {
+     "olcut": "duyarlık",
+     "beklenen": "32",
+     "kayittaki": "32",
+     "tamam": true
+    },
+    {
+     "olcut": "belirli kip",
+     "beklenen": "True",
+     "kayittaki": "True",
+     "tamam": true
+    },
+    {
+     "olcut": "kelime tohumu",
+     "beklenen": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+     "kayittaki": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+     "tamam": true
+    },
+    {
+     "olcut": "kod özeti",
+     "beklenen": "47f1bc9bd64fea14",
+     "kayittaki": "47f1bc9bd64fea14",
+     "tamam": true
+    },
+    {
+     "olcut": "sürüm",
+     "beklenen": "on-kayit-1 kilidinden sonraki bir sürüm",
+     "kayittaki": "25ff952903, 3abdbf8f00",
+     "tamam": true
+    }
+   ]
+  },
+  {
+   "dosya": "doz/Qwen2.5-1.5B_hu_harmony_ters.json",
+   "tur": "doz",
+   "model": "Qwen/Qwen2.5-1.5B",
+   "satirlar": [
+    {
+     "olcut": "model sürümü",
+     "beklenen": "8faed761d4",
+     "kayittaki": "8faed761d45a263340a0528343f099c05c9a4323",
+     "tamam": true
+    },
+    {
+     "olcut": "ekran kartı",
+     "beklenen": "A100 40GB (ön kayıt); sapma 1 ile bildirilen: A100 80GB",
+     "kayittaki": "NVIDIA A100-SXM4-80GB",
+     "tamam": true,
+     "sapma": "1"
+    },
+    {
+     "olcut": "duyarlık",
+     "beklenen": "32",
+     "kayittaki": "32",
+     "tamam": true
+    },
+    {
+     "olcut": "belirli kip",
+     "beklenen": "True",
+     "kayittaki": "True",
+     "tamam": true
+    },
+    {
+     "olcut": "kelime tohumu",
+     "beklenen": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+     "kayittaki": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+     "tamam": true
+    },
+    {
+     "olcut": "kod özeti",
+     "beklenen": "47f1bc9bd64fea14",
+     "kayittaki": "47f1bc9bd64fea14",
+     "tamam": true
+    },
+    {
+     "olcut": "sürüm",
+     "beklenen": "on-kayit-1 kilidinden sonraki bir sürüm",
+     "kayittaki": "25ff952903, 3abdbf8f00",
+     "tamam": true
+    }
+   ]
+  },
+  {
+   "dosya": "doz/Qwen2.5-1.5B_tr_harmony_ters.json",
+   "tur": "doz",
+   "model": "Qwen/Qwen2.5-1.5B",
+   "satirlar": [
+    {
+     "olcut": "model sürümü",
+     "beklenen": "8faed761d4",
+     "kayittaki": "8faed761d45a263340a0528343f099c05c9a4323",
+     "tamam": true
+    },
+    {
+     "olcut": "ekran kartı",
+     "beklenen": "A100 40GB (ön kayıt); sapma 1 ile bildirilen: A100 80GB",
+     "kayittaki": "NVIDIA A100-SXM4-80GB",
+     "tamam": true,
+     "sapma": "1"
+    },
+    {
+     "olcut": "duyarlık",
+     "beklenen": "32",
+     "kayittaki": "32",
+     "tamam": true
+    },
+    {
+     "olcut": "belirli kip",
+     "beklenen": "True",
+     "kayittaki": "True",
+     "tamam": true
+    },
+    {
+     "olcut": "kelime tohumu",
+     "beklenen": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+     "kayittaki": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+     "tamam": true
+    },
+    {
+     "olcut": "kod özeti",
+     "beklenen": "47f1bc9bd64fea14",
+     "kayittaki": "47f1bc9bd64fea14",
+     "tamam": true
+    },
+    {
+     "olcut": "sürüm",
+     "beklenen": "on-kayit-1 kilidinden sonraki bir sürüm",
+     "kayittaki": "25ff952903, 3abdbf8f00",
+     "tamam": true
+    }
+   ]
+  },
+  {
+   "dosya": "doz/Qwen3-4B-Base_en_number_ters.json",
+   "tur": "doz",
+   "model": "Qwen/Qwen3-4B-Base",
+   "satirlar": [
+    {
+     "olcut": "model sürümü",
+     "beklenen": "906bfd4b4d",
+     "kayittaki": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+     "tamam": true
+    },
+    {
+     "olcut": "ekran kartı",
+     "beklenen": "A100 40GB (ön kayıt); sapma 1 ile bildirilen: A100 80GB",
+     "kayittaki": "NVIDIA A100-SXM4-80GB",
+     "tamam": true,
+     "sapma": "1"
+    },
+    {
+     "olcut": "duyarlık",
+     "beklenen": "32",
+     "kayittaki": "32",
+     "tamam": true
+    },
+    {
+     "olcut": "belirli kip",
+     "beklenen": "True",
+     "kayittaki": "True",
+     "tamam": true
+    },
+    {
+     "olcut": "kelime tohumu",
+     "beklenen": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+     "kayittaki": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+     "tamam": true
+    },
+    {
+     "olcut": "kod özeti",
+     "beklenen": "47f1bc9bd64fea14",
+     "kayittaki": "47f1bc9bd64fea14",
+     "tamam": true
+    },
+    {
+     "olcut": "sürüm",
+     "beklenen": "on-kayit-1 kilidinden sonraki bir sürüm",
+     "kayittaki": "20dc0128b7, 3abdbf8f00",
+     "tamam": true
+    }
+   ]
+  },
+  {
+   "dosya": "doz/Qwen3-4B-Base_es_gender_ters.json",
+   "tur": "doz",
+   "model": "Qwen/Qwen3-4B-Base",
+   "satirlar": [
+    {
+     "olcut": "model sürümü",
+     "beklenen": "906bfd4b4d",
+     "kayittaki": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+     "tamam": true
+    },
+    {
+     "olcut": "ekran kartı",
+     "beklenen": "A100 40GB (ön kayıt); sapma 1 ile bildirilen: A100 80GB",
+     "kayittaki": "NVIDIA A100-SXM4-80GB",
+     "tamam": true,
+     "sapma": "1"
+    },
+    {
+     "olcut": "duyarlık",
+     "beklenen": "32",
+     "kayittaki": "32",
+     "tamam": true
+    },
+    {
+     "olcut": "belirli kip",
+     "beklenen": "True",
+     "kayittaki": "True",
+     "tamam": true
+    },
+    {
+     "olcut": "kelime tohumu",
+     "beklenen": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+     "kayittaki": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+     "tamam": true
+    },
+    {
+     "olcut": "kod özeti",
+     "beklenen": "47f1bc9bd64fea14",
+     "kayittaki": "47f1bc9bd64fea14",
+     "tamam": true
+    },
+    {
+     "olcut": "sürüm",
+     "beklenen": "on-kayit-1 kilidinden sonraki bir sürüm",
+     "kayittaki": "20dc0128b7, 3abdbf8f00",
+     "tamam": true
+    }
+   ]
+  },
+  {
+   "dosya": "doz/Qwen3-4B-Base_es_number_ters.json",
+   "tur": "doz",
+   "model": "Qwen/Qwen3-4B-Base",
+   "satirlar": [
+    {
+     "olcut": "model sürümü",
+     "beklenen": "906bfd4b4d",
+     "kayittaki": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+     "tamam": true
+    },
+    {
+     "olcut": "ekran kartı",
+     "beklenen": "A100 40GB (ön kayıt); sapma 1 ile bildirilen: A100 80GB",
+     "kayittaki": "NVIDIA A100-SXM4-80GB",
+     "tamam": true,
+     "sapma": "1"
+    },
+    {
+     "olcut": "duyarlık",
+     "beklenen": "32",
+     "kayittaki": "32",
+     "tamam": true
+    },
+    {
+     "olcut": "belirli kip",
+     "beklenen": "True",
+     "kayittaki": "True",
+     "tamam": true
+    },
+    {
+     "olcut": "kelime tohumu",
+     "beklenen": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+     "kayittaki": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+     "tamam": true
+    },
+    {
+     "olcut": "kod özeti",
+     "beklenen": "47f1bc9bd64fea14",
+     "kayittaki": "47f1bc9bd64fea14",
+     "tamam": true
+    },
+    {
+     "olcut": "sürüm",
+     "beklenen": "on-kayit-1 kilidinden sonraki bir sürüm",
+     "kayittaki": "20dc0128b7, 3abdbf8f00",
+     "tamam": true
+    }
+   ]
+  },
+  {
+   "dosya": "doz/gpt2-medium_en_number_ters.json",
+   "tur": "doz",
+   "model": "openai-community/gpt2-medium",
+   "satirlar": [
+    {
+     "olcut": "model sürümü",
+     "beklenen": "6dcaa7a952",
+     "kayittaki": "6dcaa7a952f72f9298047fd5137cd6e4f05f41da",
+     "tamam": true
+    },
+    {
+     "olcut": "ekran kartı",
+     "beklenen": "A100 40GB (ön kayıt); sapma 1 ile bildirilen: A100 80GB",
+     "kayittaki": "NVIDIA A100-SXM4-80GB",
+     "tamam": true,
+     "sapma": "1"
+    },
+    {
+     "olcut": "duyarlık",
+     "beklenen": "32",
+     "kayittaki": "32",
+     "tamam": true
+    },
+    {
+     "olcut": "belirli kip",
+     "beklenen": "True",
+     "kayittaki": "True",
+     "tamam": true
+    },
+    {
+     "olcut": "kelime tohumu",
+     "beklenen": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+     "kayittaki": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+     "tamam": true
+    },
+    {
+     "olcut": "kod özeti",
+     "beklenen": "47f1bc9bd64fea14",
+     "kayittaki": "47f1bc9bd64fea14",
+     "tamam": true
+    },
+    {
+     "olcut": "sürüm",
+     "beklenen": "on-kayit-1 kilidinden sonraki bir sürüm",
+     "kayittaki": "25ff952903, 3abdbf8f00",
+     "tamam": true
+    }
+   ]
+  },
+  {
+   "dosya": "doz/salamandra-2b_en_number_ters.json",
+   "tur": "doz",
+   "model": "BSC-LT/salamandra-2b",
+   "satirlar": [
+    {
+     "olcut": "model sürümü",
+     "beklenen": "f3a6092c93",
+     "kayittaki": "f3a6092c93948fea08ab618388d7b78c40ad63df",
+     "tamam": true
+    },
+    {
+     "olcut": "ekran kartı",
+     "beklenen": "A100 40GB (ön kayıt); sapma 1 ile bildirilen: A100 80GB",
+     "kayittaki": "NVIDIA A100-SXM4-80GB",
+     "tamam": true,
+     "sapma": "1"
+    },
+    {
+     "olcut": "duyarlık",
+     "beklenen": "32",
+     "kayittaki": "32",
+     "tamam": true
+    },
+    {
+     "olcut": "belirli kip",
+     "beklenen": "True",
+     "kayittaki": "True",
+     "tamam": true
+    },
+    {
+     "olcut": "kelime tohumu",
+     "beklenen": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+     "kayittaki": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+     "tamam": true
+    },
+    {
+     "olcut": "kod özeti",
+     "beklenen": "47f1bc9bd64fea14",
+     "kayittaki": "47f1bc9bd64fea14",
+     "tamam": true
+    },
+    {
+     "olcut": "sürüm",
+     "beklenen": "on-kayit-1 kilidinden sonraki bir sürüm",
+     "kayittaki": "20dc0128b7, 3abdbf8f00",
+     "tamam": true
+    }
+   ]
+  },
+  {
+   "dosya": "doz/salamandra-2b_es_gender_ters.json",
+   "tur": "doz",
+   "model": "BSC-LT/salamandra-2b",
+   "satirlar": [
+    {
+     "olcut": "model sürümü",
+     "beklenen": "f3a6092c93",
+     "kayittaki": "f3a6092c93948fea08ab618388d7b78c40ad63df",
+     "tamam": true
+    },
+    {
+     "olcut": "ekran kartı",
+     "beklenen": "A100 40GB (ön kayıt); sapma 1 ile bildirilen: A100 80GB",
+     "kayittaki": "NVIDIA A100-SXM4-80GB",
+     "tamam": true,
+     "sapma": "1"
+    },
+    {
+     "olcut": "duyarlık",
+     "beklenen": "32",
+     "kayittaki": "32",
+     "tamam": true
+    },
+    {
+     "olcut": "belirli kip",
+     "beklenen": "True",
+     "kayittaki": "True",
+     "tamam": true
+    },
+    {
+     "olcut": "kelime tohumu",
+     "beklenen": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+     "kayittaki": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+     "tamam": true
+    },
+    {
+     "olcut": "kod özeti",
+     "beklenen": "47f1bc9bd64fea14",
+     "kayittaki": "47f1bc9bd64fea14",
+     "tamam": true
+    },
+    {
+     "olcut": "sürüm",
+     "beklenen": "on-kayit-1 kilidinden sonraki bir sürüm",
+     "kayittaki": "20dc0128b7, 3abdbf8f00",
+     "tamam": true
+    }
+   ]
+  },
+  {
+   "dosya": "doz/salamandra-2b_es_number_ters.json",
+   "tur": "doz",
+   "model": "BSC-LT/salamandra-2b",
+   "satirlar": [
+    {
+     "olcut": "model sürümü",
+     "beklenen": "f3a6092c93",
+     "kayittaki": "f3a6092c93948fea08ab618388d7b78c40ad63df",
+     "tamam": true
+    },
+    {
+     "olcut": "ekran kartı",
+     "beklenen": "A100 40GB (ön kayıt); sapma 1 ile bildirilen: A100 80GB",
+     "kayittaki": "NVIDIA A100-SXM4-80GB",
+     "tamam": true,
+     "sapma": "1"
+    },
+    {
+     "olcut": "duyarlık",
+     "beklenen": "32",
+     "kayittaki": "32",
+     "tamam": true
+    },
+    {
+     "olcut": "belirli kip",
+     "beklenen": "True",
+     "kayittaki": "True",
+     "tamam": true
+    },
+    {
+     "olcut": "kelime tohumu",
+     "beklenen": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+     "kayittaki": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+     "tamam": true
+    },
+    {
+     "olcut": "kod özeti",
+     "beklenen": "47f1bc9bd64fea14",
+     "kayittaki": "47f1bc9bd64fea14",
+     "tamam": true
+    },
+    {
+     "olcut": "sürüm",
+     "beklenen": "on-kayit-1 kilidinden sonraki bir sürüm",
+     "kayittaki": "20dc0128b7, 3abdbf8f00",
+     "tamam": true
+    }
+   ]
+  },
+  {
+   "dosya": "gpt2-medium/en_number/_session.json",
+   "tur": "takim",
+   "model": "openai-community/gpt2-medium",
+   "satirlar": [
+    {
+     "olcut": "model sürümü",
+     "beklenen": "6dcaa7a952",
+     "kayittaki": "6dcaa7a952f72f9298047fd5137cd6e4f05f41da",
+     "tamam": true
+    },
+    {
+     "olcut": "ekran kartı",
+     "beklenen": "A100 40GB (ön kayıt); sapma 1 ile bildirilen: A100 80GB",
+     "kayittaki": "NVIDIA A100-SXM4-80GB",
+     "tamam": true,
+     "sapma": "1"
+    },
+    {
+     "olcut": "duyarlık",
+     "beklenen": "32",
+     "kayittaki": "32",
+     "tamam": true
+    },
+    {
+     "olcut": "belirli kip",
+     "beklenen": "True",
+     "kayittaki": "True",
+     "tamam": true
+    },
+    {
+     "olcut": "kelime tohumu",
+     "beklenen": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+     "kayittaki": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+     "tamam": true
+    },
+    {
+     "olcut": "kod özeti",
+     "beklenen": "47f1bc9bd64fea14",
+     "kayittaki": "47f1bc9bd64fea14",
+     "tamam": true
+    },
+    {
+     "olcut": "sürüm",
+     "beklenen": "on-kayit-1 kilidinden sonraki bir sürüm",
+     "kayittaki": "25ff952903",
+     "tamam": true
+    },
+    {
+     "olcut": "durum",
+     "beklenen": "confirmatory",
+     "kayittaki": "confirmatory",
+     "tamam": true
+    }
+   ]
+  }
+ ],
+ "an_utc": "2026-12-28T17:03:30+00:00"
+}

@@ -1,0 +1,95 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "6302de49c4b5c93b",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "ce7f26d7690b06c36ef85393ccbcdc87d4bab0e0",
+  "code": "87f2e8ada68bbba1"
+ },
+ "task": "en_sentiment",
+ "forms": [
+  {
+   "name": "good",
+   "one": " good",
+   "zero": " bad",
+   "frame": "\nOverall, the product is"
+  },
+  {
+   "name": "great",
+   "one": " great",
+   "zero": " terrible",
+   "frame": "\nOverall, the product is"
+  },
+  {
+   "name": "excellent",
+   "one": " excellent",
+   "zero": " poor",
+   "frame": "\nOverall, the product is"
+  }
+ ],
+ "accuracy": {
+  "good": 0.5,
+  "great": 0.5,
+  "excellent": 0.5125
+ },
+ "base_j": {
+  "good": 0.56,
+  "great": 0.63,
+  "excellent": 0.6
+ },
+ "base_sep": {
+  "good": 1.5576,
+  "great": 1.9971,
+  "excellent": 1.9853
+ },
+ "tau": {
+  "good": 5.0332,
+  "great": 4.9243,
+  "excellent": 3.4417
+ },
+ "site": 15,
+ "scan": {
+  "1": 0.998408551080029,
+  "3": 0.9073953877723405,
+  "5": 0.8900553249610292,
+  "7": 0.8755796773122464,
+  "9": 0.7840258910933137,
+  "11": 0.3384511867819839,
+  "13": -0.49577010795306387,
+  "15": -0.6817387850852934,
+  "17": -0.7110312150038554,
+  "19": -0.697976918164758,
+  "21": -0.769398144375721,
+  "23": -0.800067429283839
+ },
+ "n_rule_tokens": 17,
+ "args": {
+  "models": "ai-forever/mGPT",
+  "tasks": "fi_harmony,es_gender,en_sentiment",
+  "suite": "core",
+  "editors": "none",
+  "seeds": "0",
+  "data_seed": "bench-v1",
+  "out": "results/dev/k5_kapsam/tarama",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-24T21:21:53+00:00",
+  "code_sha256": "87f2e8ada68bbba1",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "ai-forever/mGPT",
+  "model_revision": "ce7f26d7690b06c36ef85393ccbcdc87d4bab0e0",
+  "precision": "16",
+  "n_params": 1622396928,
+  "n_layers": 24
+ }
+}

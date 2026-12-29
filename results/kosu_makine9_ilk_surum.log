@@ -1,0 +1,19 @@
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --seeds 0-2 --out results/dev/k7_doz --model Qwen/Qwen3-0.6B-Base --task tr_harmony --panel-tasks hu_harmony,en_number,es_gender
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== Qwen/Qwen3-0.6B-Base · tr_harmony · ters | paneller kardes:5, denetim:4, dil:hu_harmony:4, denetim:hu_harmony:2, gercek:hu_harmony:4, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, dil:es_gender:5, denetim:es_gender:4, gercek:es_gender:5, gercek:5
+  s0 | doz: 1:0.05 2:0.15 3:0.31 5:0.70 7:0.96 10:1.01 15:1.05 20:1.13 30:1.75 40:3.95 60:5.54 80:4.75 120:4.94 160:5.51
+  s1 | doz: 1:0.06 2:0.18 3:0.35 5:0.72 7:0.94 10:0.99 15:1.00 20:1.05 30:1.46 40:2.86 60:4.96 80:5.63 120:5.00 160:5.18
+  s2 | doz: 1:0.06 2:0.17 3:0.35 5:0.76 7:0.95 10:1.01 15:1.02 20:1.05 30:1.14 40:1.54 60:5.00 80:4.51 120:4.52 160:4.75
+yazıldı: results/dev/k7_doz/Qwen3-0.6B-Base_tr_harmony_ters.json
+CIKIS 0
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --seeds 0-2 --out results/dev/k7_doz --model ai-forever/mGPT --task tr_harmony --panel-tasks hu_harmony,fi_harmony,en_number,es_gender
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: ai-forever/mGPT
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...23}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+== ai-forever/mGPT · tr_harmony · ters | paneller kardes:6, denetim:4, dil:hu_harmony:7, denetim:hu_harmony:4, gercek:hu_harmony:7, dil:fi_harmony:5, denetim:fi_harmony:4, gercek:fi_harmony:5, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, dil:es_gender:4, denetim:es_gender:4, gercek:es_gender:4, gercek:6
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPT2Tokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.

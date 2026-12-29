@@ -1,0 +1,93 @@
+{
+ "what": "resmî deneyin sonuç zinciri: çözümleme betiklerinin sırayla çalıştırılması",
+ "root": "results/bench-confirm",
+ "dev": "results/dev/k7_doz_tam",
+ "planned": 10,
+ "steps": [
+  {
+   "step": "ana sınama takımında eksik iş denetimi",
+   "command": "/Volumes/SSD/Nester/Emirhan/analysis/eksik.py /Volumes/SSD/Nester/Emirhan/results/bench-confirm --seeds 100-104 --suite core",
+   "exit": 0,
+   "seconds": 2.0,
+   "tail": []
+  },
+  {
+   "step": "ana sınama takımının raporu",
+   "command": "-m nester.bench.report /Volumes/SSD/Nester/Emirhan/results/bench-confirm",
+   "exit": 0,
+   "seconds": 2.5,
+   "tail": []
+  },
+  {
+   "step": "doz–yanıt hücre özetleri (doz)",
+   "command": "/Volumes/SSD/Nester/Emirhan/analysis/doz.py /Volumes/SSD/Nester/Emirhan/results/bench-confirm/doz",
+   "exit": 0,
+   "seconds": 4.4,
+   "tail": []
+  },
+  {
+   "step": "kilitli sınama",
+   "command": "/Volumes/SSD/Nester/Emirhan/analysis/doz.py kilitli /Volumes/SSD/Nester/Emirhan/results/dev/k7_doz_tam /Volumes/SSD/Nester/Emirhan/results/bench-confirm/doz",
+   "exit": 0,
+   "seconds": 11.5,
+   "tail": []
+  },
+  {
+   "step": "bütünlük denetimi",
+   "command": "/Volumes/SSD/Nester/Emirhan/analysis/kilit_denetim.py /Volumes/SSD/Nester/Emirhan/results/dev/k7_doz_tam /Volumes/SSD/Nester/Emirhan/results/bench-confirm/doz 25ff95290350ba20440898fffa194c5597064e6d",
+   "exit": 0,
+   "seconds": 23.1,
+   "tail": []
+  },
+  {
+   "step": "dört göz tablosu",
+   "command": "/Volumes/SSD/Nester/Emirhan/analysis/k9_tablo.py /Volumes/SSD/Nester/Emirhan/results/bench-confirm/doz",
+   "exit": 0,
+   "seconds": 3.2,
+   "tail": []
+  },
+  {
+   "step": "bağımsız yeniden hesap",
+   "command": "/Volumes/SSD/Nester/Emirhan/analysis/capraz_denetim.py kilitli /Volumes/SSD/Nester/Emirhan/results/dev/k7_doz_tam /Volumes/SSD/Nester/Emirhan/results/bench-confirm/doz",
+   "exit": 0,
+   "seconds": 10.4,
+   "tail": []
+  },
+  {
+   "step": "ön kayıt kararları",
+   "command": "/Volumes/SSD/Nester/Emirhan/analysis/on_kayit_karar.py /Volumes/SSD/Nester/Emirhan/results/bench-confirm",
+   "exit": 0,
+   "seconds": 0.0,
+   "tail": []
+  },
+  {
+   "step": "görseller (doz)",
+   "command": "/Volumes/SSD/Nester/Emirhan/analysis/fig_doz.py /Volumes/SSD/Nester/Emirhan/results/bench-confirm/doz",
+   "exit": 0,
+   "seconds": 7.0,
+   "tail": []
+  },
+  {
+   "step": "dört göz görseli",
+   "command": "/Volumes/SSD/Nester/Emirhan/analysis/fig_k9.py /Volumes/SSD/Nester/Emirhan/results/bench-confirm/doz",
+   "exit": 0,
+   "seconds": 0.6,
+   "tail": []
+  }
+ ],
+ "skipped": [
+  "harita özeti: harita hücresi yok"
+ ],
+ "nonfinite": {},
+ "conditions": {
+  "exit": 0,
+  "ran": true,
+  "summary": "16 kayıt; fark: 0; önceden bildirilen kart sapmasıyla (A100) uyumlu kayıt: 16"
+ },
+ "lock_commits": [
+  "25ff95290350ba20440898fffa194c5597064e6d"
+ ],
+ "ok": true,
+ "git": "d21cd83b687c8c3360c5dae30db19c04675fd3cb",
+ "finished_utc": "2026-12-28T03:02:24+00:00"
+}

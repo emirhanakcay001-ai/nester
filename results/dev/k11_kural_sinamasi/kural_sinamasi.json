@@ -1,0 +1,288 @@
+{
+ "started": "2026-12-28T01:56:48",
+ "table": "/Volumes/SSD/Nester/Emirhan/results/dev/k9_kural_dil/k9_tablo.json",
+ "table_sha256": "ee3d9150e09c1d4f616cc34293989554c6b3d03ef9b9bb698e85247e54be1007",
+ "plan": "/Volumes/SSD/Nester/Emirhan/resmi/resmi_deney.toml",
+ "S": 2000,
+ "seed": 20261228,
+ "confirmatory_results_existed": false,
+ "hypotheses": {
+  "D3": {
+   "contrast": "tür-içi",
+   "threshold": 10.0,
+   "dev": {
+    "diff": 52.15400793650794,
+    "lo": 43.08148412698413,
+    "hi": 61.652222222222214,
+    "n_cells": 5
+   },
+   "dev_cells": [
+    48.38333333333334,
+    50.920833333333334,
+    66.78333333333335,
+    59.527777777777786,
+    35.15476190476189
+   ],
+   "scenarios": [
+    {
+     "name": "fark yok",
+     "target": 0.0,
+     "n_models": 4,
+     "n_cells": [
+      4
+     ],
+     "S": 2000,
+     "seed": 20261228,
+     "counts": {
+      "doğrulandı": 47,
+      "karışık": 318,
+      "doğrulanmadı": 1635,
+      "ölçülemedi": 0
+     },
+     "p_yes": 0.0235,
+     "se": 0.0033873108803297047,
+     "source_models": [
+      "OLMo-2-0425-1B",
+      "Phi-4-mini-instruct",
+      "Qwen3-0.6B-Base",
+      "Qwen3-1.7B-Base",
+      "mGPT"
+     ],
+     "p_yes_normal": 0.015,
+     "sd_within": 0.0,
+     "sd_between": 11.969781905396149,
+     "cells_per_model": 1
+    },
+    {
+     "name": "eşik kadar fark",
+     "target": 10.0,
+     "n_models": 4,
+     "n_cells": [
+      4
+     ],
+     "S": 2000,
+     "seed": 20261229,
+     "counts": {
+      "doğrulandı": 294,
+      "karışık": 731,
+      "doğrulanmadı": 975,
+      "ölçülemedi": 0
+     },
+     "p_yes": 0.147,
+     "se": 0.007918049002121673,
+     "source_models": [
+      "OLMo-2-0425-1B",
+      "Phi-4-mini-instruct",
+      "Qwen3-0.6B-Base",
+      "Qwen3-1.7B-Base",
+      "mGPT"
+     ],
+     "p_yes_normal": 0.264,
+     "sd_within": 0.0,
+     "sd_between": 11.969781905396149,
+     "cells_per_model": 1
+    },
+    {
+     "name": "geliştirmedeki farkın yarısı",
+     "target": 26.07700396825397,
+     "n_models": 4,
+     "n_cells": [
+      4
+     ],
+     "S": 2000,
+     "seed": 20261230,
+     "counts": {
+      "doğrulandı": 1663,
+      "karışık": 276,
+      "doğrulanmadı": 61,
+      "ölçülemedi": 0
+     },
+     "p_yes": 0.8315,
+     "se": 0.008369819293150838,
+     "source_models": [
+      "OLMo-2-0425-1B",
+      "Phi-4-mini-instruct",
+      "Qwen3-0.6B-Base",
+      "Qwen3-1.7B-Base",
+      "mGPT"
+     ],
+     "p_yes_normal": 0.9585,
+     "sd_within": 0.0,
+     "sd_between": 11.969781905396149,
+     "cells_per_model": 1
+    },
+    {
+     "name": "geliştirmedeki fark",
+     "target": 52.15400793650794,
+     "n_models": 4,
+     "n_cells": [
+      4
+     ],
+     "S": 2000,
+     "seed": 20261231,
+     "counts": {
+      "doğrulandı": 2000,
+      "karışık": 0,
+      "doğrulanmadı": 0,
+      "ölçülemedi": 0
+     },
+     "p_yes": 1.0,
+     "se": 0.0,
+     "source_models": [
+      "OLMo-2-0425-1B",
+      "Phi-4-mini-instruct",
+      "Qwen3-0.6B-Base",
+      "Qwen3-1.7B-Base",
+      "mGPT"
+     ],
+     "p_yes_normal": 1.0,
+     "sd_within": 0.0,
+     "sd_between": 11.969781905396149,
+     "cells_per_model": 1
+    }
+   ]
+  },
+  "D4": {
+   "contrast": "dil",
+   "threshold": 3.0,
+   "dev": {
+    "diff": 13.910529100529102,
+    "lo": 8.427614087301587,
+    "hi": 19.137051587301578,
+    "n_cells": 10
+   },
+   "dev_cells": [
+    25.397222222222222,
+    12.133333333333333,
+    6.694444444444439,
+    -2.327777777777778,
+    18.98611111111111,
+    12.499999999999998,
+    20.841666666666676,
+    20.9,
+    23.69047619047619,
+    10.055555555555557
+   ],
+   "scenarios": [
+    {
+     "name": "fark yok",
+     "target": 0.0,
+     "n_models": 4,
+     "n_cells": [
+      8
+     ],
+     "S": 2000,
+     "seed": 20261328,
+     "counts": {
+      "doğrulandı": 206,
+      "karışık": 1572,
+      "doğrulanmadı": 222,
+      "ölçülemedi": 0
+     },
+     "p_yes": 0.103,
+     "se": 0.0067967271535644275,
+     "source_models": [
+      "OLMo-2-0425-1B",
+      "Phi-4-mini-instruct",
+      "Qwen3-0.6B-Base",
+      "Qwen3-1.7B-Base",
+      "mGPT"
+     ],
+     "p_yes_normal": 0.037,
+     "sd_within": 6.966457802412872,
+     "sd_between": 5.4736749114223775,
+     "cells_per_model": 2
+    },
+    {
+     "name": "eşik kadar fark",
+     "target": 3.0,
+     "n_models": 4,
+     "n_cells": [
+      8
+     ],
+     "S": 2000,
+     "seed": 20261329,
+     "counts": {
+      "doğrulandı": 221,
+      "karışık": 1565,
+      "doğrulanmadı": 214,
+      "ölçülemedi": 0
+     },
+     "p_yes": 0.1105,
+     "se": 0.0070103405766053905,
+     "source_models": [
+      "OLMo-2-0425-1B",
+      "Phi-4-mini-instruct",
+      "Qwen3-0.6B-Base",
+      "Qwen3-1.7B-Base",
+      "mGPT"
+     ],
+     "p_yes_normal": 0.154,
+     "sd_within": 6.966457802412872,
+     "sd_between": 5.4736749114223775,
+     "cells_per_model": 2
+    },
+    {
+     "name": "geliştirmedeki farkın yarısı",
+     "target": 6.955264550264551,
+     "n_models": 4,
+     "n_cells": [
+      8
+     ],
+     "S": 2000,
+     "seed": 20261330,
+     "counts": {
+      "doğrulandı": 1004,
+      "karışık": 945,
+      "doğrulanmadı": 51,
+      "ölçülemedi": 0
+     },
+     "p_yes": 0.502,
+     "se": 0.011180250444422075,
+     "source_models": [
+      "OLMo-2-0425-1B",
+      "Phi-4-mini-instruct",
+      "Qwen3-0.6B-Base",
+      "Qwen3-1.7B-Base",
+      "mGPT"
+     ],
+     "p_yes_normal": 0.465,
+     "sd_within": 6.966457802412872,
+     "sd_between": 5.4736749114223775,
+     "cells_per_model": 2
+    },
+    {
+     "name": "geliştirmedeki fark",
+     "target": 13.910529100529102,
+     "n_models": 4,
+     "n_cells": [
+      8
+     ],
+     "S": 2000,
+     "seed": 20261331,
+     "counts": {
+      "doğrulandı": 1942,
+      "karışık": 58,
+      "doğrulanmadı": 0,
+      "ölçülemedi": 0
+     },
+     "p_yes": 0.971,
+     "se": 0.0037522659820433853,
+     "source_models": [
+      "OLMo-2-0425-1B",
+      "Phi-4-mini-instruct",
+      "Qwen3-0.6B-Base",
+      "Qwen3-1.7B-Base",
+      "mGPT"
+     ],
+     "p_yes_normal": 0.932,
+     "sd_within": 6.966457802412872,
+     "sd_between": 5.4736749114223775,
+     "cells_per_model": 2
+    }
+   ]
+  }
+ },
+ "git": "bc113ab8a0d78219b802da16a7c189b5c45795d3",
+ "finished": "2026-12-28T01:58:45"
+}

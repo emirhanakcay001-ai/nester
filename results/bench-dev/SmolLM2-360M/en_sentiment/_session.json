@@ -1,0 +1,129 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "6d8f90142c615975",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+  "code": "97eaa6f70429eca7"
+ },
+ "task": "en_sentiment",
+ "forms": [
+  {
+   "name": "good",
+   "one": " good",
+   "zero": " bad",
+   "frame": "\nOverall, the product is"
+  },
+  {
+   "name": "great",
+   "one": " great",
+   "zero": " terrible",
+   "frame": "\nOverall, the product is"
+  },
+  {
+   "name": "excellent",
+   "one": " excellent",
+   "zero": " poor",
+   "frame": "\nOverall, the product is"
+  },
+  {
+   "name": "perfect",
+   "one": " perfect",
+   "zero": " useless",
+   "frame": "\nOverall, the product is"
+  },
+  {
+   "name": "wonderful",
+   "one": " wonderful",
+   "zero": " awful",
+   "frame": "\nOverall, the product is"
+  },
+  {
+   "name": "amazing",
+   "one": " amazing",
+   "zero": " horrible",
+   "frame": "\nOverall, the product is"
+  }
+ ],
+ "accuracy": {
+  "good": 0.5125,
+  "great": 0.5375,
+  "excellent": 0.52,
+  "perfect": 0.77,
+  "wonderful": 0.6925,
+  "amazing": 0.6475
+ },
+ "base_j": {
+  "good": 0.61,
+  "great": 0.61,
+  "excellent": 0.685,
+  "perfect": 0.645,
+  "wonderful": 0.645,
+  "amazing": 0.765
+ },
+ "base_sep": {
+  "good": 1.9748,
+  "great": 2.6359,
+  "excellent": 3.0518,
+  "perfect": 3.4293,
+  "wonderful": 2.8456,
+  "amazing": 3.1854
+ },
+ "tau": {
+  "good": 3.2496,
+  "great": 3.5521,
+  "excellent": 3.8561,
+  "perfect": 1.6253,
+  "wonderful": 1.7368,
+  "amazing": 2.4128
+ },
+ "site": 25,
+ "scan": {
+  "1": 1.020106488188426,
+  "3": 0.9663427448177181,
+  "5": 0.9933240487892463,
+  "7": 0.9513971919991013,
+  "9": 0.8717668715050464,
+  "11": 0.8489183304001535,
+  "13": 0.8290941793702443,
+  "15": 0.649397890183164,
+  "17": 0.22548540166281938,
+  "19": 0.3328601508028864,
+  "21": -0.27094078119554493,
+  "23": -0.42198097959984193,
+  "25": -0.7517882506270862,
+  "27": -0.753844015732578,
+  "29": -0.8382952674398785,
+  "31": -0.8973960455019704
+ },
+ "n_rule_tokens": 28,
+ "args": {
+  "models": "openai-community/gpt2,openai-community/gpt2-large,HuggingFaceTB/SmolLM2-360M,HuggingFaceTB/SmolLM2-1.7B,allenai/OLMo-2-0425-1B",
+  "tasks": "en_number,en_sentiment",
+  "suite": "core",
+  "editors": "",
+  "seeds": "0",
+  "data_seed": "bench-v1",
+  "out": "results/bench-dev",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-23T14:54:01+00:00",
+  "code_sha256": "97eaa6f70429eca7",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "HuggingFaceTB/SmolLM2-360M",
+  "model_revision": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+  "precision": "16",
+  "n_params": 409007040,
+  "n_layers": 32
+ }
+}

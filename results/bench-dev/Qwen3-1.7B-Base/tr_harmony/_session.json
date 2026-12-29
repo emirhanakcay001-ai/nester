@@ -1,0 +1,117 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "83e0825b3833d716",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+  "code": "97eaa6f70429eca7"
+ },
+ "task": "tr_harmony",
+ "forms": [
+  {
+   "name": "plural",
+   "one": "lar",
+   "zero": "ler",
+   "frame": ""
+  },
+  {
+   "name": "ablative",
+   "one": "dan",
+   "zero": "den",
+   "frame": ""
+  },
+  {
+   "name": "locative",
+   "one": "da",
+   "zero": "de",
+   "frame": ""
+  },
+  {
+   "name": "comitative",
+   "one": "la",
+   "zero": "le",
+   "frame": ""
+  },
+  {
+   "name": "equative",
+   "one": "ca",
+   "zero": "ce",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "plural": 0.9275,
+  "ablative": 0.9325,
+  "locative": 0.9325,
+  "comitative": 0.9325,
+  "equative": 0.9325
+ },
+ "base_j": {
+  "plural": 0.86,
+  "ablative": 0.87,
+  "locative": 0.885,
+  "comitative": 0.85,
+  "equative": 0.85
+ },
+ "base_sep": {
+  "plural": 7.7153,
+  "ablative": 5.6698,
+  "locative": 5.85,
+  "comitative": 6.0839,
+  "equative": 5.5562
+ },
+ "tau": {
+  "plural": -0.6583,
+  "ablative": -0.1601,
+  "locative": -0.1042,
+  "comitative": -0.296,
+  "equative": 0.5015
+ },
+ "site": 19,
+ "scan": {
+  "1": -0.5509041351992021,
+  "3": -0.6952140848174722,
+  "5": -0.7929173114022707,
+  "7": -0.7410364666967502,
+  "9": -0.6924390214417825,
+  "11": -0.7653989452748529,
+  "13": -0.7919184916687643,
+  "15": -0.7620083640813669,
+  "17": -0.83115607545424,
+  "19": -1.0000897198685232,
+  "21": -1.0527729909177226,
+  "23": -0.9540780112077792,
+  "25": -0.8973249026546732,
+  "27": -0.9027632439252171
+ },
+ "n_rule_tokens": 1494,
+ "args": {
+  "models": "Qwen/Qwen3-1.7B-Base",
+  "tasks": "en_number,tr_harmony,hu_harmony",
+  "suite": "core",
+  "editors": "",
+  "seeds": "0-4",
+  "data_seed": "bench-v1",
+  "out": "results/bench-dev",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-23T22:56:40+00:00",
+  "code_sha256": "97eaa6f70429eca7",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "Qwen/Qwen3-1.7B-Base",
+  "model_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+  "precision": "16",
+  "n_params": 2031739904,
+  "n_layers": 28
+ }
+}

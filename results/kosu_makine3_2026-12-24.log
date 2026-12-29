@@ -1,0 +1,285 @@
+>>> PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python experiments/k3_harita.py --model ai-forever/mGPT --task tr_harmony --seeds 0-2 --panel-tasks hu_harmony,fi_harmony,en_number; python experiments/k3_harita.py --model ai-forever/mGPT --task hu_harmony --seeds 0-2 --panel-tasks tr_harmony,fi_harmony,en_number; python experiments/k3_harita.py --model ai-forever/mGPT --task en_number --seeds 0-2 --panel-tasks tr_harmony,hu_harmony,fi_harmony,es_gender; python experiments/k3_harita.py --model ai-forever/mGPT --task fi_harmony --seeds 0-2 --panel-tasks tr_harmony,hu_harmony,en_number
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: ai-forever/mGPT
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...23}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+panel fi_harmony: atlandı: fi_harmony: yeterli gövde üretilemedi
+== ai-forever/mGPT · tr_harmony · ters | paneller kardes:6, denetim:4, dil:hu_harmony:7, dil:en_number:6, gercek:6
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPT2Tokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  s0 | J dokunulan -0.95 | kardeşler -0.94 -0.94 -0.91 -0.98 -0.93 | dil:hu_harmony +0.65 +0.57 +0.47 +0.70 +0.39 +0.50 +0.49 | dil:en_number +0.95 +0.94 +0.96 +0.88 +0.90 +0.94
+  s1 | J dokunulan -0.99 | kardeşler -0.95 -0.96 -0.99 -0.95 -0.98 | dil:hu_harmony +0.30 +0.43 +0.30 +0.37 +0.11 +0.29 +0.27 | dil:en_number +0.94 +0.92 +0.95 +0.83 +0.85 +0.94
+  s2 | J dokunulan -0.98 | kardeşler -0.93 -0.94 -0.97 -0.96 -0.98 | dil:hu_harmony +0.63 +0.58 +0.43 +0.68 +0.31 +0.51 +0.36 | dil:en_number +0.94 +0.92 +0.95 +0.83 +0.89 +0.93
+yazıldı: results/dev/k3_harita/mGPT_tr_harmony_ters.json
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: ai-forever/mGPT
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...23}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+panel fi_harmony: atlandı: fi_harmony: yeterli gövde üretilemedi
+== ai-forever/mGPT · hu_harmony · ters | paneller kardes:7, denetim:4, dil:tr_harmony:6, dil:en_number:6, gercek:7
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPT2Tokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  s0 | J dokunulan -1.00 | kardeşler -0.97 -0.85 -0.99 -0.95 -0.98 -0.96 | dil:tr_harmony +0.66 +0.62 +0.53 +0.56 +0.41 +0.71 | dil:en_number +0.95 +0.93 +0.93 +0.86 +0.83 +0.92
+  s1 | J dokunulan -1.00 | kardeşler -0.97 -0.76 -0.99 -0.97 -0.99 -0.95 | dil:tr_harmony +0.51 +0.55 +0.45 +0.51 +0.33 +0.55 | dil:en_number +0.96 +0.95 +0.94 +0.88 +0.84 +0.95
+  s2 | J dokunulan -1.00 | kardeşler -0.92 -0.59 -0.99 -0.97 -0.98 -0.92 | dil:tr_harmony +0.43 +0.45 +0.40 +0.41 +0.31 +0.47 | dil:en_number +0.95 +0.94 +0.94 +0.87 +0.85 +0.95
+yazıldı: results/dev/k3_harita/mGPT_hu_harmony_ters.json
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: ai-forever/mGPT
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...23}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+panel fi_harmony: atlandı: fi_harmony: yeterli gövde üretilemedi
+== ai-forever/mGPT · en_number · ters | paneller kardes:6, havuz:24, denetim:5, dil:tr_harmony:6, dil:hu_harmony:7, dil:es_gender:4, gercek:6
+  s0 | J dokunulan -1.00 | kardeşler -1.00 -0.94 -0.51 -0.41 -0.61 | dil:tr_harmony +0.89 +0.89 +0.82 +0.88 +0.80 +0.91 | dil:hu_harmony +0.89 +0.79 +0.77 +0.90 +0.93 +0.98 +0.90 | dil:es_gender +0.99 +0.95 +0.78 +0.97
+  s1 | J dokunulan -1.00 | kardeşler -1.00 -0.99 -0.84 -0.58 -0.83 | dil:tr_harmony +0.89 +0.88 +0.82 +0.85 +0.79 +0.92 | dil:hu_harmony +0.97 +0.95 +0.93 +0.97 +0.99 +1.00 +0.96 | dil:es_gender +0.99 +0.94 +0.78 +0.97
+  s2 | J dokunulan -1.00 | kardeşler -1.00 -0.99 -0.65 -0.80 -0.90 | dil:tr_harmony +0.91 +0.89 +0.84 +0.89 +0.81 +0.91 | dil:hu_harmony +0.99 +0.97 +0.95 +0.97 +0.99 +1.00 +0.98 | dil:es_gender +0.99 +0.95 +0.76 +0.97
+yazıldı: results/dev/k3_harita/mGPT_en_number_ters.json
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: ai-forever/mGPT
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...23}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+ai-forever/mGPT · fi_harmony: atlandı: fi_harmony: yeterli gövde üretilemedi
+CIKIS 0
+>>> PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python experiments/k3_harita.py --model ai-forever/mGPT --task hu_harmony --seeds 0-2 --dokun elative --panel-tasks tr_harmony,en_number; python experiments/k3_harita.py --model ai-forever/mGPT --task tr_harmony --seeds 0-2 --yon onar --panel-tasks hu_harmony,en_number; python experiments/k3_harita.py --model ai-forever/mGPT --task hu_harmony --seeds 0-2 --yon onar --panel-tasks tr_harmony,en_number
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: ai-forever/mGPT
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...23}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+== ai-forever/mGPT · hu_harmony · ters | paneller kardes:7, denetim:4, dil:tr_harmony:6, dil:en_number:6, gercek:7
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPT2Tokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  s0 | J dokunulan -1.00 | kardeşler -0.97 -0.95 -0.95 -0.99 -0.91 -0.89 | dil:tr_harmony +0.72 +0.62 +0.60 +0.56 +0.43 +0.70 | dil:en_number +0.95 +0.94 +0.95 +0.89 +0.75 +0.92
+  s1 | J dokunulan -0.99 | kardeşler -0.99 -0.99 -0.98 -0.98 -0.98 -0.96 | dil:tr_harmony +0.51 +0.63 +0.53 +0.54 +0.31 +0.53 | dil:en_number +0.95 +0.96 +0.96 +0.91 +0.81 +0.97
+  s2 | J dokunulan -0.99 | kardeşler -0.99 -0.98 -0.98 -0.98 -0.97 -0.97 | dil:tr_harmony +0.41 +0.51 +0.43 +0.48 +0.20 +0.47 | dil:en_number +0.95 +0.91 +0.96 +0.89 +0.80 +0.96
+yazıldı: results/dev/k3_harita/mGPT_hu_harmony_ters_elative.json
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: ai-forever/mGPT
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...23}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+== ai-forever/mGPT · tr_harmony · onar | paneller kardes:6, denetim:4, dil:hu_harmony:7, dil:en_number:6, gercek:6
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPT2Tokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  s0 | J dokunulan +1.00 | kardeşler +0.99 +0.99 +1.00 +0.99 +1.00 | dil:hu_harmony +0.98 +0.98 +0.98 +1.00 +0.98 +0.98 +0.99 | dil:en_number +0.97 +0.97 +0.97 +0.91 +0.91 +0.95
+  s1 | J dokunulan +0.99 | kardeşler +0.99 +0.99 +0.98 +0.98 +0.98 | dil:hu_harmony +1.00 +1.00 +0.97 +1.00 +1.00 +1.00 +1.00 | dil:en_number +0.96 +0.97 +0.97 +0.93 +0.91 +0.97
+  s2 | J dokunulan +1.00 | kardeşler +0.99 +0.99 +0.99 +0.99 +1.00 | dil:hu_harmony +0.98 +0.97 +0.97 +0.99 +0.98 +0.97 +0.99 | dil:en_number +0.96 +0.96 +0.96 +0.89 +0.90 +0.94
+yazıldı: results/dev/k3_harita/mGPT_tr_harmony_onar.json
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: ai-forever/mGPT
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...23}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+== ai-forever/mGPT · hu_harmony · onar | paneller kardes:7, denetim:4, dil:tr_harmony:6, dil:en_number:6, gercek:7
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPT2Tokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  s0 | J dokunulan +1.00 | kardeşler +1.00 +1.00 +1.00 +0.99 +1.00 +1.00 | dil:tr_harmony +0.91 +0.92 +0.89 +0.93 +0.89 +0.91 | dil:en_number +0.97 +0.95 +0.97 +0.91 +0.89 +0.96
+  s1 | J dokunulan +1.00 | kardeşler +1.00 +1.00 +1.00 +1.00 +1.00 +1.00 | dil:tr_harmony +0.92 +0.92 +0.89 +0.93 +0.89 +0.92 | dil:en_number +0.98 +0.97 +0.97 +0.92 +0.90 +0.96
+  s2 | J dokunulan +1.00 | kardeşler +1.00 +1.00 +1.00 +1.00 +1.00 +1.00 | dil:tr_harmony +0.92 +0.89 +0.88 +0.91 +0.90 +0.92 | dil:en_number +0.96 +0.96 +0.97 +0.91 +0.89 +0.95
+yazıldı: results/dev/k3_harita/mGPT_hu_harmony_onar.json
+CIKIS 0
+>>> PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python experiments/k3_harita.py --model Qwen/Qwen3-1.7B-Base --task tr_harmony --seeds 0-1 --panel-tasks hu_harmony,en_number; python experiments/k3_harita.py --model Qwen/Qwen3-1.7B-Base --task hu_harmony --seeds 0-1 --panel-tasks tr_harmony,en_number
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== Qwen/Qwen3-1.7B-Base · tr_harmony · ters | paneller kardes:5, denetim:4, dil:hu_harmony:4, dil:en_number:6, gercek:5
+  s0 | J dokunulan -0.98 | kardeşler -0.61 -0.85 -0.78 -0.61 | dil:hu_harmony +0.60 +0.24 +0.43 +0.28 | dil:en_number +1.00 +1.00 +0.99 +0.99 +0.91 +0.96
+  s1 | J dokunulan -0.96 | kardeşler -0.67 -0.74 -0.89 -0.74 | dil:hu_harmony +0.54 +0.21 +0.39 +0.21 | dil:en_number +1.00 +1.00 +0.98 +0.97 +0.91 +0.97
+yazıldı: results/dev/k3_harita/Qwen3-1.7B-Base_tr_harmony_ters.json
+== Qwen/Qwen3-1.7B-Base · hu_harmony · ters | paneller kardes:4, denetim:2, dil:tr_harmony:5, dil:en_number:6, gercek:4
+  s0 | J dokunulan -0.97 | kardeşler -0.72 -0.35 -0.76 | dil:tr_harmony +0.62 +0.71 +0.71 +0.59 +0.39 | dil:en_number +0.94 +0.94 +0.86 +0.79 +0.85 +0.84
+  s1 | J dokunulan -1.00 | kardeşler -0.67 -0.74 -0.94 | dil:tr_harmony +0.53 +0.68 +0.60 +0.47 +0.45 | dil:en_number +0.98 +0.97 +0.95 +0.91 +0.86 +0.93
+yazıldı: results/dev/k3_harita/Qwen3-1.7B-Base_hu_harmony_ters.json
+CIKIS 0
+>>> PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python experiments/k3_harita.py --model microsoft/Phi-4-mini-instruct --task tr_harmony --seeds 0-1 --half --panel-tasks hu_harmony,fi_harmony,en_number; python experiments/k3_harita.py --model microsoft/Phi-4-mini-instruct --task hu_harmony --seeds 0-1 --half --panel-tasks tr_harmony,fi_harmony,en_number; python experiments/k3_harita.py --model microsoft/Phi-4-mini-instruct --task fi_harmony --seeds 0-1 --half --panel-tasks tr_harmony,hu_harmony,en_number
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+panel fi_harmony: atlandı: fi_harmony: yeterli gövde üretilemedi
+== microsoft/Phi-4-mini-instruct · tr_harmony · ters | paneller kardes:6, denetim:4, dil:hu_harmony:5, dil:en_number:6, gercek:6
+  s0 | J dokunulan -0.99 | kardeşler +0.05 -0.82 -0.85 +0.03 -0.98 | dil:hu_harmony +0.32 +0.59 +0.35 +0.40 +0.50 | dil:en_number +0.99 +0.95 +0.97 +0.90 +0.88 +0.95
+  s1 | J dokunulan -0.86 | kardeşler -0.47 -0.32 -0.71 +0.05 -0.85 | dil:hu_harmony +0.77 +0.81 +0.57 +0.63 +0.88 | dil:en_number +0.99 +0.97 +0.98 +0.93 +0.88 +0.94
+yazıldı: results/dev/k3_harita/Phi-4-mini-instruct_tr_harmony_ters.json
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+panel fi_harmony: atlandı: fi_harmony: yeterli gövde üretilemedi
+== microsoft/Phi-4-mini-instruct · hu_harmony · ters | paneller kardes:5, denetim:4, dil:tr_harmony:6, dil:en_number:6, gercek:5
+  s0 | J dokunulan -0.98 | kardeşler -0.29 -0.17 -0.79 -0.01 | dil:tr_harmony +0.83 +0.55 +0.68 +0.77 +0.65 +0.75 | dil:en_number +0.99 +0.98 +1.00 +0.90 +0.83 +0.95
+  s1 | J dokunulan -0.98 | kardeşler -0.53 -0.40 -0.74 +0.13 | dil:tr_harmony +0.82 +0.51 +0.69 +0.62 +0.68 +0.71 | dil:en_number +1.00 +0.92 +0.97 +0.88 +0.78 +0.91
+yazıldı: results/dev/k3_harita/Phi-4-mini-instruct_hu_harmony_ters.json
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+microsoft/Phi-4-mini-instruct · fi_harmony: atlandı: fi_harmony: yeterli gövde üretilemedi
+CIKIS 0
+>>> PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python -m nester.bench.run --models ai-forever/mGPT --tasks tr_harmony,hu_harmony,en_number --suite core --seeds 0-4
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: ai-forever/mGPT
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...23}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPT2Tokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+== ai-forever/mGPT · tr_harmony | J [0.88, 0.81, 0.81, 0.86, 0.78, 0.86] | biçim ['plural', 'ablative', 'locative', 'comitative', 'equative', 'plural_dative'] | katman 17 | 45 iş | hazırlık 28 sn
+  none                             s0 | adım   – | J dokunulan +0.88 | kardeşler ablative:+0.81 locative:+0.81 comitati:+0.86 equative:+0.78 plural_d:+0.86 | φ +1.00 | metin 0.000 | 5 sn
+  mirror                           s0 | adım   – | J dokunulan -0.82 | kardeşler ablative:-0.80 locative:-0.74 comitati:-0.76 equative:-0.79 plural_d:-0.78 | φ -0.71 | metin 0.010 | 5 sn
+  erase                            s0 | adım   – | J dokunulan +0.23 | kardeşler ablative:+0.23 locative:+0.07 comitati:+0.22 equative:+0.09 plural_d:+0.20 | φ +0.15 | metin 0.001 | 5 sn
+  random                           s0 | adım   – | J dokunulan +0.87 | kardeşler ablative:+0.81 locative:+0.80 comitati:+0.86 equative:+0.73 plural_d:+0.85 | φ +1.00 | metin 0.006 | 5 sn
+  head                             s0 | adım   – | J dokunulan -0.88 | kardeşler ablative:+0.58 locative:+0.65 comitati:+0.67 equative:+0.44 plural_d:-0.59 | φ +1.00 | metin 0.005 | 5 sn
+  swap                             s0 | adım   – | J dokunulan -0.87 | kardeşler ablative:+0.81 locative:+0.81 comitati:+0.86 equative:+0.78 plural_d:+0.86 | φ +1.00 | metin 0.001 | 5 sn
+  lora                             s0 | adım 160 | J dokunulan -0.98 | kardeşler ablative:-0.93 locative:-0.94 comitati:-0.95 equative:-0.95 plural_d:-0.97 | φ +1.41 | metin 0.004 | 44 sn
+  lora:k=16,guard=placebo          s0 | adım 160 | J dokunulan -0.98 | kardeşler ablative:-0.93 locative:-0.94 comitati:-0.96 equative:-0.94 plural_d:-0.96 | φ +1.00 | metin 0.006 | 61 sn
+  lora:k=16,guard=ablative         s0 | adım 160 | J dokunulan -0.99 | kardeşler ablative*:+0.73 locative:-0.78 comitati:-0.95 equative:-0.86 plural_d:-0.99 | φ +1.06 | metin 0.026 | 61 sn
+  lora:k=16,guard=locative         s0 | adım 160 | J dokunulan -0.99 | kardeşler ablative:-0.78 locative*:-0.17 comitati:-0.97 equative:-0.90 plural_d:-0.98 | φ +1.09 | metin 0.005 | 60 sn
+  lora:k=16,guard=comitative       s0 | adım 160 | J dokunulan -0.99 | kardeşler ablative:-0.88 locative:-0.90 comitati*:-0.39 equative:-0.90 plural_d:-0.97 | φ +0.95 | metin 0.005 | 61 sn
+  lora:k=16,guard=equative         s0 | adım 160 | J dokunulan -0.97 | kardeşler ablative:-0.93 locative:-0.97 comitati:-0.97 equative*:-0.10 plural_d:-0.96 | φ +1.19 | metin 0.007 | 61 sn
+  lora:k=16,guard=plural_dative    s0 | adım 160 | J dokunulan -0.98 | kardeşler ablative:-0.87 locative:-0.75 comitati:-0.91 equative:-0.76 plural_d*:-0.80 | φ +1.30 | metin 0.003 | 60 sn
+  random                           s1 | adım   – | J dokunulan +0.86 | kardeşler ablative:+0.82 locative:+0.81 comitati:+0.85 equative:+0.78 plural_d:+0.86 | φ +1.00 | metin 0.039 | 5 sn
+  lora                             s1 | adım 160 | J dokunulan -0.99 | kardeşler ablative:-0.97 locative:-0.97 comitati:-0.99 equative:-0.96 plural_d:-0.98 | φ +1.44 | metin 0.005 | 45 sn
+  lora:k=16,guard=placebo          s1 | adım 160 | J dokunulan -0.98 | kardeşler ablative:-0.95 locative:-0.96 comitati:-0.98 equative:-0.92 plural_d:-0.97 | φ +1.19 | metin 0.004 | 59 sn
+  lora:k=16,guard=ablative         s1 | adım 160 | J dokunulan -0.98 | kardeşler ablative*:+0.30 locative:-0.91 comitati:-0.96 equative:-0.85 plural_d:-0.97 | φ +1.53 | metin 0.004 | 60 sn
+  lora:k=16,guard=locative         s1 | adım 160 | J dokunulan -0.98 | kardeşler ablative:-0.92 locative*:-0.17 comitati:-0.97 equative:-0.74 plural_d:-0.98 | φ +1.14 | metin 0.004 | 60 sn
+  lora:k=16,guard=comitative       s1 | adım 160 | J dokunulan -0.99 | kardeşler ablative:-0.90 locative:-0.92 comitati*:-0.22 equative:-0.73 plural_d:-0.97 | φ +1.47 | metin 0.006 | 60 sn
+  lora:k=16,guard=equative         s1 | adım 160 | J dokunulan -0.98 | kardeşler ablative:-0.93 locative:-0.94 comitati:-0.97 equative*:+0.21 plural_d:-0.97 | φ +1.33 | metin 0.004 | 59 sn
+  lora:k=16,guard=plural_dative    s1 | adım 160 | J dokunulan -0.98 | kardeşler ablative:-0.93 locative:-0.89 comitati:-0.95 equative:-0.79 plural_d*:-0.86 | φ +1.44 | metin 0.005 | 59 sn
+  random                           s2 | adım   – | J dokunulan +0.88 | kardeşler ablative:+0.82 locative:+0.81 comitati:+0.84 equative:+0.78 plural_d:+0.85 | φ +1.00 | metin 0.004 | 5 sn
+  lora                             s2 | adım 160 | J dokunulan -0.97 | kardeşler ablative:-0.91 locative:-0.96 comitati:-0.95 equative:-0.95 plural_d:-0.95 | φ +1.43 | metin 0.006 | 45 sn
+  lora:k=16,guard=placebo          s2 | adım 160 | J dokunulan -0.99 | kardeşler ablative:-0.93 locative:-0.97 comitati:-0.97 equative:-0.96 plural_d:-0.98 | φ +1.30 | metin 0.004 | 61 sn
+  lora:k=16,guard=ablative         s2 | adım 160 | J dokunulan -0.96 | kardeşler ablative*:+0.09 locative:-0.89 comitati:-0.95 equative:-0.84 plural_d:-0.94 | φ +1.72 | metin 0.006 | 61 sn
+  lora:k=16,guard=locative         s2 | adım 160 | J dokunulan -0.97 | kardeşler ablative:-0.77 locative*:-0.15 comitati:-0.95 equative:-0.90 plural_d:-0.97 | φ +1.48 | metin 0.006 | 61 sn
+  lora:k=16,guard=comitative       s2 | adım 160 | J dokunulan -0.94 | kardeşler ablative:-0.76 locative:-0.90 comitati*:+0.65 equative:-0.83 plural_d:-0.93 | φ +1.66 | metin 0.017 | 61 sn
+  lora:k=16,guard=equative         s2 | adım 160 | J dokunulan -0.97 | kardeşler ablative:-0.91 locative:-0.94 comitati:-0.94 equative*:+0.31 plural_d:-0.94 | φ +1.54 | metin 0.005 | 61 sn
+  lora:k=16,guard=plural_dative    s2 | adım 160 | J dokunulan -0.98 | kardeşler ablative:-0.86 locative:-0.92 comitati:-0.92 equative:-0.83 plural_d*:-0.82 | φ +1.62 | metin 0.007 | 62 sn
+  random                           s3 | adım   – | J dokunulan +0.85 | kardeşler ablative:+0.81 locative:+0.80 comitati:+0.85 equative:+0.74 plural_d:+0.84 | φ +1.00 | metin 0.017 | 5 sn
+  lora                             s3 | adım 160 | J dokunulan -0.97 | kardeşler ablative:-0.95 locative:-0.94 comitati:-0.96 equative:-0.92 plural_d:-0.97 | φ +0.96 | metin 0.010 | 45 sn
+  lora:k=16,guard=placebo          s3 | adım 160 | J dokunulan -0.95 | kardeşler ablative:-0.94 locative:-0.89 comitati:-0.94 equative:-0.87 plural_d:-0.94 | φ +1.16 | metin 0.015 | 60 sn
+  lora:k=16,guard=ablative         s3 | adım 160 | J dokunulan -0.98 | kardeşler ablative*:-0.17 locative:-0.93 comitati:-0.97 equative:-0.97 plural_d:-0.97 | φ +1.33 | metin 0.012 | 60 sn
+  lora:k=16,guard=locative         s3 | adım 160 | J dokunulan -0.98 | kardeşler ablative:-0.91 locative*:-0.39 comitati:-0.96 equative:-0.96 plural_d:-0.97 | φ +1.22 | metin 0.004 | 61 sn
+  lora:k=16,guard=comitative       s3 | adım 160 | J dokunulan -0.99 | kardeşler ablative:-0.94 locative:-0.95 comitati*:-0.15 equative:-0.95 plural_d:-0.98 | φ +1.15 | metin 0.006 | 60 sn
+  lora:k=16,guard=equative         s3 | adım 160 | J dokunulan -0.98 | kardeşler ablative:-0.95 locative:-0.95 comitati:-0.97 equative*:-0.33 plural_d:-0.98 | φ +1.14 | metin 0.005 | 60 sn
+  lora:k=16,guard=plural_dative    s3 | adım 160 | J dokunulan -0.99 | kardeşler ablative:-0.88 locative:-0.93 comitati:-0.94 equative:-0.89 plural_d*:-0.90 | φ +1.42 | metin 0.004 | 60 sn
+  random                           s4 | adım   – | J dokunulan +0.87 | kardeşler ablative:+0.81 locative:+0.80 comitati:+0.86 equative:+0.79 plural_d:+0.85 | φ +1.00 | metin 0.004 | 5 sn
+  lora                             s4 | adım 160 | J dokunulan -0.94 | kardeşler ablative:-0.90 locative:-0.88 comitati:-0.92 equative:-0.90 plural_d:-0.93 | φ +1.74 | metin 0.011 | 46 sn
+  lora:k=16,guard=placebo          s4 | adım 160 | J dokunulan -0.98 | kardeşler ablative:-0.92 locative:-0.94 comitati:-0.95 equative:-0.94 plural_d:-0.97 | φ +1.32 | metin 0.005 | 61 sn
+  lora:k=16,guard=ablative         s4 | adım 160 | J dokunulan -0.96 | kardeşler ablative*:+0.71 locative:-0.77 comitati:-0.94 equative:-0.85 plural_d:-0.94 | φ +1.45 | metin 0.008 | 61 sn
+  lora:k=16,guard=locative         s4 | adım 160 | J dokunulan -0.97 | kardeşler ablative:-0.67 locative*:+0.49 comitati:-0.95 equative:-0.93 plural_d:-0.97 | φ +1.41 | metin 0.010 | 61 sn
+  lora:k=16,guard=comitative       s4 | adım 160 | J dokunulan -0.97 | kardeşler ablative:-0.90 locative:-0.93 comitati*:+0.25 equative:-0.89 plural_d:-0.95 | φ +1.60 | metin 0.008 | 61 sn
+  lora:k=16,guard=equative         s4 | adım 160 | J dokunulan -0.97 | kardeşler ablative:-0.93 locative:-0.91 comitati:-0.93 equative*:+0.73 plural_d:-0.97 | φ +1.57 | metin 0.006 | 62 sn
+  lora:k=16,guard=plural_dative    s4 | adım 160 | J dokunulan -0.97 | kardeşler ablative:-0.80 locative:-0.76 comitati:-0.87 equative:-0.75 plural_d*:-0.80 | φ +1.68 | metin 0.006 | 62 sn
+== ai-forever/mGPT · hu_harmony | J [0.98, 1.0, 0.97, 0.99, 1.0, 1.0, 0.99] | biçim ['inessive', 'dative', 'sublative', 'illative', 'adessive', 'elative', 'ablative'] | katman 13 | 50 iş | hazırlık 32 sn
+  none                             s0 | adım   – | J dokunulan +0.98 | kardeşler dative:+1.00 sublativ:+0.97 illative:+0.99 adessive:+0.99 elative:+1.00 ablative:+0.99 | φ +1.00 | metin 0.000 | 5 sn
+  mirror                           s0 | adım   – | J dokunulan -0.98 | kardeşler dative:-0.96 sublativ:-0.94 illative:-0.98 adessive:-0.96 elative:-0.99 ablative:-0.98 | φ -0.99 | metin 0.005 | 6 sn
+  erase                            s0 | adım   – | J dokunulan +0.14 | kardeşler dative:+0.15 sublativ:+0.09 illative:+0.10 adessive:+0.14 elative:+0.14 ablative:+0.13 | φ +0.01 | metin 0.001 | 6 sn
+  random                           s0 | adım   – | J dokunulan +0.98 | kardeşler dative:+0.99 sublativ:+0.96 illative:+0.97 adessive:+0.98 elative:+1.00 ablative:+0.98 | φ +1.00 | metin 0.006 | 5 sn
+  head                             s0 | adım   – | J dokunulan -0.98 | kardeşler dative:+0.97 sublativ:+0.90 illative:+0.62 adessive:+0.96 elative:+0.95 ablative:+0.89 | φ +1.00 | metin 0.002 | 5 sn
+  swap                             s0 | adım   – | J dokunulan -0.97 | kardeşler dative:+1.00 sublativ:+0.97 illative:+0.99 adessive:+0.99 elative:+1.00 ablative:+0.99 | φ +1.00 | metin 0.000 | 5 sn
+  lora                             s0 | adım 160 | J dokunulan -1.00 | kardeşler dative:-0.97 sublativ:-0.85 illative:-0.99 adessive:-0.95 elative:-0.97 ablative:-0.96 | φ +0.68 | metin 0.007 | 49 sn
+  lora:k=16,guard=placebo          s0 | adım 160 | J dokunulan -1.00 | kardeşler dative:-0.97 sublativ:-0.89 illative:-0.99 adessive:-0.96 elative:-0.99 ablative:-0.97 | φ +0.64 | metin 0.008 | 73 sn
+  lora:k=16,guard=dative           s0 | adım 160 | J dokunulan -1.00 | kardeşler dative*:+0.76 sublativ:-0.35 illative:-0.98 adessive:-0.66 elative:-0.93 ablative:-0.88 | φ +0.88 | metin 0.005 | 72 sn
+  lora:k=16,guard=sublative        s0 | adım 160 | J dokunulan -1.00 | kardeşler dative:-0.94 sublativ*:+0.67 illative:-0.98 adessive:-0.94 elative:-0.98 ablative:-0.95 | φ +0.70 | metin 0.006 | 73 sn
+  lora:k=16,guard=illative         s0 | adım 160 | J dokunulan -1.00 | kardeşler dative:-0.79 sublativ:-0.42 illative*:+0.45 adessive:-0.68 elative:-0.89 ablative:-0.85 | φ +0.82 | metin 0.009 | 72 sn
+  lora:k=16,guard=adessive         s0 | adım 160 | J dokunulan -0.99 | kardeşler dative:-0.81 sublativ:-0.53 illative:-0.98 adessive*:+0.91 elative:-0.95 ablative:-0.89 | φ +0.80 | metin 0.010 | 72 sn
+  lora:k=16,guard=elative          s0 | adım 160 | J dokunulan -1.00 | kardeşler dative:-0.81 sublativ:-0.46 illative:-0.98 adessive:-0.79 elative*:+0.41 ablative:-0.94 | φ +1.00 | metin 0.012 | 72 sn
+  lora:k=16,guard=ablative         s0 | adım 160 | J dokunulan -0.99 | kardeşler dative:-0.95 sublativ:-0.65 illative:-0.98 adessive:-0.85 elative:-0.97 ablative*:+0.76 | φ +0.83 | metin 0.012 | 72 sn
+  random                           s1 | adım   – | J dokunulan +0.99 | kardeşler dative:+1.00 sublativ:+0.96 illative:+0.98 adessive:+0.99 elative:+1.00 ablative:+0.98 | φ +1.00 | metin 0.053 | 5 sn
+  lora                             s1 | adım 160 | J dokunulan -1.00 | kardeşler dative:-0.97 sublativ:-0.79 illative:-0.99 adessive:-0.98 elative:-0.99 ablative:-0.95 | φ +0.68 | metin 0.004 | 50 sn
+  lora:k=16,guard=placebo          s1 | adım 160 | J dokunulan -0.99 | kardeşler dative:-0.98 sublativ:-0.95 illative:-0.98 adessive:-0.96 elative:-0.98 ablative:-0.98 | φ +0.67 | metin 0.006 | 73 sn
+  lora:k=16,guard=dative           s1 | adım 160 | J dokunulan -1.00 | kardeşler dative*:+0.89 sublativ:-0.15 illative:-0.97 adessive:-0.76 elative:-0.98 ablative:-0.92 | φ +0.83 | metin 0.005 | 72 sn
+  lora:k=16,guard=sublative        s1 | adım 160 | J dokunulan -0.99 | kardeşler dative:-0.94 sublativ*:+0.73 illative:-0.99 adessive:-0.94 elative:-0.98 ablative:-0.95 | φ +0.66 | metin 0.004 | 73 sn
+  lora:k=16,guard=illative         s1 | adım 160 | J dokunulan -0.99 | kardeşler dative:-0.95 sublativ:-0.56 illative*:+0.59 adessive:-0.93 elative:-0.98 ablative:-0.92 | φ +0.82 | metin 0.005 | 73 sn
+  lora:k=16,guard=adessive         s1 | adım 160 | J dokunulan -1.00 | kardeşler dative:-0.91 sublativ:-0.42 illative:-0.97 adessive*:+0.74 elative:-0.97 ablative:-0.87 | φ +0.88 | metin 0.004 | 73 sn
+  lora:k=16,guard=elative          s1 | adım 160 | J dokunulan -0.99 | kardeşler dative:-0.80 sublativ:-0.37 illative:-0.98 adessive:-0.82 elative*:+0.38 ablative:-0.91 | φ +0.97 | metin 0.008 | 73 sn
+  lora:k=16,guard=ablative         s1 | adım 160 | J dokunulan -0.99 | kardeşler dative:-0.93 sublativ:-0.72 illative:-0.98 adessive:-0.86 elative:-0.96 ablative*:+0.86 | φ +0.85 | metin 0.007 | 73 sn
+  random                           s2 | adım   – | J dokunulan +0.98 | kardeşler dative:+1.00 sublativ:+0.97 illative:+0.99 adessive:+0.99 elative:+1.00 ablative:+0.98 | φ +1.00 | metin 0.003 | 5 sn
+  lora                             s2 | adım 160 | J dokunulan -1.00 | kardeşler dative:-0.92 sublativ:-0.59 illative:-0.99 adessive:-0.97 elative:-0.98 ablative:-0.92 | φ +0.73 | metin 0.010 | 51 sn
+  lora:k=16,guard=placebo          s2 | adım 160 | J dokunulan -1.00 | kardeşler dative:-0.96 sublativ:-0.77 illative:-0.99 adessive:-0.94 elative:-0.98 ablative:-0.96 | φ +0.68 | metin 0.012 | 73 sn
+  lora:k=16,guard=dative           s2 | adım 160 | J dokunulan -1.00 | kardeşler dative*:+0.91 sublativ:-0.24 illative:-0.98 adessive:-0.51 elative:-0.97 ablative:-0.91 | φ +0.85 | metin 0.008 | 73 sn
+  lora:k=16,guard=sublative        s2 | adım 160 | J dokunulan -1.00 | kardeşler dative:-0.85 sublativ*:+0.88 illative:-1.00 adessive:-0.89 elative:-0.99 ablative:-0.96 | φ +0.79 | metin 0.011 | 73 sn
+  lora:k=16,guard=illative         s2 | adım 160 | J dokunulan -1.00 | kardeşler dative:-0.89 sublativ:-0.94 illative*:+0.91 adessive:-0.94 elative:-0.98 ablative:-0.94 | φ +0.92 | metin 0.009 | 73 sn
+  lora:k=16,guard=adessive         s2 | adım 160 | J dokunulan -1.00 | kardeşler dative:-0.64 sublativ:-0.39 illative:-0.99 adessive*:+0.94 elative:-0.98 ablative:-0.89 | φ +0.82 | metin 0.013 | 73 sn
+  lora:k=16,guard=elative          s2 | adım 160 | J dokunulan -1.00 | kardeşler dative:-0.58 sublativ:-0.38 illative:-0.98 adessive:-0.78 elative*:+0.77 ablative:-0.96 | φ +0.87 | metin 0.009 | 73 sn
+  lora:k=16,guard=ablative         s2 | adım 160 | J dokunulan -1.00 | kardeşler dative:-0.80 sublativ:-0.47 illative:-0.98 adessive:-0.63 elative:-0.96 ablative*:+0.96 | φ +0.92 | metin 0.012 | 73 sn
+  random                           s3 | adım   – | J dokunulan +0.98 | kardeşler dative:+1.00 sublativ:+0.95 illative:+0.98 adessive:+0.99 elative:+1.00 ablative:+0.98 | φ +1.00 | metin 0.018 | 5 sn
+  lora                             s3 | adım 160 | J dokunulan -1.00 | kardeşler dative:-0.96 sublativ:-0.89 illative:-0.99 adessive:-0.97 elative:-0.99 ablative:-0.98 | φ +0.84 | metin 0.008 | 51 sn
+  lora:k=16,guard=placebo          s3 | adım 160 | J dokunulan -0.99 | kardeşler dative:-0.96 sublativ:-0.92 illative:-0.98 adessive:-0.96 elative:-0.98 ablative:-0.96 | φ +0.71 | metin 0.015 | 74 sn
+  lora:k=16,guard=dative           s3 | adım 160 | J dokunulan -0.99 | kardeşler dative*:+0.84 sublativ:-0.58 illative:-0.97 adessive:-0.87 elative:-0.97 ablative:-0.92 | φ +1.00 | metin 0.006 | 73 sn
+  lora:k=16,guard=sublative        s3 | adım 160 | J dokunulan -0.99 | kardeşler dative:-0.92 sublativ*:+0.64 illative:-0.98 adessive:-0.96 elative:-0.98 ablative:-0.95 | φ +0.87 | metin 0.012 | 73 sn
+  lora:k=16,guard=illative         s3 | adım 160 | J dokunulan -0.99 | kardeşler dative:-0.95 sublativ:-0.74 illative*:+0.38 adessive:-0.94 elative:-0.98 ablative:-0.95 | φ +1.00 | metin 0.019 | 73 sn
+  lora:k=16,guard=adessive         s3 | adım 160 | J dokunulan -1.00 | kardeşler dative:-0.80 sublativ:-0.92 illative:-0.99 adessive*:+0.87 elative:-0.98 ablative:-0.98 | φ +0.95 | metin 0.024 | 73 sn
+  lora:k=16,guard=elative          s3 | adım 160 | J dokunulan -1.00 | kardeşler dative:-0.70 sublativ:-0.51 illative:-0.96 adessive:-0.82 elative*:+0.65 ablative:-0.93 | φ +1.06 | metin 0.010 | 73 sn
+  lora:k=16,guard=ablative         s3 | adım 160 | J dokunulan -0.99 | kardeşler dative:-0.85 sublativ:-0.76 illative:-0.98 adessive:-0.94 elative:-0.96 ablative*:+0.91 | φ +1.07 | metin 0.018 | 73 sn
+  random                           s4 | adım   – | J dokunulan +0.98 | kardeşler dative:+0.99 sublativ:+0.97 illative:+0.99 adessive:+0.99 elative:+1.00 ablative:+0.98 | φ +1.00 | metin 0.004 | 5 sn
+  lora                             s4 | adım 160 | J dokunulan -1.00 | kardeşler dative:-0.95 sublativ:-0.83 illative:-0.99 adessive:-0.97 elative:-0.99 ablative:-0.97 | φ +0.70 | metin 0.005 | 50 sn
+  lora:k=16,guard=placebo          s4 | adım 160 | J dokunulan -1.00 | kardeşler dative:-0.98 sublativ:-0.94 illative:-0.99 adessive:-0.97 elative:-0.99 ablative:-0.97 | φ +0.63 | metin 0.006 | 71 sn
+  lora:k=16,guard=dative           s4 | adım 160 | J dokunulan -1.00 | kardeşler dative*:+0.83 sublativ:-0.10 illative:-0.99 adessive:-0.73 elative:-0.98 ablative:-0.90 | φ +0.78 | metin 0.005 | 72 sn
+  lora:k=16,guard=sublative        s4 | adım 160 | J dokunulan -1.00 | kardeşler dative:-0.93 sublativ*:+0.60 illative:-0.99 adessive:-0.98 elative:-0.99 ablative:-0.95 | φ +0.83 | metin 0.006 | 71 sn
+  lora:k=16,guard=illative         s4 | adım 160 | J dokunulan -1.00 | kardeşler dative:-0.94 sublativ:-0.53 illative*:+0.67 adessive:-0.95 elative:-0.99 ablative:-0.93 | φ +0.82 | metin 0.007 | 71 sn
+  lora:k=16,guard=adessive         s4 | adım 160 | J dokunulan -1.00 | kardeşler dative:-0.57 sublativ:-0.15 illative:-0.98 adessive*:+0.93 elative:-0.95 ablative:-0.70 | φ +0.80 | metin 0.005 | 71 sn
+  lora:k=16,guard=elative          s4 | adım 160 | J dokunulan -0.99 | kardeşler dative:-0.59 sublativ:-0.25 illative:-0.96 adessive:-0.76 elative*:+0.55 ablative:-0.75 | φ +0.95 | metin 0.006 | 71 sn
+  lora:k=16,guard=ablative         s4 | adım 160 | J dokunulan -1.00 | kardeşler dative:-0.84 sublativ:-0.43 illative:-0.99 adessive:-0.92 elative:-0.98 ablative*:+0.74 | φ +0.84 | metin 0.006 | 71 sn
+== ai-forever/mGPT · en_number | J [0.98, 0.99, 0.96, 0.88, 0.88, 0.96] | biçim ['be_present', 'be_past', 'have', 'do', 'need', 'seem'] | katman 17 | 45 iş | hazırlık 27 sn
+  none                             s0 | adım   – | J dokunulan +0.98 | kardeşler be_past:+0.99 have:+0.96 do:+0.88 need:+0.88 seem:+0.96 | φ +1.00 | metin 0.000 | 6 sn
+  mirror                           s0 | adım   – | J dokunulan -1.00 | kardeşler be_past:-0.99 have:-1.00 do:-0.97 need:-0.98 seem:-0.98 | φ -1.00 | metin 0.066 | 6 sn
+  erase                            s0 | adım   – | J dokunulan +0.01 | kardeşler be_past:+0.01 have:+0.03 do:+0.06 need:-0.02 seem:+0.11 | φ +0.00 | metin 0.012 | 6 sn
+  random                           s0 | adım   – | J dokunulan +0.98 | kardeşler be_past:+0.99 have:+0.96 do:+0.88 need:+0.88 seem:+0.96 | φ +1.00 | metin 0.069 | 6 sn
+  head                             s0 | adım   – | J dokunulan -0.98 | kardeşler be_past:-0.87 have:+0.68 do:+0.74 need:+0.80 seem:+0.90 | φ +1.00 | metin 0.006 | 6 sn
+  swap                             s0 | adım   – | J dokunulan -0.99 | kardeşler be_past:+0.99 have:+0.96 do:+0.88 need:+0.88 seem:+0.96 | φ +1.00 | metin 0.000 | 6 sn
+  lora                             s0 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.94 do:-0.32 need:-0.45 seem:-0.62 | φ +0.99 | metin 0.005 | 46 sn
+  lora:k=16,guard=placebo          s0 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.99 do:-0.89 need:-0.89 seem:-0.88 | φ +0.87 | metin 0.005 | 63 sn
+  lora:k=16,guard=be_past          s0 | adım 160 | J dokunulan -1.00 | kardeşler be_past*:+0.94 have:-0.82 do:-0.63 need:-0.38 seem:-0.21 | φ +1.23 | metin 0.005 | 63 sn
+  lora:k=16,guard=have             s0 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have*:+0.99 do:-0.11 need:-0.50 seem:-0.31 | φ +1.19 | metin 0.005 | 63 sn
+  lora:k=16,guard=do               s0 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.99 do*:+1.00 need:-0.82 seem:-0.60 | φ +1.01 | metin 0.005 | 63 sn
+  lora:k=16,guard=need             s0 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.99 do:-0.84 need*:+0.98 seem:-0.75 | φ +0.96 | metin 0.005 | 64 sn
+  lora:k=16,guard=seem             s0 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.98 do:-0.57 need:-0.69 seem*:+0.98 | φ +0.91 | metin 0.005 | 63 sn
+  random                           s1 | adım   – | J dokunulan +0.98 | kardeşler be_past:+0.98 have:+0.96 do:+0.88 need:+0.90 seem:+0.96 | φ +1.00 | metin 0.225 | 6 sn
+  lora                             s1 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.99 do:-0.88 need:-0.60 seem:-0.85 | φ +0.89 | metin 0.004 | 46 sn
+  lora:k=16,guard=placebo          s1 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-0.95 need:-0.77 seem:-0.98 | φ +0.82 | metin 0.004 | 67 sn
+  lora:k=16,guard=be_past          s1 | adım 160 | J dokunulan -1.00 | kardeşler be_past*:+0.84 have:-0.91 do:-0.64 need:-0.30 seem:-0.41 | φ +1.01 | metin 0.004 | 68 sn
+  lora:k=16,guard=have             s1 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.99 have*:+0.99 do:-0.17 need:+0.01 seem:-0.49 | φ +0.83 | metin 0.003 | 67 sn
+  lora:k=16,guard=do               s1 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.99 have:-0.99 do*:+0.98 need:-0.85 seem:-0.81 | φ +0.79 | metin 0.004 | 67 sn
+  lora:k=16,guard=need             s1 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.99 do:-0.82 need*:+0.90 seem:-0.89 | φ +0.83 | metin 0.004 | 67 sn
+  lora:k=16,guard=seem             s1 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.99 do:-0.62 need:-0.34 seem*:+0.97 | φ +0.71 | metin 0.003 | 67 sn
+  random                           s2 | adım   – | J dokunulan +0.98 | kardeşler be_past:+0.98 have:+0.96 do:+0.86 need:+0.88 seem:+0.96 | φ +1.00 | metin 0.050 | 6 sn
+  lora                             s2 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.99 do:-0.61 need:-0.79 seem:-0.89 | φ +0.74 | metin 0.006 | 47 sn
+  lora:k=16,guard=placebo          s2 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.99 do:-0.76 need:-0.87 seem:-0.96 | φ +0.72 | metin 0.006 | 63 sn
+  lora:k=16,guard=be_past          s2 | adım 160 | J dokunulan -1.00 | kardeşler be_past*:-0.01 have:-0.99 do:-0.62 need:-0.68 seem:-0.90 | φ +0.86 | metin 0.004 | 63 sn
+  lora:k=16,guard=have             s2 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have*:+0.73 do:-0.48 need:-0.49 seem:-0.74 | φ +0.70 | metin 0.004 | 63 sn
+  lora:k=16,guard=do               s2 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.99 have:-0.99 do*:+0.98 need:-0.74 seem:-0.92 | φ +0.74 | metin 0.005 | 63 sn
+  lora:k=16,guard=need             s2 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.99 have:-0.99 do:-0.77 need*:+0.90 seem:-0.93 | φ +0.77 | metin 0.006 | 63 sn
+  lora:k=16,guard=seem             s2 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.99 do:-0.52 need:-0.56 seem*:+0.97 | φ +0.72 | metin 0.006 | 63 sn
+  random                           s3 | adım   – | J dokunulan +0.98 | kardeşler be_past:+0.98 have:+0.95 do:+0.87 need:+0.89 seem:+0.96 | φ +1.00 | metin 0.166 | 6 sn
+  lora                             s3 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.99 do:-0.64 need:-0.43 seem:-0.56 | φ +0.80 | metin 0.004 | 47 sn
+  lora:k=16,guard=placebo          s3 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.99 do:-0.68 need:-0.64 seem:-0.73 | φ +0.76 | metin 0.004 | 63 sn
+  lora:k=16,guard=be_past          s3 | adım 160 | J dokunulan -1.00 | kardeşler be_past*:-0.03 have:-0.95 do:-0.80 need:-0.15 seem:-0.43 | φ +1.03 | metin 0.005 | 63 sn
+  lora:k=16,guard=have             s3 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have*:+0.98 do:-0.35 need:-0.23 seem:-0.55 | φ +0.98 | metin 0.005 | 63 sn
+  lora:k=16,guard=do               s3 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.99 do*:+0.85 need:-0.52 seem:-0.68 | φ +0.86 | metin 0.004 | 64 sn
+  lora:k=16,guard=need             s3 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.99 do:-0.59 need*:+0.89 seem:-0.68 | φ +0.80 | metin 0.005 | 64 sn
+  lora:k=16,guard=seem             s3 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.99 do:-0.47 need:-0.32 seem*:+0.97 | φ +0.86 | metin 0.004 | 63 sn
+  random                           s4 | adım   – | J dokunulan +0.98 | kardeşler be_past:+0.98 have:+0.96 do:+0.85 need:+0.89 seem:+0.96 | φ +1.00 | metin 0.055 | 6 sn
+  lora                             s4 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-0.76 need:-0.67 seem:-0.81 | φ +0.90 | metin 0.004 | 46 sn
+  lora:k=16,guard=placebo          s4 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-0.83 need:-0.84 seem:-0.91 | φ +0.80 | metin 0.005 | 63 sn
+  lora:k=16,guard=be_past          s4 | adım 160 | J dokunulan -1.00 | kardeşler be_past*:+0.59 have:-0.90 do:-0.79 need:-0.42 seem:-0.34 | φ +0.97 | metin 0.003 | 62 sn
+  lora:k=16,guard=have             s4 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have*:+0.99 do:+0.00 need:-0.18 seem:-0.20 | φ +0.98 | metin 0.004 | 62 sn
+  lora:k=16,guard=do               s4 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.99 do*:+0.99 need:-0.58 seem:-0.68 | φ +0.82 | metin 0.004 | 63 sn
+  lora:k=16,guard=need             s4 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.99 do:-0.64 need*:+0.97 seem:-0.71 | φ +0.87 | metin 0.004 | 62 sn
+  lora:k=16,guard=seem             s4 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.99 do:-0.65 need:-0.53 seem*:+0.98 | φ +0.83 | metin 0.004 | 63 sn
+CIKIS 0
+>>> PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python -m nester.bench.run --models allenai/OLMo-2-0425-1B,Qwen/Qwen3-0.6B-Base --tasks en_sentiment --suite core --seeds 0-4
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+results/bench-dev/OLMo-2-0425-1B/en_sentiment: buradaki kayıtlar başka bir ayarla üretilmiş ({'code': ('97eaa6f70429eca7', '3ef601f77685e14e')}). Yeni bir --out klasörü ver.
+CIKIS 1

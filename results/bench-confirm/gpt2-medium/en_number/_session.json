@@ -1,0 +1,127 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "10a194b11dd0fa1c",
+  "precision": "32",
+  "status": "confirmatory",
+  "model_revision": "6dcaa7a952f72f9298047fd5137cd6e4f05f41da",
+  "code": "47f1bc9bd64fea14",
+  "deterministic": true
+ },
+ "task": "en_number",
+ "forms": [
+  {
+   "name": "be_present",
+   "one": " are",
+   "zero": " is",
+   "frame": ""
+  },
+  {
+   "name": "be_past",
+   "one": " were",
+   "zero": " was",
+   "frame": ""
+  },
+  {
+   "name": "have",
+   "one": " have",
+   "zero": " has",
+   "frame": ""
+  },
+  {
+   "name": "do",
+   "one": " do",
+   "zero": " does",
+   "frame": ""
+  },
+  {
+   "name": "need",
+   "one": " need",
+   "zero": " needs",
+   "frame": ""
+  },
+  {
+   "name": "seem",
+   "one": " seem",
+   "zero": " seems",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "be_present": 0.9975,
+  "be_past": 0.995,
+  "have": 1.0,
+  "do": 0.965,
+  "need": 0.965,
+  "seem": 0.985
+ },
+ "base_j": {
+  "be_present": 0.995,
+  "be_past": 0.995,
+  "have": 0.995,
+  "do": 0.955,
+  "need": 0.92,
+  "seem": 0.98
+ },
+ "base_sep": {
+  "be_present": 7.4499,
+  "be_past": 6.803,
+  "have": 6.9206,
+  "do": 5.199,
+  "need": 4.3923,
+  "seem": 5.9301
+ },
+ "tau": {
+  "be_present": 0.136,
+  "be_past": -0.0907,
+  "have": 0.2299,
+  "do": 0.6919,
+  "need": 0.6499,
+  "seem": -0.1899
+ },
+ "site": 1,
+ "scan": {
+  "1": -0.975241598588697,
+  "3": -0.9336374112575226,
+  "5": -0.8842810489844364,
+  "7": -0.870424118359982,
+  "9": -0.8695611351155926,
+  "11": -0.8514762020888796,
+  "13": -0.8011795065170707,
+  "15": -0.7585264111070577,
+  "17": -0.8429817486023697,
+  "19": -0.9504881495007147,
+  "21": -1.0353481567151261,
+  "23": -1.0700770234900612
+ },
+ "n_rule_tokens": 60,
+ "args": {
+  "models": "openai-community/gpt2-medium",
+  "tasks": "en_number",
+  "suite": "core",
+  "editors": "",
+  "seeds": "100-104",
+  "data_seed": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+  "out": "results/bench-confirm",
+  "status": "confirmatory",
+  "full_precision": true,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-28T00:53:14+00:00",
+  "code_sha256": "47f1bc9bd64fea14",
+  "python": "3.13.18",
+  "git": "25ff95290350ba20440898fffa194c5597064e6d",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "NVIDIA A100-SXM4-80GB",
+  "deterministic": true,
+  "model": "openai-community/gpt2-medium",
+  "model_revision": "6dcaa7a952f72f9298047fd5137cd6e4f05f41da",
+  "precision": "32",
+  "n_params": 354823168,
+  "n_layers": 24
+ }
+}

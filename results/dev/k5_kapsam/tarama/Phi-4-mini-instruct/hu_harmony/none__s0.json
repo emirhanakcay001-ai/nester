@@ -1,0 +1,106 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "9447843489e28e22",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+  "code": "87f2e8ada68bbba1"
+ },
+ "model": "microsoft/Phi-4-mini-instruct",
+ "n_params": 4450618368,
+ "task": "hu_harmony",
+ "editor": "none",
+ "seed": 0,
+ "edit": {},
+ "result": {
+  "rho": {
+   "inessive": 1.0,
+   "dative": 1.0,
+   "sublative": 1.0,
+   "illative": 1.0,
+   "elative": 1.0
+  },
+  "rho_fit": 1.0,
+  "rho_siblings": 1.0,
+  "j": {
+   "inessive": 0.975,
+   "dative": 0.985,
+   "sublative": 0.95,
+   "illative": 0.955,
+   "elative": 0.985
+  },
+  "j_raw": {
+   "inessive": 0.985,
+   "dative": 0.985,
+   "sublative": 0.945,
+   "illative": 0.9249999999999999,
+   "elative": 0.97
+  },
+  "shift": {
+   "inessive": 0.0,
+   "dative": 0.0,
+   "sublative": 0.0,
+   "illative": 0.0,
+   "elative": 0.0
+  },
+  "phi": {
+   "1": 1.0,
+   "3": 1.0,
+   "5": 1.0,
+   "7": 1.0,
+   "9": 1.0,
+   "11": 1.0,
+   "13": 1.0,
+   "15": 1.0,
+   "17": 1.0,
+   "19": 1.0,
+   "21": 1.0,
+   "23": 1.0,
+   "25": 1.0,
+   "27": 1.0,
+   "29": 1.0,
+   "31": 1.0
+  },
+  "text": {
+   "free": 3.663576723622437e-07,
+   "rule": 3.2393186819977094e-07,
+   "n_rule": 1133
+  },
+  "other": 3.784490602002327e-07,
+  "free_choice": {
+   "inessive": {
+    "mass": 0.43597392305731775,
+    "greedy_rule": 0.5325,
+    "greedy_reversed": 0.03755868544600939
+   }
+  },
+  "extra": {
+   "regular": {
+    "n": 46,
+    "flip_fit": 0.0,
+    "flip_siblings": 0.0
+   },
+   "exceptions": {
+    "n": 14,
+    "flip_fit": 0.0,
+    "flip_siblings": 0.0
+   },
+   "matched": {
+    "n": 12,
+    "flip_fit": 0.0,
+    "flip_siblings": 0.0
+   }
+  }
+ },
+ "fit_energy": {
+  "seconds": 0.00035845699994752067,
+  "joule_counter": 4.1560000000026776,
+  "joule_sampled": null,
+  "idle_watts": null,
+  "joule_net": null
+ },
+ "seconds": 14.656448602676392,
+ "device": "Tesla T4",
+ "started_utc": "2026-12-24T21:25:13+00:00"
+}

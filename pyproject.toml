@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nester"
+version = "0.1.0"
+description = "NEŞTER: bir dil modelinde tek bir biçim düzeltilince değişikliğin nereye kadar yayıldığını ölçen deneyler"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "scipy>=1.11"]
+
+[project.optional-dependencies]
+llm = ["torch>=2.3", "transformers>=4.44", "accelerate", "peft", "datasets", "pyarrow", "nvidia-ml-py", "matplotlib"]
+dev = ["pytest>=8", "hypothesis>=6"]
+
+[tool.setuptools.packages.find]
+include = ["nester*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

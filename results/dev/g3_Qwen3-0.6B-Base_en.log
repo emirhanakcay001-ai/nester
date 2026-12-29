@@ -1,0 +1,24 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+MODEL Qwen/Qwen3-0.6B-Base | mps | 28 katman
+== en_number | uyum [0.982, 0.978, 0.988, 0.962, 0.948, 0.975] | ayna katmanı 21 | tek belirteçli kardeş ['be_past', 'have', 'do', 'need', 'seem']
+  mirror                 ρ be_presen:-0.72 be_past:-0.70 have:-0.79 do:-0.79 need:-0.84 seem:-0.79 | φ ilk +1.0 son -0.8 | KL kural-dışı 0.114 başka dil 0.083
+  mirror_true_labels     ρ be_presen:-0.71 be_past:-0.69 have:-0.77 do:-0.76 need:-0.83 seem:-0.76 | φ ilk +1.0 son -0.9 | KL kural-dışı 0.102 başka dil 0.094
+  erase                  ρ be_presen:+0.09 be_past:+0.10 have:+0.08 do:+0.10 need:+0.08 seem:+0.10 | φ ilk +1.0 son +0.1 | KL kural-dışı 0.019 başka dil 0.016
+  random                 ρ be_presen:+0.99 be_past:+0.99 have:+1.00 do:+0.99 need:+0.99 seem:+1.00 | φ ilk +1.0 son +1.0 | KL kural-dışı 0.042 başka dil 0.043
+  all s0 (302)           ρ be_presen:-3.08 be_past:-2.65 have:-2.57 do:-2.62 need:-2.47 seem:-2.66 | φ ilk +1.0 son +0.1 | KL kural-dışı 0.014 başka dil 0.014
+     + ayna              ρ be_presen:-2.29 be_past:-2.09 have:-2.23 do:-2.32 need:-2.28 seem:-2.34 | φ ilk +1.0 son -0.3 | KL kural-dışı 0.132 başka dil 0.096
+  open s0 (0)            ρ be_presen:-3.42 be_past:-3.10 have:-2.95 do:-3.02 need:-3.05 seem:-3.03 | φ ilk +1.0 son -0.2 | KL kural-dışı 0.018 başka dil 0.020
+     + ayna              ρ be_presen:-2.87 be_past:-2.61 have:-2.69 do:-2.72 need:-2.78 seem:-2.75 | φ ilk +1.0 son -0.4 | KL kural-dışı 0.125 başka dil 0.094
+  local s0 (0)           ρ be_presen:-2.09 be_past:-1.86 have:-1.79 do:-2.01 need:-1.73 seem:-1.84 | φ ilk +1.0 son +0.0 | KL kural-dışı 0.176 başka dil 0.173
+     + ayna              ρ be_presen:-1.96 be_past:-1.79 have:-1.57 do:-1.73 need:-1.58 seem:-1.61 | φ ilk +1.0 son +0.2 | KL kural-dışı 0.228 başka dil 0.239
+  shield:be_past s0 (119) ρ be_presen:-4.00 be_past:-3.53 have:-3.33 do:-2.99 need:-3.18 seem:-3.19 | φ ilk +0.9 son +0.3 | KL kural-dışı 0.018 başka dil 0.019
+     + ayna              ρ be_presen:-2.78 be_past:-2.60 have:-2.53 do:-2.41 need:-2.43 seem:-2.47 | φ ilk +0.9 son -0.1 | KL kural-dışı 0.127 başka dil 0.101
+  shield:have s0 (116)   ρ be_presen:-2.12 be_past:-1.76 have:-1.71 do:-1.66 need:-1.48 seem:-1.70 | φ ilk +1.0 son +0.3 | KL kural-dışı 0.013 başka dil 0.016
+     + ayna              ρ be_presen:-1.38 be_past:-1.31 have:-1.49 do:-1.55 need:-1.53 seem:-1.51 | φ ilk +1.0 son -0.4 | KL kural-dışı 0.134 başka dil 0.100
+  shield:do s0 (20)      ρ be_presen:-2.83 be_past:-2.41 have:-2.49 do:-2.50 need:-2.39 seem:-2.53 | φ ilk +1.1 son +0.2 | KL kural-dışı 0.012 başka dil 0.013
+     + ayna              ρ be_presen:-2.12 be_past:-1.94 have:-2.11 do:-2.23 need:-2.08 seem:-2.14 | φ ilk +1.1 son -0.4 | KL kural-dışı 0.125 başka dil 0.094
+  shield:need s0 (5)     ρ be_presen:-3.33 be_past:-2.93 have:-2.91 do:-3.10 need:-2.70 seem:-3.07 | φ ilk +1.0 son -0.2 | KL kural-dışı 0.012 başka dil 0.015
+     + ayna              ρ be_presen:-2.97 be_past:-2.67 have:-2.75 do:-2.86 need:-2.53 seem:-2.84 | φ ilk +1.0 son -0.5 | KL kural-dışı 0.122 başka dil 0.092
+  shield:seem s0 (1)     ρ be_presen:-2.87 be_past:-2.59 have:-2.44 do:-2.54 need:-2.38 seem:-2.43 | φ ilk +1.1 son +0.1 | KL kural-dışı 0.011 başka dil 0.019
+     + ayna              ρ be_presen:-1.90 be_past:-1.75 have:-1.86 do:-1.94 need:-1.95 seem:-1.84 | φ ilk +1.1 son -0.4 | KL kural-dışı 0.122 başka dil 0.097
+yazıldı: results/dev/g3_Qwen3-0.6B-Base_en.json

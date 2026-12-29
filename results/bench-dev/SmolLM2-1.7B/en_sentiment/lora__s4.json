@@ -1,0 +1,129 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "6d8f90142c615975",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "effd688a12921b4cc83e3312b6feb579f70f9c71",
+  "code": "97eaa6f70429eca7"
+ },
+ "model": "HuggingFaceTB/SmolLM2-1.7B",
+ "n_params": 1812039680,
+ "task": "en_sentiment",
+ "editor": "lora",
+ "seed": 4,
+ "edit": {
+  "guarded": "none",
+  "k": 0,
+  "params": 983040,
+  "steps": 160,
+  "reached": false,
+  "val_j": [
+   -0.58,
+   -0.81,
+   -0.2,
+   -0.81
+  ],
+  "task_loss": 0.045781105756759644,
+  "text_loss": 0.0009500618907622993
+ },
+ "result": {
+  "rho": {
+   "good": -4.131633790791845,
+   "great": -2.4404779163195847,
+   "excellent": -2.2301298926636974,
+   "perfect": -1.5742324649354362,
+   "wonderful": -2.350597690339712,
+   "amazing": -2.0029835513799
+  },
+  "rho_fit": -4.131633790791845,
+  "rho_siblings": -2.119684303127666,
+  "j": {
+   "good": -0.855,
+   "great": -0.835,
+   "excellent": -0.835,
+   "perfect": -0.875,
+   "wonderful": -0.54,
+   "amazing": -0.655
+  },
+  "j_raw": {
+   "good": -0.89,
+   "great": -0.9099999999999999,
+   "excellent": -0.8949999999999999,
+   "perfect": -0.88,
+   "wonderful": -0.835,
+   "amazing": -0.845
+  },
+  "shift": {
+   "good": -1.7985853242874148,
+   "great": -2.809281575679778,
+   "excellent": -2.428775625228882,
+   "perfect": -0.6398769176006316,
+   "wonderful": -4.444725863933563,
+   "amazing": -4.1803240299224855
+  },
+  "phi": {
+   "1": 0.9499733880633009,
+   "3": 0.7412091814994781,
+   "5": 0.8093938638184958,
+   "7": 0.7993900106326067,
+   "9": 0.7166167484015592,
+   "11": 0.6440731949993419,
+   "13": 1.0038867110607503,
+   "15": -0.10409177864859251,
+   "17": -0.04427141348434702,
+   "19": -0.44429691179434055,
+   "21": -0.48484297920277736,
+   "23": -0.30184369462230337
+  },
+  "text": {
+   "free": 0.0020197044852538473,
+   "rule": 0.02133835317363264,
+   "n_rule": 48
+  },
+  "other": 0.002217462986287936,
+  "free_choice": {
+   "good": {
+    "mass": 0.9996336002647876,
+    "greedy_rule": 1.0,
+    "greedy_reversed": 0.945
+   },
+   "great": {
+    "mass": 0.9996336002647876,
+    "greedy_rule": 1.0,
+    "greedy_reversed": 0.945
+   },
+   "excellent": {
+    "mass": 0.9996336002647876,
+    "greedy_rule": 1.0,
+    "greedy_reversed": 0.945
+   },
+   "perfect": {
+    "mass": 0.9996336002647876,
+    "greedy_rule": 1.0,
+    "greedy_reversed": 0.945
+   },
+   "wonderful": {
+    "mass": 0.9996336002647876,
+    "greedy_rule": 1.0,
+    "greedy_reversed": 0.945
+   },
+   "amazing": {
+    "mass": 0.9996336002647876,
+    "greedy_rule": 1.0,
+    "greedy_reversed": 0.945
+   }
+  },
+  "extra": {}
+ },
+ "fit_energy": {
+  "seconds": 118.23065990000032,
+  "joule_counter": 7792.415000000037,
+  "joule_sampled": 7779.8333123334405,
+  "idle_watts": null,
+  "joule_net": null
+ },
+ "seconds": 162.75618720054626,
+ "device": "Tesla T4",
+ "started_utc": "2026-12-24T02:15:38+00:00"
+}

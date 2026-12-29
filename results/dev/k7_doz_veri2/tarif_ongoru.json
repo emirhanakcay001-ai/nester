@@ -1,0 +1,908 @@
+{
+ "lora1@0.5": {
+  "Qwen3-0.6B-Base|tr_harmony|plural": {
+   "n": 8,
+   "mae": [
+    6.188164893617022,
+    11.69262706855792
+   ],
+   "forecast_gap": 3.9014516843971636,
+   "actual_gap": 3.183913268321515,
+   "groups": [
+    {
+     "panel": "dil:en_number",
+     "kind": "dil:ilgisiz",
+     "forecast": [
+      3.277777777777778,
+      3.5555555555555554
+     ],
+     "actual": [
+      -0.3611111111111116,
+      0.49999999999999956
+     ]
+    },
+    {
+     "panel": "dil:es_gender",
+     "kind": "dil:ilgisiz",
+     "forecast": [
+      4.9999999999999964,
+      7.399999999999999
+     ],
+     "actual": [
+      13.833333333333329,
+      17.600000000000005
+     ]
+    },
+    {
+     "panel": "dil:hu_harmony",
+     "kind": "dil:benzer",
+     "forecast": [
+      24.0,
+      10.875
+     ],
+     "actual": [
+      32.833333333333336,
+      36.416666666666664
+     ]
+    },
+    {
+     "panel": "gercek",
+     "kind": "gercek",
+     "forecast": [
+      30.138888888888886,
+      25.138888888888886
+     ],
+     "actual": [
+      35.27777777777778,
+      41.25000000000001
+     ]
+    },
+    {
+     "panel": "gercek:en_number",
+     "kind": "dil-gercek:ilgisiz",
+     "forecast": [
+      0.0,
+      0.0
+     ],
+     "actual": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "panel": "gercek:es_gender",
+     "kind": "dil-gercek:ilgisiz",
+     "forecast": [
+      4.444444444444443,
+      6.666666666666666
+     ],
+     "actual": [
+      7.500000000000002,
+      7.22222222222222
+     ]
+    },
+    {
+     "panel": "gercek:hu_harmony",
+     "kind": "dil-gercek:benzer",
+     "forecast": [
+      20.56737588652482,
+      12.943262411347519
+     ],
+     "actual": [
+      33.15602836879432,
+      41.31205673758865
+     ]
+    },
+    {
+     "panel": "kardes",
+     "kind": "kardes",
+     "forecast": [
+      32.354166666666664,
+      32.916666666666664
+     ],
+     "actual": [
+      39.770833333333336,
+      42.625
+     ]
+    }
+   ]
+  },
+  "mGPT|tr_harmony|plural": {
+   "n": 10,
+   "mae": [
+    7.551023737885439,
+    10.394322147513636
+   ],
+   "forecast_gap": 1.8659242373072153,
+   "actual_gap": 1.8470038019506085,
+   "groups": [
+    {
+     "panel": "dil:en_number",
+     "kind": "dil:ilgisiz",
+     "forecast": [
+      1.416666666666667,
+      1.611111111111112
+     ],
+     "actual": [
+      0.5277777777777786,
+      0.8055555555555558
+     ]
+    },
+    {
+     "panel": "dil:es_gender",
+     "kind": "dil:ilgisiz",
+     "forecast": [
+      3.791666666666666,
+      3.1666666666666643
+     ],
+     "actual": [
+      5.041666666666666,
+      6.833333333333332
+     ]
+    },
+    {
+     "panel": "dil:fi_harmony",
+     "kind": "dil:benzer",
+     "forecast": [
+      6.733333333333333,
+      1.9666666666666668
+     ],
+     "actual": [
+      33.1,
+      34.46666666666666
+     ]
+    },
+    {
+     "panel": "dil:hu_harmony",
+     "kind": "dil:benzer",
+     "forecast": [
+      11.42857142857143,
+      3.404761904761905
+     ],
+     "actual": [
+      20.92857142857143,
+      24.499999999999996
+     ]
+    },
+    {
+     "panel": "gercek",
+     "kind": "gercek",
+     "forecast": [
+      8.564814814814817,
+      5.902777777777779
+     ],
+     "actual": [
+      20.833333333333332,
+      19.560185185185183
+     ]
+    },
+    {
+     "panel": "gercek:en_number",
+     "kind": "dil-gercek:ilgisiz",
+     "forecast": [
+      0.0,
+      0.0
+     ],
+     "actual": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "panel": "gercek:es_gender",
+     "kind": "dil-gercek:ilgisiz",
+     "forecast": [
+      0.6944444444444446,
+      0.6944444444444446
+     ],
+     "actual": [
+      -0.3472222222222223,
+      -8.881784197001252e-16
+     ]
+    },
+    {
+     "panel": "gercek:fi_harmony",
+     "kind": "dil-gercek:benzer",
+     "forecast": [
+      0.6060606060606061,
+      0.6060606060606061
+     ],
+     "actual": [
+      13.333333333333334,
+      18.98989898989899
+     ]
+    },
+    {
+     "panel": "gercek:hu_harmony",
+     "kind": "dil-gercek:benzer",
+     "forecast": [
+      0.60790273556231,
+      0.303951367781155
+     ],
+     "actual": [
+      9.625126646403242,
+      12.360688956433636
+     ]
+    },
+    {
+     "panel": "kardes",
+     "kind": "kardes",
+     "forecast": [
+      39.98333333333333,
+      37.900000000000006
+     ],
+     "actual": [
+      37.53333333333334,
+      38.983333333333334
+     ]
+    }
+   ]
+  },
+  "turkish-gpt2|en_number|be_present": {
+   "n": 6,
+   "mae": [
+    3.4683641975308652,
+    3.4969135802469142
+   ],
+   "forecast_gap": 3.0362654320987637,
+   "actual_gap": 2.3271604938271606,
+   "groups": [
+    {
+     "panel": "dil:hu_harmony",
+     "kind": "dil:ilgisiz",
+     "forecast": [
+      2.1666666666666714,
+      3.875
+     ],
+     "actual": [
+      0.8333333333333357,
+      2.458333333333332
+     ]
+    },
+    {
+     "panel": "dil:tr_harmony",
+     "kind": "dil:ilgisiz",
+     "forecast": [
+      1.8333333333333357,
+      3.666666666666668
+     ],
+     "actual": [
+      -2.5555555555555554,
+      -1.0555555555555571
+     ]
+    },
+    {
+     "panel": "gercek",
+     "kind": "gercek",
+     "forecast": [
+      11.111111111111109,
+      9.259259259259261
+     ],
+     "actual": [
+      5.555555555555559,
+      10.185185185185189
+     ]
+    },
+    {
+     "panel": "gercek:tr_harmony",
+     "kind": "dil-gercek:ilgisiz",
+     "forecast": [
+      0.11574074074074071,
+      0.0
+     ],
+     "actual": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "panel": "havuz",
+     "kind": "havuz",
+     "forecast": [
+      14.166666666666664,
+      5.5
+     ],
+     "actual": [
+      21.333333333333336,
+      18.166666666666664
+     ]
+    },
+    {
+     "panel": "kardes",
+     "kind": "kardes",
+     "forecast": [
+      25.5,
+      21.458333333333332
+     ],
+     "actual": [
+      23.25,
+      20.208333333333332
+     ]
+    }
+   ]
+  },
+  "turkish-gpt2|hu_harmony|inessive": {
+   "n": 4,
+   "mae": [
+    4.145833333333332,
+    3.351851851851851
+   ],
+   "forecast_gap": 0.9328703703703698,
+   "actual_gap": 1.1944444444444446,
+   "groups": [
+    {
+     "panel": "dil:en_number",
+     "kind": "dil:ilgisiz",
+     "forecast": [
+      0.6666666666666679,
+      1.4444444444444446
+     ],
+     "actual": [
+      11.61111111111111,
+      9.5
+     ]
+    },
+    {
+     "panel": "dil:tr_harmony",
+     "kind": "dil:benzer",
+     "forecast": [
+      1.6944444444444464,
+      3.722222222222225
+     ],
+     "actual": [
+      5.944444444444443,
+      8.61111111111111
+     ]
+    },
+    {
+     "panel": "gercek:en_number",
+     "kind": "dil-gercek:ilgisiz",
+     "forecast": [
+      0.46296296296296546,
+      1.3888888888888893
+     ],
+     "actual": [
+      1.851851851851853,
+      1.851851851851853
+     ]
+    },
+    {
+     "panel": "gercek:tr_harmony",
+     "kind": "dil-gercek:benzer",
+     "forecast": [
+      0.0,
+      0.0
+     ],
+     "actual": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  "turkish-gpt2|tr_harmony|plural": {
+   "n": 5,
+   "mae": [
+    3.478703703703703,
+    3.151111111111111
+   ],
+   "forecast_gap": 0.5016666666666655,
+   "actual_gap": 0.8940740740740735,
+   "groups": [
+    {
+     "panel": "dil:en_number",
+     "kind": "dil:ilgisiz",
+     "forecast": [
+      4.166666666666668,
+      4.5
+     ],
+     "actual": [
+      1.722222222222225,
+      1.4444444444444446
+     ]
+    },
+    {
+     "panel": "dil:hu_harmony",
+     "kind": "dil:benzer",
+     "forecast": [
+      6.6250000000000036,
+      7.625
+     ],
+     "actual": [
+      2.1250000000000036,
+      4.375
+     ]
+    },
+    {
+     "panel": "gercek",
+     "kind": "gercek",
+     "forecast": [
+      2.083333333333333,
+      1.9675925925925923
+     ],
+     "actual": [
+      1.5046296296296298,
+      1.9675925925925926
+     ]
+    },
+    {
+     "panel": "gercek:en_number",
+     "kind": "dil-gercek:ilgisiz",
+     "forecast": [
+      1.388888888888891,
+      2.3148148148148167
+     ],
+     "actual": [
+      -2.3148148148148113,
+      -1.8518518518518494
+     ]
+    },
+    {
+     "panel": "kardes",
+     "kind": "kardes",
+     "forecast": [
+      31.599999999999998,
+      31.466666666666665
+     ],
+     "actual": [
+      37.766666666666666,
+      36.75
+     ]
+    }
+   ]
+  }
+ },
+ "prova@0.75": {
+  "Qwen3-0.6B-Base|tr_harmony|plural": {
+   "n": 8,
+   "mae": [
+    4.747085549645391,
+    8.244987440898345
+   ],
+   "forecast_gap": 1.6962802895981084,
+   "actual_gap": 3.183913268321515,
+   "groups": [
+    {
+     "panel": "dil:en_number",
+     "kind": "dil:ilgisiz",
+     "forecast": [
+      2.2777777777777772,
+      2.0555555555555554
+     ],
+     "actual": [
+      -0.3611111111111116,
+      0.49999999999999956
+     ]
+    },
+    {
+     "panel": "dil:es_gender",
+     "kind": "dil:ilgisiz",
+     "forecast": [
+      5.93333333333333,
+      7.733333333333334
+     ],
+     "actual": [
+      13.833333333333329,
+      17.600000000000005
+     ]
+    },
+    {
+     "panel": "dil:hu_harmony",
+     "kind": "dil:benzer",
+     "forecast": [
+      27.083333333333332,
+      21.041666666666668
+     ],
+     "actual": [
+      32.833333333333336,
+      36.416666666666664
+     ]
+    },
+    {
+     "panel": "gercek",
+     "kind": "gercek",
+     "forecast": [
+      33.611111111111114,
+      32.77777777777778
+     ],
+     "actual": [
+      35.27777777777778,
+      41.25000000000001
+     ]
+    },
+    {
+     "panel": "gercek:en_number",
+     "kind": "dil-gercek:ilgisiz",
+     "forecast": [
+      0.0,
+      0.0
+     ],
+     "actual": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "panel": "gercek:es_gender",
+     "kind": "dil-gercek:ilgisiz",
+     "forecast": [
+      5.555555555555555,
+      6.111111111111109
+     ],
+     "actual": [
+      7.500000000000002,
+      7.22222222222222
+     ]
+    },
+    {
+     "panel": "gercek:hu_harmony",
+     "kind": "dil-gercek:benzer",
+     "forecast": [
+      21.808510638297868,
+      19.50354609929078
+     ],
+     "actual": [
+      33.15602836879432,
+      41.31205673758865
+     ]
+    },
+    {
+     "panel": "kardes",
+     "kind": "kardes",
+     "forecast": [
+      33.041666666666664,
+      34.854166666666664
+     ],
+     "actual": [
+      39.770833333333336,
+      42.625
+     ]
+    }
+   ]
+  },
+  "mGPT|tr_harmony|plural": {
+   "n": 10,
+   "mae": [
+    6.220654621186536,
+    7.461461371567753
+   ],
+   "forecast_gap": 0.6928770225046813,
+   "actual_gap": 1.8470038019506085,
+   "groups": [
+    {
+     "panel": "dil:en_number",
+     "kind": "dil:ilgisiz",
+     "forecast": [
+      2.166666666666667,
+      2.8333333333333335
+     ],
+     "actual": [
+      0.5277777777777786,
+      0.8055555555555558
+     ]
+    },
+    {
+     "panel": "dil:es_gender",
+     "kind": "dil:ilgisiz",
+     "forecast": [
+      4.583333333333334,
+      4.874999999999998
+     ],
+     "actual": [
+      5.041666666666666,
+      6.833333333333332
+     ]
+    },
+    {
+     "panel": "dil:fi_harmony",
+     "kind": "dil:benzer",
+     "forecast": [
+      7.599999999999999,
+      6.8999999999999995
+     ],
+     "actual": [
+      33.1,
+      34.46666666666666
+     ]
+    },
+    {
+     "panel": "dil:hu_harmony",
+     "kind": "dil:benzer",
+     "forecast": [
+      16.857142857142858,
+      15.047619047619051
+     ],
+     "actual": [
+      20.92857142857143,
+      24.499999999999996
+     ]
+    },
+    {
+     "panel": "gercek",
+     "kind": "gercek",
+     "forecast": [
+      11.689814814814815,
+      13.078703703703706
+     ],
+     "actual": [
+      20.833333333333332,
+      19.560185185185183
+     ]
+    },
+    {
+     "panel": "gercek:en_number",
+     "kind": "dil-gercek:ilgisiz",
+     "forecast": [
+      0.0,
+      0.0
+     ],
+     "actual": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "panel": "gercek:es_gender",
+     "kind": "dil-gercek:ilgisiz",
+     "forecast": [
+      1.041666666666666,
+      1.041666666666666
+     ],
+     "actual": [
+      -0.3472222222222223,
+      -8.881784197001252e-16
+     ]
+    },
+    {
+     "panel": "gercek:fi_harmony",
+     "kind": "dil-gercek:benzer",
+     "forecast": [
+      2.222222222222222,
+      1.8181818181818183
+     ],
+     "actual": [
+      13.333333333333334,
+      18.98989898989899
+     ]
+    },
+    {
+     "panel": "gercek:hu_harmony",
+     "kind": "dil-gercek:benzer",
+     "forecast": [
+      3.64741641337386,
+      3.546099290780141
+     ],
+     "actual": [
+      9.625126646403242,
+      12.360688956433636
+     ]
+    },
+    {
+     "panel": "kardes",
+     "kind": "kardes",
+     "forecast": [
+      40.449999999999996,
+      38.88333333333333
+     ],
+     "actual": [
+      37.53333333333334,
+      38.983333333333334
+     ]
+    }
+   ]
+  },
+  "turkish-gpt2|en_number|be_present": {
+   "n": 6,
+   "mae": [
+    4.959876543209877,
+    3.587962962962964
+   ],
+   "forecast_gap": 1.484567901234568,
+   "actual_gap": 2.3271604938271606,
+   "groups": [
+    {
+     "panel": "dil:hu_harmony",
+     "kind": "dil:ilgisiz",
+     "forecast": [
+      2.7500000000000036,
+      2.625
+     ],
+     "actual": [
+      0.8333333333333357,
+      2.458333333333332
+     ]
+    },
+    {
+     "panel": "dil:tr_harmony",
+     "kind": "dil:ilgisiz",
+     "forecast": [
+      -0.055555555555557135,
+      1.4722222222222214
+     ],
+     "actual": [
+      -2.5555555555555554,
+      -1.0555555555555571
+     ]
+    },
+    {
+     "panel": "gercek",
+     "kind": "gercek",
+     "forecast": [
+      10.648148148148147,
+      10.185185185185185
+     ],
+     "actual": [
+      5.555555555555559,
+      10.185185185185189
+     ]
+    },
+    {
+     "panel": "gercek:tr_harmony",
+     "kind": "dil-gercek:ilgisiz",
+     "forecast": [
+      0.0,
+      0.0
+     ],
+     "actual": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "panel": "havuz",
+     "kind": "havuz",
+     "forecast": [
+      7.083333333333332,
+      4.333333333333332
+     ],
+     "actual": [
+      21.333333333333336,
+      18.166666666666664
+     ]
+    },
+    {
+     "panel": "kardes",
+     "kind": "kardes",
+     "forecast": [
+      29.25,
+      25.208333333333336
+     ],
+     "actual": [
+      23.25,
+      20.208333333333332
+     ]
+    }
+   ]
+  },
+  "turkish-gpt2|hu_harmony|inessive": {
+   "n": 4,
+   "mae": [
+    4.837962962962963,
+    4.9375
+   ],
+   "forecast_gap": 1.5810185185185182,
+   "actual_gap": 1.1944444444444446,
+   "groups": [
+    {
+     "panel": "dil:en_number",
+     "kind": "dil:ilgisiz",
+     "forecast": [
+      -2.333333333333332,
+      -2.2222222222222214
+     ],
+     "actual": [
+      11.61111111111111,
+      9.5
+     ]
+    },
+    {
+     "panel": "dil:tr_harmony",
+     "kind": "dil:benzer",
+     "forecast": [
+      8.11111111111111,
+      13.86111111111111
+     ],
+     "actual": [
+      5.944444444444443,
+      8.61111111111111
+     ]
+    },
+    {
+     "panel": "gercek:en_number",
+     "kind": "dil-gercek:ilgisiz",
+     "forecast": [
+      -1.3888888888888875,
+      -0.9259259259259256
+     ],
+     "actual": [
+      1.851851851851853,
+      1.851851851851853
+     ]
+    },
+    {
+     "panel": "gercek:tr_harmony",
+     "kind": "dil-gercek:benzer",
+     "forecast": [
+      0.0,
+      0.0
+     ],
+     "actual": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  "turkish-gpt2|tr_harmony|plural": {
+   "n": 5,
+   "mae": [
+    3.8374074074074067,
+    3.316851851851852
+   ],
+   "forecast_gap": 0.26240740740740665,
+   "actual_gap": 0.8940740740740735,
+   "groups": [
+    {
+     "panel": "dil:en_number",
+     "kind": "dil:ilgisiz",
+     "forecast": [
+      5.055555555555555,
+      5.166666666666668
+     ],
+     "actual": [
+      1.722222222222225,
+      1.4444444444444446
+     ]
+    },
+    {
+     "panel": "dil:hu_harmony",
+     "kind": "dil:benzer",
+     "forecast": [
+      7.166666666666671,
+      7.291666666666668
+     ],
+     "actual": [
+      2.1250000000000036,
+      4.375
+     ]
+    },
+    {
+     "panel": "gercek",
+     "kind": "gercek",
+     "forecast": [
+      2.546296296296296,
+      2.546296296296296
+     ],
+     "actual": [
+      1.5046296296296298,
+      1.9675925925925926
+     ]
+    },
+    {
+     "panel": "gercek:en_number",
+     "kind": "dil-gercek:ilgisiz",
+     "forecast": [
+      1.388888888888891,
+      2.3148148148148167
+     ],
+     "actual": [
+      -2.3148148148148113,
+      -1.8518518518518494
+     ]
+    },
+    {
+     "panel": "kardes",
+     "kind": "kardes",
+     "forecast": [
+      31.7,
+      31.55
+     ],
+     "actual": [
+      37.766666666666666,
+      36.75
+     ]
+    }
+   ]
+  }
+ }
+}

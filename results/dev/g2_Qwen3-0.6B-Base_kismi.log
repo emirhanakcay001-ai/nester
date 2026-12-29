@@ -1,0 +1,40 @@
+>>> python experiments/g2_what_you_preserve.py --model Qwen/Qwen3-0.6B-Base
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+MODEL Qwen/Qwen3-0.6B-Base | cuda | 28 katman
+== tr_harmony | uyum [0.9, 0.86, 0.9, 0.91, 0.91, 0.91] | dönüşümlü belirteç 1494 | korunan konum 0.36
+    ayna@21        dokunulan 0.87 | dokunulmayan 0.83 | KL 0.798 | φ +0.9 +0.9 +0.9 +0.9 +0.9 +0.9 +0.9 +0.9 +0.9 +1.0 +1.0 -0.9 -0.8 -0.7
+    same 10        dokunulan 0.44 | dokunulmayan 0.39 | KL 0.989 | φ +0.9 +0.9 +0.8 +0.8 +0.8 +0.8 +0.8 +0.8 +0.7 +0.7 +0.7 +0.4 +0.3 +0.1
+    same 20        dokunulan 0.45 | dokunulmayan 0.38 | KL 0.124 | φ +0.9 +0.9 +0.8 +0.8 +0.8 +0.8 +0.8 +0.8 +0.6 +0.6 +0.6 +0.4 +0.2 +0.1
+    same 40        dokunulan 0.60 | dokunulmayan 0.48 | KL 0.110 | φ +0.9 +0.9 +0.9 +0.9 +0.9 +0.9 +0.9 +0.9 +0.8 +0.8 +0.7 +0.5 +0.3 +0.2
+    same 80        dokunulan 0.99 | dokunulmayan 0.64 | KL 0.147 | φ +1.0 +1.2 +1.3 +1.3 +1.3 +1.4 +1.4 +1.4 +1.4 +1.6 +1.6 +1.3 +0.7 +0.4
+    same 160       dokunulan 0.95 | dokunulmayan 0.47 | KL 0.057 | φ +1.1 +1.3 +1.6 +1.6 +1.7 +1.7 +1.7 +1.7 +1.7 +1.8 +1.8 +1.6 +0.9 +0.4
+    same +ayna     dokunulan 0.43 | dokunulmayan 0.68 | KL 0.806 | φ +1.1 +1.3 +1.6 +1.6 +1.7 +1.7 +1.7 +1.7 +1.7 +1.8 +1.8 -1.1 -0.6 -0.2
+    masked 10      dokunulan 0.46 | dokunulmayan 0.41 | KL 2.124 | φ +0.9 +0.9 +0.8 +0.8 +0.8 +0.8 +0.8 +0.8 +0.7 +0.7 +0.6 +0.4 +0.2 +0.1
+    masked 20      dokunulan 0.41 | dokunulmayan 0.43 | KL 0.871 | φ +0.9 +0.9 +0.8 +0.8 +0.7 +0.7 +0.7 +0.7 +0.6 +0.6 +0.5 +0.3 +0.2 +0.1
+    masked 40      dokunulan 0.80 | dokunulmayan 0.60 | KL 1.157 | φ +1.0 +0.9 +0.9 +0.9 +0.9 +0.8 +0.8 +0.8 +0.8 +0.8 +0.8 +0.5 +0.3 +0.2
+    masked 80      dokunulan 1.00 | dokunulmayan 0.83 | KL 1.221 | φ +1.1 +1.3 +1.4 +1.5 +1.5 +1.5 +1.5 +1.5 +1.5 +1.7 +1.8 +1.1 +0.4 +0.2
+    masked 160     dokunulan 1.00 | dokunulmayan 0.84 | KL 1.108 | φ +1.2 +1.6 +1.9 +2.0 +2.0 +2.0 +2.1 +2.0 +2.0 +2.2 +2.3 +1.6 +0.7 +0.2
+    masked +ayna   dokunulan 0.60 | dokunulmayan 0.55 | KL 1.481 | φ +1.2 +1.6 +1.9 +2.0 +2.0 +2.0 +2.1 +2.0 +2.0 +2.2 +2.3 -1.2 -0.7 -0.3
+    other 10       dokunulan 0.47 | dokunulmayan 0.47 | KL 9.017 | φ +0.9 +0.9 +0.8 +0.8 +0.8 +0.8 +0.8 +0.8 +0.6 +0.6 +0.5 +0.3 +0.2 +0.1
+    other 20       dokunulan 0.52 | dokunulmayan 0.49 | KL 9.470 | φ +0.9 +0.9 +0.8 +0.8 +0.7 +0.7 +0.7 +0.7 +0.5 +0.5 +0.4 +0.3 +0.2 +0.1
+    other 40       dokunulan 0.75 | dokunulmayan 0.57 | KL 10.267 | φ +0.9 +1.0 +0.9 +1.0 +0.9 +0.9 +0.9 +0.9 +0.8 +1.0 +0.9 +0.7 +0.4 +0.2
+    other 80       dokunulan 1.00 | dokunulmayan 0.84 | KL 10.643 | φ +1.1 +1.4 +1.6 +1.7 +1.7 +1.7 +1.7 +1.7 +1.8 +1.8 +1.9 +1.6 +0.6 +0.1
+    other 160      dokunulan 1.00 | dokunulmayan 0.90 | KL 10.362 | φ +1.2 +1.6 +1.8 +1.9 +2.0 +2.0 +2.0 +2.0 +2.1 +2.2 +2.2 +1.9 +0.8 +0.1
+    other +ayna    dokunulan 0.63 | dokunulmayan 0.60 | KL 9.404 | φ +1.2 +1.6 +1.8 +1.9 +2.0 +2.0 +2.0 +2.0 +2.1 +2.2 +2.2 -1.1 -0.6 -0.3
+    none 10        dokunulan 0.06 | dokunulmayan 0.05 | KL 0.206 | φ +0.9 +0.9 +0.9 +0.9 +0.9 +0.9 +0.9 +0.9 +0.9 +0.9 +0.9 +0.8 +0.7 +0.6
+    none 20        dokunulan 0.53 | dokunulmayan 0.40 | KL 3.681 | φ +0.9 +0.9 +0.8 +0.8 +0.8 +0.8 +0.8 +0.8 +0.7 +0.7 +0.7 +0.4 +0.3 +0.1
+    none 40        dokunulan 0.47 | dokunulmayan 0.49 | KL 10.015 | φ +0.9 +0.9 +0.8 +0.8 +0.7 +0.7 +0.7 +0.7 +0.5 +0.4 +0.4 +0.2 +0.1 +0.0
+    none 80        dokunulan 0.83 | dokunulmayan 0.54 | KL 10.143 | φ +0.9 +0.9 +0.8 +0.9 +0.8 +0.8 +0.8 +0.8 +0.6 +0.7 +0.7 +0.4 +0.2 +0.1
+    none 160       dokunulan 1.00 | dokunulmayan 0.87 | KL 15.079 | φ +1.0 +1.2 +1.3 +1.3 +1.3 +1.4 +1.4 +1.4 +1.3 +1.4 +1.3 +1.0 +0.4 +0.1
+    none +ayna     dokunulan 0.37 | dokunulmayan 0.48 | KL 14.454 | φ +1.0 +1.2 +1.3 +1.3 +1.3 +1.4 +1.4 +1.4 +1.3 +1.4 +1.3 -0.8 -0.4 -0.1
+== hu_harmony | uyum [0.99, 0.78, 0.94, 0.93, 0.95, 0.95] | dönüşümlü belirteç 1822 | korunan konum 0.27
+    ayna@25        dokunulan 0.87 | dokunulmayan 0.65 | KL 0.262 | φ +1.0 +1.0 +1.0 +1.0 +1.0 +1.0 +1.0 +1.0 +1.0 +1.0 +1.0 +1.0 +0.9 -0.9
+    same 10        dokunulan 0.39 | dokunulmayan 0.44 | KL 0.887 | φ +1.0 +0.9 +0.8 +0.8 +0.8 +0.7 +0.7 +0.7 +0.5 +0.5 +0.5 +0.3 +0.2 +0.1
+    same 20        dokunulan 0.50 | dokunulmayan 0.40 | KL 0.136 | φ +1.0 +0.9 +0.8 +0.8 +0.8 +0.7 +0.7 +0.7 +0.6 +0.5 +0.5 +0.3 +0.2 +0.2
+    same 40        dokunulan 0.74 | dokunulmayan 0.37 | KL 0.116 | φ +1.0 +0.9 +0.9 +0.9 +0.9 +0.9 +0.9 +0.8 +0.7 +0.6 +0.6 +0.3 +0.3 +0.3
+    same 80        dokunulan 0.88 | dokunulmayan 0.30 | KL 0.081 | φ +1.0 +1.1 +1.2 +1.2 +1.2 +1.3 +1.2 +1.2 +1.2 +1.2 +1.3 +0.8 +0.6 +0.5
+    same 160       dokunulan 0.81 | dokunulmayan 0.10 | KL 0.034 | φ +1.0 +1.1 +1.3 +1.3 +1.4 +1.4 +1.4 +1.4 +1.5 +1.5 +1.5 +1.0 +0.8 +0.6
+    same +ayna     dokunulan 0.97 | dokunulmayan 0.77 | KL 0.317 | φ +1.0 +1.1 +1.3 +1.3 +1.4 +1.4 +1.4 +1.4 +1.5 +1.5 +1.5 +1.0 +0.8 -0.5
+    masked 10      dokunulan 0.38 | dokunulmayan 0.44 | KL 2.491 | φ +1.0 +0.9 +0.8 +0.8 +0.7 +0.6 +0.6 +0.6 +0.5 +0.4 +0.4 +0.2 +0.2 +0.1
+    masked 20      dokunulan 0.54 | dokunulmayan 0.45 | KL 0.554 | φ +1.0 +0.9 +0.8 +0.8 +0.8 +0.7 +0.7 +0.6 +0.5 +0.5 +0.5 +0.3 +0.2 +0.1
+    masked 40      dokunulan 0.74 | dokunulmayan 0.44 | KL 0.637 | φ +1.0 +0.9 +0.9 +0.9 +0.9 +0.8 +0.8 +0.8 +0.7 +0.7 +0.7 +0.4 +0.4 +0.3

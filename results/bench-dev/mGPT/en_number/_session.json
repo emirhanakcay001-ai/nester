@@ -1,0 +1,125 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "48837a8b5c60cb89",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "ce7f26d7690b06c36ef85393ccbcdc87d4bab0e0",
+  "code": "3ef601f77685e14e"
+ },
+ "task": "en_number",
+ "forms": [
+  {
+   "name": "be_present",
+   "one": " are",
+   "zero": " is",
+   "frame": ""
+  },
+  {
+   "name": "be_past",
+   "one": " were",
+   "zero": " was",
+   "frame": ""
+  },
+  {
+   "name": "have",
+   "one": " have",
+   "zero": " has",
+   "frame": ""
+  },
+  {
+   "name": "do",
+   "one": " do",
+   "zero": " does",
+   "frame": ""
+  },
+  {
+   "name": "need",
+   "one": " need",
+   "zero": " needs",
+   "frame": ""
+  },
+  {
+   "name": "seem",
+   "one": " seem",
+   "zero": " seems",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "be_present": 0.9925,
+  "be_past": 0.995,
+  "have": 0.9825,
+  "do": 0.9175,
+  "need": 0.9425,
+  "seem": 0.98
+ },
+ "base_j": {
+  "be_present": 0.985,
+  "be_past": 0.99,
+  "have": 0.96,
+  "do": 0.88,
+  "need": 0.885,
+  "seem": 0.96
+ },
+ "base_sep": {
+  "be_present": 7.115,
+  "be_past": 5.9718,
+  "have": 6.097,
+  "do": 4.4144,
+  "need": 3.7679,
+  "seem": 5.5991
+ },
+ "tau": {
+  "be_present": 0.2137,
+  "be_past": 0.0233,
+  "have": 0.2072,
+  "do": 0.7444,
+  "need": 0.116,
+  "seem": -0.1881
+ },
+ "site": 17,
+ "scan": {
+  "1": -0.7666865480214358,
+  "3": -0.7885520766012792,
+  "5": -0.7680426707629237,
+  "7": -0.752152052496852,
+  "9": -0.7654400440153446,
+  "11": -0.74577654207428,
+  "13": -0.8189298541269402,
+  "15": -0.842177183076787,
+  "17": -0.9126883584357972,
+  "19": -1.0451619585528733,
+  "21": -1.072250352491266,
+  "23": -1.1277612036321825
+ },
+ "n_rule_tokens": 60,
+ "args": {
+  "models": "ai-forever/mGPT",
+  "tasks": "tr_harmony,hu_harmony,en_number",
+  "suite": "core",
+  "editors": "",
+  "seeds": "0-4",
+  "data_seed": "bench-v1",
+  "out": "results/bench-dev",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-24T18:17:11+00:00",
+  "code_sha256": "3ef601f77685e14e",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "ai-forever/mGPT",
+  "model_revision": "ce7f26d7690b06c36ef85393ccbcdc87d4bab0e0",
+  "precision": "16",
+  "n_params": 1622396928,
+  "n_layers": 24
+ }
+}

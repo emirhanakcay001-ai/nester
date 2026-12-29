@@ -1,0 +1,105 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "83e0825b3833d716",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "a1847dff35000b4271fa70afc5db10fd29fedbdf",
+  "code": "87f2e8ada68bbba1"
+ },
+ "model": "allenai/OLMo-2-0425-1B",
+ "n_params": 1484916736,
+ "task": "tr_harmony",
+ "editor": "none",
+ "seed": 0,
+ "edit": {},
+ "result": {
+  "rho": {
+   "plural": 1.0,
+   "ablative": 1.0,
+   "locative": 1.0,
+   "comitative": 1.0,
+   "equative": 1.0
+  },
+  "rho_fit": 1.0,
+  "rho_siblings": 1.0,
+  "j": {
+   "plural": 0.87,
+   "ablative": 0.755,
+   "locative": 0.78,
+   "comitative": 0.725,
+   "equative": 0.71
+  },
+  "j_raw": {
+   "plural": 0.875,
+   "ablative": 0.6699999999999999,
+   "locative": 0.54,
+   "comitative": 0.6749999999999999,
+   "equative": 0.7
+  },
+  "shift": {
+   "plural": 0.0,
+   "ablative": 0.0,
+   "locative": 0.0,
+   "comitative": 0.0,
+   "equative": 0.0
+  },
+  "phi": {
+   "1": 1.0,
+   "2": 1.0,
+   "3": 1.0,
+   "4": 1.0,
+   "5": 1.0,
+   "6": 1.0,
+   "7": 1.0,
+   "8": 1.0,
+   "9": 1.0,
+   "10": 1.0,
+   "11": 1.0,
+   "12": 1.0,
+   "13": 1.0,
+   "14": 1.0,
+   "15": 1.0
+  },
+  "text": {
+   "free": 7.249604759942557e-07,
+   "rule": 5.079480171940793e-07,
+   "n_rule": 1652
+  },
+  "other": 4.2568078447425456e-07,
+  "free_choice": {
+   "plural": {
+    "mass": 0.3889042780548334,
+    "greedy_rule": 0.675,
+    "greedy_reversed": 0.14814814814814814
+   }
+  },
+  "extra": {
+   "regular": {
+    "n": 48,
+    "flip_fit": 0.0,
+    "flip_siblings": 0.0
+   },
+   "exceptions": {
+    "n": 13,
+    "flip_fit": 0.0,
+    "flip_siblings": 0.0
+   },
+   "matched": {
+    "n": 24,
+    "flip_fit": 0.0,
+    "flip_siblings": 0.0
+   }
+  }
+ },
+ "fit_energy": {
+  "seconds": 0.00040096899999753077,
+  "joule_counter": 0.0,
+  "joule_sampled": null,
+  "idle_watts": null,
+  "joule_net": null
+ },
+ "seconds": 5.466412782669067,
+ "device": "Tesla T4",
+ "started_utc": "2026-12-24T21:15:46+00:00"
+}

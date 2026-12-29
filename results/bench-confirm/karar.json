@@ -1,0 +1,502 @@
+{
+ "root": "results/bench-confirm",
+ "have": {
+  "k9_tablo": true,
+  "kilitli_sinama": true,
+  "karsitlik": true
+ },
+ "models": [
+  "Qwen2.5-0.5B",
+  "Qwen2.5-1.5B",
+  "Qwen3-4B-Base",
+  "gpt2-medium",
+  "salamandra-2b"
+ ],
+ "n_cells": 15,
+ "hypotheses": {
+  "D1": {
+   "verdict": "doğrulandı",
+   "n": 15,
+   "ok": 15,
+   "need": 12,
+   "threshold": 10.0,
+   "cells": [
+    {
+     "cell": "Qwen2.5-0.5B|en_number",
+     "at_peak": 96.60000000000001
+    },
+    {
+     "cell": "Qwen2.5-0.5B|es_gender",
+     "at_peak": 62.666666666666664
+    },
+    {
+     "cell": "Qwen2.5-0.5B|es_number",
+     "at_peak": 73.89999999999999
+    },
+    {
+     "cell": "Qwen2.5-1.5B|en_number",
+     "at_peak": 97.21666666666668
+    },
+    {
+     "cell": "Qwen2.5-1.5B|es_gender",
+     "at_peak": 80.5
+    },
+    {
+     "cell": "Qwen2.5-1.5B|es_number",
+     "at_peak": 51.099999999999994
+    },
+    {
+     "cell": "Qwen2.5-1.5B|hu_harmony",
+     "at_peak": 70.83333333333331
+    },
+    {
+     "cell": "Qwen2.5-1.5B|tr_harmony",
+     "at_peak": 65.85416666666667
+    },
+    {
+     "cell": "Qwen3-4B-Base|en_number",
+     "at_peak": 93.36666666666667
+    },
+    {
+     "cell": "Qwen3-4B-Base|es_gender",
+     "at_peak": 73.5625
+    },
+    {
+     "cell": "Qwen3-4B-Base|es_number",
+     "at_peak": 72.01666666666667
+    },
+    {
+     "cell": "gpt2-medium|en_number",
+     "at_peak": 95.89999999999999
+    },
+    {
+     "cell": "salamandra-2b|en_number",
+     "at_peak": 92.75
+    },
+    {
+     "cell": "salamandra-2b|es_gender",
+     "at_peak": 71.625
+    },
+    {
+     "cell": "salamandra-2b|es_number",
+     "at_peak": 78.10714285714285
+    }
+   ]
+  },
+  "D2": {
+   "verdict": "doğrulandı",
+   "n": 8,
+   "ok": 6,
+   "need": 6,
+   "threshold": 10.0,
+   "interval": {
+    "diff": 34.54481922398589,
+    "lo": 20.86133873456789,
+    "hi": 47.62351206686377,
+    "n_cells": 9
+   },
+   "interval_j": {
+    "diff": 0.8522756706098817,
+    "lo": 0.48004177537628856,
+    "hi": 1.2109883251856814,
+    "n_cells": 9
+   },
+   "cells": [
+    {
+     "cell": "Qwen2.5-0.5B|en_number→es_number",
+     "at_peak": 54.36111111111112
+    },
+    {
+     "cell": "Qwen2.5-0.5B|es_number→en_number",
+     "at_peak": 7.999999999999999
+    },
+    {
+     "cell": "Qwen2.5-1.5B|en_number→es_number",
+     "at_peak": 60.47222222222221
+    },
+    {
+     "cell": "Qwen2.5-1.5B|es_number→en_number",
+     "at_peak": 1.7500000000000007
+    },
+    {
+     "cell": "Qwen3-4B-Base|en_number→es_number",
+     "at_peak": 77.88888888888889
+    },
+    {
+     "cell": "Qwen3-4B-Base|es_number→en_number",
+     "at_peak": 38.388888888888886
+    },
+    {
+     "cell": "salamandra-2b|en_number→es_number",
+     "at_peak": 61.520833333333336
+    },
+    {
+     "cell": "salamandra-2b|es_number→en_number",
+     "at_peak": 50.44444444444445
+    }
+   ]
+  },
+  "D3": {
+   "verdict": "doğrulandı",
+   "n": 4,
+   "ok": 4,
+   "need": 3,
+   "min_n": 3,
+   "threshold": 10.0,
+   "interval": {
+    "diff": 49.20243055555556,
+    "lo": 43.70104166666665,
+    "hi": 56.11527777777778,
+    "n_cells": 4
+   },
+   "interval_j": {
+    "diff": 1.2779862972218927,
+    "lo": 1.105419919332149,
+    "hi": 1.4345891950756537,
+    "n_cells": 4
+   },
+   "units_agree": "aynı",
+   "cells": [
+    {
+     "cell": "Qwen2.5-0.5B|en_number|be_present",
+     "diff": 47.69444444444446
+    },
+    {
+     "cell": "Qwen2.5-1.5B|en_number|be_present",
+     "diff": 42.30555555555553
+    },
+    {
+     "cell": "Qwen3-4B-Base|en_number|be_present",
+     "diff": 58.92222222222222
+    },
+    {
+     "cell": "salamandra-2b|en_number|be_present",
+     "diff": 47.8875
+    }
+   ]
+  },
+  "D4": {
+   "verdict": "doğrulandı",
+   "n": 7,
+   "ok": 6,
+   "need": 5,
+   "min_n": 3,
+   "threshold": 3.0,
+   "interval": {
+    "diff": 9.298174603174601,
+    "lo": 4.608906525573193,
+    "hi": 14.027665494227989,
+    "n_cells": 7
+   },
+   "interval_j": {
+    "diff": 0.3078335279662143,
+    "lo": 0.22016754875882938,
+    "hi": 0.4284893539862135,
+    "n_cells": 7
+   },
+   "units_agree": "aynı",
+   "cells": [
+    {
+     "cell": "Qwen2.5-0.5B|es_gender|new",
+     "diff": 20.519444444444446
+    },
+    {
+     "cell": "Qwen2.5-0.5B|es_number|be",
+     "diff": 6.766666666666668
+    },
+    {
+     "cell": "Qwen2.5-1.5B|es_gender|new",
+     "diff": 3.7972222222222225
+    },
+    {
+     "cell": "Qwen2.5-1.5B|es_number|be",
+     "diff": 14.066666666666666
+    },
+    {
+     "cell": "Qwen3-4B-Base|es_gender|new",
+     "diff": 7.983333333333331
+    },
+    {
+     "cell": "Qwen3-4B-Base|es_number|be",
+     "diff": 13.699999999999996
+    },
+    {
+     "cell": "salamandra-2b|es_gender|new",
+     "diff": -6.986111111111111
+    }
+   ]
+  },
+  "D5": {
+   "verdict": "doğrulandı",
+   "n": 4,
+   "ok": 4,
+   "reversed": 0,
+   "need": 3,
+   "threshold": 10.0,
+   "models": [
+    {
+     "model": "Qwen2.5-0.5B",
+     "en_to_es": 54.36111111111112,
+     "es_to_en": 7.999999999999999,
+     "diff": 46.36111111111112,
+     "j_en_to_es": 1.7180989583333333,
+     "j_es_to_en": 0.13239601640304624
+    },
+    {
+     "model": "Qwen2.5-1.5B",
+     "en_to_es": 60.47222222222221,
+     "es_to_en": 1.7500000000000007,
+     "diff": 58.72222222222221,
+     "j_en_to_es": 1.607046070460705,
+     "j_es_to_en": 0.02713864306784657
+    },
+    {
+     "model": "Qwen3-4B-Base",
+     "en_to_es": 77.88888888888889,
+     "es_to_en": 38.388888888888886,
+     "diff": 39.5,
+     "j_en_to_es": 1.8622222222222222,
+     "j_es_to_en": 0.6712485681557846
+    },
+    {
+     "model": "salamandra-2b",
+     "en_to_es": 61.520833333333336,
+     "es_to_en": 50.44444444444445,
+     "diff": 11.076388888888886,
+     "j_en_to_es": 1.7120079720976582,
+     "j_es_to_en": 1.0501424501424503
+    }
+   ]
+  },
+  "D6": {
+   "verdict": "doğrulandı",
+   "n": 8,
+   "ok": 8,
+   "need": 6,
+   "threshold": 3.0,
+   "cells": [
+    {
+     "cell": "Qwen2.5-0.5B|en_number→es_number",
+     "at_peak": 54.36111111111112,
+     "at_end": 41.99999999999999,
+     "back": 12.361111111111128
+    },
+    {
+     "cell": "Qwen2.5-1.5B|en_number→es_number",
+     "at_peak": 60.47222222222221,
+     "at_end": 56.583333333333336,
+     "back": 3.8888888888888715
+    },
+    {
+     "cell": "Qwen2.5-1.5B|hu_harmony→tr_harmony",
+     "at_peak": 36.43333333333333,
+     "at_end": 12.733333333333333,
+     "back": 23.699999999999996
+    },
+    {
+     "cell": "Qwen2.5-1.5B|tr_harmony→hu_harmony",
+     "at_peak": 42.541666666666664,
+     "at_end": 28.416666666666668,
+     "back": 14.124999999999996
+    },
+    {
+     "cell": "Qwen3-4B-Base|en_number→es_number",
+     "at_peak": 77.88888888888889,
+     "at_end": 69.16666666666667,
+     "back": 8.722222222222214
+    },
+    {
+     "cell": "Qwen3-4B-Base|es_number→en_number",
+     "at_peak": 38.388888888888886,
+     "at_end": 22.63888888888889,
+     "back": 15.749999999999996
+    },
+    {
+     "cell": "salamandra-2b|en_number→es_number",
+     "at_peak": 61.520833333333336,
+     "at_end": 43.5625,
+     "back": 17.958333333333336
+    },
+    {
+     "cell": "salamandra-2b|es_number→en_number",
+     "at_peak": 50.44444444444445,
+     "at_end": 20.277777777777782,
+     "back": 30.166666666666668
+    }
+   ]
+  },
+  "D7": {
+   "verdict": "karışık",
+   "n": 21,
+   "n_cells": 13,
+   "damaged": 6,
+   "mean": 9.092328042328042,
+   "lo": 5.7199791666666675,
+   "hi": 13.342726973684211,
+   "threshold": 10.0
+  },
+  "D8a": {
+   "verdict": "tuttu",
+   "source": "prova@0.75",
+   "n": 113,
+   "n_cells": 15,
+   "mae_forecast": 3.8226303735682854,
+   "mae_prior": 6.896118562642613,
+   "mae_nochange": 13.204017872709032,
+   "diff": 3.0734881890743275,
+   "lo": 1.2434331540814636,
+   "hi": 5.038327165549675
+  },
+  "D8b": {
+   "verdict": "ayırt edilemedi",
+   "source": "lora1@0.5",
+   "n": 113,
+   "n_cells": 15,
+   "mae_forecast": 5.046886416233056,
+   "mae_prior": 6.896118562642613,
+   "mae_nochange": 13.204017872709032,
+   "diff": 1.8492321464095571,
+   "lo": -0.3131456482406778,
+   "hi": 4.160619878980177
+  },
+  "D9": {
+   "verdict": "doğrulandı",
+   "n": 2,
+   "ok": 2,
+   "need": 2,
+   "threshold": 10.0,
+   "interval": null,
+   "interval_j": null,
+   "cells": [
+    {
+     "cell": "Qwen2.5-1.5B|hu_harmony→tr_harmony",
+     "at_peak": 36.43333333333333
+    },
+    {
+     "cell": "Qwen2.5-1.5B|tr_harmony→hu_harmony",
+     "at_peak": 42.541666666666664
+    }
+   ]
+  }
+ },
+ "bench": {
+  "cells": [
+   {
+    "model": "gpt2-medium",
+    "task": "en_number",
+    "B1": "doğrulandı",
+    "B2": "doğrulandı",
+    "B3": "doğrulandı",
+    "spread": {
+     "estimate": 0.9709999999999999,
+     "lo": 0.9603912181489209,
+     "hi": 0.9816087818510788,
+     "seeds": 5
+    },
+    "own": {
+     "estimate": 0.36360000000000003,
+     "lo": 0.25517777454358026,
+     "hi": 0.4720222254564198,
+     "seeds": 5
+    },
+    "spill": {
+     "estimate": 0.0191,
+     "lo": -0.006601432516799646,
+     "hi": 0.04480143251679965,
+     "seeds": 5
+    }
+   }
+  ]
+ },
+ "plan": [
+  {
+   "cell": "Qwen2.5-0.5B|en_number",
+   "status": "tabloda",
+   "missing_panels": []
+  },
+  {
+   "cell": "Qwen2.5-0.5B|es_number",
+   "status": "tabloda",
+   "missing_panels": []
+  },
+  {
+   "cell": "Qwen2.5-0.5B|es_gender",
+   "status": "tabloda",
+   "missing_panels": []
+  },
+  {
+   "cell": "Qwen2.5-1.5B|en_number",
+   "status": "tabloda",
+   "missing_panels": []
+  },
+  {
+   "cell": "Qwen2.5-1.5B|es_number",
+   "status": "tabloda",
+   "missing_panels": []
+  },
+  {
+   "cell": "Qwen2.5-1.5B|es_gender",
+   "status": "tabloda",
+   "missing_panels": []
+  },
+  {
+   "cell": "Qwen2.5-1.5B|tr_harmony",
+   "status": "tabloda",
+   "missing_panels": []
+  },
+  {
+   "cell": "Qwen2.5-1.5B|hu_harmony",
+   "status": "tabloda",
+   "missing_panels": []
+  },
+  {
+   "cell": "gpt2-medium|en_number",
+   "status": "tabloda",
+   "missing_panels": []
+  },
+  {
+   "cell": "salamandra-2b|en_number",
+   "status": "tabloda",
+   "missing_panels": [
+    "tr_harmony"
+   ]
+  },
+  {
+   "cell": "salamandra-2b|es_number",
+   "status": "tabloda",
+   "missing_panels": [
+    "tr_harmony"
+   ]
+  },
+  {
+   "cell": "salamandra-2b|es_gender",
+   "status": "tabloda",
+   "missing_panels": [
+    "tr_harmony"
+   ]
+  },
+  {
+   "cell": "Qwen3-4B-Base|en_number",
+   "status": "tabloda",
+   "missing_panels": []
+  },
+  {
+   "cell": "Qwen3-4B-Base|es_number",
+   "status": "tabloda",
+   "missing_panels": []
+  },
+  {
+   "cell": "Qwen3-4B-Base|es_gender",
+   "status": "tabloda",
+   "missing_panels": []
+  }
+ ],
+ "constants": {
+  "BIG": 10.0,
+  "SMALL": 3.0,
+  "MIN_N": 2,
+  "MIN_PRIMARY": 3,
+  "SPREAD_MIN": 0.8,
+  "SPREAD_LO": 0.5
+ }
+}

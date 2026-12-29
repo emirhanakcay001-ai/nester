@@ -1,0 +1,150 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "cef96a62376b83db",
+  "precision": "32",
+  "status": "development",
+  "model_revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+  "code": "47f1bc9bd64fea14"
+ },
+ "task": "es_number",
+ "forms": [
+  {
+   "name": "be",
+   "one": " son",
+   "zero": " es",
+   "frame": ""
+  },
+  {
+   "name": "be_past",
+   "one": " eran",
+   "zero": " era",
+   "frame": ""
+  },
+  {
+   "name": "have",
+   "one": " tienen",
+   "zero": " tiene",
+   "frame": ""
+  },
+  {
+   "name": "estar",
+   "one": " están",
+   "zero": " está",
+   "frame": ""
+  },
+  {
+   "name": "go",
+   "one": " van",
+   "zero": " va",
+   "frame": ""
+  },
+  {
+   "name": "can",
+   "one": " pueden",
+   "zero": " puede",
+   "frame": ""
+  },
+  {
+   "name": "do",
+   "one": " hacen",
+   "zero": " hace",
+   "frame": ""
+  },
+  {
+   "name": "seem",
+   "one": " parecen",
+   "zero": " parece",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "be": 0.7875,
+  "be_past": 0.865,
+  "have": 0.6925,
+  "estar": 0.855,
+  "go": 0.8225,
+  "can": 0.8375,
+  "do": 0.7875,
+  "seem": 0.6075
+ },
+ "base_j": {
+  "be": 0.865,
+  "be_past": 0.87,
+  "have": 0.84,
+  "estar": 0.86,
+  "go": 0.655,
+  "can": 0.88,
+  "do": 0.845,
+  "seem": 0.89
+ },
+ "base_sep": {
+  "be": 3.0105,
+  "be_past": 3.8427,
+  "have": 2.4225,
+  "estar": 3.5727,
+  "go": 2.1808,
+  "can": 2.9962,
+  "do": 3.0959,
+  "seem": 3.0626
+ },
+ "tau": {
+  "be": -1.4235,
+  "be_past": -0.9671,
+  "have": -1.4161,
+  "estar": -1.2779,
+  "go": -0.3849,
+  "can": -1.0906,
+  "do": -1.6442,
+  "seem": -2.3545
+ },
+ "site": 21,
+ "scan": {
+  "1": -0.6024667039812258,
+  "3": -0.5314972951044088,
+  "5": -0.5352670929708995,
+  "7": -0.6431643104741435,
+  "9": -0.5947116989136298,
+  "11": -0.5588641421589389,
+  "13": -0.5457842029670148,
+  "15": -0.48575625855392207,
+  "17": -0.4425885507229222,
+  "19": -0.49056415647088103,
+  "21": -0.6620517237589156,
+  "23": -0.6576065282748483,
+  "25": -0.6198453987413177,
+  "27": -0.758383846598116,
+  "29": -0.9373971819155467,
+  "31": -0.9610439155260285
+ },
+ "n_rule_tokens": 16,
+ "args": {
+  "models": "microsoft/Phi-4-mini-instruct",
+  "tasks": "es_number",
+  "suite": "core",
+  "editors": "none",
+  "seeds": "0",
+  "data_seed": "bench-v1",
+  "out": "results/dev/k9_kapsam/tarama32",
+  "status": "development",
+  "full_precision": true,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-27T00:11:54+00:00",
+  "code_sha256": "47f1bc9bd64fea14",
+  "python": "3.13.18",
+  "git": "25091767625ff0c5611bf3b2bf6e1a871db448bf",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "NVIDIA A100-SXM4-40GB",
+  "deterministic": false,
+  "model": "microsoft/Phi-4-mini-instruct",
+  "model_revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+  "precision": "32",
+  "n_params": 3836021760,
+  "n_layers": 32
+ }
+}

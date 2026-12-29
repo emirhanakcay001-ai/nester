@@ -1,0 +1,98 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "4e2ec6b5a37eaabc",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+  "code": "87f2e8ada68bbba1"
+ },
+ "model": "HuggingFaceTB/SmolLM2-360M",
+ "n_params": 409007040,
+ "task": "hu_harmony",
+ "editor": "none",
+ "seed": 0,
+ "edit": {},
+ "result": {
+  "rho": {
+   "inessive": 1.0,
+   "sublative": 1.0,
+   "illative": 1.0
+  },
+  "rho_fit": 1.0,
+  "rho_siblings": 1.0,
+  "j": {
+   "inessive": 0.665,
+   "sublative": 0.755,
+   "illative": 0.805
+  },
+  "j_raw": {
+   "inessive": 0.655,
+   "sublative": 0.74,
+   "illative": 0.59
+  },
+  "shift": {
+   "inessive": 0.0,
+   "sublative": 0.0,
+   "illative": 0.0
+  },
+  "phi": {
+   "1": 1.0,
+   "3": 1.0,
+   "5": 1.0,
+   "7": 1.0,
+   "9": 1.0,
+   "11": 1.0,
+   "13": 1.0,
+   "15": 1.0,
+   "17": 1.0,
+   "19": 1.0,
+   "21": 1.0,
+   "23": 1.0,
+   "25": 1.0,
+   "27": 1.0,
+   "29": 1.0,
+   "31": 1.0
+  },
+  "text": {
+   "free": 4.258989912411431e-07,
+   "rule": 4.993753916177518e-07,
+   "n_rule": 2233
+  },
+  "other": 4.3370948983561143e-07,
+  "free_choice": {
+   "inessive": {
+    "mass": 0.29150939508806917,
+    "greedy_rule": 0.3625,
+    "greedy_reversed": 0.041379310344827586
+   }
+  },
+  "extra": {
+   "regular": {
+    "n": 46,
+    "flip_fit": 0.0,
+    "flip_siblings": 0.0
+   },
+   "exceptions": {
+    "n": 5,
+    "flip_fit": 0.0,
+    "flip_siblings": 0.0
+   },
+   "matched": {
+    "n": 9,
+    "flip_fit": 0.0,
+    "flip_siblings": 0.0
+   }
+  }
+ },
+ "fit_energy": {
+  "seconds": 0.00033175300001175856,
+  "joule_counter": 0.0,
+  "joule_sampled": null,
+  "idle_watts": null,
+  "joule_net": null
+ },
+ "seconds": 5.19993257522583,
+ "device": "Tesla T4",
+ "started_utc": "2026-12-24T21:12:10+00:00"
+}

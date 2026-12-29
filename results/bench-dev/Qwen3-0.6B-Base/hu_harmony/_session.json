@@ -1,0 +1,107 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "b40df61159528cd1",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "code": "97eaa6f70429eca7"
+ },
+ "task": "hu_harmony",
+ "forms": [
+  {
+   "name": "inessive",
+   "one": "ban",
+   "zero": "ben",
+   "frame": ""
+  },
+  {
+   "name": "dative",
+   "one": "nak",
+   "zero": "nek",
+   "frame": ""
+  },
+  {
+   "name": "sublative",
+   "one": "ra",
+   "zero": "re",
+   "frame": ""
+  },
+  {
+   "name": "illative",
+   "one": "ba",
+   "zero": "be",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "inessive": 0.98,
+  "dative": 0.9975,
+  "sublative": 0.9875,
+  "illative": 0.9825
+ },
+ "base_j": {
+  "inessive": 0.96,
+  "dative": 0.995,
+  "sublative": 0.975,
+  "illative": 0.97
+ },
+ "base_sep": {
+  "inessive": 7.7887,
+  "dative": 7.4132,
+  "sublative": 6.052,
+  "illative": 5.5559
+ },
+ "tau": {
+  "inessive": -0.1175,
+  "dative": -0.2549,
+  "sublative": 0.1151,
+  "illative": -0.4453
+ },
+ "site": 17,
+ "scan": {
+  "1": -0.6519927628947195,
+  "3": -0.7901106612907048,
+  "5": -0.8326401005537647,
+  "7": -0.8462734387556033,
+  "9": -0.8388732696538211,
+  "11": -0.8602739654515513,
+  "13": -0.8603453318635702,
+  "15": -0.8584320218861158,
+  "17": -0.9147131352298996,
+  "19": -0.9797231144392041,
+  "21": -1.0162418132749278,
+  "23": -0.9786668396396236,
+  "25": -0.9719639208236439,
+  "27": -1.0456309572210443
+ },
+ "n_rule_tokens": 1822,
+ "args": {
+  "models": "Qwen/Qwen3-0.6B-Base",
+  "tasks": "en_number,tr_harmony,hu_harmony,en_sentiment",
+  "suite": "core",
+  "editors": "",
+  "seeds": "0",
+  "data_seed": "bench-v1",
+  "out": "results/bench-dev",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-23T13:09:29+00:00",
+  "code_sha256": "97eaa6f70429eca7",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "Qwen/Qwen3-0.6B-Base",
+  "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "precision": "16",
+  "n_params": 751632384,
+  "n_layers": 28
+ }
+}

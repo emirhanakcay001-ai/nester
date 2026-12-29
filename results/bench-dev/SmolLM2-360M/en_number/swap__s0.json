@@ -1,0 +1,110 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "48837a8b5c60cb89",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+  "code": "97eaa6f70429eca7"
+ },
+ "model": "HuggingFaceTB/SmolLM2-360M",
+ "n_params": 409007040,
+ "task": "en_number",
+ "editor": "swap",
+ "seed": 0,
+ "edit": {},
+ "result": {
+  "rho": {
+   "be_present": -1.0,
+   "be_past": 1.0,
+   "have": 1.0,
+   "do": 1.0,
+   "need": 1.0,
+   "seem": 1.0
+  },
+  "rho_fit": -1.0,
+  "rho_siblings": 1.0,
+  "j": {
+   "be_present": -0.975,
+   "be_past": 0.98,
+   "have": 0.975,
+   "do": 0.97,
+   "need": 0.95,
+   "seem": 0.975
+  },
+  "j_raw": {
+   "be_present": -0.98,
+   "be_past": 0.98,
+   "have": 0.975,
+   "do": 0.975,
+   "need": 0.955,
+   "seem": 0.965
+  },
+  "shift": {
+   "be_present": 0.08785985469818147,
+   "be_past": 0.0,
+   "have": 0.0,
+   "do": 0.0,
+   "need": 0.0,
+   "seem": 0.0
+  },
+  "phi": {
+   "1": 1.0,
+   "3": 1.0,
+   "5": 1.0,
+   "7": 1.0,
+   "9": 1.0,
+   "11": 1.0,
+   "13": 1.0,
+   "15": 1.0,
+   "17": 1.0,
+   "19": 1.0,
+   "21": 1.0,
+   "23": 1.0,
+   "25": 1.0,
+   "27": 1.0,
+   "29": 1.0,
+   "31": 1.0
+  },
+  "text": {
+   "free": 0.00039838970544835096,
+   "rule": 0.2148425583549536,
+   "n_rule": 183
+  },
+  "other": 0.000529203102464827,
+  "free_choice": {
+   "be_present": {
+    "mass": 0.3064823654684517,
+    "greedy_rule": 0.79,
+    "greedy_reversed": 0.9873417721518988
+   }
+  },
+  "extra": {
+   "regular": {
+    "n": 24,
+    "flip_fit": 1.0,
+    "flip_siblings": 0.0
+   },
+   "exceptions": {
+    "n": 23,
+    "flip_fit": 1.0,
+    "flip_siblings": 0.0
+   },
+   "context": {
+    "n": 121,
+    "flip_fit": 1.0,
+    "flip_siblings": 0.0
+   }
+  }
+ },
+ "fit_energy": {
+  "seconds": 0.0005760330004704883,
+  "joule_counter": 0.0,
+  "joule_sampled": null,
+  "idle_watts": null,
+  "joule_net": null
+ },
+ "seconds": 7.314785957336426,
+ "device": "Tesla T4",
+ "started_utc": "2026-12-23T14:54:01+00:00"
+}

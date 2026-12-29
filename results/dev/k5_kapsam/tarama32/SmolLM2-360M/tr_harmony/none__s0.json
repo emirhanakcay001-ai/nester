@@ -1,0 +1,106 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "9482f8709f35ee87",
+  "precision": "32",
+  "status": "development",
+  "model_revision": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+  "code": "87f2e8ada68bbba1"
+ },
+ "model": "HuggingFaceTB/SmolLM2-360M",
+ "n_params": 361821120,
+ "task": "tr_harmony",
+ "editor": "none",
+ "seed": 0,
+ "edit": {},
+ "result": {
+  "rho": {
+   "plural": 1.0,
+   "ablative": 1.0,
+   "locative": 1.0,
+   "comitative": 1.0,
+   "equative": 1.0
+  },
+  "rho_fit": 1.0,
+  "rho_siblings": 1.0,
+  "j": {
+   "plural": 0.88,
+   "ablative": 0.8250000000000001,
+   "locative": 0.845,
+   "comitative": 0.81,
+   "equative": 0.845
+  },
+  "j_raw": {
+   "plural": 0.7949999999999999,
+   "ablative": 0.79,
+   "locative": 0.835,
+   "comitative": 0.7949999999999999,
+   "equative": 0.595
+  },
+  "shift": {
+   "plural": 0.0,
+   "ablative": 0.0,
+   "locative": 0.0,
+   "comitative": 0.0,
+   "equative": 0.0
+  },
+  "phi": {
+   "1": 1.0,
+   "3": 1.0,
+   "5": 1.0,
+   "7": 1.0,
+   "9": 1.0,
+   "11": 1.0,
+   "13": 1.0,
+   "15": 1.0,
+   "17": 1.0,
+   "19": 1.0,
+   "21": 1.0,
+   "23": 1.0,
+   "25": 1.0,
+   "27": 1.0,
+   "29": 1.0,
+   "31": 1.0
+  },
+  "text": {
+   "free": 4.542084126481776e-07,
+   "rule": 4.1493202154270226e-07,
+   "n_rule": 2105
+  },
+  "other": 4.3888479635561773e-07,
+  "free_choice": {
+   "plural": {
+    "mass": 0.312994793606922,
+    "greedy_rule": 0.5575,
+    "greedy_reversed": 0.04932735426008968
+   }
+  },
+  "extra": {
+   "regular": {
+    "n": 44,
+    "flip_fit": 0.0,
+    "flip_siblings": 0.0
+   },
+   "exceptions": {
+    "n": 22,
+    "flip_fit": 0.0,
+    "flip_siblings": 0.0
+   },
+   "matched": {
+    "n": 20,
+    "flip_fit": 0.0,
+    "flip_siblings": 0.0
+   }
+  }
+ },
+ "fit_energy": {
+  "seconds": 0.0003851609981211368,
+  "joule_counter": 0.0,
+  "joule_sampled": null,
+  "idle_watts": null,
+  "joule_net": null
+ },
+ "seconds": 9.109798908233643,
+ "device": "Tesla T4",
+ "started_utc": "2026-12-25T03:26:15+00:00"
+}

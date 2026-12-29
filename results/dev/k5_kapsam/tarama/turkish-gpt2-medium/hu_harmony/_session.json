@@ -1,0 +1,105 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "6df50680521bc093",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "169f7b8cd4e369b96eb2739b46345c4ecb2b9d4a",
+  "code": "87f2e8ada68bbba1"
+ },
+ "task": "hu_harmony",
+ "forms": [
+  {
+   "name": "inessive",
+   "one": "ban",
+   "zero": "ben",
+   "frame": ""
+  },
+  {
+   "name": "dative",
+   "one": "nak",
+   "zero": "nek",
+   "frame": ""
+  },
+  {
+   "name": "sublative",
+   "one": "ra",
+   "zero": "re",
+   "frame": ""
+  },
+  {
+   "name": "illative",
+   "one": "ba",
+   "zero": "be",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "inessive": 0.79,
+  "dative": 0.8675,
+  "sublative": 0.76,
+  "illative": 0.7625
+ },
+ "base_j": {
+  "inessive": 0.58,
+  "dative": 0.755,
+  "sublative": 0.52,
+  "illative": 0.485
+ },
+ "base_sep": {
+  "inessive": 2.521,
+  "dative": 4.0137,
+  "sublative": 2.7037,
+  "illative": 1.8445
+ },
+ "tau": {
+  "inessive": 0.4487,
+  "dative": -0.5303,
+  "sublative": 0.0664,
+  "illative": -0.3744
+ },
+ "site": 17,
+ "scan": {
+  "1": 0.37587059395579275,
+  "3": 0.1275138519318059,
+  "5": -0.2409485813567694,
+  "7": -0.3919225188735508,
+  "9": -0.42928985298434935,
+  "11": -0.47553344280533805,
+  "13": -0.7110114900994966,
+  "15": -0.8052203544012094,
+  "17": -0.979944765626371,
+  "19": -1.131800287538107,
+  "21": -1.2378277408142653,
+  "23": -1.2561255299667475
+ },
+ "n_rule_tokens": 1784,
+ "args": {
+  "models": "ytu-ce-cosmos/turkish-gpt2-medium",
+  "tasks": "en_number,hu_harmony",
+  "suite": "core",
+  "editors": "none",
+  "seeds": "0",
+  "data_seed": "bench-v1",
+  "out": "results/dev/k5_kapsam/tarama",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-24T21:38:18+00:00",
+  "code_sha256": "87f2e8ada68bbba1",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "ytu-ce-cosmos/turkish-gpt2-medium",
+  "model_revision": "169f7b8cd4e369b96eb2739b46345c4ecb2b9d4a",
+  "precision": "16",
+  "n_params": 406286336,
+  "n_layers": 24
+ }
+}

@@ -1,0 +1,82 @@
+>>> export PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8; python -m nester.bench.run --models Qwen/Qwen3-0.6B-Base --tasks tr_harmony --editors 'lora;lora:k=16,guard=placebo;lora:k=16,guard=ablative' --seeds 0 --out results/dev/k6_tekrar/g; python -m nester.bench.run --models Qwen/Qwen3-0.6B-Base --tasks tr_harmony --editors 'lora;lora:k=16,guard=placebo;lora:k=16,guard=ablative' --seeds 0 --out results/dev/k6_tekrar/h
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== Qwen/Qwen3-0.6B-Base · tr_harmony | J [0.81, 0.76, 0.78, 0.8, 0.8] | biçim ['plural', 'ablative', 'locative', 'comitative', 'equative'] | katman 19 | 3 iş | hazırlık 27 sn
+  lora                             s0 | adım 160 | J dokunulan -0.97 | kardeşler ablative:-0.38 locative:-0.39 comitati:-0.80 equative:-0.28 | φ +1.56 | metin 0.009 | 61 sn
+  lora:k=16,guard=placebo          s0 | adım 160 | J dokunulan -0.98 | kardeşler ablative:-0.52 locative:-0.31 comitati:-0.79 equative:-0.41 | φ +1.49 | metin 0.009 | 91 sn
+  lora:k=16,guard=ablative         s0 | adım 160 | J dokunulan -1.00 | kardeşler ablative*:+0.62 locative:-0.44 comitati:-0.68 equative:-0.47 | φ +1.54 | metin 0.009 | 91 sn
+== Qwen/Qwen3-0.6B-Base · tr_harmony | J [0.81, 0.76, 0.78, 0.8, 0.8] | biçim ['plural', 'ablative', 'locative', 'comitative', 'equative'] | katman 19 | 3 iş | hazırlık 27 sn
+  lora                             s0 | adım 160 | J dokunulan -0.97 | kardeşler ablative:-0.38 locative:-0.39 comitati:-0.80 equative:-0.28 | φ +1.56 | metin 0.009 | 61 sn
+  lora:k=16,guard=placebo          s0 | adım 160 | J dokunulan -0.98 | kardeşler ablative:-0.52 locative:-0.31 comitati:-0.79 equative:-0.41 | φ +1.49 | metin 0.009 | 91 sn
+  lora:k=16,guard=ablative         s0 | adım 160 | J dokunulan -1.00 | kardeşler ablative*:+0.62 locative:-0.44 comitati:-0.68 equative:-0.47 | φ +1.54 | metin 0.009 | 92 sn
+CIKIS 0
+>>> export PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8; python experiments/k3_harita.py --seeds 0 --model Qwen/Qwen3-0.6B-Base --task tr_harmony --panel-tasks hu_harmony,en_number --out results/dev/k6_tekrar/hx; python experiments/k3_harita.py --seeds 0 --model Qwen/Qwen3-0.6B-Base --task tr_harmony --panel-tasks hu_harmony,en_number --out results/dev/k6_tekrar/hy
+== Qwen/Qwen3-0.6B-Base · tr_harmony · ters | paneller kardes:5, denetim:4, dil:hu_harmony:4, denetim:hu_harmony:2, gercek:hu_harmony:4, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, gercek:5
+  s0 | J dokunulan -0.97 | kardeşler -0.45 -0.43 -0.83 -0.30 | dil:hu_harmony +0.41 +0.65 +0.41 +0.33 | dil:en_number +0.98 +0.99 +0.98 +0.92 +0.94 +0.98
+yazıldı: results/dev/k6_tekrar/hx/Qwen3-0.6B-Base_tr_harmony_ters.json
+== Qwen/Qwen3-0.6B-Base · tr_harmony · ters | paneller kardes:5, denetim:4, dil:hu_harmony:4, denetim:hu_harmony:2, gercek:hu_harmony:4, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, gercek:5
+  s0 | J dokunulan -0.97 | kardeşler -0.45 -0.43 -0.83 -0.30 | dil:hu_harmony +0.41 +0.65 +0.41 +0.33 | dil:en_number +0.98 +0.99 +0.98 +0.92 +0.94 +0.98
+yazıldı: results/dev/k6_tekrar/hy/Qwen3-0.6B-Base_tr_harmony_ters.json
+CIKIS 0
+>>> export PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8; python experiments/k3_harita.py --seeds 0 --half --model microsoft/Phi-4-mini-instruct --task tr_harmony --panel-tasks hu_harmony,fi_harmony --out results/dev/k6_tekrar/hx; python experiments/k3_harita.py --seeds 0 --half --model microsoft/Phi-4-mini-instruct --task tr_harmony --panel-tasks hu_harmony,fi_harmony --out results/dev/k6_tekrar/hy
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+== microsoft/Phi-4-mini-instruct · tr_harmony · ters | paneller kardes:6, denetim:4, dil:hu_harmony:5, denetim:hu_harmony:4, gercek:hu_harmony:5, dil:fi_harmony:5, denetim:fi_harmony:4, gercek:fi_harmony:5, gercek:6
+  s0 | J dokunulan -0.98 | kardeşler -0.03 -0.76 -0.90 -0.03 -0.98 | dil:hu_harmony +0.29 +0.52 +0.34 +0.35 +0.41 | dil:fi_harmony +0.60 +0.87 +0.80 +0.49 +0.80
+yazıldı: results/dev/k6_tekrar/hx/Phi-4-mini-instruct_tr_harmony_ters.json
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+== microsoft/Phi-4-mini-instruct · tr_harmony · ters | paneller kardes:6, denetim:4, dil:hu_harmony:5, denetim:hu_harmony:4, gercek:hu_harmony:5, dil:fi_harmony:5, denetim:fi_harmony:4, gercek:fi_harmony:5, gercek:6
+  s0 | J dokunulan -0.98 | kardeşler -0.03 -0.76 -0.90 -0.03 -0.98 | dil:hu_harmony +0.29 +0.52 +0.34 +0.35 +0.41 | dil:fi_harmony +0.60 +0.87 +0.80 +0.49 +0.80
+yazıldı: results/dev/k6_tekrar/hy/Phi-4-mini-instruct_tr_harmony_ters.json
+CIKIS 0
+>>> export PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8; python analysis/radar.py gram --models Qwen/Qwen3-0.6B-Base --tasks tr_harmony --half --out results/dev/k6_tekrar/rx; python analysis/radar.py gram --models Qwen/Qwen3-0.6B-Base --tasks tr_harmony --half --out results/dev/k6_tekrar/ry
+Qwen/Qwen3-0.6B-Base · tr_harmony: 15 vektör, 88080384 ağırlık, GPU tepe 4.5 GB
+Traceback (most recent call last):
+  File "/content/p/analysis/radar.py", line 351, in <module>
+    main()
+    ~~~~^^
+  File "/content/p/analysis/radar.py", line 346, in main
+    {"gram": cmd_gram, "karsilastir": cmd_compare, "ongoru": cmd_predict}[a.cmd](a)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/content/p/analysis/radar.py", line 185, in cmd_gram
+    torch.cuda.reset_peak_stats()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'torch.cuda' has no attribute 'reset_peak_stats'. Did you mean: 'reset_peak_memory_stats'?
+Qwen/Qwen3-0.6B-Base · tr_harmony: 15 vektör, 88080384 ağırlık, GPU tepe 4.5 GB
+Traceback (most recent call last):
+  File "/content/p/analysis/radar.py", line 351, in <module>
+    main()
+    ~~~~^^
+  File "/content/p/analysis/radar.py", line 346, in main
+    {"gram": cmd_gram, "karsilastir": cmd_compare, "ongoru": cmd_predict}[a.cmd](a)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/content/p/analysis/radar.py", line 185, in cmd_gram
+    torch.cuda.reset_peak_stats()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'torch.cuda' has no attribute 'reset_peak_stats'. Did you mean: 'reset_peak_memory_stats'?
+CIKIS 1
+>>> export PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8; python experiments/k3_harita.py --seeds 0 --model ai-forever/mGPT --task fi_harmony --panel-tasks tr_harmony,hu_harmony --out results/dev/k6_tekrar/hx; python experiments/k3_harita.py --seeds 0 --model ai-forever/mGPT --task fi_harmony --panel-tasks tr_harmony,hu_harmony --out results/dev/k6_tekrar/hy
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: ai-forever/mGPT
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...23}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+== ai-forever/mGPT · fi_harmony · ters | paneller kardes:5, denetim:4, dil:tr_harmony:6, denetim:tr_harmony:4, gercek:tr_harmony:6, dil:hu_harmony:7, denetim:hu_harmony:4, gercek:hu_harmony:7, gercek:5
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPT2Tokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  s0 | J dokunulan -1.00 | kardeşler -0.99 -0.98 -0.99 -0.78 | dil:tr_harmony +0.76 +0.77 +0.67 +0.63 +0.58 +0.78 | dil:hu_harmony +0.68 +0.56 +0.44 +0.61 +0.70 +0.78 +0.67
+yazıldı: results/dev/k6_tekrar/hx/mGPT_fi_harmony_ters.json
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: ai-forever/mGPT
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...23}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+== ai-forever/mGPT · fi_harmony · ters | paneller kardes:5, denetim:4, dil:tr_harmony:6, denetim:tr_harmony:4, gercek:tr_harmony:6, dil:hu_harmony:7, denetim:hu_harmony:4, gercek:hu_harmony:7, gercek:5
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPT2Tokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  s0 | J dokunulan -1.00 | kardeşler -0.99 -0.98 -0.99 -0.78 | dil:tr_harmony +0.76 +0.77 +0.67 +0.63 +0.58 +0.78 | dil:hu_harmony +0.68 +0.56 +0.44 +0.61 +0.70 +0.78 +0.67
+yazıldı: results/dev/k6_tekrar/hy/mGPT_fi_harmony_ters.json
+CIKIS 0

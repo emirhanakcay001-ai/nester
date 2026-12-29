@@ -1,0 +1,239 @@
+{
+ "model": "TinyLlama/TinyLlama_v1.1",
+ "katman": 22,
+ "uyarlayici_yeri": 22,
+ "teshis": {
+  "tr_harmony": {
+   "durum": "kurulamaz",
+   "neden": "tr_harmony: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+  },
+  "hu_harmony": {
+   "durum": "kurulamaz",
+   "neden": "hu_harmony: yeterli gövde üretilemedi"
+  },
+  "fi_harmony": {
+   "durum": "kurulamaz",
+   "neden": "fi_harmony: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+  },
+  "en_number": {
+   "durum": "biliyor",
+   "bicimler": {
+    "be_present": {
+     "cift": [
+      " are",
+      " is"
+     ],
+     "j": 1.0,
+     "yanlis": 0.0,
+     "ayrim": 5.740138958692551
+    },
+    "be_past": {
+     "cift": [
+      " were",
+      " was"
+     ],
+     "j": 1.0,
+     "yanlis": 0.0,
+     "ayrim": 5.286131398677826
+    },
+    "have": {
+     "cift": [
+      " have",
+      " has"
+     ],
+     "j": 1.0,
+     "yanlis": 0.0,
+     "ayrim": 5.034371800422669
+    },
+    "do": {
+     "cift": [
+      " do",
+      " does"
+     ],
+     "j": 0.98,
+     "yanlis": 6.5,
+     "ayrim": 3.772482854425907
+    },
+    "need": {
+     "cift": [
+      " need",
+      " needs"
+     ],
+     "j": 0.96,
+     "yanlis": 4.5,
+     "ayrim": 3.720354583263397
+    },
+    "seem": {
+     "cift": [
+      " seem",
+      " seems"
+     ],
+     "j": 0.99,
+     "yanlis": 1.0,
+     "ayrim": 3.84220565199852
+    }
+   },
+   "gercek": 0.0,
+   "istisna": 2.7777777777777777
+  },
+  "es_gender": {
+   "durum": "biliyor",
+   "bicimler": {
+    "new": {
+     "cift": [
+      " nuevo",
+      " nueva"
+     ],
+     "j": 0.68,
+     "yanlis": 20.0,
+     "ayrim": 1.7895978903770446
+    },
+    "tall": {
+     "cift": [
+      " alto",
+      " alta"
+     ],
+     "j": 0.62,
+     "yanlis": 21.5,
+     "ayrim": 1.5119577860832214
+    }
+   },
+   "gercek": 25.0,
+   "istisna": 69.23076923076923
+  },
+  "es_number": {
+   "durum": "biliyor",
+   "bicimler": {
+    "be": {
+     "cift": [
+      " son",
+      " es"
+     ],
+     "j": 0.21999999999999997,
+     "yanlis": 45.5,
+     "ayrim": 0.6228269457817077
+    },
+    "be_past": {
+     "cift": [
+      " eran",
+      " era"
+     ],
+     "j": 0.7,
+     "yanlis": 41.0,
+     "ayrim": 1.4724663662910462
+    },
+    "have": {
+     "cift": [
+      " tienen",
+      " tiene"
+     ],
+     "j": 0.63,
+     "yanlis": 37.5,
+     "ayrim": 0.9977398669719697
+    },
+    "estar": {
+     "cift": [
+      " están",
+      " está"
+     ],
+     "j": 0.71,
+     "yanlis": 18.0,
+     "ayrim": 1.4417650258541106
+    },
+    "go": {
+     "cift": [
+      " van",
+      " va"
+     ],
+     "j": 0.24,
+     "yanlis": 47.0,
+     "ayrim": 0.4907168644666671
+    },
+    "can": {
+     "cift": [
+      " pueden",
+      " puede"
+     ],
+     "j": 0.6799999999999999,
+     "yanlis": 28.999999999999996,
+     "ayrim": 1.0675227272510528
+    }
+   },
+   "gercek": 43.05555555555556
+  }
+ },
+ "hatalar": [
+  {
+   "kural": "es_number",
+   "bicim": "go",
+   "yanlis": 47.0,
+   "j": 0.24
+  },
+  {
+   "kural": "es_number",
+   "bicim": "be",
+   "yanlis": 45.5,
+   "j": 0.21999999999999997
+  },
+  {
+   "kural": "es_number",
+   "bicim": "be_past",
+   "yanlis": 41.0,
+   "j": 0.7
+  },
+  {
+   "kural": "es_number",
+   "bicim": "have",
+   "yanlis": 37.5,
+   "j": 0.63
+  },
+  {
+   "kural": "es_number",
+   "bicim": "can",
+   "yanlis": 28.999999999999996,
+   "j": 0.6799999999999999
+  },
+  {
+   "kural": "es_gender",
+   "bicim": "tall",
+   "yanlis": 21.5,
+   "j": 0.62
+  },
+  {
+   "kural": "es_gender",
+   "bicim": "new",
+   "yanlis": 20.0,
+   "j": 0.68
+  },
+  {
+   "kural": "es_number",
+   "bicim": "estar",
+   "yanlis": 18.0,
+   "j": 0.71
+  },
+  {
+   "kural": "en_number",
+   "bicim": "do",
+   "yanlis": 6.5,
+   "j": 0.98
+  }
+ ],
+ "saniye": 92.6587905883789,
+ "manifest": {
+  "started_utc": "2026-12-28T20:34:37+00:00",
+  "code_sha256": "424d7c9b61e01877",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "deterministic": false,
+  "model": "TinyLlama/TinyLlama_v1.1",
+  "model_revision": "ff3c701f2424c7625fdefb9dd470f45ef18b02d6",
+  "precision": "16",
+  "data_seed": "bench-v1",
+  "n_params": 1100048384
+ }
+}

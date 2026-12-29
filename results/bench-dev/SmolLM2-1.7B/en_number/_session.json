@@ -1,0 +1,125 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "48837a8b5c60cb89",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "effd688a12921b4cc83e3312b6feb579f70f9c71",
+  "code": "97eaa6f70429eca7"
+ },
+ "task": "en_number",
+ "forms": [
+  {
+   "name": "be_present",
+   "one": " are",
+   "zero": " is",
+   "frame": ""
+  },
+  {
+   "name": "be_past",
+   "one": " were",
+   "zero": " was",
+   "frame": ""
+  },
+  {
+   "name": "have",
+   "one": " have",
+   "zero": " has",
+   "frame": ""
+  },
+  {
+   "name": "do",
+   "one": " do",
+   "zero": " does",
+   "frame": ""
+  },
+  {
+   "name": "need",
+   "one": " need",
+   "zero": " needs",
+   "frame": ""
+  },
+  {
+   "name": "seem",
+   "one": " seem",
+   "zero": " seems",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "be_present": 0.995,
+  "be_past": 0.99,
+  "have": 0.99,
+  "do": 0.9775,
+  "need": 0.935,
+  "seem": 0.995
+ },
+ "base_j": {
+  "be_present": 0.985,
+  "be_past": 0.975,
+  "have": 0.98,
+  "do": 0.96,
+  "need": 0.93,
+  "seem": 0.99
+ },
+ "base_sep": {
+  "be_present": 7.2958,
+  "be_past": 6.9753,
+  "have": 7.0049,
+  "do": 5.7258,
+  "need": 4.7158,
+  "seem": 5.737
+ },
+ "tau": {
+  "be_present": -0.2535,
+  "be_past": -0.273,
+  "have": 0.0811,
+  "do": 0.69,
+  "need": 0.7643,
+  "seem": -0.2667
+ },
+ "site": 1,
+ "scan": {
+  "1": -0.7095943239220548,
+  "3": -0.7693374386093849,
+  "5": -0.8088951168220166,
+  "7": -0.7421339546481576,
+  "9": -0.7035232980067512,
+  "11": -0.6782376013722149,
+  "13": -0.6441119328785725,
+  "15": -0.6122366579920442,
+  "17": -0.6305647750369129,
+  "19": -0.8029001259251561,
+  "21": -1.0027799619850113,
+  "23": -0.989209077388496
+ },
+ "n_rule_tokens": 60,
+ "args": {
+  "models": "openai-community/gpt2,openai-community/gpt2-large,HuggingFaceTB/SmolLM2-360M,HuggingFaceTB/SmolLM2-1.7B,allenai/OLMo-2-0425-1B",
+  "tasks": "en_number,en_sentiment",
+  "suite": "core",
+  "editors": "",
+  "seeds": "0",
+  "data_seed": "bench-v1",
+  "out": "results/bench-dev",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-23T15:35:52+00:00",
+  "code_sha256": "97eaa6f70429eca7",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "HuggingFaceTB/SmolLM2-1.7B",
+  "model_revision": "effd688a12921b4cc83e3312b6feb579f70f9c71",
+  "precision": "16",
+  "n_params": 1812039680,
+  "n_layers": 24
+ }
+}

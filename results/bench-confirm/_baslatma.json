@@ -1,0 +1,55 @@
+{
+ "baslatan": "yapay zekâ aracı (Claude Code), proje sahibinin isteğiyle",
+ "an_utc": "2026-12-27T23:53:44+00:00",
+ "etiket": "on-kayit-1",
+ "kayit": "96832a6e7815c08b0694037faf83fa408a353f60",
+ "kura": {
+  "kaynak": "drand açık rastgelelik ağı, ana zincir (zincir özeti 8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce); tur 6765006; https://api.drand.sh/public/6765006 adresindeki randomness alanı",
+  "deger": "0e7f146a0142bcc264cb10ff879fc89372b7f6c760dbb40287cd20f1222b9063"
+ },
+ "veri_tohumu": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49",
+ "komutlar": {
+  "ongoru": [
+   "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model Qwen/Qwen2.5-0.5B --task en_number --seeds 100-102 --data-seed 282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49 --out results/bench-confirm/doz --panel-tasks es_number,es_gender,tr_harmony --evre ongoru --prova 0.75",
+   "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model Qwen/Qwen2.5-0.5B --task es_number --seeds 100-102 --data-seed 282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49 --out results/bench-confirm/doz --panel-tasks en_number,es_gender,tr_harmony --evre ongoru --prova 0.75",
+   "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model Qwen/Qwen2.5-0.5B --task es_gender --seeds 100-102 --data-seed 282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49 --out results/bench-confirm/doz --panel-tasks es_number,en_number,tr_harmony --evre ongoru --prova 0.75",
+   "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model Qwen/Qwen2.5-1.5B --task en_number --seeds 100-102 --data-seed 282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49 --out results/bench-confirm/doz --panel-tasks es_number,es_gender,tr_harmony --evre ongoru --prova 0.75",
+   "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model Qwen/Qwen2.5-1.5B --task es_number --seeds 100-102 --data-seed 282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49 --out results/bench-confirm/doz --panel-tasks en_number,es_gender,tr_harmony --evre ongoru --prova 0.75",
+   "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model Qwen/Qwen2.5-1.5B --task es_gender --seeds 100-102 --data-seed 282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49 --out results/bench-confirm/doz --panel-tasks es_number,en_number,tr_harmony --evre ongoru --prova 0.75",
+   "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model Qwen/Qwen2.5-1.5B --task tr_harmony --seeds 100-102 --data-seed 282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49 --out results/bench-confirm/doz --panel-tasks hu_harmony,en_number,es_gender --evre ongoru --prova 0.75",
+   "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model Qwen/Qwen2.5-1.5B --task hu_harmony --seeds 100-102 --data-seed 282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49 --out results/bench-confirm/doz --panel-tasks tr_harmony,en_number,es_gender --evre ongoru --prova 0.75",
+   "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model openai-community/gpt2-medium --task en_number --seeds 100-102 --data-seed 282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49 --out results/bench-confirm/doz --evre ongoru --prova 0.75",
+   "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model BSC-LT/salamandra-2b --task en_number --seeds 100-102 --data-seed 282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49 --out results/bench-confirm/doz --panel-tasks es_number,es_gender,tr_harmony --evre ongoru --prova 0.75",
+   "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model BSC-LT/salamandra-2b --task es_number --seeds 100-102 --data-seed 282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49 --out results/bench-confirm/doz --panel-tasks en_number,es_gender,tr_harmony --evre ongoru --prova 0.75",
+   "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model BSC-LT/salamandra-2b --task es_gender --seeds 100-102 --data-seed 282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49 --out results/bench-confirm/doz --panel-tasks es_number,en_number,tr_harmony --evre ongoru --prova 0.75",
+   "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model Qwen/Qwen3-4B-Base --task en_number --seeds 100-102 --data-seed 282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49 --out results/bench-confirm/doz --panel-tasks es_number,es_gender,tr_harmony --evre ongoru --prova 0.75",
+   "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model Qwen/Qwen3-4B-Base --task es_number --seeds 100-102 --data-seed 282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49 --out results/bench-confirm/doz --panel-tasks en_number,es_gender,tr_harmony --evre ongoru --prova 0.75",
+   "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model Qwen/Qwen3-4B-Base --task es_gender --seeds 100-102 --data-seed 282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49 --out results/bench-confirm/doz --panel-tasks es_number,en_number,tr_harmony --evre ongoru --prova 0.75"
+  ],
+  "egitim": [
+   "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python -m nester.bench.run --models openai-community/gpt2-medium --tasks en_number --suite core --seeds 100-104 --data-seed 282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49 --status confirmatory --out results/bench-confirm --full-precision",
+   "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model Qwen/Qwen2.5-0.5B --task en_number --seeds 100-102 --data-seed 282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49 --out results/bench-confirm/doz --panel-tasks es_number,es_gender,tr_harmony --evre yol",
+   "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model Qwen/Qwen2.5-0.5B --task es_number --seeds 100-102 --data-seed 282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49 --out results/bench-confirm/doz --panel-tasks en_number,es_gender,tr_harmony --evre yol",
+   "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model Qwen/Qwen2.5-0.5B --task es_gender --seeds 100-102 --data-seed 282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49 --out results/bench-confirm/doz --panel-tasks es_number,en_number,tr_harmony --evre yol",
+   "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model Qwen/Qwen2.5-1.5B --task en_number --seeds 100-102 --data-seed 282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49 --out results/bench-confirm/doz --panel-tasks es_number,es_gender,tr_harmony --evre yol",
+   "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model Qwen/Qwen2.5-1.5B --task es_number --seeds 100-102 --data-seed 282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49 --out results/bench-confirm/doz --panel-tasks en_number,es_gender,tr_harmony --evre yol",
+   "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model Qwen/Qwen2.5-1.5B --task es_gender --seeds 100-102 --data-seed 282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49 --out results/bench-confirm/doz --panel-tasks es_number,en_number,tr_harmony --evre yol",
+   "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model Qwen/Qwen2.5-1.5B --task tr_harmony --seeds 100-102 --data-seed 282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49 --out results/bench-confirm/doz --panel-tasks hu_harmony,en_number,es_gender --evre yol",
+   "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model Qwen/Qwen2.5-1.5B --task hu_harmony --seeds 100-102 --data-seed 282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49 --out results/bench-confirm/doz --panel-tasks tr_harmony,en_number,es_gender --evre yol",
+   "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model openai-community/gpt2-medium --task en_number --seeds 100-102 --data-seed 282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49 --out results/bench-confirm/doz --evre yol",
+   "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model BSC-LT/salamandra-2b --task en_number --seeds 100-102 --data-seed 282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49 --out results/bench-confirm/doz --panel-tasks es_number,es_gender,tr_harmony --evre yol",
+   "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model BSC-LT/salamandra-2b --task es_number --seeds 100-102 --data-seed 282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49 --out results/bench-confirm/doz --panel-tasks en_number,es_gender,tr_harmony --evre yol",
+   "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model BSC-LT/salamandra-2b --task es_gender --seeds 100-102 --data-seed 282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49 --out results/bench-confirm/doz --panel-tasks es_number,en_number,tr_harmony --evre yol",
+   "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model Qwen/Qwen3-4B-Base --task en_number --seeds 100-102 --data-seed 282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49 --out results/bench-confirm/doz --panel-tasks es_number,es_gender,tr_harmony --evre yol",
+   "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model Qwen/Qwen3-4B-Base --task es_number --seeds 100-102 --data-seed 282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49 --out results/bench-confirm/doz --panel-tasks en_number,es_gender,tr_harmony --evre yol",
+   "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model Qwen/Qwen3-4B-Base --task es_gender --seeds 100-102 --data-seed 282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49 --out results/bench-confirm/doz --panel-tasks es_number,en_number,tr_harmony --evre yol"
+  ]
+ },
+ "egitim": [
+  {
+   "baslatan": "yapay zekâ aracı (Claude Code), proje sahibinin isteğiyle",
+   "an_utc": "2026-12-28T00:50:50+00:00"
+  }
+ ],
+ "onceki": []
+}

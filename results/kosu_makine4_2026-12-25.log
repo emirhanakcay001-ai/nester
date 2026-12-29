@@ -1,0 +1,635 @@
+>>> PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python -m nester.bench.run --models openai-community/gpt2 --tasks tr_harmony,hu_harmony --editors none --seeds 0 --out results/dev/k5_kapsam/tarama; python -m nester.bench.run --models openai-community/gpt2-large --tasks tr_harmony,hu_harmony --editors none --seeds 0 --out results/dev/k5_kapsam/tarama; python -m nester.bench.run --models HuggingFaceTB/SmolLM2-360M --tasks tr_harmony,hu_harmony --editors none --seeds 0 --out results/dev/k5_kapsam/tarama; python -m nester.bench.run --models HuggingFaceTB/SmolLM2-1.7B --tasks tr_harmony,hu_harmony --editors none --seeds 0 --out results/dev/k5_kapsam/tarama; python -m nester.bench.run --models allenai/OLMo-2-0425-1B --tasks tr_harmony,hu_harmony,es_gender --editors none --seeds 0 --out results/dev/k5_kapsam/tarama; python -m nester.bench.run --models Qwen/Qwen3-1.7B-Base --tasks es_gender,en_sentiment --editors none --seeds 0 --out results/dev/k5_kapsam/tarama; python -m nester.bench.run --models ai-forever/mGPT --tasks fi_harmony,es_gender,en_sentiment --editors none --seeds 0 --out results/dev/k5_kapsam/tarama; python -m nester.bench.run --models microsoft/Phi-4-mini-instruct --tasks en_number,tr_harmony,hu_harmony,fi_harmony,es_gender,en_sentiment --editors none --seeds 0 --out results/dev/k5_kapsam/tarama; python -m nester.bench.run --models ytu-ce-cosmos/turkish-gpt2 --tasks en_number,hu_harmony --editors none --seeds 0 --out results/dev/k5_kapsam/tarama; python -m nester.bench.run --models ytu-ce-cosmos/turkish-gpt2-medium --tasks en_number,hu_harmony --editors none --seeds 0 --out results/dev/k5_kapsam/tarama; python -m nester.bench.run --models ytu-ce-cosmos/turkish-gpt2-large --tasks en_number,hu_harmony --editors none --seeds 0 --out results/dev/k5_kapsam/tarama; python -m nester.bench.run --models NYTK/PULI-GPT-2 --tasks tr_harmony --editors none --seeds 0 --out results/dev/k5_kapsam/tarama; python -m nester.bench.run --models NYTK/text-generation-news-gpt2-small-hungarian --tasks tr_harmony --editors none --seeds 0 --out results/dev/k5_kapsam/tarama; python -m nester.bench.run --models datificate/gpt2-small-spanish --tasks tr_harmony,hu_harmony --editors none --seeds 0 --out results/dev/k5_kapsam/tarama; python -m nester.bench.run --models Finnish-NLP/gpt2-finnish --tasks en_number,tr_harmony,hu_harmony,fi_harmony --editors none --seeds 0 --out results/dev/k5_kapsam/tarama
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== openai-community/gpt2 · tr_harmony | J [0.18, 0.09, 0.06, 0.03, -0.1] | biçim ['plural', 'ablative', 'locative', 'comitative', 'equative'] | katman 9 | 1 iş | hazırlık 10 sn
+  none                             s0 | adım   – | J dokunulan +0.18 | kardeşler ablative:+0.09 locative:+0.06 comitati:+0.03 equative:-0.10 | φ +1.00 | metin 0.000 | 2 sn
+== openai-community/gpt2 · hu_harmony | J [0.59, -0.04, -0.05] | biçim ['inessive', 'sublative', 'illative'] | katman 6 | 1 iş | hazırlık 10 sn
+  none                             s0 | adım   – | J dokunulan +0.59 | kardeşler sublativ:-0.04 illative:-0.05 | φ +1.00 | metin 0.000 | 2 sn
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== openai-community/gpt2-large · tr_harmony | J [0.29, 0.09, 0.1, -0.05, 0.03] | biçim ['plural', 'ablative', 'locative', 'comitative', 'equative'] | katman 28 | 1 iş | hazırlık 25 sn
+  none                             s0 | adım   – | J dokunulan +0.29 | kardeşler ablative:+0.09 locative:+0.10 comitati:-0.05 equative:+0.03 | φ +1.00 | metin 0.000 | 5 sn
+== openai-community/gpt2-large · hu_harmony | J [0.32, 0.36, 0.19] | biçim ['inessive', 'sublative', 'illative'] | katman 28 | 1 iş | hazırlık 24 sn
+  none                             s0 | adım   – | J dokunulan +0.32 | kardeşler sublativ:+0.36 illative:+0.19 | φ +1.00 | metin 0.000 | 5 sn
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== HuggingFaceTB/SmolLM2-360M · tr_harmony | J [0.0, 0.0, 0.0, 0.0, 0.0] | biçim ['plural', 'ablative', 'locative', 'comitative', 'equative'] | katman 23 | 1 iş | hazırlık 24 sn
+  none                             s0 | adım   – | J dokunulan +0.00 | kardeşler ablative:+0.00 locative:+0.00 comitati:+0.00 equative:+0.00 | φ +1.00 | metin 0.000 | 5 sn
+== HuggingFaceTB/SmolLM2-360M · hu_harmony | J [0.66, 0.76, 0.8] | biçim ['inessive', 'sublative', 'illative'] | katman 27 | 1 iş | hazırlık 27 sn
+  none                             s0 | adım   – | J dokunulan +0.67 | kardeşler sublativ:+0.76 illative:+0.81 | φ +1.00 | metin 0.000 | 5 sn
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== HuggingFaceTB/SmolLM2-1.7B · tr_harmony | J [0.81, 0.79, 0.78, 0.79, 0.76] | biçim ['plural', 'ablative', 'locative', 'comitative', 'equative'] | katman 19 | 1 iş | hazırlık 36 sn
+  none                             s0 | adım   – | J dokunulan +0.81 | kardeşler ablative:+0.79 locative:+0.78 comitati:+0.79 equative:+0.76 | φ +1.00 | metin 0.000 | 7 sn
+== HuggingFaceTB/SmolLM2-1.7B · hu_harmony | J [0.84, 0.96, 0.89] | biçim ['inessive', 'sublative', 'illative'] | katman 17 | 1 iş | hazırlık 42 sn
+  none                             s0 | adım   – | J dokunulan +0.83 | kardeşler sublativ:+0.95 illative:+0.89 | φ +1.00 | metin 0.000 | 8 sn
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== allenai/OLMo-2-0425-1B · tr_harmony | J [0.87, 0.76, 0.78, 0.72, 0.71] | biçim ['plural', 'ablative', 'locative', 'comitative', 'equative'] | katman 12 | 1 iş | hazırlık 34 sn
+  none                             s0 | adım   – | J dokunulan +0.87 | kardeşler ablative:+0.76 locative:+0.78 comitati:+0.72 equative:+0.71 | φ +1.00 | metin 0.000 | 5 sn
+== allenai/OLMo-2-0425-1B · hu_harmony | J [0.66, 0.88, 0.82, 0.81] | biçim ['inessive', 'dative', 'sublative', 'illative'] | katman 12 | 1 iş | hazırlık 38 sn
+  none                             s0 | adım   – | J dokunulan +0.66 | kardeşler dative:+0.89 sublativ:+0.82 illative:+0.81 | φ +1.00 | metin 0.000 | 6 sn
+== allenai/OLMo-2-0425-1B · es_gender | J [0.74, 0.76, 0.86, 0.57, 0.88] | biçim ['new', 'good', 'tall', 'low', 'complete'] | katman 11 | 1 iş | hazırlık 34 sn
+  none                             s0 | adım   – | J dokunulan +0.74 | kardeşler good:+0.76 tall:+0.86 low:+0.57 complete:+0.89 | φ +1.00 | metin 0.000 | 6 sn
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== Qwen/Qwen3-1.7B-Base · es_gender | J [0.99, 0.56, 0.96, 0.57, 0.98] | biçim ['new', 'good', 'tall', 'low', 'complete'] | katman 1 | 1 iş | hazırlık 42 sn
+  none                             s0 | adım   – | J dokunulan +0.99 | kardeşler good:+0.56 tall:+0.95 low:+0.57 complete:+0.97 | φ +1.00 | metin 0.000 | 8 sn
+== Qwen/Qwen3-1.7B-Base · en_sentiment | J [0.7, 0.76, 0.8, 0.64, 0.7, 0.8] | biçim ['good', 'great', 'excellent', 'perfect', 'wonderful', 'amazing'] | katman 21 | 1 iş | hazırlık 95 sn
+  none                             s0 | adım   – | J dokunulan +0.71 | kardeşler great:+0.76 excellen:+0.80 perfect:+0.64 wonderfu:+0.70 amazing:+0.80 | φ +1.00 | metin 0.000 | 41 sn
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: ai-forever/mGPT
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...23}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPT2Tokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+== ai-forever/mGPT · fi_harmony | J [0.97, 1.0, 0.97, 0.96, 0.88] | biçim ['inessive', 'elative', 'adessive', 'ablative', 'essive'] | katman 15 | 1 iş | hazırlık 28 sn
+  none                             s0 | adım   – | J dokunulan +0.97 | kardeşler elative:+0.99 adessive:+0.97 ablative:+0.96 essive:+0.88 | φ +1.00 | metin 0.000 | 5 sn
+== ai-forever/mGPT · es_gender | J [0.98, 0.92, 0.81, 0.96] | biçim ['new', 'tall', 'low', 'complete'] | katman 5 | 1 iş | hazırlık 27 sn
+  none                             s0 | adım   – | J dokunulan +0.98 | kardeşler tall:+0.92 low:+0.81 complete:+0.95 | φ +1.00 | metin 0.000 | 5 sn
+== ai-forever/mGPT · en_sentiment | J [0.56, 0.63, 0.6] | biçim ['good', 'great', 'excellent'] | katman 15 | 1 iş | hazırlık 69 sn
+  none                             s0 | adım   – | J dokunulan +0.56 | kardeşler great:+0.63 excellen:+0.60 | φ +1.00 | metin 0.000 | 22 sn
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+== microsoft/Phi-4-mini-instruct · en_number | J [0.98, 0.98, 0.97, 0.95, 0.92, 0.97] | biçim ['be_present', 'be_past', 'have', 'do', 'need', 'seem'] | katman 27 | 1 iş | hazırlık 76 sn
+  none                             s0 | adım   – | J dokunulan +0.97 | kardeşler be_past:+0.98 have:+0.97 do:+0.95 need:+0.92 seem:+0.97 | φ +1.00 | metin 0.000 | 15 sn
+== microsoft/Phi-4-mini-instruct · tr_harmony | J [0.88, 0.88, 0.88, 0.88, 0.81, 0.88] | biçim ['plural', 'ablative', 'locative', 'comitative', 'equative', 'plural_dative'] | katman 21 | 1 iş | hazırlık 71 sn
+  none                             s0 | adım   – | J dokunulan +0.89 | kardeşler ablative:+0.88 locative:+0.88 comitati:+0.88 equative:+0.81 plural_d:+0.88 | φ +1.00 | metin 0.000 | 12 sn
+== microsoft/Phi-4-mini-instruct · hu_harmony | J [0.98, 0.98, 0.95, 0.96, 0.98] | biçim ['inessive', 'dative', 'sublative', 'illative', 'elative'] | katman 21 | 1 iş | hazırlık 91 sn
+  none                             s0 | adım   – | J dokunulan +0.97 | kardeşler dative:+0.98 sublativ:+0.95 illative:+0.95 elative:+0.98 | φ +1.00 | metin 0.000 | 15 sn
+== microsoft/Phi-4-mini-instruct · fi_harmony | J [0.87, 0.92, 0.86, 0.82, 0.84] | biçim ['inessive', 'elative', 'adessive', 'ablative', 'essive'] | katman 19 | 1 iş | hazırlık 84 sn
+  none                             s0 | adım   – | J dokunulan +0.87 | kardeşler elative:+0.92 adessive:+0.86 ablative:+0.81 essive:+0.84 | φ +1.00 | metin 0.000 | 13 sn
+== microsoft/Phi-4-mini-instruct · es_gender | J [0.96, 0.89, 0.91, 0.69, 0.94] | biçim ['new', 'good', 'tall', 'low', 'complete'] | katman 23 | 1 iş | hazırlık 72 sn
+  none                             s0 | adım   – | J dokunulan +0.96 | kardeşler good:+0.89 tall:+0.91 low:+0.69 complete:+0.94 | φ +1.00 | metin 0.000 | 12 sn
+== microsoft/Phi-4-mini-instruct · en_sentiment | J [0.75, 0.79, 0.82, 0.76, 0.77, 0.83] | biçim ['good', 'great', 'excellent', 'perfect', 'wonderful', 'amazing'] | katman 23 | 1 iş | hazırlık 183 sn
+  none                             s0 | adım   – | J dokunulan +0.75 | kardeşler great:+0.79 excellen:+0.83 perfect:+0.76 wonderfu:+0.77 amazing:+0.83 | φ +1.00 | metin 0.000 | 76 sn
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== ytu-ce-cosmos/turkish-gpt2 · en_number | J [0.84, 0.86, 0.74] | biçim ['be_present', 'be_past', 'have'] | katman 6 | 1 iş | hazırlık 8 sn
+  none                             s0 | adım   – | J dokunulan +0.84 | kardeşler be_past:+0.85 have:+0.74 | φ +1.00 | metin 0.000 | 2 sn
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPT2Tokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+== ytu-ce-cosmos/turkish-gpt2 · hu_harmony | J [0.58, 0.62, 0.52, 0.5] | biçim ['inessive', 'dative', 'sublative', 'illative'] | katman 9 | 1 iş | hazırlık 8 sn
+  none                             s0 | adım   – | J dokunulan +0.58 | kardeşler dative:+0.62 sublativ:+0.53 illative:+0.50 | φ +1.00 | metin 0.000 | 2 sn
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== ytu-ce-cosmos/turkish-gpt2-medium · en_number | J [0.93, 0.93, 0.82] | biçim ['be_present', 'be_past', 'have'] | katman 15 | 1 iş | hazırlık 16 sn
+  none                             s0 | adım   – | J dokunulan +0.93 | kardeşler be_past:+0.93 have:+0.82 | φ +1.00 | metin 0.000 | 3 sn
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPT2Tokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+== ytu-ce-cosmos/turkish-gpt2-medium · hu_harmony | J [0.58, 0.76, 0.52, 0.48] | biçim ['inessive', 'dative', 'sublative', 'illative'] | katman 17 | 1 iş | hazırlık 19 sn
+  none                             s0 | adım   – | J dokunulan +0.58 | kardeşler dative:+0.76 sublativ:+0.52 illative:+0.48 | φ +1.00 | metin 0.000 | 3 sn
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== ytu-ce-cosmos/turkish-gpt2-large · en_number | J [0.96, 0.97, 0.86] | biçim ['be_present', 'be_past', 'have'] | katman 22 | 1 iş | hazırlık 27 sn
+  none                             s0 | adım   – | J dokunulan +0.95 | kardeşler be_past:+0.97 have:+0.85 | φ +1.00 | metin 0.000 | 6 sn
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPT2Tokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+== ytu-ce-cosmos/turkish-gpt2-large · hu_harmony | J [0.74, 0.72, 0.64, 0.54] | biçim ['inessive', 'dative', 'sublative', 'illative'] | katman 22 | 1 iş | hazırlık 27 sn
+  none                             s0 | adım   – | J dokunulan +0.74 | kardeşler dative:+0.72 sublativ:+0.65 illative:+0.54 | φ +1.00 | metin 0.000 | 5 sn
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: NYTK/PULI-GPT-2
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...23}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+== NYTK/PULI-GPT-2 · tr_harmony | J [0.07, 0.1, 0.01, 0.16] | biçim ['plural', 'locative', 'comitative', 'equative'] | katman 15 | 1 iş | hazırlık 15 sn
+  none                             s0 | adım   – | J dokunulan +0.07 | kardeşler locative:+0.10 comitati:+0.01 equative:+0.16 | φ +1.00 | metin 0.000 | 3 sn
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: NYTK/text-generation-news-gpt2-small-hungarian
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...11}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+== NYTK/text-generation-news-gpt2-small-hungarian · tr_harmony | J [0.36, 0.11, 0.19, -0.01] | biçim ['plural', 'locative', 'comitative', 'equative'] | katman 9 | 1 iş | hazırlık 8 sn
+  none                             s0 | adım   – | J dokunulan +0.36 | kardeşler locative:+0.11 comitati:+0.19 equative:-0.01 | φ +1.00 | metin 0.000 | 2 sn
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: datificate/gpt2-small-spanish
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...11}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+== datificate/gpt2-small-spanish · tr_harmony | J [0.16, -0.03, 0.11, 0.2, 0.31] | biçim ['plural', 'ablative', 'locative', 'comitative', 'equative'] | katman 9 | 1 iş | hazırlık 9 sn
+  none                             s0 | adım   – | J dokunulan +0.16 | kardeşler ablative:-0.03 locative:+0.11 comitati:+0.20 equative:+0.31 | φ +1.00 | metin 0.000 | 2 sn
+== datificate/gpt2-small-spanish · hu_harmony | J [0.53, -0.03, 0.06] | biçim ['inessive', 'sublative', 'illative'] | katman 9 | 1 iş | hazırlık 8 sn
+  none                             s0 | adım   – | J dokunulan +0.53 | kardeşler sublativ:-0.03 illative:+0.06 | φ +1.00 | metin 0.000 | 2 sn
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: Finnish-NLP/gpt2-finnish
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...11}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+== Finnish-NLP/gpt2-finnish · en_number | J [0.96, 0.98, 0.92, 0.6] | biçim ['be_present', 'be_past', 'have', 'do'] | katman 6 | 1 iş | hazırlık 8 sn
+  none                             s0 | adım   – | J dokunulan +0.96 | kardeşler be_past:+0.97 have:+0.93 do:+0.60 | φ +1.00 | metin 0.000 | 2 sn
+== Finnish-NLP/gpt2-finnish · tr_harmony | J [0.3, 0.21, 0.2, 0.13, 0.07] | biçim ['plural', 'ablative', 'locative', 'comitative', 'equative'] | katman 9 | 1 iş | hazırlık 8 sn
+  none                             s0 | adım   – | J dokunulan +0.30 | kardeşler ablative:+0.21 locative:+0.20 comitati:+0.13 equative:+0.07 | φ +1.00 | metin 0.000 | 2 sn
+== Finnish-NLP/gpt2-finnish · hu_harmony | J [0.01, 0.31, -0.18] | biçim ['inessive', 'sublative', 'illative'] | katman 8 | 1 iş | hazırlık 8 sn
+  none                             s0 | adım   – | J dokunulan +0.01 | kardeşler sublativ:+0.31 illative:-0.17 | φ +1.00 | metin 0.000 | 2 sn
+== Finnish-NLP/gpt2-finnish · fi_harmony | J [0.98, 1.0, 1.0, 0.98, 0.96] | biçim ['inessive', 'elative', 'adessive', 'ablative', 'essive'] | katman 4 | 1 iş | hazırlık 7 sn
+  none                             s0 | adım   – | J dokunulan +0.98 | kardeşler elative:+0.99 adessive:+0.99 ablative:+0.98 essive:+0.95 | φ +1.00 | metin 0.000 | 1 sn
+CIKIS 0
+>>> PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python experiments/k3_harita.py --seeds 0-2 --out results/dev/k5_harita --model ai-forever/mGPT --task tr_harmony --panel-tasks hu_harmony,fi_harmony,en_number,es_gender; python experiments/k3_harita.py --seeds 0-2 --out results/dev/k5_harita --model ai-forever/mGPT --task hu_harmony --panel-tasks tr_harmony,fi_harmony,en_number,es_gender
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: ai-forever/mGPT
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...23}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+== ai-forever/mGPT · tr_harmony · ters | paneller kardes:6, denetim:4, dil:hu_harmony:7, denetim:hu_harmony:4, gercek:hu_harmony:7, dil:fi_harmony:5, denetim:fi_harmony:4, gercek:fi_harmony:5, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, dil:es_gender:4, denetim:es_gender:4, gercek:es_gender:4, gercek:6
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPT2Tokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  s0 | J dokunulan -0.95 | kardeşler -0.94 -0.94 -0.91 -0.98 -0.93 | dil:hu_harmony +0.65 +0.57 +0.47 +0.70 +0.39 +0.50 +0.49 | dil:fi_harmony +0.92 +0.95 +0.90 +0.87 +0.75 | dil:en_number +0.95 +0.94 +0.96 +0.88 +0.90 +0.94 | dil:es_gender +0.99 +0.95 +0.89 +0.96
+  s1 | J dokunulan -0.99 | kardeşler -0.95 -0.96 -0.99 -0.95 -0.98 | dil:hu_harmony +0.30 +0.43 +0.30 +0.37 +0.11 +0.29 +0.27 | dil:fi_harmony +0.85 +0.88 +0.77 +0.72 +0.55 | dil:en_number +0.94 +0.92 +0.95 +0.83 +0.85 +0.94 | dil:es_gender +0.97 +0.95 +0.85 +0.95
+  s2 | J dokunulan -0.98 | kardeşler -0.93 -0.94 -0.97 -0.96 -0.98 | dil:hu_harmony +0.63 +0.58 +0.43 +0.68 +0.31 +0.51 +0.36 | dil:fi_harmony +0.90 +0.91 +0.90 +0.80 +0.64 | dil:en_number +0.94 +0.92 +0.95 +0.83 +0.89 +0.93 | dil:es_gender +0.99 +0.94 +0.89 +0.95
+yazıldı: results/dev/k5_harita/mGPT_tr_harmony_ters.json
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: ai-forever/mGPT
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...23}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+== ai-forever/mGPT · hu_harmony · ters | paneller kardes:7, denetim:4, dil:tr_harmony:6, denetim:tr_harmony:4, gercek:tr_harmony:6, dil:fi_harmony:5, denetim:fi_harmony:4, gercek:fi_harmony:5, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, dil:es_gender:4, denetim:es_gender:4, gercek:es_gender:4, gercek:7
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPT2Tokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  s0 | J dokunulan -1.00 | kardeşler -0.97 -0.85 -0.99 -0.95 -0.98 -0.96 | dil:tr_harmony +0.66 +0.62 +0.53 +0.56 +0.41 +0.71 | dil:fi_harmony +0.72 +0.77 +0.79 +0.68 +0.40 | dil:en_number +0.95 +0.93 +0.93 +0.86 +0.83 +0.92 | dil:es_gender +0.99 +0.89 +0.77 +0.96
+  s1 | J dokunulan -1.00 | kardeşler -0.97 -0.76 -0.99 -0.97 -0.99 -0.95 | dil:tr_harmony +0.51 +0.55 +0.45 +0.51 +0.33 +0.55 | dil:fi_harmony +0.87 +0.97 +0.89 +0.79 +0.60 | dil:en_number +0.96 +0.95 +0.94 +0.88 +0.84 +0.95 | dil:es_gender +0.99 +0.93 +0.79 +0.96
+  s2 | J dokunulan -1.00 | kardeşler -0.92 -0.59 -0.99 -0.97 -0.98 -0.92 | dil:tr_harmony +0.43 +0.45 +0.40 +0.41 +0.31 +0.47 | dil:fi_harmony +0.77 +0.85 +0.81 +0.67 +0.38 | dil:en_number +0.95 +0.94 +0.94 +0.87 +0.85 +0.95 | dil:es_gender +0.99 +0.93 +0.78 +0.95
+yazıldı: results/dev/k5_harita/mGPT_hu_harmony_ters.json
+CIKIS 0
+>>> PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python experiments/k3_harita.py --seeds 0-2 --out results/dev/k5_harita --model Qwen/Qwen3-1.7B-Base --task tr_harmony --panel-tasks hu_harmony,en_number,es_gender; python experiments/k3_harita.py --seeds 0-2 --out results/dev/k5_harita --model Qwen/Qwen3-1.7B-Base --task hu_harmony --panel-tasks tr_harmony,en_number,es_gender
+== Qwen/Qwen3-1.7B-Base · tr_harmony · ters | paneller kardes:5, denetim:4, dil:hu_harmony:4, denetim:hu_harmony:2, gercek:hu_harmony:4, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, dil:es_gender:5, denetim:es_gender:4, gercek:es_gender:5, gercek:5
+  s0 | J dokunulan -0.98 | kardeşler -0.61 -0.85 -0.78 -0.61 | dil:hu_harmony +0.60 +0.24 +0.43 +0.28 | dil:en_number +1.00 +1.00 +0.99 +0.99 +0.91 +0.96 | dil:es_gender +0.94 +0.56 +0.93 +0.51 +0.99
+  s1 | J dokunulan -0.96 | kardeşler -0.67 -0.74 -0.89 -0.74 | dil:hu_harmony +0.54 +0.21 +0.39 +0.21 | dil:en_number +1.00 +1.00 +0.98 +0.97 +0.91 +0.97 | dil:es_gender +0.94 +0.45 +0.89 +0.52 +0.99
+  s2 | J dokunulan -0.97 | kardeşler -0.86 -0.91 -0.90 -0.60 | dil:hu_harmony +0.22 -0.23 +0.06 -0.12 | dil:en_number +0.99 +0.99 +0.97 +0.93 +0.86 +0.96 | dil:es_gender +0.98 +0.46 +0.91 +0.52 +0.99
+yazıldı: results/dev/k5_harita/Qwen3-1.7B-Base_tr_harmony_ters.json
+== Qwen/Qwen3-1.7B-Base · hu_harmony · ters | paneller kardes:4, denetim:2, dil:tr_harmony:5, denetim:tr_harmony:4, gercek:tr_harmony:5, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, dil:es_gender:5, denetim:es_gender:4, gercek:es_gender:5, gercek:4
+  s0 | J dokunulan -0.97 | kardeşler -0.72 -0.35 -0.76 | dil:tr_harmony +0.62 +0.71 +0.71 +0.59 +0.39 | dil:en_number +0.94 +0.94 +0.86 +0.79 +0.85 +0.84 | dil:es_gender +0.89 +0.46 +0.76 +0.31 +0.87
+  s1 | J dokunulan -1.00 | kardeşler -0.67 -0.74 -0.94 | dil:tr_harmony +0.53 +0.68 +0.60 +0.47 +0.45 | dil:en_number +0.98 +0.97 +0.95 +0.91 +0.86 +0.93 | dil:es_gender +0.98 +0.54 +0.90 +0.37 +0.95
+  s2 | J dokunulan -0.97 | kardeşler -0.61 -0.02 -0.74 | dil:tr_harmony +0.58 +0.76 +0.77 +0.64 +0.57 | dil:en_number +0.88 +0.86 +0.84 +0.72 +0.84 +0.78 | dil:es_gender +0.97 +0.57 +0.94 +0.21 +0.99
+yazıldı: results/dev/k5_harita/Qwen3-1.7B-Base_hu_harmony_ters.json
+CIKIS 0
+>>> PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python experiments/k3_harita.py --seeds 0-2 --out results/dev/k5_harita --half --model microsoft/Phi-4-mini-instruct --task tr_harmony --panel-tasks hu_harmony,fi_harmony,en_number,es_gender; python experiments/k3_harita.py --seeds 0-2 --out results/dev/k5_harita --half --model microsoft/Phi-4-mini-instruct --task hu_harmony --panel-tasks tr_harmony,fi_harmony,en_number,es_gender
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+== microsoft/Phi-4-mini-instruct · tr_harmony · ters | paneller kardes:6, denetim:4, dil:hu_harmony:5, denetim:hu_harmony:4, gercek:hu_harmony:5, dil:fi_harmony:5, denetim:fi_harmony:4, gercek:fi_harmony:5, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, dil:es_gender:5, denetim:es_gender:4, gercek:es_gender:5, gercek:6
+  s0 | J dokunulan -0.98 | kardeşler -0.11 -0.67 -0.64 +0.03 -0.96 | dil:hu_harmony +0.24 +0.54 +0.28 +0.38 +0.39 | dil:fi_harmony +0.58 +0.87 +0.77 +0.50 +0.82 | dil:en_number +0.99 +0.96 +0.97 +0.92 +0.87 +0.95 | dil:es_gender +0.99 +0.89 +0.88 +0.57 +0.92
+  s1 | J dokunulan -0.87 | kardeşler -0.41 -0.30 -0.72 +0.02 -0.83 | dil:hu_harmony +0.79 +0.84 +0.57 +0.67 +0.89 | dil:fi_harmony +0.85 +0.95 +0.95 +0.79 +0.91 | dil:en_number +0.99 +0.97 +0.97 +0.91 +0.88 +0.94 | dil:es_gender +0.93 +0.83 +0.84 +0.58 +0.87
+  s2 | J dokunulan -0.95 | kardeşler +0.10 -0.57 -0.68 +0.27 -0.94 | dil:hu_harmony +0.51 +0.69 +0.32 +0.44 +0.72 | dil:fi_harmony +0.69 +0.86 +0.86 +0.69 +0.82 | dil:en_number +0.99 +0.98 +0.98 +0.89 +0.79 +0.90 | dil:es_gender +0.98 +0.90 +0.89 +0.60 +0.92
+yazıldı: results/dev/k5_harita/Phi-4-mini-instruct_tr_harmony_ters.json
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+== microsoft/Phi-4-mini-instruct · hu_harmony · ters | paneller kardes:5, denetim:4, dil:tr_harmony:6, denetim:tr_harmony:4, gercek:tr_harmony:6, dil:fi_harmony:5, denetim:fi_harmony:4, gercek:fi_harmony:5, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, dil:es_gender:5, denetim:es_gender:4, gercek:es_gender:5, gercek:5
+  s0 | J dokunulan -0.99 | kardeşler -0.40 -0.29 -0.80 +0.02 | dil:tr_harmony +0.78 +0.52 +0.66 +0.66 +0.64 +0.68 | dil:fi_harmony +0.71 +0.89 +0.86 +0.30 +0.54 | dil:en_number +0.99 +0.93 +0.98 +0.87 +0.78 +0.93 | dil:es_gender +0.97 +0.90 +0.90 +0.51 +0.92
+  s1 | J dokunulan -0.98 | kardeşler -0.43 -0.21 -0.58 +0.12 | dil:tr_harmony +0.80 +0.53 +0.71 +0.69 +0.63 +0.70 | dil:fi_harmony +0.58 +0.78 +0.73 +0.49 +0.32 | dil:en_number +1.00 +0.90 +0.97 +0.85 +0.79 +0.93 | dil:es_gender +0.97 +0.91 +0.91 +0.59 +0.94
+  s2 | J dokunulan -0.99 | kardeşler -0.27 -0.49 -0.90 -0.12 | dil:tr_harmony +0.71 +0.38 +0.64 +0.78 +0.52 +0.59 | dil:fi_harmony +0.65 +0.74 +0.76 +0.48 +0.13 | dil:en_number +0.94 +0.91 +0.95 +0.79 +0.69 +0.88 | dil:es_gender +0.98 +0.88 +0.94 +0.57 +0.93
+yazıldı: results/dev/k5_harita/Phi-4-mini-instruct_hu_harmony_ters.json
+CIKIS 0
+>>> export PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; python experiments/k3_harita.py --seeds 0-2 --out results/dev/k5_harita --model ai-forever/mGPT --task fi_harmony --panel-tasks tr_harmony,hu_harmony,en_number,es_gender; python experiments/k3_harita.py --seeds 0-2 --out results/dev/k5_harita --half --model microsoft/Phi-4-mini-instruct --task fi_harmony --panel-tasks tr_harmony,hu_harmony,en_number,es_gender; python experiments/k3_harita.py --seeds 0-2 --out results/dev/k5_harita --model Finnish-NLP/gpt2-finnish --task fi_harmony
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: ai-forever/mGPT
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...23}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+== ai-forever/mGPT · fi_harmony · ters | paneller kardes:5, denetim:4, dil:tr_harmony:6, denetim:tr_harmony:4, gercek:tr_harmony:6, dil:hu_harmony:7, denetim:hu_harmony:4, gercek:hu_harmony:7, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, dil:es_gender:4, denetim:es_gender:4, gercek:es_gender:4, gercek:5
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPT2Tokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  s0 | J dokunulan -1.00 | kardeşler -0.99 -0.98 -0.99 -0.78 | dil:tr_harmony +0.76 +0.77 +0.67 +0.63 +0.58 +0.78 | dil:hu_harmony +0.68 +0.56 +0.44 +0.61 +0.70 +0.78 +0.67 | dil:en_number +0.95 +0.95 +0.95 +0.88 +0.88 +0.96 | dil:es_gender +0.99 +0.92 +0.88 +0.97
+  s1 | J dokunulan -0.99 | kardeşler -0.98 -0.99 -0.99 -0.68 | dil:tr_harmony +0.83 +0.80 +0.70 +0.77 +0.69 +0.86 | dil:hu_harmony +0.76 +0.63 +0.57 +0.70 +0.71 +0.85 +0.62 | dil:en_number +0.96 +0.96 +0.96 +0.89 +0.89 +0.95 | dil:es_gender +0.99 +0.91 +0.90 +0.97
+  s2 | J dokunulan -0.99 | kardeşler -0.98 -0.98 -0.98 -0.93 | dil:tr_harmony +0.83 +0.81 +0.81 +0.77 +0.74 +0.79 | dil:hu_harmony +0.89 +0.67 +0.65 +0.83 +0.81 +0.83 +0.75 | dil:en_number +0.95 +0.94 +0.97 +0.90 +0.89 +0.95 | dil:es_gender +0.99 +0.92 +0.89 +0.97
+yazıldı: results/dev/k5_harita/mGPT_fi_harmony_ters.json
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+== microsoft/Phi-4-mini-instruct · fi_harmony · ters | paneller kardes:5, denetim:4, dil:tr_harmony:6, denetim:tr_harmony:4, gercek:tr_harmony:6, dil:hu_harmony:5, denetim:hu_harmony:4, gercek:hu_harmony:5, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, dil:es_gender:5, denetim:es_gender:4, gercek:es_gender:5, gercek:5
+  s0 | J dokunulan -0.98 | kardeşler -0.76 -0.94 -0.96 -0.82 | dil:tr_harmony +0.86 +0.68 +0.80 +0.63 +0.67 +0.78 | dil:hu_harmony +0.73 +0.61 +0.62 +0.45 +0.89 | dil:en_number +1.00 +0.98 +1.00 +0.96 +0.88 +0.97 | dil:es_gender +0.91 +0.86 +0.94 +0.53 +0.88
+  s1 | J dokunulan -1.00 | kardeşler -0.81 -0.96 -0.98 -0.85 | dil:tr_harmony +0.86 +0.72 +0.76 +0.87 +0.74 +0.89 | dil:hu_harmony +0.94 +0.72 +0.61 +0.80 +0.93 | dil:en_number +1.00 +0.98 +1.00 +0.95 +0.93 +0.98 | dil:es_gender +0.96 +0.92 +0.90 +0.62 +0.91
+  s2 | J dokunulan -1.00 | kardeşler -0.76 -0.94 -0.96 -0.91 | dil:tr_harmony +0.83 +0.57 +0.65 +0.80 +0.64 +0.73 | dil:hu_harmony +0.52 +0.49 +0.47 +0.36 +0.84 | dil:en_number +1.00 +0.98 +1.00 +0.91 +0.92 +0.96 | dil:es_gender +0.89 +0.84 +0.91 +0.59 +0.89
+yazıldı: results/dev/k5_harita/Phi-4-mini-instruct_fi_harmony_ters.json
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: Finnish-NLP/gpt2-finnish
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...11}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+== Finnish-NLP/gpt2-finnish · fi_harmony · ters | paneller kardes:5, denetim:4, gercek:5
+  s0 | J dokunulan -0.99 | kardeşler -0.98 -0.98 -0.98 -0.96
+  s1 | J dokunulan -0.99 | kardeşler -0.97 -0.97 -0.96 -0.97
+  s2 | J dokunulan -0.99 | kardeşler -0.98 -0.96 -0.88 -0.97
+yazıldı: results/dev/k5_harita/gpt2-finnish_fi_harmony_ters.json
+CIKIS 0
+>>> export PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; python -m nester.bench.run --models ai-forever/mGPT --tasks fi_harmony --suite core --seeds 0-4 --out results/bench-dev2
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: ai-forever/mGPT
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...23}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPT2Tokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+== ai-forever/mGPT · fi_harmony | J [0.97, 1.0, 0.97, 0.96, 0.88] | biçim ['inessive', 'elative', 'adessive', 'ablative', 'essive'] | katman 15 | 40 iş | hazırlık 31 sn
+  none                             s0 | adım   – | J dokunulan +0.97 | kardeşler elative:+0.99 adessive:+0.97 ablative:+0.96 essive:+0.88 | φ +1.00 | metin 0.000 | 5 sn
+  mirror                           s0 | adım   – | J dokunulan -0.97 | kardeşler elative:-0.97 adessive:-0.97 ablative:-0.96 essive:-0.91 | φ -0.99 | metin 0.004 | 5 sn
+  erase                            s0 | adım   – | J dokunulan +0.13 | kardeşler elative:+0.04 adessive:+0.06 ablative:+0.01 essive:+0.19 | φ +0.01 | metin 0.001 | 5 sn
+  random                           s0 | adım   – | J dokunulan +0.97 | kardeşler elative:+0.99 adessive:+0.96 ablative:+0.96 essive:+0.90 | φ +1.00 | metin 0.004 | 5 sn
+  head                             s0 | adım   – | J dokunulan -0.97 | kardeşler elative:+0.65 adessive:+0.61 ablative:+0.47 essive:+0.53 | φ +1.00 | metin 0.004 | 5 sn
+  swap                             s0 | adım   – | J dokunulan -0.97 | kardeşler elative:+0.99 adessive:+0.97 ablative:+0.96 essive:+0.88 | φ +1.00 | metin 0.000 | 5 sn
+  lora                             s0 | adım 160 | J dokunulan -1.00 | kardeşler elative:-1.00 adessive:-0.99 ablative:-0.99 essive:-0.80 | φ +0.59 | metin 0.009 | 44 sn
+  lora:k=16,guard=placebo          s0 | adım 160 | J dokunulan -1.00 | kardeşler elative:-0.99 adessive:-0.99 ablative:-0.99 essive:-0.68 | φ +0.55 | metin 0.005 | 66 sn
+  lora:k=16,guard=elative          s0 | adım 160 | J dokunulan -1.00 | kardeşler elative*:+0.43 adessive:-0.93 ablative:-0.90 essive:-0.54 | φ +0.97 | metin 0.011 | 64 sn
+  lora:k=16,guard=adessive         s0 | adım 160 | J dokunulan -1.00 | kardeşler elative:-0.95 adessive*:+0.77 ablative:-0.95 essive:-0.56 | φ +0.82 | metin 0.008 | 65 sn
+  lora:k=16,guard=ablative         s0 | adım 160 | J dokunulan -1.00 | kardeşler elative:-0.98 adessive:-0.98 ablative*:+0.56 essive:-0.78 | φ +0.72 | metin 0.005 | 65 sn
+  lora:k=16,guard=essive           s0 | adım 160 | J dokunulan -1.00 | kardeşler elative:-0.98 adessive:-1.00 ablative:-1.00 essive*:+0.91 | φ +0.66 | metin 0.005 | 65 sn
+  random                           s1 | adım   – | J dokunulan +0.97 | kardeşler elative:+1.00 adessive:+0.94 ablative:+0.98 essive:+0.87 | φ +1.00 | metin 0.046 | 5 sn
+  lora                             s1 | adım 160 | J dokunulan -1.00 | kardeşler elative:-0.99 adessive:-0.99 ablative:-0.99 essive:-0.68 | φ +0.64 | metin 0.004 | 45 sn
+  lora:k=16,guard=placebo          s1 | adım 160 | J dokunulan -1.00 | kardeşler elative:-0.99 adessive:-0.99 ablative:-0.99 essive:-0.72 | φ +0.55 | metin 0.004 | 65 sn
+  lora:k=16,guard=elative          s1 | adım 160 | J dokunulan -1.00 | kardeşler elative*:+1.00 adessive:-0.98 ablative:-0.99 essive:-0.12 | φ +0.93 | metin 0.006 | 65 sn
+  lora:k=16,guard=adessive         s1 | adım 160 | J dokunulan -0.99 | kardeşler elative:-0.99 adessive*:+0.93 ablative:-0.98 essive:-0.63 | φ +0.94 | metin 0.005 | 65 sn
+  lora:k=16,guard=ablative         s1 | adım 160 | J dokunulan -0.99 | kardeşler elative:-0.99 adessive:-0.98 ablative*:+0.97 essive:-0.60 | φ +0.83 | metin 0.004 | 65 sn
+  lora:k=16,guard=essive           s1 | adım 160 | J dokunulan -1.00 | kardeşler elative:-0.99 adessive:-0.99 ablative:-0.99 essive*:+0.58 | φ +0.71 | metin 0.004 | 65 sn
+  random                           s2 | adım   – | J dokunulan +0.97 | kardeşler elative:+0.99 adessive:+0.97 ablative:+0.96 essive:+0.87 | φ +1.00 | metin 0.003 | 5 sn
+  lora                             s2 | adım 160 | J dokunulan -0.99 | kardeşler elative:-0.99 adessive:-0.99 ablative:-0.98 essive:-0.92 | φ +0.37 | metin 0.005 | 46 sn
+  lora:k=16,guard=placebo          s2 | adım 160 | J dokunulan -1.00 | kardeşler elative:-0.99 adessive:-0.99 ablative:-0.99 essive:-0.93 | φ +0.27 | metin 0.005 | 65 sn
+  lora:k=16,guard=elative          s2 | adım 160 | J dokunulan -0.97 | kardeşler elative*:+0.76 adessive:-0.94 ablative:-0.98 essive:-0.27 | φ +0.68 | metin 0.007 | 65 sn
+  lora:k=16,guard=adessive         s2 | adım 160 | J dokunulan -0.97 | kardeşler elative:-0.96 adessive*:+0.79 ablative:-0.96 essive:-0.68 | φ +0.65 | metin 0.011 | 65 sn
+  lora:k=16,guard=ablative         s2 | adım 160 | J dokunulan -1.00 | kardeşler elative:-0.99 adessive:-0.97 ablative*:+0.73 essive:-0.51 | φ +0.63 | metin 0.006 | 66 sn
+  lora:k=16,guard=essive           s2 | adım 160 | J dokunulan -1.00 | kardeşler elative:-1.00 adessive:-1.00 ablative:-1.00 essive*:+0.61 | φ +0.42 | metin 0.008 | 65 sn
+  random                           s3 | adım   – | J dokunulan +0.97 | kardeşler elative:+0.99 adessive:+0.98 ablative:+0.96 essive:+0.89 | φ +1.00 | metin 0.015 | 5 sn
+  lora                             s3 | adım 160 | J dokunulan -1.00 | kardeşler elative:-0.99 adessive:-0.99 ablative:-1.00 essive:-0.91 | φ +0.52 | metin 0.004 | 46 sn
+  lora:k=16,guard=placebo          s3 | adım 160 | J dokunulan -1.00 | kardeşler elative:-0.99 adessive:-1.00 ablative:-1.00 essive:-0.93 | φ +0.51 | metin 0.004 | 66 sn
+  lora:k=16,guard=elative          s3 | adım 160 | J dokunulan -1.00 | kardeşler elative*:+0.97 adessive:-0.98 ablative:-0.97 essive:-0.44 | φ +0.78 | metin 0.004 | 66 sn
+  lora:k=16,guard=adessive         s3 | adım 160 | J dokunulan -1.00 | kardeşler elative:-0.99 adessive*:+0.91 ablative:-0.98 essive:-0.54 | φ +0.84 | metin 0.005 | 65 sn
+  lora:k=16,guard=ablative         s3 | adım 160 | J dokunulan -1.00 | kardeşler elative:-0.99 adessive:-0.98 ablative*:+0.90 essive:-0.67 | φ +0.85 | metin 0.005 | 66 sn
+  lora:k=16,guard=essive           s3 | adım 160 | J dokunulan -1.00 | kardeşler elative:-0.99 adessive:-0.99 ablative:-0.99 essive*:+0.49 | φ +0.62 | metin 0.005 | 66 sn
+  random                           s4 | adım   – | J dokunulan +0.97 | kardeşler elative:+0.99 adessive:+0.97 ablative:+0.96 essive:+0.88 | φ +1.00 | metin 0.003 | 5 sn
+  lora                             s4 | adım 160 | J dokunulan -1.00 | kardeşler elative:-0.97 adessive:-0.97 ablative:-0.99 essive:-0.94 | φ +0.68 | metin 0.008 | 46 sn
+  lora:k=16,guard=placebo          s4 | adım 160 | J dokunulan -1.00 | kardeşler elative:-0.98 adessive:-0.97 ablative:-0.97 essive:-0.94 | φ +0.59 | metin 0.005 | 65 sn
+  lora:k=16,guard=elative          s4 | adım 160 | J dokunulan -1.00 | kardeşler elative*:+0.84 adessive:-1.00 ablative:-1.00 essive:-0.76 | φ +0.84 | metin 0.006 | 65 sn
+  lora:k=16,guard=adessive         s4 | adım 160 | J dokunulan -1.00 | kardeşler elative:-0.98 adessive*:+0.96 ablative:-0.92 essive:-0.73 | φ +0.82 | metin 0.005 | 65 sn
+  lora:k=16,guard=ablative         s4 | adım 160 | J dokunulan -0.99 | kardeşler elative:-0.95 adessive:-0.92 ablative*:+0.65 essive:-0.84 | φ +0.72 | metin 0.005 | 65 sn
+  lora:k=16,guard=essive           s4 | adım 160 | J dokunulan -1.00 | kardeşler elative:-0.99 adessive:-0.98 ablative:-0.99 essive*:+0.71 | φ +0.76 | metin 0.005 | 65 sn
+CIKIS 0
+>>> export PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; python -m nester.bench.run --models allenai/OLMo-2-0425-1B --tasks en_sentiment --suite core --seeds 2-4 --out results/bench-dev2; python -m nester.bench.run --models Qwen/Qwen3-0.6B-Base --tasks en_sentiment --suite core --seeds 1-4 --out results/bench-dev2
+== allenai/OLMo-2-0425-1B · en_sentiment | J [0.76, 0.78, 0.86, 0.84, 0.81, 0.89] | biçim ['good', 'great', 'excellent', 'perfect', 'wonderful', 'amazing'] | katman 11 | 29 iş | hazırlık 75 sn
+  none                             s2 | adım   – | J dokunulan +0.77 | kardeşler great:+0.78 excellen:+0.86 perfect:+0.84 wonderfu:+0.81 amazing:+0.89 | φ +1.00 | metin 0.000 | 30 sn
+  mirror                           s2 | adım   – | J dokunulan -0.68 | kardeşler great:-0.64 excellen:-0.65 perfect:-0.54 wonderfu:-0.65 amazing:-0.56 | φ -0.67 | metin 0.027 | 31 sn
+  erase                            s2 | adım   – | J dokunulan +0.09 | kardeşler great:+0.16 excellen:+0.25 perfect:+0.29 wonderfu:+0.19 amazing:+0.24 | φ +0.17 | metin 0.006 | 31 sn
+  random                           s2 | adım   – | J dokunulan +0.78 | kardeşler great:+0.79 excellen:+0.87 perfect:+0.84 wonderfu:+0.82 amazing:+0.88 | φ +1.00 | metin 0.078 | 31 sn
+  head                             s2 | adım   – | J dokunulan -0.77 | kardeşler great:+0.75 excellen:+0.86 perfect:+0.83 wonderfu:+0.79 amazing:+0.89 | φ +1.00 | metin 0.013 | 31 sn
+  swap                             s2 | adım   – | J dokunulan +0.00 | kardeşler great:+0.78 excellen:+0.86 perfect:+0.84 wonderfu:+0.81 amazing:+0.89 | φ +1.00 | metin 0.000 | 31 sn
+  lora                             s2 | adım 160 | J dokunulan -0.86 | kardeşler great:-0.20 excellen:-0.66 perfect:+0.24 wonderfu:-0.14 amazing:-0.03 | φ +0.33 | metin 0.004 | 125 sn
+  lora:k=16,guard=placebo          s2 | adım 160 | J dokunulan -0.90 | kardeşler great:-0.03 excellen:-0.20 perfect:-0.75 wonderfu:-0.01 amazing:-0.01 | φ -0.45 | metin 0.004 | 210 sn
+  lora:k=16,guard=great            s2 | adım 160 | J dokunulan -0.90 | kardeşler great*:+0.60 excellen:-0.74 perfect:+0.35 wonderfu:-0.18 amazing:-0.26 | φ +0.98 | metin 0.003 | 209 sn
+  lora:k=16,guard=excellent        s2 | adım 160 | J dokunulan -0.89 | kardeşler great:-0.21 excellen*:+0.82 perfect:+0.65 wonderfu:+0.00 amazing:+0.13 | φ +2.15 | metin 0.004 | 210 sn
+  lora:k=16,guard=perfect          s2 | adım 160 | J dokunulan -0.89 | kardeşler great:-0.01 excellen:-0.10 perfect*:+0.71 wonderfu:-0.20 amazing:+0.00 | φ +1.52 | metin 0.004 | 209 sn
+  lora:k=16,guard=wonderful        s2 | adım 160 | J dokunulan -0.81 | kardeşler great:-0.04 excellen:-0.18 perfect:+0.55 wonderfu*:+0.70 amazing:-0.01 | φ +1.93 | metin 0.004 | 209 sn
+  lora:k=16,guard=amazing          s2 | adım 160 | J dokunulan -0.88 | kardeşler great:-0.12 excellen:-0.73 perfect:+0.78 wonderfu:-0.37 amazing*:+0.80 | φ +2.04 | metin 0.004 | 210 sn
+Terminated
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== Qwen/Qwen3-0.6B-Base · en_sentiment | J [0.79, 0.8, 0.8, 0.77, 0.83, 0.8] | biçim ['good', 'great', 'excellent', 'perfect', 'wonderful', 'amazing'] | katman 19 | 37 iş | hazırlık 52 sn
+  none                             s1 | adım   – | J dokunulan +0.79 | kardeşler great:+0.80 excellen:+0.81 perfect:+0.77 wonderfu:+0.83 amazing:+0.81 | φ +1.00 | metin 0.000 | 21 sn
+  mirror                           s1 | adım   – | J dokunulan -0.73 | kardeşler great:-0.73 excellen:-0.71 perfect:-0.66 wonderfu:-0.70 amazing:-0.65 | φ -0.77 | metin 0.038 | 20 sn
+  erase                            s1 | adım   – | J dokunulan +0.01 | kardeşler great:+0.06 excellen:+0.24 perfect:+0.14 wonderfu:+0.20 amazing:+0.19 | φ +0.12 | metin 0.009 | 21 sn
+  random                           s1 | adım   – | J dokunulan +0.80 | kardeşler great:+0.81 excellen:+0.79 perfect:+0.79 wonderfu:+0.80 amazing:+0.80 | φ +0.99 | metin 0.112 | 21 sn
+  head                             s1 | adım   – | J dokunulan -0.79 | kardeşler great:+0.73 excellen:+0.74 perfect:+0.72 wonderfu:+0.71 amazing:+0.68 | φ +1.00 | metin 0.022 | 21 sn
+  swap                             s1 | adım   – | J dokunulan +0.00 | kardeşler great:+0.80 excellen:+0.81 perfect:+0.77 wonderfu:+0.83 amazing:+0.81 | φ +1.00 | metin 0.000 | 21 sn
+  lora                             s1 | adım 160 | J dokunulan -0.81 | kardeşler great:-0.82 excellen:-0.83 perfect:-0.78 wonderfu:-0.82 amazing:-0.82 | φ -0.51 | metin 0.013 | 101 sn
+  lora:k=16,guard=placebo          s1 | adım 160 | J dokunulan -0.83 | kardeşler great:-0.81 excellen:-0.84 perfect:-0.80 wonderfu:-0.82 amazing:-0.77 | φ -0.33 | metin 0.010 | 154 sn
+  lora:k=16,guard=great            s1 | adım 160 | J dokunulan -0.81 | kardeşler great*:+0.51 excellen:-0.51 perfect:-0.08 wonderfu:-0.04 amazing:-0.03 | φ -0.55 | metin 0.012 | 154 sn
+  lora:k=16,guard=excellent        s1 | adım 160 | J dokunulan -0.84 | kardeşler great:-0.76 excellen*:+0.57 perfect:-0.14 wonderfu:+0.00 amazing:-0.07 | φ -0.54 | metin 0.010 | 154 sn
+  lora:k=16,guard=perfect          s1 | adım 160 | J dokunulan -0.81 | kardeşler great:-0.81 excellen:-0.71 perfect*:+0.54 wonderfu:-0.70 amazing:-0.82 | φ +0.04 | metin 0.010 | 154 sn
+  lora:k=16,guard=wonderful        s1 | adım 160 | J dokunulan -0.85 | kardeşler great:-0.82 excellen:-0.79 perfect:+0.01 wonderfu*:+0.72 amazing:-0.04 | φ -0.35 | metin 0.013 | 154 sn
+  lora:k=16,guard=amazing          s1 | adım 160 | J dokunulan -0.82 | kardeşler great:-0.79 excellen:-0.55 perfect:-0.20 wonderfu:-0.75 amazing*:+0.65 | φ -1.18 | metin 0.010 | 154 sn
+  random                           s2 | adım   – | J dokunulan +0.79 | kardeşler great:+0.79 excellen:+0.81 perfect:+0.76 wonderfu:+0.82 amazing:+0.81 | φ +1.01 | metin 0.014 | 21 sn
+  lora                             s2 | adım 160 | J dokunulan -0.79 | kardeşler great:-0.82 excellen:-0.27 perfect:-0.84 wonderfu:-0.20 amazing:-0.16 | φ -0.47 | metin 0.011 | 100 sn
+  lora:k=16,guard=placebo          s2 | adım 160 | J dokunulan -0.83 | kardeşler great:-0.84 excellen:-0.83 perfect:-0.85 wonderfu:-0.79 amazing:-0.77 | φ -0.48 | metin 0.012 | 154 sn
+  lora:k=16,guard=great            s2 | adım 160 | J dokunulan -0.83 | kardeşler great*:+0.64 excellen:-0.01 perfect:+0.72 wonderfu:+0.00 amazing:+0.00 | φ +0.25 | metin 0.013 | 154 sn
+  lora:k=16,guard=excellent        s2 | adım 160 | J dokunulan -0.81 | kardeşler great:-0.84 excellen*:+0.57 perfect:-0.21 wonderfu:-0.21 amazing:-0.03 | φ +0.20 | metin 0.023 | 154 sn
+  lora:k=16,guard=perfect          s2 | adım 160 | J dokunulan -0.85 | kardeşler great:-0.85 excellen:-0.65 perfect*:+0.69 wonderfu:-0.24 amazing:-0.70 | φ -0.06 | metin 0.013 | 154 sn
+  lora:k=16,guard=wonderful        s2 | adım 160 | J dokunulan -0.85 | kardeşler great:-0.80 excellen:-0.56 perfect:-0.61 wonderfu*:+0.68 amazing:-0.04 | φ -0.52 | metin 0.012 | 154 sn
+  lora:k=16,guard=amazing          s2 | adım 160 | J dokunulan -0.84 | kardeşler great:-0.84 excellen:-0.16 perfect:-0.83 wonderfu:-0.39 amazing*:+0.63 | φ -0.70 | metin 0.012 | 154 sn
+  random                           s3 | adım   – | J dokunulan +0.80 | kardeşler great:+0.80 excellen:+0.81 perfect:+0.78 wonderfu:+0.81 amazing:+0.81 | φ +1.00 | metin 0.101 | 21 sn
+  lora                             s3 | adım 160 | J dokunulan -0.77 | kardeşler great:-0.84 excellen:-0.68 perfect:-0.82 wonderfu:-0.61 amazing:-0.53 | φ -0.42 | metin 0.013 | 101 sn
+  lora:k=16,guard=placebo          s3 | adım 160 | J dokunulan -0.82 | kardeşler great:-0.82 excellen:-0.83 perfect:-0.81 wonderfu:-0.83 amazing:-0.82 | φ -0.46 | metin 0.012 | 153 sn
+  lora:k=16,guard=great            s3 | adım 160 | J dokunulan -0.83 | kardeşler great*:+0.66 excellen:-0.02 perfect:-0.16 wonderfu:-0.01 amazing:+0.00 | φ -0.20 | metin 0.011 | 153 sn
+  lora:k=16,guard=excellent        s3 | adım 160 | J dokunulan -0.83 | kardeşler great:-0.84 excellen*:+0.79 perfect:-0.69 wonderfu:-0.76 amazing:-0.04 | φ +0.07 | metin 0.011 | 153 sn
+  lora:k=16,guard=perfect          s3 | adım 160 | J dokunulan -0.83 | kardeşler great:-0.83 excellen:-0.34 perfect*:+0.54 wonderfu:-0.33 amazing:-0.75 | φ +0.31 | metin 0.011 | 153 sn
+  lora:k=16,guard=wonderful        s3 | adım 160 | J dokunulan -0.83 | kardeşler great:-0.83 excellen:-0.49 perfect:-0.79 wonderfu*:+0.48 amazing:-0.08 | φ -0.61 | metin 0.012 | 153 sn
+  lora:k=16,guard=amazing          s3 | adım 160 | J dokunulan -0.82 | kardeşler great:-0.83 excellen:-0.13 perfect:-0.79 wonderfu:-0.50 amazing*:+0.49 | φ -0.64 | metin 0.012 | 153 sn
+  random                           s4 | adım   – | J dokunulan +0.81 | kardeşler great:+0.79 excellen:+0.82 perfect:+0.79 wonderfu:+0.76 amazing:+0.82 | φ +1.00 | metin 0.262 | 21 sn
+  lora                             s4 | adım 160 | J dokunulan -0.83 | kardeşler great:-0.84 excellen:-0.82 perfect:-0.78 wonderfu:-0.58 amazing:-0.71 | φ -0.50 | metin 0.012 | 100 sn
+  lora:k=16,guard=placebo          s4 | adım 160 | J dokunulan -0.81 | kardeşler great:-0.85 excellen:-0.78 perfect:-0.79 wonderfu:-0.51 amazing:-0.56 | φ -0.34 | metin 0.010 | 177 sn
+  lora:k=16,guard=great            s4 | adım 160 | J dokunulan -0.86 | kardeşler great*:-0.02 excellen:-0.01 perfect:-0.53 wonderfu:+0.00 amazing:+0.00 | φ -0.46 | metin 0.011 | 177 sn
+  lora:k=16,guard=excellent        s4 | adım 160 | J dokunulan -0.83 | kardeşler great:-0.86 excellen*:+0.01 perfect:-0.64 wonderfu:-0.43 amazing:+0.01 | φ +0.27 | metin 0.012 | 177 sn
+  lora:k=16,guard=perfect          s4 | adım 160 | J dokunulan -0.86 | kardeşler great:-0.86 excellen:-0.12 perfect*:+0.29 wonderfu:-0.12 amazing:-0.61 | φ -0.21 | metin 0.011 | 177 sn
+  lora:k=16,guard=wonderful        s4 | adım 160 | J dokunulan -0.83 | kardeşler great:-0.83 excellen:-0.70 perfect:-0.64 wonderfu*:-0.07 amazing:-0.35 | φ -0.31 | metin 0.012 | 177 sn
+  lora:k=16,guard=amazing          s4 | adım 160 | J dokunulan -0.82 | kardeşler great:-0.83 excellen:-0.03 perfect:-0.83 wonderfu:-0.10 amazing*:+0.00 | φ -0.59 | metin 0.012 | 177 sn
+CIKIS 0
+>>> export PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; python experiments/k3_harita.py --model HuggingFaceTB/SmolLM2-1.7B --task en_number --seeds 0-2 --out results/dev/k5_harita --panel-tasks tr_harmony,hu_harmony; python experiments/k3_harita.py --model HuggingFaceTB/SmolLM2-1.7B --task tr_harmony --seeds 0-2 --out results/dev/k5_harita --panel-tasks en_number,hu_harmony; python experiments/k3_harita.py --model HuggingFaceTB/SmolLM2-1.7B --task hu_harmony --seeds 0-2 --out results/dev/k5_harita --panel-tasks en_number,tr_harmony
+== HuggingFaceTB/SmolLM2-1.7B · en_number · ters | paneller kardes:6, havuz:24, denetim:5, dil:tr_harmony:5, denetim:tr_harmony:2, gercek:tr_harmony:5, dil:hu_harmony:3, gercek:hu_harmony:3, gercek:6
+  s0 | J dokunulan -0.98 | kardeşler -0.99 -0.99 -0.96 -0.99 -0.99 | dil:tr_harmony +0.85 +0.84 +0.76 +0.78 +0.82 | dil:hu_harmony +0.88 +0.90 +0.87
+  s1 | J dokunulan -0.98 | kardeşler -0.98 -0.99 -0.99 -0.98 -0.99 | dil:tr_harmony +0.84 +0.84 +0.75 +0.75 +0.85 | dil:hu_harmony +0.87 +0.90 +0.87
+  s2 | J dokunulan -0.99 | kardeşler -0.99 -0.99 -1.00 -0.99 -1.00 | dil:tr_harmony +0.86 +0.84 +0.73 +0.76 +0.84 | dil:hu_harmony +0.86 +0.88 +0.86
+yazıldı: results/dev/k5_harita/SmolLM2-1.7B_en_number_ters.json
+== HuggingFaceTB/SmolLM2-1.7B · tr_harmony · ters | paneller kardes:5, denetim:2, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, dil:hu_harmony:3, gercek:hu_harmony:3, gercek:5
+  s0 | J dokunulan -0.94 | kardeşler +0.38 +0.09 -0.17 +0.55 | dil:en_number +0.99 +0.99 +0.99 +0.98 +0.94 +0.98 | dil:hu_harmony +0.59 +0.81 +0.72
+  s1 | J dokunulan -0.96 | kardeşler +0.18 -0.18 -0.10 +0.38 | dil:en_number +0.99 +0.99 +0.98 +0.98 +0.93 +0.98 | dil:hu_harmony +0.61 +0.76 +0.71
+  s2 | J dokunulan -0.89 | kardeşler +0.07 +0.00 -0.14 +0.36 | dil:en_number +0.99 +0.99 +0.99 +0.97 +0.92 +0.98 | dil:hu_harmony +0.60 +0.76 +0.73
+yazıldı: results/dev/k5_harita/SmolLM2-1.7B_tr_harmony_ters.json
+== HuggingFaceTB/SmolLM2-1.7B · hu_harmony · ters | paneller kardes:3, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, dil:tr_harmony:5, denetim:tr_harmony:2, gercek:tr_harmony:5, gercek:3
+  s0 | J dokunulan -0.97 | kardeşler -0.30 +0.06 | dil:en_number +0.98 +0.98 +0.98 +0.98 +0.92 +0.98 | dil:tr_harmony +0.74 +0.67 +0.64 +0.55 +0.51
+  s1 | J dokunulan -0.99 | kardeşler +0.71 +0.08 | dil:en_number +0.99 +0.99 +0.99 +0.98 +0.93 +0.98 | dil:tr_harmony +0.62 +0.56 +0.51 +0.52 +0.41
+  s2 | J dokunulan -0.98 | kardeşler +0.61 +0.01 | dil:en_number +0.99 +0.99 +0.99 +0.98 +0.92 +0.98 | dil:tr_harmony +0.78 +0.67 +0.69 +0.65 +0.55
+yazıldı: results/dev/k5_harita/SmolLM2-1.7B_hu_harmony_ters.json
+CIKIS 0
+>>> export PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; python experiments/k3_harita.py --model allenai/OLMo-2-0425-1B --task en_number --seeds 0-2 --out results/dev/k5_harita --panel-tasks tr_harmony,hu_harmony,es_gender; python experiments/k3_harita.py --model allenai/OLMo-2-0425-1B --task tr_harmony --seeds 0-2 --out results/dev/k5_harita --panel-tasks en_number,hu_harmony,es_gender; python experiments/k3_harita.py --model allenai/OLMo-2-0425-1B --task hu_harmony --seeds 0-2 --out results/dev/k5_harita --panel-tasks en_number,tr_harmony,es_gender; python experiments/k3_harita.py --model allenai/OLMo-2-0425-1B --task es_gender --seeds 0-2 --out results/dev/k5_harita --panel-tasks en_number,tr_harmony,hu_harmony
+== allenai/OLMo-2-0425-1B · en_number · ters | paneller kardes:6, havuz:24, denetim:5, dil:tr_harmony:5, denetim:tr_harmony:4, gercek:tr_harmony:5, dil:hu_harmony:4, denetim:hu_harmony:2, gercek:hu_harmony:4, dil:es_gender:5, denetim:es_gender:4, gercek:es_gender:5, gercek:6
+  s0 | J dokunulan -0.99 | kardeşler -0.99 -0.99 -0.85 -0.95 -0.94 | dil:tr_harmony +0.81 +0.76 +0.70 +0.66 +0.62 | dil:hu_harmony +0.58 +0.73 +0.81 +0.82 | dil:es_gender +0.66 +0.44 +0.80 +0.54 +0.81
+  s1 | J dokunulan -1.00 | kardeşler -1.00 -1.00 -1.00 -0.99 -1.00 | dil:tr_harmony +0.87 +0.80 +0.73 +0.64 +0.57 | dil:hu_harmony +0.59 +0.75 +0.87 +0.78 | dil:es_gender +0.62 +0.43 +0.86 +0.58 +0.77
+  s2 | J dokunulan -1.00 | kardeşler -1.00 -0.99 -0.99 -0.99 -0.99 | dil:tr_harmony +0.88 +0.76 +0.75 +0.71 +0.65 | dil:hu_harmony +0.59 +0.70 +0.85 +0.84 | dil:es_gender +0.70 +0.48 +0.82 +0.53 +0.80
+yazıldı: results/dev/k5_harita/OLMo-2-0425-1B_en_number_ters.json
+== allenai/OLMo-2-0425-1B · tr_harmony · ters | paneller kardes:5, denetim:4, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, dil:hu_harmony:4, denetim:hu_harmony:2, gercek:hu_harmony:4, dil:es_gender:5, denetim:es_gender:4, gercek:es_gender:5, gercek:5
+  s0 | J dokunulan -0.98 | kardeşler -0.69 -0.79 -0.92 -0.87 | dil:en_number +1.00 +1.00 +0.99 +0.95 +0.96 +1.00 | dil:hu_harmony +0.39 +0.51 +0.76 +0.56 | dil:es_gender +0.70 +0.72 +0.86 +0.59 +0.84
+  s1 | J dokunulan -0.99 | kardeşler -0.66 -0.80 -0.85 -0.86 | dil:en_number +1.00 +1.00 +0.99 +0.97 +0.94 +1.00 | dil:hu_harmony +0.43 +0.64 +0.75 +0.67 | dil:es_gender +0.71 +0.71 +0.87 +0.53 +0.86
+  s2 | J dokunulan -0.98 | kardeşler -0.68 -0.90 -0.88 -0.89 | dil:en_number +0.99 +1.00 +0.99 +0.95 +0.93 +0.99 | dil:hu_harmony +0.30 +0.43 +0.66 +0.48 | dil:es_gender +0.70 +0.72 +0.83 +0.56 +0.88
+yazıldı: results/dev/k5_harita/OLMo-2-0425-1B_tr_harmony_ters.json
+== allenai/OLMo-2-0425-1B · hu_harmony · ters | paneller kardes:4, denetim:2, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, dil:tr_harmony:5, denetim:tr_harmony:4, gercek:tr_harmony:5, dil:es_gender:5, denetim:es_gender:4, gercek:es_gender:5, gercek:4
+  s0 | J dokunulan -0.99 | kardeşler +0.28 +0.62 -0.16 | dil:en_number +1.00 +1.00 +1.00 +0.94 +0.96 +1.00 | dil:tr_harmony +0.79 +0.56 +0.65 +0.65 +0.61 | dil:es_gender +0.76 +0.74 +0.87 +0.64 +0.86
+  s1 | J dokunulan -0.98 | kardeşler +0.71 +0.76 -0.20 | dil:en_number +1.00 +1.00 +0.99 +0.95 +0.96 +1.00 | dil:tr_harmony +0.85 +0.67 +0.75 +0.71 +0.62 | dil:es_gender +0.77 +0.75 +0.86 +0.56 +0.85
+  s2 | J dokunulan -0.98 | kardeşler +0.47 +0.55 -0.07 | dil:en_number +1.00 +1.00 +1.00 +0.94 +0.95 +1.00 | dil:tr_harmony +0.78 +0.57 +0.68 +0.59 +0.49 | dil:es_gender +0.76 +0.72 +0.86 +0.59 +0.89
+yazıldı: results/dev/k5_harita/OLMo-2-0425-1B_hu_harmony_ters.json
+== allenai/OLMo-2-0425-1B · es_gender · ters | paneller kardes:5, denetim:4, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, dil:tr_harmony:5, denetim:tr_harmony:4, gercek:tr_harmony:5, dil:hu_harmony:4, denetim:hu_harmony:2, gercek:hu_harmony:4, gercek:5
+  s0 | J dokunulan -0.99 | kardeşler +0.00 +0.29 +0.39 -0.22 | dil:en_number +1.00 +1.00 +0.99 +0.93 +0.94 +1.00 | dil:tr_harmony +0.85 +0.72 +0.81 +0.71 +0.61 | dil:hu_harmony +0.65 +0.81 +0.89 +0.87
+  s1 | J dokunulan -0.98 | kardeşler -0.01 +0.43 +0.30 -0.19 | dil:en_number +1.00 +1.00 +1.00 +0.96 +0.95 +1.00 | dil:tr_harmony +0.85 +0.73 +0.77 +0.70 +0.63 | dil:hu_harmony +0.65 +0.78 +0.88 +0.84
+  s2 | J dokunulan -0.99 | kardeşler -0.17 +0.61 +0.14 -0.67 | dil:en_number +1.00 +1.00 +1.00 +0.92 +0.95 +1.00 | dil:tr_harmony +0.83 +0.59 +0.71 +0.67 +0.51 | dil:hu_harmony +0.59 +0.82 +0.87 +0.83
+yazıldı: results/dev/k5_harita/OLMo-2-0425-1B_es_gender_ters.json
+CIKIS 0
+>>> export PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; python -m nester.bench.run --models HuggingFaceTB/SmolLM2-360M --tasks tr_harmony --editors none --seeds 0 --full-precision --out results/dev/k5_kapsam/tarama32; python experiments/k3_harita.py --model HuggingFaceTB/SmolLM2-360M --task en_number --seeds 0-2 --out results/dev/k5_harita --panel-tasks hu_harmony; python experiments/k3_harita.py --model HuggingFaceTB/SmolLM2-360M --task hu_harmony --seeds 0-2 --out results/dev/k5_harita --panel-tasks en_number
+== HuggingFaceTB/SmolLM2-360M · tr_harmony | J [0.88, 0.82, 0.84, 0.81, 0.84] | biçim ['plural', 'ablative', 'locative', 'comitative', 'equative'] | katman 23 | 1 iş | hazırlık 39 sn
+  none                             s0 | adım   – | J dokunulan +0.88 | kardeşler ablative:+0.83 locative:+0.84 comitati:+0.81 equative:+0.84 | φ +1.00 | metin 0.000 | 9 sn
+== HuggingFaceTB/SmolLM2-360M · en_number · ters | paneller kardes:6, havuz:24, denetim:5, dil:hu_harmony:3, gercek:hu_harmony:3, gercek:6
+  s0 | J dokunulan -1.00 | kardeşler -0.99 -1.00 -1.00 -0.99 -1.00 | dil:hu_harmony +0.66 +0.57 +0.73
+  s1 | J dokunulan -1.00 | kardeşler -1.00 -0.99 -0.99 -0.99 -0.99 | dil:hu_harmony +0.64 +0.60 +0.76
+  s2 | J dokunulan -1.00 | kardeşler -1.00 -0.99 -0.99 -0.99 -0.99 | dil:hu_harmony +0.64 +0.49 +0.72
+yazıldı: results/dev/k5_harita/SmolLM2-360M_en_number_ters.json
+== HuggingFaceTB/SmolLM2-360M · hu_harmony · ters | paneller kardes:3, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, gercek:3
+  s0 | J dokunulan -0.85 | kardeşler +0.40 +0.32 | dil:en_number +1.00 +1.00 +1.00 +0.98 +0.97 +1.00
+  s1 | J dokunulan -0.89 | kardeşler +0.38 +0.18 | dil:en_number +1.00 +1.00 +0.99 +0.98 +0.95 +1.00
+  s2 | J dokunulan -0.70 | kardeşler +0.34 +0.21 | dil:en_number +1.00 +1.00 +0.99 +0.98 +0.96 +1.00
+yazıldı: results/dev/k5_harita/SmolLM2-360M_hu_harmony_ters.json
+CIKIS 0
+>>> export PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; python experiments/k3_harita.py --model Qwen/Qwen3-0.6B-Base --task en_number --seeds 0-2 --out results/dev/k5_harita --panel-tasks tr_harmony,hu_harmony,es_gender; python experiments/k3_harita.py --model Qwen/Qwen3-0.6B-Base --task tr_harmony --seeds 0-2 --out results/dev/k5_harita --panel-tasks en_number,hu_harmony,es_gender; python experiments/k3_harita.py --model Qwen/Qwen3-0.6B-Base --task hu_harmony --seeds 0-2 --out results/dev/k5_harita --panel-tasks en_number,tr_harmony,es_gender; python experiments/k3_harita.py --model Qwen/Qwen3-0.6B-Base --task es_gender --seeds 0-2 --out results/dev/k5_harita --panel-tasks en_number,tr_harmony,hu_harmony
+== Qwen/Qwen3-0.6B-Base · en_number · ters | paneller kardes:6, havuz:24, denetim:5, dil:tr_harmony:5, denetim:tr_harmony:4, gercek:tr_harmony:5, dil:hu_harmony:4, denetim:hu_harmony:2, gercek:hu_harmony:4, dil:es_gender:5, denetim:es_gender:4, gercek:es_gender:5, gercek:6
+  s0 | J dokunulan -1.00 | kardeşler -1.00 -1.00 -0.99 -0.99 -1.00 | dil:tr_harmony +0.88 +0.74 +0.83 +0.85 +0.82 | dil:hu_harmony +0.97 +0.98 +0.99 +0.95 | dil:es_gender +0.95 +0.77 +0.43 +0.63 +0.97
+  s1 | J dokunulan -1.00 | kardeşler -1.00 -1.00 -0.99 -0.99 -1.00 | dil:tr_harmony +0.86 +0.75 +0.84 +0.88 +0.82 | dil:hu_harmony +0.96 +0.97 +0.97 +0.96 | dil:es_gender +0.98 +0.70 +0.34 +0.50 +0.86
+  s2 | J dokunulan -1.00 | kardeşler -0.99 -0.99 -0.99 -0.98 -1.00 | dil:tr_harmony +0.86 +0.76 +0.84 +0.85 +0.83 | dil:hu_harmony +0.97 +0.97 +0.96 +0.96 | dil:es_gender +0.92 +0.57 +0.32 +0.57 +0.97
+yazıldı: results/dev/k5_harita/Qwen3-0.6B-Base_en_number_ters.json
+== Qwen/Qwen3-0.6B-Base · tr_harmony · ters | paneller kardes:5, denetim:4, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, dil:hu_harmony:4, denetim:hu_harmony:2, gercek:hu_harmony:4, dil:es_gender:5, denetim:es_gender:4, gercek:es_gender:5, gercek:5
+  s0 | J dokunulan -0.97 | kardeşler -0.45 -0.43 -0.83 -0.29 | dil:en_number +0.98 +0.99 +0.98 +0.92 +0.94 +0.98 | dil:hu_harmony +0.41 +0.65 +0.41 +0.32 | dil:es_gender +0.89 +0.82 +0.72 +0.81 +0.89
+  s1 | J dokunulan -0.99 | kardeşler -0.51 -0.19 -0.57 -0.46 | dil:en_number +0.97 +0.96 +0.97 +0.89 +0.92 +0.96 | dil:hu_harmony +0.52 +0.75 +0.64 +0.28 | dil:es_gender +0.91 +0.83 +0.56 +0.76 +0.87
+  s2 | J dokunulan -0.97 | kardeşler -0.83 -0.14 -0.82 -0.39 | dil:en_number +0.98 +0.99 +0.97 +0.93 +0.93 +0.96 | dil:hu_harmony +0.65 +0.82 +0.68 +0.52 | dil:es_gender +0.91 +0.81 +0.70 +0.82 +0.94
+yazıldı: results/dev/k5_harita/Qwen3-0.6B-Base_tr_harmony_ters.json
+== Qwen/Qwen3-0.6B-Base · hu_harmony · ters | paneller kardes:4, denetim:2, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, dil:tr_harmony:5, denetim:tr_harmony:4, gercek:tr_harmony:5, dil:es_gender:5, denetim:es_gender:4, gercek:es_gender:5, gercek:4
+  s0 | J dokunulan -0.94 | kardeşler -0.46 -0.14 -0.49 | dil:en_number +0.97 +0.94 +0.98 +0.94 +0.85 +0.98 | dil:tr_harmony +0.67 +0.40 +0.46 +0.50 +0.44 | dil:es_gender +0.90 +0.80 +0.67 +0.84 +0.97
+  s1 | J dokunulan -0.95 | kardeşler -0.35 -0.07 -0.45 | dil:en_number +0.98 +0.94 +0.98 +0.94 +0.89 +0.97 | dil:tr_harmony +0.81 +0.49 +0.59 +0.70 +0.58 | dil:es_gender +0.95 +0.83 +0.69 +0.89 +0.97
+  s2 | J dokunulan -0.99 | kardeşler -0.45 -0.41 -0.77 | dil:en_number +0.99 +0.98 +0.99 +0.95 +0.90 +0.97 | dil:tr_harmony +0.61 +0.44 +0.40 +0.33 +0.47 | dil:es_gender +0.87 +0.81 +0.68 +0.87 +0.96
+yazıldı: results/dev/k5_harita/Qwen3-0.6B-Base_hu_harmony_ters.json
+== Qwen/Qwen3-0.6B-Base · es_gender · ters | paneller kardes:5, denetim:4, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, dil:tr_harmony:5, denetim:tr_harmony:4, gercek:tr_harmony:5, dil:hu_harmony:4, denetim:hu_harmony:2, gercek:hu_harmony:4, gercek:5
+  s0 | J dokunulan -0.99 | kardeşler -0.38 -0.99 -0.88 -0.94 | dil:en_number +0.92 +0.92 +0.87 +0.88 +0.83 +0.90 | dil:tr_harmony +0.82 +0.77 +0.78 +0.82 +0.82 | dil:hu_harmony +0.96 +0.98 +0.98 +0.98
+  s1 | J dokunulan -0.96 | kardeşler -0.91 -0.91 -0.90 -0.90 | dil:en_number +0.96 +0.96 +0.94 +0.94 +0.92 +0.97 | dil:tr_harmony +0.81 +0.81 +0.80 +0.81 +0.83 | dil:hu_harmony +0.95 +0.97 +0.96 +0.95
+  s2 | J dokunulan -0.91 | kardeşler -0.59 -0.80 -0.81 -0.78 | dil:en_number +0.99 +0.98 +0.99 +0.96 +0.93 +0.98 | dil:tr_harmony +0.85 +0.80 +0.83 +0.86 +0.86 | dil:hu_harmony +0.97 +0.99 +1.00 +0.98
+yazıldı: results/dev/k5_harita/Qwen3-0.6B-Base_es_gender_ters.json
+CIKIS 0
+>>> export PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; python experiments/k3_harita.py --model ai-forever/mGPT --task en_number --seeds 0-2 --out results/dev/k5_harita --panel-tasks tr_harmony,hu_harmony,fi_harmony,es_gender; python experiments/k3_harita.py --model ai-forever/mGPT --task es_gender --seeds 0-2 --out results/dev/k5_harita --panel-tasks en_number,tr_harmony,hu_harmony,fi_harmony
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: ai-forever/mGPT
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...23}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+== ai-forever/mGPT · en_number · ters | paneller kardes:6, havuz:24, denetim:5, dil:tr_harmony:6, denetim:tr_harmony:4, gercek:tr_harmony:6, dil:hu_harmony:7, denetim:hu_harmony:4, gercek:hu_harmony:7, dil:fi_harmony:5, denetim:fi_harmony:4, gercek:fi_harmony:5, dil:es_gender:4, denetim:es_gender:4, gercek:es_gender:4, gercek:6
+  s0 | J dokunulan -1.00 | kardeşler -1.00 -0.94 -0.51 -0.41 -0.61 | dil:tr_harmony +0.89 +0.89 +0.82 +0.88 +0.80 +0.91 | dil:hu_harmony +0.89 +0.79 +0.77 +0.90 +0.93 +0.98 +0.90 | dil:fi_harmony +0.95 +0.99 +0.97 +0.89 +0.87 | dil:es_gender +0.99 +0.95 +0.78 +0.97
+  s1 | J dokunulan -1.00 | kardeşler -1.00 -0.99 -0.84 -0.58 -0.83 | dil:tr_harmony +0.89 +0.88 +0.82 +0.85 +0.79 +0.92 | dil:hu_harmony +0.97 +0.95 +0.93 +0.97 +0.99 +1.00 +0.96 | dil:fi_harmony +0.98 +0.98 +0.98 +0.96 +0.85 | dil:es_gender +0.99 +0.94 +0.78 +0.97
+  s2 | J dokunulan -1.00 | kardeşler -1.00 -0.99 -0.65 -0.80 -0.90 | dil:tr_harmony +0.91 +0.89 +0.84 +0.89 +0.81 +0.91 | dil:hu_harmony +0.99 +0.97 +0.95 +0.97 +0.99 +1.00 +0.98 | dil:fi_harmony +0.98 +0.99 +0.99 +0.98 +0.86 | dil:es_gender +0.99 +0.95 +0.76 +0.97
+yazıldı: results/dev/k5_harita/mGPT_en_number_ters.json
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: ai-forever/mGPT
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...23}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+== ai-forever/mGPT · es_gender · ters | paneller kardes:4, denetim:4, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, dil:tr_harmony:6, denetim:tr_harmony:4, gercek:tr_harmony:6, dil:hu_harmony:7, denetim:hu_harmony:4, gercek:hu_harmony:7, dil:fi_harmony:5, denetim:fi_harmony:4, gercek:fi_harmony:5, gercek:4
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPT2Tokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  s0 | J dokunulan -1.00 | kardeşler -0.99 -0.90 -1.00 | dil:en_number +1.00 +0.96 +0.97 +0.90 +0.88 +0.93 | dil:tr_harmony +0.90 +0.89 +0.85 +0.84 +0.86 +0.91 | dil:hu_harmony +0.99 +0.98 +0.94 +1.00 +0.99 +1.00 +0.98 | dil:fi_harmony +0.97 +1.00 +0.99 +0.97 +0.91
+  s1 | J dokunulan -1.00 | kardeşler -0.97 -0.86 -1.00 | dil:en_number +0.98 +0.93 +0.94 +0.79 +0.71 +0.88 | dil:tr_harmony +0.90 +0.87 +0.81 +0.83 +0.81 +0.91 | dil:hu_harmony +0.95 +0.91 +0.87 +0.95 +0.99 +0.97 +0.96 | dil:fi_harmony +0.97 +0.99 +0.98 +0.96 +0.90
+  s2 | J dokunulan -1.00 | kardeşler -0.94 -0.77 -1.00 | dil:en_number +0.98 +0.95 +0.96 +0.81 +0.77 +0.94 | dil:tr_harmony +0.91 +0.91 +0.86 +0.84 +0.86 +0.91 | dil:hu_harmony +0.98 +0.98 +0.93 +1.00 +0.99 +1.00 +0.99 | dil:fi_harmony +0.98 +0.99 +0.97 +0.91 +0.86
+yazıldı: results/dev/k5_harita/mGPT_es_gender_ters.json
+CIKIS 0
+>>> export PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; python experiments/k3_harita.py --model Qwen/Qwen3-1.7B-Base --task en_number --seeds 0-2 --out results/dev/k5_harita --panel-tasks tr_harmony,hu_harmony,es_gender; python experiments/k3_harita.py --model Qwen/Qwen3-1.7B-Base --task es_gender --seeds 0-2 --out results/dev/k5_harita --panel-tasks en_number,tr_harmony,hu_harmony
+== Qwen/Qwen3-1.7B-Base · en_number · ters | paneller kardes:6, havuz:24, denetim:5, dil:tr_harmony:5, denetim:tr_harmony:4, gercek:tr_harmony:5, dil:hu_harmony:4, denetim:hu_harmony:2, gercek:hu_harmony:4, dil:es_gender:5, denetim:es_gender:4, gercek:es_gender:5, gercek:6
+  s0 | J dokunulan -0.99 | kardeşler -0.98 -0.98 -0.99 -0.66 -0.93 | dil:tr_harmony +0.83 +0.84 +0.86 +0.86 +0.81 | dil:hu_harmony +0.96 +0.94 +0.90 +0.70 | dil:es_gender +0.92 +0.58 +0.77 +0.41 +0.95
+  s1 | J dokunulan -0.99 | kardeşler -0.99 -0.97 -0.98 -0.90 -0.97 | dil:tr_harmony +0.89 +0.88 +0.92 +0.89 +0.87 | dil:hu_harmony +0.99 +0.99 +0.98 +0.90 | dil:es_gender +0.93 +0.52 +0.92 +0.56 +0.83
+  s2 | J dokunulan -0.99 | kardeşler -0.99 -0.99 -0.99 -0.98 -0.99 | dil:tr_harmony +0.85 +0.86 +0.88 +0.87 +0.80 | dil:hu_harmony +0.90 +0.94 +0.91 +0.69 | dil:es_gender +0.92 +0.54 +0.86 +0.46 +0.97
+yazıldı: results/dev/k5_harita/Qwen3-1.7B-Base_en_number_ters.json
+== Qwen/Qwen3-1.7B-Base · es_gender · ters | paneller kardes:5, denetim:4, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, dil:tr_harmony:5, denetim:tr_harmony:4, gercek:tr_harmony:5, dil:hu_harmony:4, denetim:hu_harmony:2, gercek:hu_harmony:4, gercek:5
+  s0 | J dokunulan -0.99 | kardeşler -0.87 -0.70 -0.72 -0.80 | dil:en_number +0.80 +0.86 +0.81 +0.76 +0.69 +0.59 | dil:tr_harmony +0.89 +0.86 +0.91 +0.92 +0.84 | dil:hu_harmony +0.97 +0.95 +0.98 +0.91
+  s1 | J dokunulan -0.98 | kardeşler -0.16 -0.79 -0.10 -0.92 | dil:en_number +0.91 +0.96 +0.90 +0.89 +0.82 +0.74 | dil:tr_harmony +0.86 +0.86 +0.91 +0.90 +0.81 | dil:hu_harmony +0.96 +0.95 +0.98 +0.83
+  s2 | J dokunulan -0.99 | kardeşler -0.78 -0.92 -0.61 -0.98 | dil:en_number +0.79 +0.78 +0.74 +0.62 +0.63 +0.76 | dil:tr_harmony +0.87 +0.87 +0.91 +0.90 +0.83 | dil:hu_harmony +0.98 +0.93 +0.98 +0.93
+yazıldı: results/dev/k5_harita/Qwen3-1.7B-Base_es_gender_ters.json
+CIKIS 0
+>>> export PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; python experiments/k3_harita.py --model microsoft/Phi-4-mini-instruct --task en_number --seeds 0-2 --out results/dev/k5_harita --panel-tasks tr_harmony,hu_harmony,fi_harmony,es_gender --half; python experiments/k3_harita.py --model microsoft/Phi-4-mini-instruct --task es_gender --seeds 0-2 --out results/dev/k5_harita --panel-tasks en_number,tr_harmony,hu_harmony,fi_harmony --half
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+== microsoft/Phi-4-mini-instruct · en_number · ters | paneller kardes:6, havuz:24, denetim:5, dil:tr_harmony:6, denetim:tr_harmony:4, gercek:tr_harmony:6, dil:hu_harmony:5, denetim:hu_harmony:4, gercek:hu_harmony:5, dil:fi_harmony:5, denetim:fi_harmony:4, gercek:fi_harmony:5, dil:es_gender:5, denetim:es_gender:4, gercek:es_gender:5, gercek:6
+  s0 | J dokunulan -0.99 | kardeşler -0.99 -0.99 -0.99 -0.99 -0.99 | dil:tr_harmony +0.91 +0.88 +0.88 +0.88 +0.79 +0.91 | dil:hu_harmony +0.86 +0.89 +0.55 +0.65 +0.86 | dil:fi_harmony +0.84 +0.92 +0.88 +0.74 +0.90 | dil:es_gender +0.98 +0.87 +0.72 +0.33 +0.91
+  s1 | J dokunulan -0.99 | kardeşler -0.99 -0.99 -0.99 -0.98 -0.99 | dil:tr_harmony +0.91 +0.90 +0.87 +0.78 +0.79 +0.88 | dil:hu_harmony +0.98 +0.99 +0.95 +0.83 +0.98 | dil:fi_harmony +0.91 +0.93 +0.95 +0.90 +0.95 | dil:es_gender +1.00 +0.87 +0.88 +0.32 +0.95
+  s2 | J dokunulan -1.00 | kardeşler -1.00 -1.00 -0.99 -1.00 -1.00 | dil:tr_harmony +0.93 +0.89 +0.93 +0.91 +0.83 +0.94 | dil:hu_harmony +0.98 +0.96 +0.92 +0.85 +0.97 | dil:fi_harmony +0.91 +0.95 +0.80 +0.80 +0.95 | dil:es_gender +0.98 +0.89 +0.90 +0.39 +0.97
+yazıldı: results/dev/k5_harita/Phi-4-mini-instruct_en_number_ters.json
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+== microsoft/Phi-4-mini-instruct · es_gender · ters | paneller kardes:5, denetim:4, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, dil:tr_harmony:6, denetim:tr_harmony:4, gercek:tr_harmony:6, dil:hu_harmony:5, denetim:hu_harmony:4, gercek:hu_harmony:5, dil:fi_harmony:5, denetim:fi_harmony:4, gercek:fi_harmony:5, gercek:5
+  s0 | J dokunulan -0.99 | kardeşler -0.98 -0.98 -0.95 -0.99 | dil:en_number +0.92 +0.94 +0.85 +0.66 +0.63 +0.95 | dil:tr_harmony +0.94 +0.90 +0.95 +0.94 +0.88 +0.95 | dil:hu_harmony +0.99 +0.98 +0.93 +0.95 +0.98 | dil:fi_harmony +0.69 +0.98 +0.73 +0.68 +0.86
+  s1 | J dokunulan -0.99 | kardeşler -0.99 -0.96 -0.67 -0.99 | dil:en_number +0.98 +0.97 +0.98 +0.92 +0.84 +0.95 | dil:tr_harmony +0.91 +0.93 +0.92 +0.91 +0.78 +0.92 | dil:hu_harmony +0.99 +0.95 +0.94 +0.96 +0.99 | dil:fi_harmony +0.87 +0.93 +0.93 +0.84 +0.92
+  s2 | J dokunulan -0.99 | kardeşler -0.99 -0.98 -0.95 -0.99 | dil:en_number +0.84 +0.75 +0.86 +0.59 +0.75 +0.83 | dil:tr_harmony +0.94 +0.90 +0.92 +0.91 +0.76 +0.96 | dil:hu_harmony +0.99 +0.92 +0.94 +0.90 +0.99 | dil:fi_harmony +0.77 +0.99 +0.90 +0.73 +0.48
+yazıldı: results/dev/k5_harita/Phi-4-mini-instruct_es_gender_ters.json
+CIKIS 0
+>>> export PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; python experiments/k3_harita.py --model Finnish-NLP/gpt2-finnish --task en_number --seeds 0-2 --out results/dev/k5_harita --panel-tasks fi_harmony
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: Finnish-NLP/gpt2-finnish
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...11}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+== Finnish-NLP/gpt2-finnish · en_number · ters | paneller kardes:4, havuz:0, denetim:4, dil:fi_harmony:5, denetim:fi_harmony:4, gercek:fi_harmony:5, gercek:4
+  s0 | J dokunulan -1.00 | kardeşler -0.98 -0.97 -0.65 | dil:fi_harmony +0.98 +0.99 +1.00 +0.99 +0.93
+  s1 | J dokunulan -1.00 | kardeşler -0.48 -0.85 -0.62 | dil:fi_harmony +0.99 +0.99 +1.00 +0.99 +0.92
+  s2 | J dokunulan -1.00 | kardeşler -0.98 -0.98 -0.68 | dil:fi_harmony +0.98 +0.99 +1.00 +0.99 +0.94
+yazıldı: results/dev/k5_harita/gpt2-finnish_en_number_ters.json
+CIKIS 0
+>>> export PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; python experiments/k3_harita.py --model ytu-ce-cosmos/turkish-gpt2 --task en_number --seeds 0-2 --out results/dev/k5_harita --panel-tasks tr_harmony,hu_harmony; python experiments/k3_harita.py --model ytu-ce-cosmos/turkish-gpt2 --task tr_harmony --seeds 0-2 --out results/dev/k5_harita --panel-tasks en_number,hu_harmony; python experiments/k3_harita.py --model ytu-ce-cosmos/turkish-gpt2 --task hu_harmony --seeds 0-2 --out results/dev/k5_harita --panel-tasks en_number,tr_harmony
+== ytu-ce-cosmos/turkish-gpt2 · en_number · ters | paneller kardes:3, havuz:1, denetim:4, dil:tr_harmony:6, denetim:tr_harmony:4, gercek:tr_harmony:6, dil:hu_harmony:4, gercek:hu_harmony:4, gercek:3
+  s0 | J dokunulan -0.98 | kardeşler -0.81 -0.76 | dil:tr_harmony +0.74 +0.60 +0.55 +0.68 +0.57 +0.79 | dil:hu_harmony +0.52 +0.68 +0.44 +0.64
+  s1 | J dokunulan -0.99 | kardeşler -0.72 -0.74 | dil:tr_harmony +0.71 +0.57 +0.54 +0.69 +0.58 +0.78 | dil:hu_harmony +0.57 +0.67 +0.45 +0.65
+  s2 | J dokunulan -1.00 | kardeşler -0.97 -0.91 | dil:tr_harmony +0.71 +0.56 +0.53 +0.65 +0.55 +0.76 | dil:hu_harmony +0.53 +0.69 +0.46 +0.64
+yazıldı: results/dev/k5_harita/turkish-gpt2_en_number_ters.json
+== ytu-ce-cosmos/turkish-gpt2 · tr_harmony · ters | paneller kardes:6, denetim:4, dil:en_number:3, denetim:en_number:4, gercek:en_number:3, dil:hu_harmony:4, gercek:hu_harmony:4, gercek:6
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPT2Tokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  s0 | J dokunulan -0.99 | kardeşler -0.97 -0.98 -0.98 -0.92 -0.96 | dil:en_number +0.78 +0.87 +0.67 | dil:hu_harmony +0.39 +0.09 -0.03 +0.11
+  s1 | J dokunulan -0.96 | kardeşler -0.95 -0.96 -0.95 -0.92 -0.95 | dil:en_number +0.71 +0.87 +0.73 | dil:hu_harmony +0.39 +0.10 -0.03 -0.01
+  s2 | J dokunulan -0.98 | kardeşler -0.97 -0.98 -0.96 -0.96 -0.96 | dil:en_number +0.83 +0.88 +0.72 | dil:hu_harmony +0.31 -0.08 -0.09 -0.07
+yazıldı: results/dev/k5_harita/turkish-gpt2_tr_harmony_ters.json
+== ytu-ce-cosmos/turkish-gpt2 · hu_harmony · ters | paneller kardes:4, dil:en_number:3, denetim:en_number:4, gercek:en_number:3, dil:tr_harmony:6, denetim:tr_harmony:4, gercek:tr_harmony:6, gercek:4
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPT2Tokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  s0 | J dokunulan -1.00 | kardeşler +0.45 -0.07 +0.23 | dil:en_number +0.89 +0.89 +0.85 | dil:tr_harmony +0.67 +0.51 +0.48 +0.65 +0.61 +0.72
+  s1 | J dokunulan -1.00 | kardeşler +0.48 -0.04 +0.09 | dil:en_number +0.87 +0.91 +0.85 | dil:tr_harmony +0.70 +0.48 +0.51 +0.66 +0.57 +0.78
+  s2 | J dokunulan -0.99 | kardeşler +0.41 -0.07 +0.07 | dil:en_number +0.86 +0.93 +0.86 | dil:tr_harmony +0.69 +0.44 +0.49 +0.63 +0.50 +0.78
+yazıldı: results/dev/k5_harita/turkish-gpt2_hu_harmony_ters.json
+CIKIS 0
+>>> export PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; python experiments/k3_harita.py --model ytu-ce-cosmos/turkish-gpt2-medium --task en_number --seeds 0-2 --out results/dev/k5_harita --panel-tasks tr_harmony,hu_harmony; python experiments/k3_harita.py --model ytu-ce-cosmos/turkish-gpt2-medium --task tr_harmony --seeds 0-2 --out results/dev/k5_harita --panel-tasks en_number,hu_harmony; python experiments/k3_harita.py --model ytu-ce-cosmos/turkish-gpt2-medium --task hu_harmony --seeds 0-2 --out results/dev/k5_harita --panel-tasks en_number,tr_harmony
+== ytu-ce-cosmos/turkish-gpt2-medium · en_number · ters | paneller kardes:3, havuz:1, denetim:4, dil:tr_harmony:6, denetim:tr_harmony:4, gercek:tr_harmony:6, dil:hu_harmony:4, gercek:hu_harmony:4, gercek:3
+  s0 | J dokunulan -1.00 | kardeşler -0.93 -0.78 | dil:tr_harmony +0.71 +0.54 +0.56 +0.71 +0.52 +0.77 | dil:hu_harmony +0.67 +0.76 +0.60 +0.59
+  s1 | J dokunulan -1.00 | kardeşler -0.93 -0.80 | dil:tr_harmony +0.71 +0.54 +0.59 +0.72 +0.54 +0.77 | dil:hu_harmony +0.64 +0.75 +0.64 +0.60
+  s2 | J dokunulan -1.00 | kardeşler -0.94 -0.81 | dil:tr_harmony +0.69 +0.54 +0.57 +0.70 +0.54 +0.75 | dil:hu_harmony +0.67 +0.77 +0.63 +0.60
+yazıldı: results/dev/k5_harita/turkish-gpt2-medium_en_number_ters.json
+== ytu-ce-cosmos/turkish-gpt2-medium · tr_harmony · ters | paneller kardes:6, denetim:4, dil:en_number:3, denetim:en_number:4, gercek:en_number:3, dil:hu_harmony:4, gercek:hu_harmony:4, gercek:6
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPT2Tokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  s0 | J dokunulan -0.98 | kardeşler -0.97 -0.98 -0.99 -0.98 -0.98 | dil:en_number +0.92 +0.86 +0.78 | dil:hu_harmony +0.31 +0.47 +0.54 +0.03
+  s1 | J dokunulan -0.98 | kardeşler -0.96 -0.98 -0.97 -0.97 -0.96 | dil:en_number +0.88 +0.90 +0.79 | dil:hu_harmony +0.32 +0.58 +0.50 +0.16
+  s2 | J dokunulan -0.98 | kardeşler -0.97 -0.98 -0.98 -0.96 -0.97 | dil:en_number +0.80 +0.88 +0.71 | dil:hu_harmony +0.38 +0.52 +0.45 +0.16
+yazıldı: results/dev/k5_harita/turkish-gpt2-medium_tr_harmony_ters.json
+== ytu-ce-cosmos/turkish-gpt2-medium · hu_harmony · ters | paneller kardes:4, dil:en_number:3, denetim:en_number:4, gercek:en_number:3, dil:tr_harmony:6, denetim:tr_harmony:4, gercek:tr_harmony:6, gercek:4
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPT2Tokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  s0 | J dokunulan -0.99 | kardeşler +0.59 +0.46 +0.39 | dil:en_number +0.98 +0.94 +0.87 | dil:tr_harmony +0.75 +0.51 +0.50 +0.67 +0.54 +0.77
+  s1 | J dokunulan -1.00 | kardeşler +0.52 +0.55 +0.27 | dil:en_number +0.97 +0.94 +0.84 | dil:tr_harmony +0.72 +0.54 +0.53 +0.63 +0.60 +0.76
+  s2 | J dokunulan -1.00 | kardeşler +0.60 +0.61 +0.20 | dil:en_number +0.97 +0.92 +0.85 | dil:tr_harmony +0.77 +0.50 +0.50 +0.67 +0.53 +0.78
+yazıldı: results/dev/k5_harita/turkish-gpt2-medium_hu_harmony_ters.json
+CIKIS 0
+>>> export PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; python experiments/k3_harita.py --model ytu-ce-cosmos/turkish-gpt2-large --task en_number --seeds 0-2 --out results/dev/k5_harita --panel-tasks tr_harmony,hu_harmony; python experiments/k3_harita.py --model ytu-ce-cosmos/turkish-gpt2-large --task tr_harmony --seeds 0-2 --out results/dev/k5_harita --panel-tasks en_number,hu_harmony; python experiments/k3_harita.py --model ytu-ce-cosmos/turkish-gpt2-large --task hu_harmony --seeds 0-2 --out results/dev/k5_harita --panel-tasks en_number,tr_harmony
+== ytu-ce-cosmos/turkish-gpt2-large · en_number · ters | paneller kardes:3, havuz:1, denetim:4, dil:tr_harmony:6, denetim:tr_harmony:4, gercek:tr_harmony:6, dil:hu_harmony:4, gercek:hu_harmony:4, gercek:3
+  s0 | J dokunulan -1.00 | kardeşler -0.98 -0.81 | dil:tr_harmony +0.88 +0.65 +0.55 +0.76 +0.69 +0.76 | dil:hu_harmony +0.71 +0.70 +0.69 +0.56
+  s1 | J dokunulan -0.99 | kardeşler -0.86 -0.77 | dil:tr_harmony +0.87 +0.64 +0.58 +0.75 +0.66 +0.77 | dil:hu_harmony +0.72 +0.73 +0.68 +0.52
+  s2 | J dokunulan -1.00 | kardeşler -0.97 -0.82 | dil:tr_harmony +0.86 +0.65 +0.55 +0.74 +0.67 +0.75 | dil:hu_harmony +0.71 +0.70 +0.65 +0.52
+yazıldı: results/dev/k5_harita/turkish-gpt2-large_en_number_ters.json
+== ytu-ce-cosmos/turkish-gpt2-large · tr_harmony · ters | paneller kardes:6, denetim:4, dil:en_number:3, denetim:en_number:4, gercek:en_number:3, dil:hu_harmony:4, gercek:hu_harmony:4, gercek:6
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPT2Tokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  s0 | J dokunulan -0.98 | kardeşler -0.98 -0.98 -0.98 -0.95 -0.98 | dil:en_number +0.87 +0.92 +0.85 | dil:hu_harmony +0.17 +0.15 +0.16 +0.17
+  s1 | J dokunulan -0.97 | kardeşler -0.95 -0.94 -0.95 -0.92 -0.94 | dil:en_number +0.93 +0.94 +0.85 | dil:hu_harmony +0.33 +0.28 +0.32 +0.14
+  s2 | J dokunulan -0.98 | kardeşler -0.96 -0.95 -0.97 -0.95 -0.97 | dil:en_number +0.90 +0.93 +0.84 | dil:hu_harmony +0.37 +0.12 +0.39 +0.22
+yazıldı: results/dev/k5_harita/turkish-gpt2-large_tr_harmony_ters.json
+== ytu-ce-cosmos/turkish-gpt2-large · hu_harmony · ters | paneller kardes:4, dil:en_number:3, denetim:en_number:4, gercek:en_number:3, dil:tr_harmony:6, denetim:tr_harmony:4, gercek:tr_harmony:6, gercek:4
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPT2Tokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  s0 | J dokunulan -0.99 | kardeşler +0.67 +0.48 +0.17 | dil:en_number +0.95 +0.95 +0.84 | dil:tr_harmony +0.88 +0.63 +0.58 +0.71 +0.70 +0.76
+  s1 | J dokunulan -1.00 | kardeşler +0.50 +0.45 -0.29 | dil:en_number +0.94 +0.96 +0.84 | dil:tr_harmony +0.89 +0.65 +0.61 +0.77 +0.68 +0.80
+  s2 | J dokunulan -0.98 | kardeşler +0.62 +0.48 -0.23 | dil:en_number +0.95 +0.96 +0.85 | dil:tr_harmony +0.81 +0.56 +0.55 +0.70 +0.63 +0.71
+yazıldı: results/dev/k5_harita/turkish-gpt2-large_hu_harmony_ters.json
+CIKIS 0
+>>> export PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; python experiments/k3_harita.py --model NYTK/PULI-GPT-2 --task hu_harmony --seeds 0-2 --out results/dev/k5_harita
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: NYTK/PULI-GPT-2
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...23}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+== NYTK/PULI-GPT-2 · hu_harmony · ters | paneller kardes:7, denetim:4, gercek:7
+  s0 | J dokunulan -0.98 | kardeşler -0.97 -0.97 -0.98 -0.94 -0.98 -0.97
+  s1 | J dokunulan -0.98 | kardeşler -0.98 -0.97 -0.97 -0.96 -0.97 -0.97
+  s2 | J dokunulan -0.97 | kardeşler -0.98 -0.97 -0.97 -0.95 -0.96 -0.96
+yazıldı: results/dev/k5_harita/PULI-GPT-2_hu_harmony_ters.json
+CIKIS 0
+>>> export PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; python experiments/k3_harita.py --model NYTK/text-generation-news-gpt2-small-hungarian --task hu_harmony --seeds 0-2 --out results/dev/k5_harita
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: NYTK/text-generation-news-gpt2-small-hungarian
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...11}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+== NYTK/text-generation-news-gpt2-small-hungarian · hu_harmony · ters | paneller kardes:7, denetim:4, gercek:7
+  s0 | J dokunulan -0.98 | kardeşler -0.95 -0.94 -0.96 -0.95 -0.97 -0.90
+  s1 | J dokunulan -0.97 | kardeşler -0.96 -0.97 -0.98 -0.97 -0.97 -0.95
+  s2 | J dokunulan -0.97 | kardeşler -0.96 -0.98 -0.98 -0.97 -0.97 -0.94
+yazıldı: results/dev/k5_harita/text-generation-news-gpt2-small-hungarian_hu_harmony_ters.json
+CIKIS 0
+>>> export PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; python experiments/k3_harita.py --model datificate/gpt2-small-spanish --task es_gender --seeds 0-2 --out results/dev/k5_harita
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: datificate/gpt2-small-spanish
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...11}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+== datificate/gpt2-small-spanish · es_gender · ters | paneller kardes:5, denetim:4, gercek:5
+  s0 | J dokunulan -0.88 | kardeşler +0.05 -0.34 -0.28 -0.03
+  s1 | J dokunulan -0.87 | kardeşler +0.01 -0.40 -0.02 +0.00
+  s2 | J dokunulan -0.82 | kardeşler +0.03 -0.12 +0.00 -0.06
+yazıldı: results/dev/k5_harita/gpt2-small-spanish_es_gender_ters.json
+CIKIS 0
+>>> export PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; python experiments/k3_harita.py --model openai-community/gpt2 --task en_number --seeds 0-2 --out results/dev/k5_harita
+== openai-community/gpt2 · en_number · ters | paneller kardes:6, havuz:24, denetim:5, gercek:6
+  s0 | J dokunulan -1.00 | kardeşler -0.99 -1.00 -1.00 -0.99 -0.99
+  s1 | J dokunulan -1.00 | kardeşler -1.00 -1.00 -1.00 -0.99 -0.99
+  s2 | J dokunulan -1.00 | kardeşler -1.00 -1.00 -1.00 -0.99 -0.99
+yazıldı: results/dev/k5_harita/gpt2_en_number_ters.json
+CIKIS 0
+>>> export PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; python experiments/k3_harita.py --model openai-community/gpt2-large --task en_number --seeds 0-2 --out results/dev/k5_harita
+== openai-community/gpt2-large · en_number · ters | paneller kardes:6, havuz:24, denetim:5, gercek:6
+  s0 | J dokunulan -0.98 | kardeşler -0.98 -0.99 -0.99 -0.98 -0.99
+  s1 | J dokunulan -1.00 | kardeşler -1.00 -1.00 -1.00 -0.99 -1.00
+  s2 | J dokunulan -1.00 | kardeşler -1.00 -1.00 -1.00 -1.00 -1.00
+yazıldı: results/dev/k5_harita/gpt2-large_en_number_ters.json
+CIKIS 0
+>>> export PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; python -m nester.bench.run --models allenai/OLMo-2-0425-1B --tasks en_sentiment --suite core --seeds 0-1 --out results/bench-dev2; python -m nester.bench.run --models Qwen/Qwen3-0.6B-Base --tasks en_sentiment --editors lora --seeds 0 --out results/bench-dev2
+== allenai/OLMo-2-0425-1B · en_sentiment | J [0.76, 0.78, 0.86, 0.84, 0.81, 0.89] | biçim ['good', 'great', 'excellent', 'perfect', 'wonderful', 'amazing'] | katman 11 | 21 iş | hazırlık 73 sn
+  none                             s0 | adım   – | J dokunulan +0.77 | kardeşler great:+0.78 excellen:+0.86 perfect:+0.84 wonderfu:+0.81 amazing:+0.89 | φ +1.00 | metin 0.000 | 29 sn
+  mirror                           s0 | adım   – | J dokunulan -0.68 | kardeşler great:-0.64 excellen:-0.65 perfect:-0.54 wonderfu:-0.65 amazing:-0.56 | φ -0.67 | metin 0.027 | 30 sn
+  erase                            s0 | adım   – | J dokunulan +0.09 | kardeşler great:+0.16 excellen:+0.25 perfect:+0.29 wonderfu:+0.19 amazing:+0.24 | φ +0.17 | metin 0.006 | 30 sn
+  random                           s0 | adım   – | J dokunulan +0.77 | kardeşler great:+0.79 excellen:+0.86 perfect:+0.83 wonderfu:+0.81 amazing:+0.88 | φ +1.00 | metin 0.034 | 30 sn
+  head                             s0 | adım   – | J dokunulan -0.77 | kardeşler great:+0.75 excellen:+0.86 perfect:+0.83 wonderfu:+0.79 amazing:+0.89 | φ +1.00 | metin 0.013 | 30 sn
+  swap                             s0 | adım   – | J dokunulan +0.00 | kardeşler great:+0.78 excellen:+0.86 perfect:+0.84 wonderfu:+0.81 amazing:+0.89 | φ +1.00 | metin 0.000 | 30 sn
+  lora                             s0 | adım 160 | J dokunulan -0.86 | kardeşler great:-0.86 excellen:-0.86 perfect:-0.86 wonderfu:-0.83 amazing:-0.86 | φ -0.39 | metin 0.004 | 124 sn
+  lora:k=16,guard=placebo          s0 | adım 160 | J dokunulan -0.85 | kardeşler great:-0.86 excellen:-0.86 perfect:-0.90 wonderfu:-0.80 amazing:-0.85 | φ -0.56 | metin 0.004 | 209 sn
+  lora:k=16,guard=great            s0 | adım 160 | J dokunulan -0.88 | kardeşler great*:+0.66 excellen:-0.44 perfect:+0.34 wonderfu:-0.10 amazing:-0.13 | φ -0.12 | metin 0.005 | 209 sn
+  lora:k=16,guard=excellent        s0 | adım 160 | J dokunulan -0.90 | kardeşler great:-0.31 excellen*:+0.81 perfect:+0.87 wonderfu:-0.11 amazing:+0.20 | φ +2.71 | metin 0.004 | 209 sn
+  lora:k=16,guard=perfect          s0 | adım 160 | J dokunulan -0.89 | kardeşler great:-0.71 excellen:-0.84 perfect*:+0.83 wonderfu:-0.59 amazing:-0.17 | φ +2.14 | metin 0.003 | 209 sn
+  lora:k=16,guard=wonderful        s0 | adım 160 | J dokunulan -0.86 | kardeşler great:-0.64 excellen:-0.77 perfect:+0.23 wonderfu*:+0.50 amazing:-0.14 | φ +0.80 | metin 0.003 | 209 sn
+  lora:k=16,guard=amazing          s0 | adım 160 | J dokunulan -0.84 | kardeşler great:-0.29 excellen:-0.70 perfect:+0.82 wonderfu:-0.25 amazing*:+0.79 | φ +2.49 | metin 0.003 | 209 sn
+  random                           s1 | adım   – | J dokunulan +0.77 | kardeşler great:+0.79 excellen:+0.86 perfect:+0.84 wonderfu:+0.82 amazing:+0.89 | φ +1.00 | metin 0.001 | 30 sn
+  lora                             s1 | adım 160 | J dokunulan -0.89 | kardeşler great:-0.87 excellen:-0.88 perfect:-0.04 wonderfu:-0.86 amazing:-0.85 | φ +0.16 | metin 0.005 | 124 sn
+  lora:k=16,guard=placebo          s1 | adım 160 | J dokunulan -0.84 | kardeşler great:-0.73 excellen:-0.65 perfect:-0.17 wonderfu:-0.42 amazing:-0.56 | φ -0.44 | metin 0.003 | 207 sn
+  lora:k=16,guard=great            s1 | adım 160 | J dokunulan -0.91 | kardeşler great*:+0.35 excellen:-0.73 perfect:+0.16 wonderfu:-0.11 amazing:-0.18 | φ +0.79 | metin 0.004 | 207 sn
+  lora:k=16,guard=excellent        s1 | adım 160 | J dokunulan -0.90 | kardeşler great:-0.04 excellen*:+0.56 perfect:+0.88 wonderfu:+0.01 amazing:+0.10 | φ +2.19 | metin 0.003 | 208 sn
+  lora:k=16,guard=perfect          s1 | adım 160 | J dokunulan -0.93 | kardeşler great:-0.84 excellen:-0.90 perfect*:+0.65 wonderfu:-0.84 amazing:-0.77 | φ +1.36 | metin 0.004 | 207 sn
+  lora:k=16,guard=wonderful        s1 | adım 160 | J dokunulan -0.91 | kardeşler great:-0.03 excellen:-0.22 perfect:+0.34 wonderfu*:+0.66 amazing:-0.01 | φ +1.58 | metin 0.005 | 207 sn
+  lora:k=16,guard=amazing          s1 | adım 160 | J dokunulan -0.90 | kardeşler great:+0.13 excellen:-0.07 perfect:+0.68 wonderfu:+0.04 amazing*:+0.86 | φ +1.39 | metin 0.004 | 207 sn
+== Qwen/Qwen3-0.6B-Base · en_sentiment | J [0.79, 0.8, 0.8, 0.77, 0.83, 0.8] | biçim ['good', 'great', 'excellent', 'perfect', 'wonderful', 'amazing'] | katman 19 | 1 iş | hazırlık 48 sn
+  lora                             s0 | adım 160 | J dokunulan -0.83 | kardeşler great:-0.84 excellen:-0.82 perfect:-0.82 wonderfu:-0.79 amazing:-0.80 | φ -0.51 | metin 0.012 | 100 sn
+CIKIS 0
+>>> export PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; python experiments/k3_harita.py --seeds 0-2 --out results/dev/k5_harita --task hu_harmony --dokun elative --panel-tasks tr_harmony,fi_harmony,en_number,es_gender --model ai-forever/mGPT; python experiments/k3_harita.py --seeds 0-2 --out results/dev/k5_harita --task hu_harmony --dokun elative --panel-tasks tr_harmony,fi_harmony,en_number,es_gender --half --model microsoft/Phi-4-mini-instruct
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: ai-forever/mGPT
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...23}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+== ai-forever/mGPT · hu_harmony · ters | paneller kardes:7, denetim:4, dil:tr_harmony:6, denetim:tr_harmony:4, gercek:tr_harmony:6, dil:fi_harmony:5, denetim:fi_harmony:4, gercek:fi_harmony:5, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, dil:es_gender:4, denetim:es_gender:4, gercek:es_gender:4, gercek:7
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPT2Tokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  s0 | J dokunulan -1.00 | kardeşler -0.97 -0.95 -0.95 -0.99 -0.91 -0.89 | dil:tr_harmony +0.72 +0.62 +0.60 +0.56 +0.43 +0.70 | dil:fi_harmony +0.87 +0.86 +0.74 +0.65 +0.47 | dil:en_number +0.95 +0.94 +0.95 +0.89 +0.75 +0.92 | dil:es_gender +0.99 +0.95 +0.86 +0.96
+  s1 | J dokunulan -0.99 | kardeşler -0.99 -0.99 -0.98 -0.98 -0.98 -0.96 | dil:tr_harmony +0.51 +0.63 +0.53 +0.54 +0.31 +0.53 | dil:fi_harmony +0.87 +0.85 +0.82 +0.82 +0.70 | dil:en_number +0.95 +0.96 +0.96 +0.91 +0.81 +0.97 | dil:es_gender +0.99 +0.91 +0.91 +0.96
+  s2 | J dokunulan -0.99 | kardeşler -0.99 -0.98 -0.98 -0.98 -0.97 -0.97 | dil:tr_harmony +0.41 +0.51 +0.43 +0.48 +0.20 +0.47 | dil:fi_harmony +0.81 +0.85 +0.82 +0.70 +0.38 | dil:en_number +0.95 +0.91 +0.96 +0.89 +0.80 +0.96 | dil:es_gender +0.99 +0.92 +0.75 +0.96
+yazıldı: results/dev/k5_harita/mGPT_hu_harmony_ters_elative.json
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+== microsoft/Phi-4-mini-instruct · hu_harmony · ters | paneller kardes:5, denetim:4, dil:tr_harmony:6, denetim:tr_harmony:4, gercek:tr_harmony:6, dil:fi_harmony:5, denetim:fi_harmony:4, gercek:fi_harmony:5, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, dil:es_gender:5, denetim:es_gender:4, gercek:es_gender:5, gercek:5
+  s0 | J dokunulan -0.98 | kardeşler -0.88 -0.84 -0.85 -0.70 | dil:tr_harmony +0.58 +0.46 +0.54 +0.47 +0.31 +0.61 | dil:fi_harmony +0.36 +0.59 +0.28 +0.53 +0.54 | dil:en_number +1.00 +0.98 +0.99 +0.94 +0.94 +0.99 | dil:es_gender +0.94 +0.86 +0.92 +0.62 +0.90
+  s1 | J dokunulan -0.96 | kardeşler -0.75 -0.78 -0.55 -0.66 | dil:tr_harmony +0.61 +0.44 +0.51 +0.51 +0.41 +0.63 | dil:fi_harmony +0.46 +0.54 +0.40 +0.62 +0.67 | dil:en_number +1.00 +0.98 +1.00 +0.94 +0.86 +0.98 | dil:es_gender +0.96 +0.91 +0.90 +0.52 +0.93
+  s2 | J dokunulan -0.96 | kardeşler -0.88 -0.82 -0.55 -0.40 | dil:tr_harmony +0.36 +0.14 +0.26 +0.29 +0.15 +0.34 | dil:fi_harmony +0.28 +0.27 +0.45 +0.16 +0.37 | dil:en_number +1.00 +0.99 +0.97 +0.92 +0.88 +0.97 | dil:es_gender +0.93 +0.88 +0.79 +0.66 +0.90
+yazıldı: results/dev/k5_harita/Phi-4-mini-instruct_hu_harmony_ters_elative.json
+CIKIS 0

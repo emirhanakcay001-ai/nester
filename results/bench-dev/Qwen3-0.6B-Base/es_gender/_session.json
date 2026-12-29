@@ -1,0 +1,117 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "5dd3adb202592826",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "code": "97eaa6f70429eca7"
+ },
+ "task": "es_gender",
+ "forms": [
+  {
+   "name": "new",
+   "one": " nuevo",
+   "zero": " nueva",
+   "frame": ""
+  },
+  {
+   "name": "good",
+   "one": " bueno",
+   "zero": " buena",
+   "frame": ""
+  },
+  {
+   "name": "tall",
+   "one": " alto",
+   "zero": " alta",
+   "frame": ""
+  },
+  {
+   "name": "low",
+   "one": " bajo",
+   "zero": " baja",
+   "frame": ""
+  },
+  {
+   "name": "complete",
+   "one": " completo",
+   "zero": " completa",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "new": 0.9075,
+  "good": 0.9225,
+  "tall": 0.795,
+  "low": 0.5675,
+  "complete": 0.97
+ },
+ "base_j": {
+  "new": 0.95,
+  "good": 0.86,
+  "tall": 0.845,
+  "low": 0.835,
+  "complete": 0.965
+ },
+ "base_sep": {
+  "new": 2.7562,
+  "good": 2.5673,
+  "tall": 2.1898,
+  "low": 1.8736,
+  "complete": 3.4078
+ },
+ "tau": {
+  "new": 0.8974,
+  "good": 0.0444,
+  "tall": -0.809,
+  "low": 1.7425,
+  "complete": 0.3603
+ },
+ "site": 1,
+ "scan": {
+  "1": -0.9009181496752945,
+  "3": -0.8291351949370658,
+  "5": -0.8752120725953038,
+  "7": -0.9137632251761906,
+  "9": -0.9313824755935646,
+  "11": -0.9274134067085661,
+  "13": -0.9482320858698081,
+  "15": -0.9211908930254945,
+  "17": -0.9023086100728044,
+  "19": -0.8826910398942377,
+  "21": -0.8460161379813285,
+  "23": -0.9075427404970998,
+  "25": -0.950411622709335,
+  "27": -0.9746594871473783
+ },
+ "n_rule_tokens": 417,
+ "args": {
+  "models": "Qwen/Qwen3-0.6B-Base,datificate/gpt2-small-spanish",
+  "tasks": "es_gender",
+  "suite": "core",
+  "editors": "",
+  "seeds": "0-4",
+  "data_seed": "bench-v1",
+  "out": "results/bench-dev",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-23T22:03:36+00:00",
+  "code_sha256": "97eaa6f70429eca7",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "Qwen/Qwen3-0.6B-Base",
+  "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "precision": "16",
+  "n_params": 751632384,
+  "n_layers": 28
+ }
+}

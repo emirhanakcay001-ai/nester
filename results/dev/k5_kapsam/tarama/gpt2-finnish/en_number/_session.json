@@ -1,0 +1,104 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "40954dd93a38e1ce",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "9c5d6d38a4b2b4066b11be8e3195aab4bba00c86",
+  "code": "87f2e8ada68bbba1"
+ },
+ "task": "en_number",
+ "forms": [
+  {
+   "name": "be_present",
+   "one": " are",
+   "zero": " is",
+   "frame": ""
+  },
+  {
+   "name": "be_past",
+   "one": " were",
+   "zero": " was",
+   "frame": ""
+  },
+  {
+   "name": "have",
+   "one": " have",
+   "zero": " has",
+   "frame": ""
+  },
+  {
+   "name": "do",
+   "one": " do",
+   "zero": " does",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "be_present": 0.9825,
+  "be_past": 0.99,
+  "have": 0.9625,
+  "do": 0.785
+ },
+ "base_j": {
+  "be_present": 0.965,
+  "be_past": 0.975,
+  "have": 0.925,
+  "do": 0.605
+ },
+ "base_sep": {
+  "be_present": 4.4882,
+  "be_past": 4.6139,
+  "have": 3.1152,
+  "do": 1.3756
+ },
+ "tau": {
+  "be_present": -0.6564,
+  "be_past": -0.8025,
+  "have": -0.3183,
+  "do": -0.0832
+ },
+ "site": 6,
+ "scan": {
+  "1": -0.4175700767382949,
+  "2": -0.5243978771238372,
+  "3": -0.6130188208304009,
+  "4": -0.6695615807255131,
+  "5": -0.7125854217092338,
+  "6": -0.7382639221002786,
+  "7": -0.7960966648155912,
+  "8": -0.7741810609736663,
+  "9": -0.8232218962499704,
+  "10": -0.7989907584291924,
+  "11": -0.9001536974622624
+ },
+ "n_rule_tokens": 25,
+ "args": {
+  "models": "Finnish-NLP/gpt2-finnish",
+  "tasks": "en_number,tr_harmony,hu_harmony,fi_harmony",
+  "suite": "core",
+  "editors": "none",
+  "seeds": "0",
+  "data_seed": "bench-v1",
+  "out": "results/dev/k5_kapsam/tarama",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-24T21:42:25+00:00",
+  "code_sha256": "87f2e8ada68bbba1",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "Finnish-NLP/gpt2-finnish",
+  "model_revision": "9c5d6d38a4b2b4066b11be8e3195aab4bba00c86",
+  "precision": "16",
+  "n_params": 163037184,
+  "n_layers": 12
+ }
+}

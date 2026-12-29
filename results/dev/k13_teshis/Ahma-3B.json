@@ -1,0 +1,140 @@
+{
+ "model": "Finnish-NLP/Ahma-3B",
+ "katman": 26,
+ "uyarlayici_yeri": 26,
+ "teshis": {
+  "tr_harmony": {
+   "durum": "kurulamaz",
+   "neden": "tr_harmony: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+  },
+  "hu_harmony": {
+   "durum": "kurulamaz",
+   "neden": "hu_harmony: yeterli gövde üretilemedi"
+  },
+  "fi_harmony": {
+   "durum": "kurulamaz",
+   "neden": "fi_harmony: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+  },
+  "en_number": {
+   "durum": "biliyor",
+   "bicimler": {
+    "be_present": {
+     "cift": [
+      " are",
+      " is"
+     ],
+     "j": 0.86,
+     "yanlis": 7.000000000000001,
+     "ayrim": 6.244312996268272
+    },
+    "be_past": {
+     "cift": [
+      " were",
+      " was"
+     ],
+     "j": 0.88,
+     "yanlis": 8.0,
+     "ayrim": 5.880222568511963
+    },
+    "have": {
+     "cift": [
+      " have",
+      " has"
+     ],
+     "j": 0.8099999999999999,
+     "yanlis": 16.5,
+     "ayrim": 4.976990614533424
+    },
+    "do": {
+     "cift": [
+      " do",
+      " does"
+     ],
+     "j": 0.73,
+     "yanlis": 21.0,
+     "ayrim": 3.5273504692316053
+    }
+   },
+   "gercek": 2.083333333333333,
+   "istisna": 18.75
+  },
+  "es_gender": {
+   "durum": "kurulamaz",
+   "neden": "es_gender: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+  },
+  "es_number": {
+   "durum": "tek biçim",
+   "bicimler": {
+    "be": {
+     "cift": [
+      " son",
+      " es"
+     ],
+     "j": 0.67,
+     "yanlis": 48.0,
+     "ayrim": 1.5330661679804325
+    },
+    "go": {
+     "cift": [
+      " van",
+      " va"
+     ],
+     "j": 0.030000000000000027,
+     "yanlis": 50.0,
+     "ayrim": 0.054500124454498255
+    }
+   },
+   "gercek": 50.0
+  }
+ },
+ "hatalar": [
+  {
+   "kural": "es_number",
+   "bicim": "be",
+   "yanlis": 48.0,
+   "j": 0.67
+  },
+  {
+   "kural": "en_number",
+   "bicim": "do",
+   "yanlis": 21.0,
+   "j": 0.73
+  },
+  {
+   "kural": "en_number",
+   "bicim": "have",
+   "yanlis": 16.5,
+   "j": 0.8099999999999999
+  },
+  {
+   "kural": "en_number",
+   "bicim": "be_past",
+   "yanlis": 8.0,
+   "j": 0.88
+  },
+  {
+   "kural": "en_number",
+   "bicim": "be_present",
+   "yanlis": 7.000000000000001,
+   "j": 0.86
+  }
+ ],
+ "saniye": 109.87738847732544,
+ "manifest": {
+  "started_utc": "2026-12-28T20:33:16+00:00",
+  "code_sha256": "424d7c9b61e01877",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "deterministic": false,
+  "model": "Finnish-NLP/Ahma-3B",
+  "model_revision": "f8aca06d7e2ed6dde2b947f34b764ef8c86444f0",
+  "precision": "16",
+  "data_seed": "bench-v1",
+  "n_params": 3632912000
+ }
+}

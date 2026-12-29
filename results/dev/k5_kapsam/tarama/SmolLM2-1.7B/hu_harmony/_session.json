@@ -1,0 +1,95 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "4e2ec6b5a37eaabc",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "effd688a12921b4cc83e3312b6feb579f70f9c71",
+  "code": "87f2e8ada68bbba1"
+ },
+ "task": "hu_harmony",
+ "forms": [
+  {
+   "name": "inessive",
+   "one": "ban",
+   "zero": "ben",
+   "frame": ""
+  },
+  {
+   "name": "sublative",
+   "one": "ra",
+   "zero": "re",
+   "frame": ""
+  },
+  {
+   "name": "illative",
+   "one": "ba",
+   "zero": "be",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "inessive": 0.9375,
+  "sublative": 0.985,
+  "illative": 0.9525
+ },
+ "base_j": {
+  "inessive": 0.835,
+  "sublative": 0.955,
+  "illative": 0.89
+ },
+ "base_sep": {
+  "inessive": 5.2751,
+  "sublative": 4.8803,
+  "illative": 4.2638
+ },
+ "tau": {
+  "inessive": -0.319,
+  "sublative": -0.1017,
+  "illative": 0.1379
+ },
+ "site": 17,
+ "scan": {
+  "1": 0.39968674229635714,
+  "3": -0.04739679274263324,
+  "5": -0.3914677172919325,
+  "7": -0.5319111219058363,
+  "9": -0.5978677793185779,
+  "11": -0.5714435600143289,
+  "13": -0.6602466711918167,
+  "15": -0.7709988179286292,
+  "17": -0.9286162888442367,
+  "19": -0.9434108045511517,
+  "21": -0.9051668974528774,
+  "23": -0.9664474935389096
+ },
+ "n_rule_tokens": 1026,
+ "args": {
+  "models": "HuggingFaceTB/SmolLM2-1.7B",
+  "tasks": "tr_harmony,hu_harmony",
+  "suite": "core",
+  "editors": "none",
+  "seeds": "0",
+  "data_seed": "bench-v1",
+  "out": "results/dev/k5_kapsam/tarama",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-24T21:13:39+00:00",
+  "code_sha256": "87f2e8ada68bbba1",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "HuggingFaceTB/SmolLM2-1.7B",
+  "model_revision": "effd688a12921b4cc83e3312b6feb579f70f9c71",
+  "precision": "16",
+  "n_params": 1812039680,
+  "n_layers": 24
+ }
+}

@@ -1,0 +1,129 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "48837a8b5c60cb89",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+  "code": "87f2e8ada68bbba1"
+ },
+ "task": "en_number",
+ "forms": [
+  {
+   "name": "be_present",
+   "one": " are",
+   "zero": " is",
+   "frame": ""
+  },
+  {
+   "name": "be_past",
+   "one": " were",
+   "zero": " was",
+   "frame": ""
+  },
+  {
+   "name": "have",
+   "one": " have",
+   "zero": " has",
+   "frame": ""
+  },
+  {
+   "name": "do",
+   "one": " do",
+   "zero": " does",
+   "frame": ""
+  },
+  {
+   "name": "need",
+   "one": " need",
+   "zero": " needs",
+   "frame": ""
+  },
+  {
+   "name": "seem",
+   "one": " seem",
+   "zero": " seems",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "be_present": 0.9975,
+  "be_past": 0.985,
+  "have": 0.99,
+  "do": 0.9675,
+  "need": 0.9575,
+  "seem": 0.97
+ },
+ "base_j": {
+  "be_present": 0.975,
+  "be_past": 0.98,
+  "have": 0.97,
+  "do": 0.95,
+  "need": 0.915,
+  "seem": 0.97
+ },
+ "base_sep": {
+  "be_present": 6.0673,
+  "be_past": 5.2384,
+  "have": 5.4552,
+  "do": 4.1305,
+  "need": 3.9681,
+  "seem": 5.1589
+ },
+ "tau": {
+  "be_present": -0.8022,
+  "be_past": -0.7334,
+  "have": -0.5353,
+  "do": 0.3719,
+  "need": 0.1544,
+  "seem": -0.815
+ },
+ "site": 27,
+ "scan": {
+  "1": -0.7810311760574105,
+  "3": -0.6276371627536395,
+  "5": -0.6254434108208131,
+  "7": -0.6280625154681463,
+  "9": -0.6049773964984845,
+  "11": -0.5814534034216906,
+  "13": -0.5593683262288087,
+  "15": -0.5215577358509241,
+  "17": -0.528411222588575,
+  "19": -0.5527230872144868,
+  "21": -0.6312903920850275,
+  "23": -0.6651930891069194,
+  "25": -0.6812009733968657,
+  "27": -0.900794361255212,
+  "29": -1.0591600679611135,
+  "31": -1.0641219761911438
+ },
+ "n_rule_tokens": 60,
+ "args": {
+  "models": "microsoft/Phi-4-mini-instruct",
+  "tasks": "en_number,tr_harmony,hu_harmony,fi_harmony,es_gender,en_sentiment",
+  "suite": "core",
+  "editors": "none",
+  "seeds": "0",
+  "data_seed": "bench-v1",
+  "out": "results/dev/k5_kapsam/tarama",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-24T21:25:13+00:00",
+  "code_sha256": "87f2e8ada68bbba1",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "microsoft/Phi-4-mini-instruct",
+  "model_revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+  "precision": "16",
+  "n_params": 4450618368,
+  "n_layers": 32
+ }
+}

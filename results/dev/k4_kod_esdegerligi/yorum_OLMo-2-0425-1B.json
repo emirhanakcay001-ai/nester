@@ -1,0 +1,91 @@
+{
+ "old": "results/bench-dev/OLMo-2-0425-1B/en_sentiment",
+ "new": "results/bench-dev2/OLMo-2-0425-1B/en_sentiment",
+ "key_diff": {
+  "code": [
+   "97eaa6f70429eca7",
+   "87f2e8ada68bbba1"
+  ]
+ },
+ "base": {
+  "shape": [
+   400,
+   6
+  ],
+  "max_abs_diff": 0.0,
+  "labels_equal": true
+ },
+ "jobs": {
+  "erase__s0": {
+   "max_abs_score_diff": 0.0,
+   "score_std": 1.5263639241524005,
+   "sign_agreement": 1.0,
+   "max_abs_j_diff": 0.0,
+   "val_trace_equal": true
+  },
+  "head__s0": {
+   "max_abs_score_diff": 0.0,
+   "score_std": 2.16244482926607,
+   "sign_agreement": 1.0,
+   "max_abs_j_diff": 0.0,
+   "val_trace_equal": true
+  },
+  "lora__s0": {
+   "max_abs_score_diff": 2.374781370162964,
+   "score_std": 6.146712420472882,
+   "sign_agreement": 0.9929166666666667,
+   "max_abs_j_diff": 0.0050000000000001155,
+   "val_trace_equal": false
+  },
+  "lora_k=16_guard=placebo__s0": {
+   "max_abs_score_diff": 1.8445205688476562,
+   "score_std": 5.732749898196262,
+   "sign_agreement": 0.995,
+   "max_abs_j_diff": 0.0050000000000000044,
+   "val_trace_equal": false
+  },
+  "mirror__s0": {
+   "max_abs_score_diff": 0.0,
+   "score_std": 2.2903891712612214,
+   "sign_agreement": 1.0,
+   "max_abs_j_diff": 0.0,
+   "val_trace_equal": true
+  },
+  "none__s0": {
+   "max_abs_score_diff": 0.0,
+   "score_std": 2.628446239320336,
+   "sign_agreement": 1.0,
+   "max_abs_j_diff": 0.0,
+   "val_trace_equal": true
+  },
+  "random__s0": {
+   "max_abs_score_diff": 0.0,
+   "score_std": 2.6411484522115645,
+   "sign_agreement": 1.0,
+   "max_abs_j_diff": 0.0,
+   "val_trace_equal": true
+  },
+  "random__s1": {
+   "max_abs_score_diff": 0.0,
+   "score_std": 2.62742973729491,
+   "sign_agreement": 1.0,
+   "max_abs_j_diff": 0.0,
+   "val_trace_equal": true
+  },
+  "random__s2": {
+   "max_abs_score_diff": 0.0,
+   "score_std": 2.6532281276166887,
+   "sign_agreement": 1.0,
+   "max_abs_j_diff": 0.0,
+   "val_trace_equal": true
+  },
+  "swap__s0": {
+   "max_abs_score_diff": 0.0,
+   "score_std": 3.5534881742492197,
+   "sign_agreement": 1.0,
+   "max_abs_j_diff": 0.0,
+   "val_trace_equal": true
+  }
+ },
+ "identical": false
+}

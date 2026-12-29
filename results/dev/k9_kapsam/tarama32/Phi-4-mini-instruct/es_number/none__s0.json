@@ -1,0 +1,108 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "cef96a62376b83db",
+  "precision": "32",
+  "status": "development",
+  "model_revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+  "code": "47f1bc9bd64fea14"
+ },
+ "model": "microsoft/Phi-4-mini-instruct",
+ "n_params": 3836021760,
+ "task": "es_number",
+ "editor": "none",
+ "seed": 0,
+ "edit": {},
+ "result": {
+  "rho": {
+   "be": 1.0,
+   "be_past": 1.0,
+   "have": 1.0,
+   "estar": 1.0,
+   "go": 1.0,
+   "can": 1.0,
+   "do": 1.0,
+   "seem": 1.0
+  },
+  "rho_fit": 1.0,
+  "rho_siblings": 1.0,
+  "j": {
+   "be": 0.865,
+   "be_past": 0.87,
+   "have": 0.8400000000000001,
+   "estar": 0.86,
+   "go": 0.655,
+   "can": 0.88,
+   "do": 0.845,
+   "seem": 0.89
+  },
+  "j_raw": {
+   "be": 0.575,
+   "be_past": 0.73,
+   "have": 0.385,
+   "estar": 0.71,
+   "go": 0.645,
+   "can": 0.675,
+   "do": 0.575,
+   "seem": 0.215
+  },
+  "shift": {
+   "be": 0.0,
+   "be_past": 0.0,
+   "have": 0.0,
+   "estar": 0.0,
+   "go": 0.0,
+   "can": 0.0,
+   "do": 0.0,
+   "seem": 0.0
+  },
+  "phi": {
+   "1": 1.0,
+   "3": 1.0,
+   "5": 1.0,
+   "7": 1.0,
+   "9": 1.0,
+   "11": 1.0,
+   "13": 1.0,
+   "15": 1.0,
+   "17": 1.0,
+   "19": 1.0,
+   "21": 1.0,
+   "23": 1.0,
+   "25": 1.0,
+   "27": 1.0,
+   "29": 1.0,
+   "31": 1.0
+  },
+  "text": {
+   "free": 3.502839206782578e-07,
+   "rule": 4.5783047591447196e-07,
+   "n_rule": 99
+  },
+  "other": 3.8337076249364247e-07,
+  "free_choice": {
+   "be": {
+    "mass": 0.11595746266055357,
+    "greedy_rule": 0.155,
+    "greedy_reversed": 0.08064516129032258
+   }
+  },
+  "extra": {
+   "regular": {
+    "n": 24,
+    "flip_fit": 0.0,
+    "flip_siblings": 0.0
+   }
+  }
+ },
+ "fit_energy": {
+  "seconds": 0.0002879370003938675,
+  "joule_counter": 0.0,
+  "joule_sampled": null,
+  "idle_watts": null,
+  "joule_net": null
+ },
+ "seconds": 8.015971422195435,
+ "device": "NVIDIA A100-SXM4-40GB",
+ "started_utc": "2026-12-27T00:11:54+00:00"
+}

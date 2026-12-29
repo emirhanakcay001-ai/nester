@@ -1,0 +1,114 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "7e9b3a23f91856e8",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "bfb73180d4496843b09076646ec58270ed0c1e67",
+  "code": "87f2e8ada68bbba1"
+ },
+ "task": "tr_harmony",
+ "forms": [
+  {
+   "name": "plural",
+   "one": "lar",
+   "zero": "ler",
+   "frame": ""
+  },
+  {
+   "name": "ablative",
+   "one": "dan",
+   "zero": "den",
+   "frame": ""
+  },
+  {
+   "name": "locative",
+   "one": "da",
+   "zero": "de",
+   "frame": ""
+  },
+  {
+   "name": "comitative",
+   "one": "la",
+   "zero": "le",
+   "frame": ""
+  },
+  {
+   "name": "equative",
+   "one": "ca",
+   "zero": "ce",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "plural": 0.55,
+  "ablative": 0.465,
+  "locative": 0.55,
+  "comitative": 0.5875,
+  "equative": 0.665
+ },
+ "base_j": {
+  "plural": 0.155,
+  "ablative": -0.03,
+  "locative": 0.11,
+  "comitative": 0.2,
+  "equative": 0.315
+ },
+ "base_sep": {
+  "plural": 0.4874,
+  "ablative": -0.1251,
+  "locative": 0.6974,
+  "comitative": 0.5919,
+  "equative": 0.8321
+ },
+ "tau": {
+  "plural": 1.1785,
+  "ablative": -0.5875,
+  "locative": 0.2621,
+  "comitative": 0.6922,
+  "equative": 0.3805
+ },
+ "site": 9,
+ "scan": {
+  "1": 0.18323689361246867,
+  "2": -0.011473195379295763,
+  "3": 0.00643513846847014,
+  "4": -0.05840971530906039,
+  "5": -0.07403431920900166,
+  "6": 0.00988329587768234,
+  "7": 0.04694281878895197,
+  "8": 0.2158279245044546,
+  "9": -0.2419543759450502,
+  "10": -0.511355085293472,
+  "11": -0.6405381041060776
+ },
+ "n_rule_tokens": 874,
+ "args": {
+  "models": "datificate/gpt2-small-spanish",
+  "tasks": "tr_harmony,hu_harmony",
+  "suite": "core",
+  "editors": "none",
+  "seeds": "0",
+  "data_seed": "bench-v1",
+  "out": "results/dev/k5_kapsam/tarama",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-24T21:41:45+00:00",
+  "code_sha256": "87f2e8ada68bbba1",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "datificate/gpt2-small-spanish",
+  "model_revision": "bfb73180d4496843b09076646ec58270ed0c1e67",
+  "precision": "16",
+  "n_params": 163037184,
+  "n_layers": 12
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "old": "results/bench-dev/Qwen3-0.6B-Base/en_sentiment",
+ "new": "results/bench-dev2/Qwen3-0.6B-Base/en_sentiment",
+ "key_diff": {
+  "code": [
+   "97eaa6f70429eca7",
+   "87f2e8ada68bbba1"
+  ]
+ },
+ "base": {
+  "shape": [
+   400,
+   6
+  ],
+  "max_abs_diff": 0.0,
+  "labels_equal": true
+ },
+ "jobs": {
+  "lora__s0": {
+   "max_abs_score_diff": 8.312328338623047,
+   "score_std": 5.25918803193201,
+   "sign_agreement": 0.94125,
+   "max_abs_j_diff": 0.03499999999999992,
+   "val_trace_equal": false
+  },
+  "random__s1": {
+   "max_abs_score_diff": 0.0,
+   "score_std": 2.7270255916608788,
+   "sign_agreement": 1.0,
+   "max_abs_j_diff": 0.0,
+   "val_trace_equal": true
+  },
+  "random__s2": {
+   "max_abs_score_diff": 0.0,
+   "score_std": 2.658868799672112,
+   "sign_agreement": 1.0,
+   "max_abs_j_diff": 0.0,
+   "val_trace_equal": true
+  },
+  "random__s3": {
+   "max_abs_score_diff": 0.0,
+   "score_std": 2.686517701434628,
+   "sign_agreement": 1.0,
+   "max_abs_j_diff": 0.0,
+   "val_trace_equal": true
+  },
+  "random__s4": {
+   "max_abs_score_diff": 0.0,
+   "score_std": 2.722345137600645,
+   "sign_agreement": 1.0,
+   "max_abs_j_diff": 0.0,
+   "val_trace_equal": true
+  }
+ },
+ "identical": false
+}

@@ -1,0 +1,107 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "b40df61159528cd1",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+  "code": "97eaa6f70429eca7"
+ },
+ "task": "hu_harmony",
+ "forms": [
+  {
+   "name": "inessive",
+   "one": "ban",
+   "zero": "ben",
+   "frame": ""
+  },
+  {
+   "name": "dative",
+   "one": "nak",
+   "zero": "nek",
+   "frame": ""
+  },
+  {
+   "name": "sublative",
+   "one": "ra",
+   "zero": "re",
+   "frame": ""
+  },
+  {
+   "name": "illative",
+   "one": "ba",
+   "zero": "be",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "inessive": 0.985,
+  "dative": 0.97,
+  "sublative": 0.9775,
+  "illative": 0.9375
+ },
+ "base_j": {
+  "inessive": 0.96,
+  "dative": 0.96,
+  "sublative": 0.955,
+  "illative": 0.85
+ },
+ "base_sep": {
+  "inessive": 7.2575,
+  "dative": 6.358,
+  "sublative": 6.4421,
+  "illative": 5.2537
+ },
+ "tau": {
+  "inessive": -1.0071,
+  "dative": -0.7587,
+  "sublative": 0.075,
+  "illative": -0.5075
+ },
+ "site": 19,
+ "scan": {
+  "1": -0.649887878010005,
+  "3": -0.7175750493305851,
+  "5": -0.7328568458904138,
+  "7": -0.7017652360659683,
+  "9": -0.700828540266219,
+  "11": -0.7220727416008796,
+  "13": -0.7215386955455642,
+  "15": -0.7036758956414421,
+  "17": -0.7492686766978913,
+  "19": -0.8737376931173375,
+  "21": -0.8682324054647079,
+  "23": -0.851119926607869,
+  "25": -0.8448776031621694,
+  "27": -0.8837955937616977
+ },
+ "n_rule_tokens": 1822,
+ "args": {
+  "models": "Qwen/Qwen3-1.7B-Base",
+  "tasks": "en_number,tr_harmony,hu_harmony",
+  "suite": "core",
+  "editors": "",
+  "seeds": "0-4",
+  "data_seed": "bench-v1",
+  "out": "results/bench-dev",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-23T22:56:40+00:00",
+  "code_sha256": "97eaa6f70429eca7",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "Qwen/Qwen3-1.7B-Base",
+  "model_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+  "precision": "16",
+  "n_params": 2031739904,
+  "n_layers": 28
+ }
+}

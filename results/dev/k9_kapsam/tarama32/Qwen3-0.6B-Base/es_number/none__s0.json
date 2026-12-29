@@ -1,0 +1,98 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "88cfa95200e05dd6",
+  "precision": "32",
+  "status": "development",
+  "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "code": "47f1bc9bd64fea14"
+ },
+ "model": "Qwen/Qwen3-0.6B-Base",
+ "n_params": 596049920,
+ "task": "es_number",
+ "editor": "none",
+ "seed": 0,
+ "edit": {},
+ "result": {
+  "rho": {
+   "be": 1.0,
+   "have": 1.0,
+   "estar": 1.0,
+   "go": 1.0,
+   "can": 1.0,
+   "do": 1.0
+  },
+  "rho_fit": 1.0,
+  "rho_siblings": 1.0,
+  "j": {
+   "be": 0.87,
+   "have": 0.79,
+   "estar": 0.82,
+   "go": 0.87,
+   "can": 0.855,
+   "do": 0.855
+  },
+  "j_raw": {
+   "be": 0.66,
+   "have": 0.72,
+   "estar": 0.835,
+   "go": 0.88,
+   "can": 0.855,
+   "do": 0.865
+  },
+  "shift": {
+   "be": 0.0,
+   "have": 0.0,
+   "estar": 0.0,
+   "go": 0.0,
+   "can": 0.0,
+   "do": 0.0
+  },
+  "phi": {
+   "1": 1.0,
+   "3": 1.0,
+   "5": 1.0,
+   "7": 1.0,
+   "9": 1.0,
+   "11": 1.0,
+   "13": 1.0,
+   "15": 1.0,
+   "17": 1.0,
+   "19": 1.0,
+   "21": 1.0,
+   "23": 1.0,
+   "25": 1.0,
+   "27": 1.0
+  },
+  "text": {
+   "free": 4.079563687748094e-07,
+   "rule": 5.892956087408824e-07,
+   "n_rule": 126
+  },
+  "other": 4.552735485659067e-07,
+  "free_choice": {
+   "be": {
+    "mass": 0.12562712857987207,
+    "greedy_rule": 0.3725,
+    "greedy_reversed": 0.053691275167785234
+   }
+  },
+  "extra": {
+   "regular": {
+    "n": 22,
+    "flip_fit": 0.0,
+    "flip_siblings": 0.0
+   }
+  }
+ },
+ "fit_energy": {
+  "seconds": 1.1458992958068848e-05,
+  "joule_counter": null,
+  "joule_sampled": null,
+  "idle_watts": null,
+  "joule_net": null
+ },
+ "seconds": 8.64967393875122,
+ "device": "arm",
+ "started_utc": "2026-12-26T18:01:39+00:00"
+}

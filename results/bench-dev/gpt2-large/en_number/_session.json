@@ -1,0 +1,125 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "48837a8b5c60cb89",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "32b71b12589c2f8d625668d2335a01cac3249519",
+  "code": "97eaa6f70429eca7"
+ },
+ "task": "en_number",
+ "forms": [
+  {
+   "name": "be_present",
+   "one": " are",
+   "zero": " is",
+   "frame": ""
+  },
+  {
+   "name": "be_past",
+   "one": " were",
+   "zero": " was",
+   "frame": ""
+  },
+  {
+   "name": "have",
+   "one": " have",
+   "zero": " has",
+   "frame": ""
+  },
+  {
+   "name": "do",
+   "one": " do",
+   "zero": " does",
+   "frame": ""
+  },
+  {
+   "name": "need",
+   "one": " need",
+   "zero": " needs",
+   "frame": ""
+  },
+  {
+   "name": "seem",
+   "one": " seem",
+   "zero": " seems",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "be_present": 1.0,
+  "be_past": 1.0,
+  "have": 0.9975,
+  "do": 0.98,
+  "need": 0.9725,
+  "seem": 0.9925
+ },
+ "base_j": {
+  "be_present": 1.0,
+  "be_past": 1.0,
+  "have": 0.995,
+  "do": 0.965,
+  "need": 0.955,
+  "seem": 0.985
+ },
+ "base_sep": {
+  "be_present": 7.3945,
+  "be_past": 6.68,
+  "have": 6.5723,
+  "do": 5.065,
+  "need": 4.8725,
+  "seem": 5.5135
+ },
+ "tau": {
+  "be_present": 0.0103,
+  "be_past": -0.1929,
+  "have": 0.2433,
+  "do": 0.4693,
+  "need": 0.5498,
+  "seem": -0.0713
+ },
+ "site": 1,
+ "scan": {
+  "1": -0.8184485436760746,
+  "4": -0.8431464315733977,
+  "7": -0.8410255839976332,
+  "10": -0.8580829174883813,
+  "13": -0.8006226300961641,
+  "16": -0.7919911142223861,
+  "19": -0.804771449622287,
+  "22": -0.7541877609779771,
+  "25": -0.8633786330214095,
+  "28": -0.899798369551466,
+  "31": -0.9592729858686876,
+  "34": -1.0023888543578034
+ },
+ "n_rule_tokens": 60,
+ "args": {
+  "models": "openai-community/gpt2,openai-community/gpt2-large,HuggingFaceTB/SmolLM2-360M,HuggingFaceTB/SmolLM2-1.7B,allenai/OLMo-2-0425-1B",
+  "tasks": "en_number,en_sentiment",
+  "suite": "core",
+  "editors": "",
+  "seeds": "0",
+  "data_seed": "bench-v1",
+  "out": "results/bench-dev",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-23T14:27:09+00:00",
+  "code_sha256": "97eaa6f70429eca7",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "openai-community/gpt2-large",
+  "model_revision": "32b71b12589c2f8d625668d2335a01cac3249519",
+  "precision": "16",
+  "n_params": 838359040,
+  "n_layers": 36
+ }
+}

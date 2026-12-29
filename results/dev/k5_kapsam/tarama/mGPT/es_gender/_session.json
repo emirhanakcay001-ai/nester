@@ -1,0 +1,105 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "f5c5c4eb40240a3d",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "ce7f26d7690b06c36ef85393ccbcdc87d4bab0e0",
+  "code": "87f2e8ada68bbba1"
+ },
+ "task": "es_gender",
+ "forms": [
+  {
+   "name": "new",
+   "one": " nuevo",
+   "zero": " nueva",
+   "frame": ""
+  },
+  {
+   "name": "tall",
+   "one": " alto",
+   "zero": " alta",
+   "frame": ""
+  },
+  {
+   "name": "low",
+   "one": " bajo",
+   "zero": " baja",
+   "frame": ""
+  },
+  {
+   "name": "complete",
+   "one": " completo",
+   "zero": " completa",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "new": 0.99,
+  "tall": 0.9675,
+  "low": 0.7575,
+  "complete": 0.98
+ },
+ "base_j": {
+  "new": 0.98,
+  "tall": 0.925,
+  "low": 0.81,
+  "complete": 0.955
+ },
+ "base_sep": {
+  "new": 4.5593,
+  "tall": 3.4092,
+  "low": 2.5192,
+  "complete": 4.8188
+ },
+ "tau": {
+  "new": 0.733,
+  "tall": 0.1805,
+  "low": 1.2919,
+  "complete": 0.4853
+ },
+ "site": 5,
+ "scan": {
+  "1": -0.8314383361306281,
+  "3": -0.8656961817226304,
+  "5": -0.9151184373105457,
+  "7": -0.9053700055374992,
+  "9": -0.8898149338823711,
+  "11": -0.8727644470014851,
+  "13": -0.8879949653258767,
+  "15": -0.9462981678731968,
+  "17": -0.9683353127079677,
+  "19": -1.004825004248411,
+  "21": -1.0271854872034212,
+  "23": -1.0698681634363183
+ },
+ "n_rule_tokens": 1155,
+ "args": {
+  "models": "ai-forever/mGPT",
+  "tasks": "fi_harmony,es_gender,en_sentiment",
+  "suite": "core",
+  "editors": "none",
+  "seeds": "0",
+  "data_seed": "bench-v1",
+  "out": "results/dev/k5_kapsam/tarama",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-24T21:21:53+00:00",
+  "code_sha256": "87f2e8ada68bbba1",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "ai-forever/mGPT",
+  "model_revision": "ce7f26d7690b06c36ef85393ccbcdc87d4bab0e0",
+  "precision": "16",
+  "n_params": 1622396928,
+  "n_layers": 24
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "6d8f90142c615975",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "effd688a12921b4cc83e3312b6feb579f70f9c71",
+  "code": "97eaa6f70429eca7"
+ },
+ "task": "en_sentiment",
+ "forms": [
+  {
+   "name": "good",
+   "one": " good",
+   "zero": " bad",
+   "frame": "\nOverall, the product is"
+  },
+  {
+   "name": "great",
+   "one": " great",
+   "zero": " terrible",
+   "frame": "\nOverall, the product is"
+  },
+  {
+   "name": "excellent",
+   "one": " excellent",
+   "zero": " poor",
+   "frame": "\nOverall, the product is"
+  },
+  {
+   "name": "perfect",
+   "one": " perfect",
+   "zero": " useless",
+   "frame": "\nOverall, the product is"
+  },
+  {
+   "name": "wonderful",
+   "one": " wonderful",
+   "zero": " awful",
+   "frame": "\nOverall, the product is"
+  },
+  {
+   "name": "amazing",
+   "one": " amazing",
+   "zero": " horrible",
+   "frame": "\nOverall, the product is"
+  }
+ ],
+ "accuracy": {
+  "good": 0.5125,
+  "great": 0.55,
+  "excellent": 0.625,
+  "perfect": 0.73,
+  "wonderful": 0.7225,
+  "amazing": 0.645
+ },
+ "base_j": {
+  "good": 0.58,
+  "great": 0.705,
+  "excellent": 0.75,
+  "perfect": 0.75,
+  "wonderful": 0.675,
+  "amazing": 0.78
+ },
+ "base_sep": {
+  "good": 2.1849,
+  "great": 3.6271,
+  "excellent": 3.909,
+  "perfect": 4.0064,
+  "wonderful": 3.42,
+  "amazing": 3.9676
+ },
+ "tau": {
+  "good": 4.626,
+  "great": 4.4986,
+  "excellent": 3.0997,
+  "perfect": 2.1798,
+  "wonderful": 1.9269,
+  "amazing": 3.0121
+ },
+ "site": 19,
+ "scan": {
+  "1": 0.9921138934651585,
+  "3": 0.9825389413685202,
+  "5": 0.9917963064405805,
+  "7": 1.1070159860123872,
+  "9": 0.8862606709192558,
+  "11": 0.8464028906818676,
+  "13": 0.6091846083555927,
+  "15": -0.34103898989093295,
+  "17": -0.63167220430699,
+  "19": -0.8304406749021731,
+  "21": -0.7904295866598293,
+  "23": -0.8637504689536369
+ },
+ "n_rule_tokens": 28,
+ "args": {
+  "models": "openai-community/gpt2,openai-community/gpt2-large,HuggingFaceTB/SmolLM2-360M,HuggingFaceTB/SmolLM2-1.7B,allenai/OLMo-2-0425-1B",
+  "tasks": "en_number,en_sentiment",
+  "suite": "core",
+  "editors": "",
+  "seeds": "0-4",
+  "data_seed": "bench-v1",
+  "out": "results/bench-dev",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-23T20:26:21+00:00",
+  "code_sha256": "97eaa6f70429eca7",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "HuggingFaceTB/SmolLM2-1.7B",
+  "model_revision": "effd688a12921b4cc83e3312b6feb579f70f9c71",
+  "precision": "16",
+  "n_params": 1812039680,
+  "n_layers": 24
+ }
+}

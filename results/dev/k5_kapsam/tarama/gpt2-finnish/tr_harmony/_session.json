@@ -1,0 +1,114 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "b7cc5dc75aa329d3",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "9c5d6d38a4b2b4066b11be8e3195aab4bba00c86",
+  "code": "87f2e8ada68bbba1"
+ },
+ "task": "tr_harmony",
+ "forms": [
+  {
+   "name": "plural",
+   "one": "lar",
+   "zero": "ler",
+   "frame": ""
+  },
+  {
+   "name": "ablative",
+   "one": "dan",
+   "zero": "den",
+   "frame": ""
+  },
+  {
+   "name": "locative",
+   "one": "da",
+   "zero": "de",
+   "frame": ""
+  },
+  {
+   "name": "comitative",
+   "one": "la",
+   "zero": "le",
+   "frame": ""
+  },
+  {
+   "name": "equative",
+   "one": "ca",
+   "zero": "ce",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "plural": 0.6275,
+  "ablative": 0.56,
+  "locative": 0.575,
+  "comitative": 0.57,
+  "equative": 0.5575
+ },
+ "base_j": {
+  "plural": 0.305,
+  "ablative": 0.21,
+  "locative": 0.2,
+  "comitative": 0.135,
+  "equative": 0.07
+ },
+ "base_sep": {
+  "plural": 1.0688,
+  "ablative": 0.581,
+  "locative": 0.3785,
+  "comitative": 0.5029,
+  "equative": 0.5814
+ },
+ "tau": {
+  "plural": 0.6801,
+  "ablative": 0.9639,
+  "locative": 0.3619,
+  "comitative": 0.1683,
+  "equative": -1.0727
+ },
+ "site": 9,
+ "scan": {
+  "1": 0.5215172389352526,
+  "2": 0.3633351165058005,
+  "3": 0.2540520379390219,
+  "4": 0.13473340448553345,
+  "5": 0.07930250878265474,
+  "6": 0.014283161548562373,
+  "7": -0.0795286809377865,
+  "8": -0.20360061079584274,
+  "9": -0.4873603769095013,
+  "10": -0.6145217248181793,
+  "11": -0.700490228926152
+ },
+ "n_rule_tokens": 806,
+ "args": {
+  "models": "Finnish-NLP/gpt2-finnish",
+  "tasks": "en_number,tr_harmony,hu_harmony,fi_harmony",
+  "suite": "core",
+  "editors": "none",
+  "seeds": "0",
+  "data_seed": "bench-v1",
+  "out": "results/dev/k5_kapsam/tarama",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-24T21:42:25+00:00",
+  "code_sha256": "87f2e8ada68bbba1",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "Finnish-NLP/gpt2-finnish",
+  "model_revision": "9c5d6d38a4b2b4066b11be8e3195aab4bba00c86",
+  "precision": "16",
+  "n_params": 163037184,
+  "n_layers": 12
+ }
+}

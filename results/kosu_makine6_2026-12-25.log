@@ -1,0 +1,11 @@
+>>> export PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True CUBLAS_WORKSPACE_CONFIG=:4096:8; python experiments/k6_belirli.py --kati --models Qwen/Qwen3-0.6B-Base --tasks tr_harmony,en_sentiment --editors lora --seeds 0 --out results/dev/k6_tekrar/e; python experiments/k6_belirli.py --kati --models Qwen/Qwen3-0.6B-Base --tasks tr_harmony,en_sentiment --editors lora --seeds 0 --out results/dev/k6_tekrar/f
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== Qwen/Qwen3-0.6B-Base · tr_harmony | J [0.81, 0.76, 0.78, 0.8, 0.8] | biçim ['plural', 'ablative', 'locative', 'comitative', 'equative'] | katman 19 | 1 iş | hazırlık 48 sn
+  lora                             s0 | adım 160 | J dokunulan -0.97 | kardeşler ablative:-0.38 locative:-0.39 comitati:-0.80 equative:-0.28 | φ +1.56 | metin 0.009 | 81 sn
+== Qwen/Qwen3-0.6B-Base · en_sentiment | J [0.79, 0.8, 0.8, 0.77, 0.83, 0.8] | biçim ['good', 'great', 'excellent', 'perfect', 'wonderful', 'amazing'] | katman 19 | 1 iş | hazırlık 51 sn
+  lora                             s0 | adım 160 | J dokunulan -0.84 | kardeşler great:-0.84 excellen:-0.82 perfect:-0.85 wonderfu:-0.83 amazing:-0.82 | φ -0.44 | metin 0.012 | 108 sn
+== Qwen/Qwen3-0.6B-Base · tr_harmony | J [0.81, 0.76, 0.78, 0.8, 0.8] | biçim ['plural', 'ablative', 'locative', 'comitative', 'equative'] | katman 19 | 1 iş | hazırlık 33 sn
+  lora                             s0 | adım 160 | J dokunulan -0.97 | kardeşler ablative:-0.38 locative:-0.39 comitati:-0.80 equative:-0.28 | φ +1.56 | metin 0.009 | 68 sn
+== Qwen/Qwen3-0.6B-Base · en_sentiment | J [0.79, 0.8, 0.8, 0.77, 0.83, 0.8] | biçim ['good', 'great', 'excellent', 'perfect', 'wonderful', 'amazing'] | katman 19 | 1 iş | hazırlık 53 sn
+  lora                             s0 | adım 160 | J dokunulan -0.84 | kardeşler great:-0.84 excellen:-0.82 perfect:-0.85 wonderfu:-0.83 amazing:-0.82 | φ -0.44 | metin 0.012 | 111 sn
+CIKIS 0

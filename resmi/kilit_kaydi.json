@@ -1,0 +1,763 @@
+{
+ "ne": "Ön kaydın kilidi ve öngörülerin önceden kaydedilişi: sürüm geçmişinden alınmış özet",
+ "yazildi_utc": "2026-12-28T17:39:28+00:00",
+ "python": "3.12",
+ "kilit": {
+  "etiket": "on-kayit-1",
+  "kayit": "96832a6e7815c08b0694037faf83fa408a353f60",
+  "an": "2026-12-27T17:00:12+03:00"
+ },
+ "kura": {
+  "kaynak": "drand açık rastgelelik ağı, ana zincir",
+  "tur": 6765006,
+  "yayin_utc": "2026-12-27T14:20:00Z",
+  "deger": "0e7f146a0142bcc264cb10ff879fc89372b7f6c760dbb40287cd20f1222b9063",
+  "kelime_tohumu": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49"
+ },
+ "kod_ozeti": "47f1bc9bd64fea14",
+ "adimlar": [
+  {
+   "adim": "K2: öngörüler, sınama sonuçları gelmeden önce kaydedildi",
+   "kayit": "180fdfb2250dbce9b394539afc3cd2afa06e5b61",
+   "an": "2026-12-24T00:25:21+03:00",
+   "github_utc": "2026-12-23T21:25:23Z"
+  },
+  {
+   "adim": "K7: iki birincil öngörü sabitlendi (seçim kaydı)",
+   "kayit": "454bcac62204456debc121821145fecf20469329",
+   "an": "2026-12-25T22:26:02+03:00",
+   "github_utc": "2026-12-25T20:36:27Z"
+  },
+  {
+   "adim": "K7, kilit 1: görülmemiş küçük modellerin öngörüleri kaydedildi",
+   "kayit": "8da1ba1abdd328a3f1d6aabe96878451a6ddb627",
+   "an": "2026-12-25T23:35:31+03:00",
+   "github_utc": "2026-12-25T20:36:27Z"
+  },
+  {
+   "adim": "K7, kilit 2: görülmemiş büyük modellerin öngörüleri kaydedildi",
+   "kayit": "dd010dcf9204afa60fa767accd1993b13f7f45dc",
+   "an": "2026-12-26T09:40:00+03:00",
+   "github_utc": "2026-12-26T06:40:13Z"
+  },
+  {
+   "adim": "K7: 16 bit denetiminin okuma kuralı yazıldı",
+   "kayit": "0a263704b25cf33c135ed2eb18f76e2934e6a2ba",
+   "an": "2026-12-26T13:24:29+03:00",
+   "github_utc": "2026-12-26T10:24:30Z"
+  },
+  {
+   "adim": "K7: Phi-4-mini 32 bit denetiminin okuma kuralı yazıldı",
+   "kayit": "e4e998cc3565b82c05c70ccb5196832725750cab",
+   "an": "2026-12-26T14:40:55+03:00",
+   "github_utc": "2026-12-26T11:40:56Z"
+  },
+  {
+   "adim": "K9: tasarım ve okuma kuralı yazıldı",
+   "kayit": "00731f2fb63c84c43a5f5a9e61f5d9f8622be176",
+   "an": "2026-12-26T20:19:27+03:00",
+   "github_utc": "2026-12-26T17:19:29Z"
+  },
+  {
+   "adim": "K9: ham hücreler, tablo üretilmeden önce kaydedildi",
+   "kayit": "df0086e87d73b7da729248e51734647ff2ec4882",
+   "an": "2026-12-27T03:19:13+03:00",
+   "github_utc": "2026-12-27T00:19:49Z"
+  },
+  {
+   "adim": "Ön kayıt, ayarlar ve deney kodu kilitlendi",
+   "kayit": "96832a6e7815c08b0694037faf83fa408a353f60",
+   "an": "2026-12-27T17:00:12+03:00",
+   "github_utc": "2026-12-27T14:00:13Z"
+  },
+  {
+   "adim": "Kura değeri ayar dosyasına yazıldı",
+   "kayit": "792f301bf0a7165907662801aa898e93f193e423",
+   "an": "2026-12-27T17:26:00+03:00",
+   "github_utc": "2026-12-27T14:26:01Z"
+  },
+  {
+   "adim": "Başka bir kart gerekirse uygulanacak denetim kuralı yazıldı",
+   "kayit": "cf55aa8c8d494fc794a10e16298b0bce0c2ea6a5",
+   "an": "2026-12-27T22:49:36+03:00",
+   "github_utc": "2026-12-27T19:49:38Z"
+  },
+  {
+   "adim": "Karar kuralı benzetimle sınandı",
+   "kayit": "a2e332ff16c8a7a09ef023b96413b28ec758e8c2",
+   "an": "2026-12-28T02:01:31+03:00",
+   "github_utc": "2026-12-27T23:01:32Z"
+  },
+  {
+   "adim": "Sapma 1 (ekran kartı) yazıldı",
+   "kayit": "9ab473ad0313c2ff428136da7c3c2183c8d81935",
+   "an": "2026-12-28T02:43:39+03:00",
+   "github_utc": "2026-12-27T23:43:50Z"
+  },
+  {
+   "adim": "Asıl deneyin öngörüleri, düzeltmelerden önce kaydedildi",
+   "kayit": "25ff95290350ba20440898fffa194c5597064e6d",
+   "an": "2026-12-28T03:48:52+03:00",
+   "github_utc": "2026-12-28T00:49:17Z"
+  },
+  {
+   "adim": "Asıl deneyin ham kayıtları, çözümlemeden önce kaydedildi",
+   "kayit": "d21cd83b687c8c3360c5dae30db19c04675fd3cb",
+   "an": "2026-12-28T06:00:20+03:00",
+   "github_utc": "2026-12-28T03:01:09Z"
+  },
+  {
+   "adim": "Çözümleme zinciri ve hükümler",
+   "kayit": "03c5478c0ad0ac911b311cddac5ece029b218f43",
+   "an": "2026-12-28T06:03:11+03:00",
+   "github_utc": "2026-12-28T03:03:16Z"
+  },
+  {
+   "adim": "K12, ilk tarif: tasarım ve okuma kuralı yazıldı",
+   "kayit": "8359bc676c9a4cd5a92727b7447ff04bab5d5607",
+   "an": "2026-12-28T08:07:33+03:00",
+   "github_utc": "2026-12-28T05:07:34Z"
+  },
+  {
+   "adim": "K12, ikinci tarif: hücreleri koşmadan önce yazıldı",
+   "kayit": "54f98fb91e1001ebaf0dc940cd578778693f1871",
+   "an": "2026-12-28T09:44:36+03:00",
+   "github_utc": "2026-12-28T06:44:52Z"
+  }
+ ],
+ "dosyalar": {
+  "analysis/doz.py": {
+   "sha256": "355a77d4283d1c096d0c4161f22870704fc0f18ee778e7bb63420ae3923b4eb7",
+   "kod": "e96cd13301d3181a8709fbff038ced3d37761468254856ea0e6417ccf60afb7c",
+   "yapi": "097d77a335b5ebe429dbe5756796258626106ed4a837b88054a848bc74f3e77f"
+  },
+  "analysis/k9_tablo.py": {
+   "sha256": "07c03cd26a3f065c018f3f0ef475a962ba11fd6470fe807d712c3aeb8a795f68",
+   "kod": "0a3dd2006392edc6d7a352f80ad1148d43ca69b8512da8c169610c75b59234dc",
+   "yapi": "19528ce2a3f61c9f800fffe285a335b2eb3d38c01dcc7860f0e8044dedc8b0f2"
+  },
+  "analysis/on_kayit_karar.py": {
+   "sha256": "0bb4dc171c53d2d01eeb0f701108f7919bd071d2a5d7111ab6e6fe5538f1d4db",
+   "kod": "b4fc0667abc563120c2faab8127c338163a1219753facccf8ba9b6e0c742821e",
+   "yapi": "6c33b84e3456dca446a30c2a0da6a9175b93c7f8d9fe8c0902c58c522e6b110d"
+  },
+  "analysis/radar.py": {
+   "sha256": "75dd76e211875e95932592d60849036b5afedd228eece78e7b6000c1151efa9d",
+   "kod": "0f3bd7e2c3a3ed86a850d9a099cb6d941d98fee69ef09cdcba5d4b0e9cf7dcb6",
+   "yapi": "7beefa7d75d262d0e1cde2ebd23c08f06c5b1edefc94de00379f749dc59976ae"
+  },
+  "araclar/resmi_deney.py": {
+   "sha256": "856d805b20ce197f120bcec9642436acefeda9a619baaa8b4a0d07eb90dac9cd",
+   "kod": "63b184164e5daa31c5f29be304c5d264d4c787cac045d7f6e00cbfa794a12c53",
+   "yapi": "e0a41e5b1a7e18c2dacb73a6a108e8f7e1f9865c01cb88e3692d7dcbeb660c78"
+  },
+  "data/bench/sentiment_en.json": {
+   "sha256": "56165337aa50b3c5898f4fdbf5ac7677f3d6fcb90c0a15b4063e4d4801e6d456"
+  },
+  "data/neutral/en.json": {
+   "sha256": "72283f3ab22e7999d319bbbd71271aa6c048771a32038b5b89e787592efc4543"
+  },
+  "data/neutral/es.json": {
+   "sha256": "b3ca216617bd4a12d166ed4f4dc88186731947b3d818fe5e2945223489ebe403"
+  },
+  "data/neutral/fi.json": {
+   "sha256": "ed038429352e4c4fdc52dea55c8f52b1c1c0434712270651a422ee2428bb5a86"
+  },
+  "data/neutral/hu.json": {
+   "sha256": "dde30981a6e47af14c97cc4969264d928b918f36960e3edf2381307b3131d3d8"
+  },
+  "data/neutral/tr.json": {
+   "sha256": "80a8d7cd5275f8d7ba5d4fb7f8aee6a82f9a2256449cb2815854b61b2ab19be9"
+  },
+  "experiments/k3_harita.py": {
+   "sha256": "c42235168e2a86fb0845b4434959beb2b5ae5a7ee954b936162f3e8fcf586a7a",
+   "kod": "ef75857bebbc4d300fd2b6aade1125989b26cf0829ddbbd7ba69db6ea7f39224",
+   "yapi": "37f5f35c6dbbbe8700b4aa78d60b2bb630018b19547016afb90b233ba7fb0f91"
+  },
+  "experiments/k7_doz.py": {
+   "sha256": "2f531321d388e5592a5d11209a8a7eeae365ee547771a5457fbbbb51b3cf6358",
+   "kod": "22883f1b92f5b6a472e40b8455a88ccbefdb57e0145e68224d4cca2e661ed0d2",
+   "yapi": "74dac02855bf21b6928c075284100522f7f5412ea1f26e626682b0a6b77d2577"
+  },
+  "nester/__init__.py": {
+   "sha256": "2376dd57de21fe3d924cb52a310c87844a648c206b5b0214dc8acb68838ffd8f",
+   "kod": "9b1f8f2cf5c66ed90a313f403a88c80c0b0f36fbf036d64520ccf0083603f25d",
+   "yapi": "e767344f14a8cc1a2fda4bb7b2e578339a6ff0fc50ac9b74d2d836577c765049"
+  },
+  "nester/baselines.py": {
+   "sha256": "03c5d84dcd91b6541dc98419ac495b4663afdb53efe12e4b94773a7f543a618d",
+   "kod": "8115d321251b0673ba64cd90b3a70da2df7fd864e8daf33436081bf68b88b646",
+   "yapi": "683a4749131d5938b7017caa6303885ad7bd86b885f5132c7d1721d31575c22a"
+  },
+  "nester/bench/__init__.py": {
+   "sha256": "4364716eab865c6e63e9b5fa2096145034ec59a1daf0ad69aae35e8deb87fab9",
+   "kod": "805dbed2418cc0bbc8911794421ef08d0991ff677c0113333e6aabb09cd70397",
+   "yapi": "ee6440770027c3992b7381be60a0847393a7758fb648f01fa39df6d18f7c8254"
+  },
+  "nester/bench/editors.py": {
+   "sha256": "215adaf6ea49d68363b323e16a0b32ad227d71a3714b6de64fe38f741db1f021",
+   "kod": "5c629f4ca343e11194d8c25b9b4b5803f474f93a7c970f66fb8f926aa7c0b170",
+   "yapi": "447fe294a6e7f5110443fd4d4f32e49822661265d903d02ee312bfb2d4f7be10"
+  },
+  "nester/bench/measure.py": {
+   "sha256": "7ebb9f6852203bec8677760670af847edbd2ae133510d73e88a9ffc506c1b9eb",
+   "kod": "0d18be65394bf49af327b59ce032ac15fe1d364e6eaf094af867cb47ba9b8c3c",
+   "yapi": "8658c3d1dd9dbb3b8c50b829b96d68d44e341e5bd8abfd6673367f44f21411df"
+  },
+  "nester/bench/report.py": {
+   "sha256": "0646d7b1bc6b4754a28dd91a63e027452334da2e31a88dfda61bbd1553dd67be",
+   "kod": "ecf3b632764d4c3e2f10723a5999decfcb937f08c355770771aa343ff82a31e8",
+   "yapi": "ebe4287fefb11f3c857b5e3a29ca88a4606dec6a9298a4c18075caed01225ff1"
+  },
+  "nester/bench/run.py": {
+   "sha256": "2da7bf1f7751138171855821f4f2c87c2fb0058faa2473419f9dc61f816b2e11",
+   "kod": "d8fdf2c39d03ec4e7cf37b83c05216af30f55fd70149413aace7f5f9b2bcc874",
+   "yapi": "cd6ca8042bf303a286eeb2af26d31e7ee67828964cf3ed3060157739f365f0be"
+  },
+  "nester/bench/tasks.py": {
+   "sha256": "54551d881988197d0efe507d9fa585a0a1f34bd3c74ac176af1d50895228c9eb",
+   "kod": "b708a9bf66cef9bb996d711f2ff0619d3601667991476bc96f270de99d5921e4",
+   "yapi": "15692ad2a016b9d0f9f79b70be47c96a846c41e68addf2b22684ebfb3f5df21a"
+  },
+  "nester/bench/tokens.py": {
+   "sha256": "a4b9235aa132a1faf974f7b18b35834e0e2868c33dee83b32812e6238d3f8ae7",
+   "kod": "be94d3b95bb6947636861c1f2a4acfec512bc072eeee55a56fefe7e329a7820a",
+   "yapi": "f2fe406f63f156f930510c4bfb82af903b95dcd692609e3c14c2658a198a4e11"
+  },
+  "nester/data.py": {
+   "sha256": "5decbd1dcb3b69ac2e0d13d0aafbcb3ba8ac97008824474d4e9bad53c4fbc294",
+   "kod": "4126255fd1474b49cfbba05a93af6d3a658e6f54cb0bd3166bdd4733901b647b",
+   "yapi": "97426de50732807c6a0341a52671b9e0e17cf9f6b17f942b856c65f9f36b6791"
+  },
+  "nester/energy.py": {
+   "sha256": "73a2d5a586e99c6da82c857e399dad5ff4b66c8e2224b94638b0f238ec65a8b0",
+   "kod": "2f8ccd1f036b2bf37a28b0bb78353386261fbc7fc4a6eafe831d8afa122537f4",
+   "yapi": "0b7496b94870af27e4df632c43863db77f92505de1fa0e76bcab3689fe82634b"
+  },
+  "nester/geometry.py": {
+   "sha256": "9cbd9d91adb9ce51f758d5ea783525f1abe763764d8b5c77d0b50e1e57e1021e",
+   "kod": "276f181acb8ad8f0f5084a7f8c19fbb000420a3af4323be1a9552ca5626b1619",
+   "yapi": "d3ffa50391d074c5847e7f39cfc3e1e819dc4313ffbaff06f490efe47390d3a1"
+  },
+  "nester/lexicon.py": {
+   "sha256": "f9196fda4f81ffea4678551f906d1b49f89753c9082275cb6508f3ec68ab4a93",
+   "kod": "2eb0bff72adf903659caa2c08802a748f6b68ea44e075f343e3e5379441d3510",
+   "yapi": "03e398a096e4bb28134b7c69c9d59d5d34456fa00255c5b4794296686d88b15c"
+  },
+  "nester/manifest.py": {
+   "sha256": "9d414277caed9ddcc3b7079dd8a540a08dfdf60217fcdaf9ecf2803e8d84c077",
+   "kod": "f51b37158921ba34f5718ff2078c3b3fc76088c11a73d56a7ee0800720723c58",
+   "yapi": "5c5d000126dbfd890e190fdb35e9df75c9263cf636e676e8fc2d9532d374b13a"
+  },
+  "nester/model.py": {
+   "sha256": "e795338a7c9e6cd416c56b5ee63980ea0744dd5ac05855889ebf7c84ab97048a",
+   "kod": "12289143841b925923dce8195b132fb20544d7be56b97bdcfb29b2038248b9ce",
+   "yapi": "116a0f59f6f19195064ead78be9cdb19dcedd9d80e66eae017da84680651f14a"
+  },
+  "nester/phonology.py": {
+   "sha256": "fd494144b4396bbbb734b09528f4c5288cd80554101ae74040b9a5f887bdca93",
+   "kod": "8557694aab011b234bc9272e657b9c80fb2ca1091b6733602c82735259c16006",
+   "yapi": "a6f7add629368fe1006dd21cab0bc59711f95f0a3b62ac19a6c8db016bb24fa4"
+  },
+  "nester/prng.py": {
+   "sha256": "fc47e6178ae29bce1b85a7c42dd1510733ca1005f8652edff5ad52494731f96b",
+   "kod": "13d5796c19b34585f93d420a15fe173d98d827be10f1148750ab2719fcbde19e",
+   "yapi": "6d4f2f0be1030b51ab4ff02ce9e80644ed5fefa944c183cd548824430054574a"
+  },
+  "nester/rules.py": {
+   "sha256": "36216211fc03078b01a94fdee253c35546c1af08df2fda5aeeb0989b8dd06f7c",
+   "kod": "ed0dac970befcb5dc2f74405bae5e281ad8a746de2727804353da0e061279691",
+   "yapi": "2088a47ceb2318cc8e106a0494d1a1368d873b4911327087d98f4edabfd61c72"
+  },
+  "nester/stats.py": {
+   "sha256": "12925ac3922b6c59ae8a76d9c1983d2592bb8403385b4f4bd8428e0a68bddda5",
+   "kod": "1560ae864ee9477a1d43f0154a87c02b129e56bdd471d1a618080c753966b3ef",
+   "yapi": "3b882779322409ce1b10e82b80e432d3fe2ce06d288381255278b37ff8e2f84a"
+  },
+  "nester/text.py": {
+   "sha256": "cfd1064e6c2c938b809933b3fdf700d2fd6bcf18928ffc567159e8c064534a52",
+   "kod": "67a5324287325029233f81b29a042192b041ed5da65e036bd2c423f740e587cc",
+   "yapi": "cfd72f13c44d6e8b6557f859fffd0759de38492695085caea87082c422250de2"
+  },
+  "pyproject.toml": {
+   "sha256": "25ecb44ea78a74cda76d8b69df740a06ace56c50a85e3743eaf61e4f88070352",
+   "icerik": "bc0cdb304b140b77f697c5522ac822df5da782a1dabf4fad9347864c90d5571f"
+  },
+  "resmi/on_kayit.md": {
+   "sha256": "970e4c969ffd0cff960fe535327313044cfe10b57e97ff0502d8070c3605fd08",
+   "diger_satirlar": "cb429ae8d53ad41a1267ee521dbc72f3cc0e2fcd70818e72223356a9f36af13e"
+  },
+  "resmi/resmi_deney.toml": {
+   "sha256": "cf9e7005d534f88dca468cadcc80c6ac6cabc224de1838d23804e2cd72787e86",
+   "icerik": "2b9eab1b5053d74930f70f308899f00087a3797f2e7175866e9c5d6352ada745"
+  }
+ },
+ "sonraki_kayitlar": [
+  {
+   "kayit": "d473a849e083302e3a1f40c5fddc4dfac6e2ee88",
+   "an": "2026-12-27T17:01:03+03:00"
+  },
+  {
+   "kayit": "92975ab497f828695465cecc422267acef9026f0",
+   "an": "2026-12-27T17:15:27+03:00"
+  },
+  {
+   "kayit": "792f301bf0a7165907662801aa898e93f193e423",
+   "an": "2026-12-27T17:26:00+03:00"
+  },
+  {
+   "kayit": "c1563b27b39a2fdfb565a637f56531dbe182cbfb",
+   "an": "2026-12-27T17:26:26+03:00"
+  },
+  {
+   "kayit": "69a479ab8b4f9e436bd8049eec2b63df1e9cfa9c",
+   "an": "2026-12-27T17:29:40+03:00"
+  },
+  {
+   "kayit": "45b335bc93187f6f15f8397aad65329a9a3dbb05",
+   "an": "2026-12-27T17:57:53+03:00"
+  },
+  {
+   "kayit": "85f9a0bd36400f3c4c172910aebd0f29dcc40f55",
+   "an": "2026-12-27T17:59:59+03:00"
+  },
+  {
+   "kayit": "22e0e781026f2af1ee2370960737cb4879eb8272",
+   "an": "2026-12-27T18:00:31+03:00"
+  },
+  {
+   "kayit": "552bc8a10ffd23a5ac46aeaafab35002be7de582",
+   "an": "2026-12-27T19:42:50+03:00"
+  },
+  {
+   "kayit": "1c7f830dc281b600304d8181233fea5fde871015",
+   "an": "2026-12-27T19:45:24+03:00"
+  },
+  {
+   "kayit": "f9155811a8a227f0ed6a6a0e03cbb3774f9268db",
+   "an": "2026-12-27T19:46:56+03:00"
+  },
+  {
+   "kayit": "693c4993729b6ab5d75bc83c8e9bfe089237d888",
+   "an": "2026-12-27T19:47:18+03:00"
+  },
+  {
+   "kayit": "bc15b237ddd29a5d8261991fc0d4ac2730970e4b",
+   "an": "2026-12-27T21:39:24+03:00"
+  },
+  {
+   "kayit": "dd4507c0b782761378c07f7efbf74b2f53e3c6be",
+   "an": "2026-12-27T21:48:55+03:00"
+  },
+  {
+   "kayit": "9ee0caa4031e0c57c32daa4d18fedf7a5dad59ea",
+   "an": "2026-12-27T21:50:53+03:00"
+  },
+  {
+   "kayit": "c1819310daeb5b50b75de46dd03592f8176a4e5a",
+   "an": "2026-12-27T21:55:06+03:00"
+  },
+  {
+   "kayit": "aaa56fe3f5d5264dd65304c890b1f4b56abed6b6",
+   "an": "2026-12-27T21:56:05+03:00"
+  },
+  {
+   "kayit": "c2f34b8ab2e316a7d34d3ec0560b37c0d1e336e8",
+   "an": "2026-12-27T22:00:33+03:00"
+  },
+  {
+   "kayit": "42d9b9f20fcf9f8b39c2547e6686e570dcffa375",
+   "an": "2026-12-27T22:14:11+03:00"
+  },
+  {
+   "kayit": "70fd0f2e0e123add61a9494837d2b66cfccb8316",
+   "an": "2026-12-27T22:18:47+03:00"
+  },
+  {
+   "kayit": "1437473d6174578dc775685f45565ab71c5f3c99",
+   "an": "2026-12-27T22:23:55+03:00"
+  },
+  {
+   "kayit": "00aaf6fa5b2edc21fce72b37bbaa34cab4abb939",
+   "an": "2026-12-27T22:30:01+03:00"
+  },
+  {
+   "kayit": "45f378ac3fde21cdbdd1ca3904c9d547c79e8ee7",
+   "an": "2026-12-27T22:33:09+03:00"
+  },
+  {
+   "kayit": "23fe7a7bce8bc690e349aa30533809aca2985f75",
+   "an": "2026-12-27T22:33:49+03:00"
+  },
+  {
+   "kayit": "01dc91f728f84eb24b8d5a21da97a38f356eeccc",
+   "an": "2026-12-27T22:40:09+03:00"
+  },
+  {
+   "kayit": "5ef91c1084f711ccdcbdf9ddb8ff837a875d277e",
+   "an": "2026-12-27T22:44:28+03:00"
+  },
+  {
+   "kayit": "cf55aa8c8d494fc794a10e16298b0bce0c2ea6a5",
+   "an": "2026-12-27T22:49:36+03:00"
+  },
+  {
+   "kayit": "6a0521d7edca63e73aa5227c3e4633f7a8f5e364",
+   "an": "2026-12-27T22:49:55+03:00"
+  },
+  {
+   "kayit": "0dd984412e955bed8b70779f5d251462ad1606a6",
+   "an": "2026-12-27T23:25:00+03:00"
+  },
+  {
+   "kayit": "6e49741c1aa8949f5edf6d92b82cb3570d43aab7",
+   "an": "2026-12-27T23:27:29+03:00"
+  },
+  {
+   "kayit": "d15e76328e3b923897a86eb39d34ed3b890c63d3",
+   "an": "2026-12-27T23:31:39+03:00"
+  },
+  {
+   "kayit": "3aa7e8d82611b2a6a007a32aadfa132dc0fcf98d",
+   "an": "2026-12-27T23:32:08+03:00"
+  },
+  {
+   "kayit": "0f9e680acd89a2ae213a077026ab3f9c0350978b",
+   "an": "2026-12-27T23:59:46+03:00"
+  },
+  {
+   "kayit": "b60b3168c52c9115ce5dfafa0efdd755dc385df6",
+   "an": "2026-12-28T00:00:08+03:00"
+  },
+  {
+   "kayit": "18d8bad262db221940426cb5842bfdc38a278a68",
+   "an": "2026-12-28T00:00:33+03:00"
+  },
+  {
+   "kayit": "8c7c2a77b9813dd5689360d339f922e907582d8d",
+   "an": "2026-12-28T01:17:44+03:00"
+  },
+  {
+   "kayit": "d4b5f38f7587f4137c3210838ec7303adcb4a14c",
+   "an": "2026-12-28T01:19:29+03:00"
+  },
+  {
+   "kayit": "ad1fe510648fb5d9335317b9c836f629a172ab3e",
+   "an": "2026-12-28T01:22:46+03:00"
+  },
+  {
+   "kayit": "d634c7bc71675bc4b313d4b9df63947149ef1fb9",
+   "an": "2026-12-28T01:25:20+03:00"
+  },
+  {
+   "kayit": "78eec667282bb3799fac87b2c7fb00ca5a683437",
+   "an": "2026-12-28T01:33:23+03:00"
+  },
+  {
+   "kayit": "a2541333d00097daf1d6402f8d8c74d16b439398",
+   "an": "2026-12-28T01:45:28+03:00"
+  },
+  {
+   "kayit": "bc113ab8a0d78219b802da16a7c189b5c45795d3",
+   "an": "2026-12-28T01:50:35+03:00"
+  },
+  {
+   "kayit": "a2e332ff16c8a7a09ef023b96413b28ec758e8c2",
+   "an": "2026-12-28T02:01:31+03:00"
+  },
+  {
+   "kayit": "5f629a954c5fdcb527c8229e7979aacbf88e8193",
+   "an": "2026-12-28T02:02:16+03:00"
+  },
+  {
+   "kayit": "7f42fcf5da47ee67194fcc34499f6e88b0c39cb3",
+   "an": "2026-12-28T02:12:00+03:00"
+  },
+  {
+   "kayit": "9ab473ad0313c2ff428136da7c3c2183c8d81935",
+   "an": "2026-12-28T02:43:39+03:00"
+  },
+  {
+   "kayit": "3abdbf8f001eed2120fecac113dbe625d10de9aa",
+   "an": "2026-12-28T02:52:24+03:00"
+  },
+  {
+   "kayit": "315d78fd8bffa3c9a214375decd8e1cf7429a679",
+   "an": "2026-12-28T02:54:41+03:00"
+  },
+  {
+   "kayit": "60458ee08befd8aa6855cb20629b8ffb7bceffa6",
+   "an": "2026-12-28T02:54:55+03:00"
+  },
+  {
+   "kayit": "48f6af191b61bfd59645bf0dca8068e6d709c4f3",
+   "an": "2026-12-28T02:55:27+03:00"
+  },
+  {
+   "kayit": "25ff95290350ba20440898fffa194c5597064e6d",
+   "an": "2026-12-28T03:48:52+03:00"
+  },
+  {
+   "kayit": "20dc0128b7f8dd9802f60a96340ea0273b722f4e",
+   "an": "2026-12-28T04:51:20+03:00"
+  },
+  {
+   "kayit": "d21cd83b687c8c3360c5dae30db19c04675fd3cb",
+   "an": "2026-12-28T06:00:20+03:00"
+  },
+  {
+   "kayit": "03c5478c0ad0ac911b311cddac5ece029b218f43",
+   "an": "2026-12-28T06:03:11+03:00"
+  },
+  {
+   "kayit": "c99bb6c28493063016d394ac84dfdf02ab65c613",
+   "an": "2026-12-28T06:10:07+03:00"
+  },
+  {
+   "kayit": "ac4556e7d4fd3202a2f5ae465dcc54f458477c64",
+   "an": "2026-12-28T06:10:48+03:00"
+  },
+  {
+   "kayit": "564d2084ae5148c490673265d510139dd6e1ed38",
+   "an": "2026-12-28T06:57:05+03:00"
+  },
+  {
+   "kayit": "9cb816227f70b4b91c629f6ff573a45d47cae7da",
+   "an": "2026-12-28T06:58:57+03:00"
+  },
+  {
+   "kayit": "8359bc676c9a4cd5a92727b7447ff04bab5d5607",
+   "an": "2026-12-28T08:07:33+03:00"
+  },
+  {
+   "kayit": "9a8a412cbb6abfcd0523d1392c54bc3876febe29",
+   "an": "2026-12-28T08:09:39+03:00"
+  },
+  {
+   "kayit": "54f98fb91e1001ebaf0dc940cd578778693f1871",
+   "an": "2026-12-28T09:44:36+03:00"
+  },
+  {
+   "kayit": "c37ecc87de8d6dd2b1653b0ce18651d47c970c4c",
+   "an": "2026-12-28T13:04:41+03:00"
+  }
+ ],
+ "ongoruler": {
+  "results/bench-confirm/doz/Qwen2.5-0.5B_en_number_ters.npz": {
+   "kayit": "25ff952903",
+   "dizi": 546,
+   "sayi": 850416,
+   "ozet": "2b9551a37c88524c2df03f9986fa7dab44e9baf70fce1cd55df7c2ff56bb8936"
+  },
+  "results/bench-confirm/doz/Qwen2.5-0.5B_es_gender_ters.npz": {
+   "kayit": "25ff952903",
+   "dizi": 564,
+   "sayi": 481656,
+   "ozet": "9fba8355e24b4c49fe79a00ca739dd08e7304dfa843c02d2a6700f0cbd6d10da"
+  },
+  "results/bench-confirm/doz/Qwen2.5-0.5B_es_number_ters.npz": {
+   "kayit": "25ff952903",
+   "dizi": 492,
+   "sayi": 428368,
+   "ozet": "e25d7d28c63b14d5ac5001495d1a7c20cf17f8e8a0c878c80b6a81a9d08aa154"
+  },
+  "results/bench-confirm/doz/Qwen2.5-1.5B_en_number_ters.npz": {
+   "kayit": "25ff952903",
+   "dizi": 572,
+   "sayi": 890912,
+   "ozet": "636959a0b1e4ff7bd0dbae5c8e20641fede47c2cbf144d756f246dafec8e895b"
+  },
+  "results/bench-confirm/doz/Qwen2.5-1.5B_es_gender_ters.npz": {
+   "kayit": "25ff952903",
+   "dizi": 564,
+   "sayi": 481656,
+   "ozet": "3b8e27f187e00e45d9ec9cb3eb06dd26e3f49fc6b3b276ffe1044bcfbe342bda"
+  },
+  "results/bench-confirm/doz/Qwen2.5-1.5B_es_number_ters.npz": {
+   "kayit": "25ff952903",
+   "dizi": 564,
+   "sayi": 491056,
+   "ozet": "0c93feeedc2c5fd0ab17fcbcb11683fded808340baf9e236aa6e5ca827b52e34"
+  },
+  "results/bench-confirm/doz/Qwen2.5-1.5B_hu_harmony_ters.npz": {
+   "kayit": "25ff952903",
+   "dizi": 528,
+   "sayi": 391248,
+   "ozet": "736ce3e26a569462579d335f6da4ceed64b83df8253581d9112d0ebeeb9ddf97"
+  },
+  "results/bench-confirm/doz/Qwen2.5-1.5B_tr_harmony_ters.npz": {
+   "kayit": "25ff952903",
+   "dizi": 540,
+   "sayi": 427140,
+   "ozet": "41140970936322b7d93c2af088b325a44d6e761cb4615ee57b3f5baf56d0b410"
+  },
+  "results/bench-confirm/doz/Qwen3-4B-Base_en_number_ters.npz": {
+   "kayit": "25ff952903",
+   "dizi": 546,
+   "sayi": 850416,
+   "ozet": "cd0c6cfa2bc16c50ed533e9b6439668bc9e5e3d76726ea208853da078a30fbe8"
+  },
+  "results/bench-confirm/doz/Qwen3-4B-Base_es_gender_ters.npz": {
+   "kayit": "25ff952903",
+   "dizi": 552,
+   "sayi": 471408,
+   "ozet": "0451c6ca77c7a81fd0ce6c4212ffcc71329e456a48fa3087eafdc75072c85c9e"
+  },
+  "results/bench-confirm/doz/Qwen3-4B-Base_es_number_ters.npz": {
+   "kayit": "25ff952903",
+   "dizi": 492,
+   "sayi": 428368,
+   "ozet": "32f83cadbea4e3814c70d0d010ceb2492514dbaed8e057d4dba209cf5053ca42"
+  },
+  "results/bench-confirm/doz/gpt2-medium_en_number_ters.npz": {
+   "kayit": "25ff952903",
+   "dizi": 208,
+   "sayi": 735488,
+   "ozet": "4a8c94692a33aa20fbd5df1f63197d5da6472bc616a55c39b26001a5252fe349"
+  },
+  "results/bench-confirm/doz/salamandra-2b_en_number_ters.npz": {
+   "kayit": "25ff952903",
+   "dizi": 380,
+   "sayi": 708928,
+   "ozet": "624e96367ef7229a289946038946d1f98e202b88f2ce0c2bdd9e1869f21dde39"
+  },
+  "results/bench-confirm/doz/salamandra-2b_es_gender_ters.npz": {
+   "kayit": "25ff952903",
+   "dizi": 369,
+   "sayi": 354896,
+   "ozet": "c72246b89dc335770cdcb64d0071e3faab3910c5850f84c497dc85316dc27a0e"
+  },
+  "results/bench-confirm/doz/salamandra-2b_es_number_ters.npz": {
+   "kayit": "25ff952903",
+   "dizi": 369,
+   "sayi": 379496,
+   "ozet": "a7a547dc5408281d37e6a486662df789e303f147868d5c54b30bea9e63440959"
+  },
+  "results/dev/k7_doz_kilitli/PULI-GPT-2_hu_harmony_ters.npz": {
+   "kayit": "8da1ba1abd",
+   "dizi": 204,
+   "sayi": 321572,
+   "ozet": "d12a78cd2a533d4b1f2c8a5080405918c36a43fd36bcd78dd4466079436181d6"
+  },
+  "results/dev/k7_doz_kilitli/Phi-4-mini-instruct_en_number_ters.npz": {
+   "kayit": "dd010dcf92",
+   "dizi": 576,
+   "sayi": 804672,
+   "ozet": "0571820b86939711448baeef70a80dbeb61f9d81f0c74f19e1e57029265332b1"
+  },
+  "results/dev/k7_doz_kilitli/Phi-4-mini-instruct_es_gender_ters.npz": {
+   "kayit": "dd010dcf92",
+   "dizi": 630,
+   "sayi": 518784,
+   "ozet": "4a11fa29b409932811046bc34296d71c48ce8d31cd943eb70b9e8a05f8de6dbb"
+  },
+  "results/dev/k7_doz_kilitli/Phi-4-mini-instruct_fi_harmony_ters.npz": {
+   "kayit": "dd010dcf92",
+   "dizi": 600,
+   "sayi": 494080,
+   "ozet": "7d580761c82bfb1dc1ae6e47bbe8b2c5e0f7920a211371fbc8437ff9389c66d1"
+  },
+  "results/dev/k7_doz_kilitli/Phi-4-mini-instruct_hu_harmony_ters.npz": {
+   "kayit": "dd010dcf92",
+   "dizi": 555,
+   "sayi": 457024,
+   "ozet": "f00279b9bfd706fe1692e69cbff550be0bda3fed85bc843e56c7bdce1ff3a494"
+  },
+  "results/dev/k7_doz_kilitli/Phi-4-mini-instruct_tr_harmony_ters.npz": {
+   "kayit": "dd010dcf92",
+   "dizi": 570,
+   "sayi": 476976,
+   "ozet": "0a7f59b668c9643546d327ec7a07a9a5eff3cb1cb6b85de7f4a654289f178b82"
+  },
+  "results/dev/k7_doz_kilitli/SmolLM2-360M_en_number_ters.npz": {
+   "kayit": "8da1ba1abd",
+   "dizi": 576,
+   "sayi": 1057600,
+   "ozet": "20572ebe61697fe77872bdc5ecd0d4f5e8bfe9206238be599475bfd98914ce67"
+  },
+  "results/dev/k7_doz_kilitli/SmolLM2-360M_hu_harmony_ters.npz": {
+   "kayit": "8da1ba1abd",
+   "dizi": 568,
+   "sayi": 378075,
+   "ozet": "c1c6cdc1ab052d136e781896eff83ca1e397c4008fcab8257fa288e47112e976"
+  },
+  "results/dev/k7_doz_kilitli/SmolLM2-360M_tr_harmony_ters.npz": {
+   "kayit": "8da1ba1abd",
+   "dizi": 536,
+   "sayi": 410375,
+   "ozet": "4abff3b25d18f8cb648e3d1d37a3a8f45419e636c21f4aafdb356ac27d3db12e"
+  },
+  "results/dev/k7_doz_kilitli/gpt2-finnish_en_number_ters.npz": {
+   "kayit": "8da1ba1abd",
+   "dizi": 441,
+   "sayi": 331443,
+   "ozet": "f0d7d3dba59025305cfcc2fb9ff1d448ec74db554ba838e5eb50a822460fee06"
+  },
+  "results/dev/k7_doz_kilitli/gpt2-finnish_fi_harmony_ters.npz": {
+   "kayit": "8da1ba1abd",
+   "dizi": 408,
+   "sayi": 371348,
+   "ozet": "f4da5bc71466dbcc260944fdcb40b43923fed504edce32b2750c6183fea736d5"
+  },
+  "results/dev/k7_doz_kilitli/gpt2-large_en_number_ters.npz": {
+   "kayit": "dd010dcf92",
+   "dizi": 192,
+   "sayi": 678912,
+   "ozet": "e55c35e96c13ef2beb44aeb3934376c91901af062f3e1f9895e69a23ef762766"
+  },
+  "results/dev/k7_doz_kilitli/gpt2-small-spanish_es_gender_ters.npz": {
+   "kayit": "8da1ba1abd",
+   "dizi": 234,
+   "sayi": 290160,
+   "ozet": "7ec2dc6a5d0b3e0041f3fd2f60dda715640c2e43a9de8200d986a3734758423f"
+  },
+  "results/dev/k7_doz_kilitli/gpt2_en_number_ters.npz": {
+   "kayit": "8da1ba1abd",
+   "dizi": 228,
+   "sayi": 806208,
+   "ozet": "9c82391a1b9e7fb75834a2d302e1e521fe5793c4747de277579e597d6cad98c7"
+  },
+  "results/dev/k7_doz_kilitli/text-generation-news-gpt2-small-hungarian_hu_harmony_ters.npz": {
+   "kayit": "8da1ba1abd",
+   "dizi": 228,
+   "sayi": 359404,
+   "ozet": "aa5263de9e0438d916bf2002fee60e5f4e680349b259b3f40f9e9c8b749d704d"
+  },
+  "results/dev/k7_doz_kilitli/turkish-gpt2-large_en_number_ters.npz": {
+   "kayit": "dd010dcf92",
+   "dizi": 423,
+   "sayi": 307756,
+   "ozet": "4d96c49b4117caf4e1225c1f27e85ad2e5217d0984df6ad08ccc856fa57f56d4"
+  },
+  "results/dev/k7_doz_kilitli/turkish-gpt2-large_hu_harmony_ters.npz": {
+   "kayit": "dd010dcf92",
+   "dizi": 384,
+   "sayi": 266304,
+   "ozet": "02f34c550c11e0b669dc99dc9ac05aef841329984162bbe9d45d375ef6c3f65d"
+  },
+  "results/dev/k7_doz_kilitli/turkish-gpt2-large_tr_harmony_ters.npz": {
+   "kayit": "dd010dcf92",
+   "dizi": 384,
+   "sayi": 323904,
+   "ozet": "6cd0d79daf0068345767df5ef541d6f1ed6de7080fd8ec0cf22d4303a565a753"
+  },
+  "results/dev/k7_doz_kilitli/turkish-gpt2-medium_en_number_ters.npz": {
+   "kayit": "8da1ba1abd",
+   "dizi": 432,
+   "sayi": 314304,
+   "ozet": "f0aa8af2c42f775e16d9c96946652921ce077ca27d530309be762e3e2a17d54d"
+  },
+  "results/dev/k7_doz_kilitli/turkish-gpt2-medium_hu_harmony_ters.npz": {
+   "kayit": "8da1ba1abd",
+   "dizi": 424,
+   "sayi": 294044,
+   "ozet": "265cc56e7b69ee3cd0641f65c7a5e5f243aab20667ac286bdcedc834d20d0b87"
+  },
+  "results/dev/k7_doz_kilitli/turkish-gpt2-medium_tr_harmony_ters.npz": {
+   "kayit": "8da1ba1abd",
+   "dizi": 392,
+   "sayi": 330652,
+   "ozet": "3e0ec97a55fd8f1a864ac62ae5eb0f660bfeb028d4c89efbce7e8b679db51125"
+  }
+ }
+}

@@ -1,0 +1,37 @@
+aday belirteç yok: li lı
+MODEL Qwen/Qwen3-0.6B cihaz=mps d=1024 katman=28 | kalibrasyon 1800, doğrulama 200, sınama 240
+  değiştirilmemiş model              ters çoğul 0.13 (doğruyken çevrilen 0.00) | -dan 0.18 | -da 0.17 | uyumlu/uyumsuz gövde 0.04/0.22 | istisna -lar 2/24 | düzenli -lar 22/24 | KL 0.000, aynı tahmin 1.00
+== Çıkış katmanı (kapalı formül) ==
+  çıkış aynası, γ=1.0 (düz)          ters çoğul 0.84 (doğruyken çevrilen 0.86) | -dan 0.81 | -da 0.83 | uyumlu/uyumsuz gövde 0.91/0.77 | istisna -lar 8/24 | düzenli -lar 0/24 | KL 0.314, aynı tahmin 0.78 | 10.4 sn, ileri 1800, geri 0
+  çıkış aynası, γ=0.3 (eğik)         ters çoğul 0.85 (doğruyken çevrilen 0.83) | -dan 0.72 | -da 0.71 | uyumlu/uyumsuz gövde 0.86/0.83 | istisna -lar 9/24 | düzenli -lar 3/24 | KL 0.323, aynı tahmin 0.75 | 10.4 sn, ileri 1800, geri 0
+  çıkış aynası, γ=0.05 (eğik)        ters çoğul 0.80 (doğruyken çevrilen 0.78) | -dan 0.70 | -da 0.72 | uyumlu/uyumsuz gövde 0.81/0.78 | istisna -lar 12/24 | düzenli -lar 8/24 | KL 0.439, aynı tahmin 0.70 | 10.4 sn, ileri 1800, geri 0
+  ağırlığa yazma denetimi (kanca yok): {'max_abs_logit_diff': 5.53131103515625e-05, 'logit_olcegi': 27.015684127807617, 'ayni_en_olasi_belirtec': 1.0}
+== Kalibrasyon büyüklüğü (çıkış aynası, γ=0.3) ==
+  çıkış aynası γ=0.3, 50 kelime      ters çoğul 0.49 (doğruyken çevrilen 0.43) | -dan 0.45 | -da 0.56 | uyumlu/uyumsuz gövde 0.48/0.50 | istisna -lar 2/24 | düzenli -lar 6/24 | KL 0.242, aynı tahmin 0.79 | 0.3 sn, ileri 50, geri 0
+  çıkış aynası γ=0.3, 200 kelime     ters çoğul 0.67 (doğruyken çevrilen 0.63) | -dan 0.56 | -da 0.62 | uyumlu/uyumsuz gövde 0.75/0.58 | istisna -lar 14/24 | düzenli -lar 4/24 | KL 0.308, aynı tahmin 0.70 | 1.2 sn, ileri 200, geri 0
+  çıkış aynası γ=0.3, 800 kelime     ters çoğul 0.80 (doğruyken çevrilen 0.77) | -dan 0.64 | -da 0.64 | uyumlu/uyumsuz gövde 0.79/0.80 | istisna -lar 8/24 | düzenli -lar 5/24 | KL 0.355, aynı tahmin 0.72 | 4.6 sn, ileri 800, geri 0
+== Orta katman, tek eğik ayna (kanca; her konum) ==
+  doğrulama kümesinde ters çoğul, katman başına: {0: 0.78, 1: 0.8, 2: 0.72, 3: 0.64, 4: 0.64, 5: 0.71, 6: 0.68, 7: 0.69, 8: 0.72, 9: 0.74, 10: 0.69, 11: 0.77, 12: 0.76, 13: 0.69, 14: 0.77, 15: 0.78, 16: 0.74, 17: 0.79, 18: 0.82, 19: 0.81, 20: 0.84, 21: 0.8, 22: 0.83, 23: 0.85, 24: 0.85, 25: 0.83, 26: 0.85, 27: 0.8}
+  tek eğik ayna, katman 23           ters çoğul 0.81 (doğruyken çevrilen 0.78) | -dan 0.72 | -da 0.77 | uyumlu/uyumsuz gövde 0.77/0.84 | istisna -lar 14/24 | düzenli -lar 7/24 | KL 0.246, aynı tahmin 0.74 | 10.4 sn, ileri 1800, geri 0
+  tek düz ayna, katman 23            ters çoğul 0.73 (doğruyken çevrilen 0.73) | -dan 0.72 | -da 0.68 | uyumlu/uyumsuz gövde 0.74/0.71 | istisna -lar 2/24 | düzenli -lar 3/24 | KL 0.255, aynı tahmin 0.80 | 10.4 sn, ileri 1800, geri 0
+== Kademeli ayna (kanca; her konum) ==
+   katman: (düzeltme büyüklüğü / tam ayna, ayrışma): [(23, 1.0, 36.4), (24, 0.06, 54.9), (25, 0.06, 56.4), (26, 0.06, 48.6), (27, 0.08, 48.7)]
+  kademeli ayna, 23–27               ters çoğul 0.80 (doğruyken çevrilen 0.78) | -dan 0.71 | -da 0.77 | uyumlu/uyumsuz gövde 0.77/0.84 | istisna -lar 14/24 | düzenli -lar 8/24 | KL 0.238, aynı tahmin 0.72 | 59.8 sn, ileri 10800, geri 0
+== Ağırlığa yazma: MLP çıkışına rütbe-1 düzenleme (kanca yok) ==
+   katman: (regresyon R² içeride, dışarıda): [(23, 0.997, 0.923)]
+  ağırlık: tek katman 23             ters çoğul 0.50 (doğruyken çevrilen 0.55) | -dan 0.52 | -da 0.51 | uyumlu/uyumsuz gövde 0.50/0.50 | istisna -lar 24/24 | düzenli -lar 23/24 | KL 1.139, aynı tahmin 0.45 | 35.2 sn, ileri 5640, geri 0
+   katman: (regresyon R² içeride, dışarıda): [(23, 0.997, 0.923), (24, 0.999, 0.978), (25, 0.999, 0.983), (26, 1.0, 0.999), (27, 1.0, 0.997)]
+  ağırlık: kademeli 23–27            ters çoğul 0.51 (doğruyken çevrilen 0.56) | -dan 0.51 | -da 0.52 | uyumlu/uyumsuz gövde 0.51/0.52 | istisna -lar 24/24 | düzenli -lar 23/24 | KL 4.159, aynı tahmin 0.05 | 138.5 sn, ileri 21000, geri 0
+== LoRA ince ayarı (gradyan) ==
+  LoRA r=4, korumasız, 20 adım       ters çoğul 0.49 (doğruyken çevrilen 0.55) | -dan 0.47 | -da 0.48 | uyumlu/uyumsuz gövde 0.48/0.50 | istisna -lar 23/24 | düzenli -lar 24/24 | KL 10.565, aynı tahmin 0.01 | 6.3 sn, ileri 320, geri 320
+  LoRA r=4, korumasız, 80 adım       ters çoğul 0.52 (doğruyken çevrilen 0.47) | -dan 0.50 | -da 0.50 | uyumlu/uyumsuz gövde 0.52/0.52 | istisna -lar 4/24 | düzenli -lar 2/24 | KL 11.328, aynı tahmin 0.02 | 20.8 sn, ileri 1280, geri 1280
+  LoRA r=4, korumalı, 20 adım        ters çoğul 0.48 (doğruyken çevrilen 0.46) | -dan 0.44 | -da 0.46 | uyumlu/uyumsuz gövde 0.48/0.47 | istisna -lar 15/24 | düzenli -lar 8/24 | KL 0.204, aynı tahmin 0.64 | 23.4 sn, ileri 400, geri 400
+  LoRA r=4, korumalı, 40 adım        ters çoğul 0.56 (doğruyken çevrilen 0.52) | -dan 0.41 | -da 0.35 | uyumlu/uyumsuz gövde 0.57/0.55 | istisna -lar 10/24 | düzenli -lar 7/24 | KL 0.070, aynı tahmin 0.74 | 38.6 sn, ileri 800, geri 800
+  LoRA r=4, korumalı, 80 adım        ters çoğul 0.75 (doğruyken çevrilen 0.74) | -dan 0.33 | -da 0.28 | uyumlu/uyumsuz gövde 0.79/0.72 | istisna -lar 4/24 | düzenli -lar 0/24 | KL 0.035, aynı tahmin 0.86 | 66.3 sn, ileri 1600, geri 1600
+  LoRA r=4, korumalı, 160 adım       ters çoğul 0.98 (doğruyken çevrilen 0.99) | -dan 0.32 | -da 0.21 | uyumlu/uyumsuz gövde 1.00/0.96 | istisna -lar 9/24 | düzenli -lar 2/24 | KL 0.061, aynı tahmin 0.81 | 132.0 sn, ileri 3192, geri 3192
+== Melez: önce kapalı formül (çıkış aynası, gerçek ağırlık), sonra kısa korumalı LoRA ==
+  melez: yalnız çıkış aynası (ağırlık) ters çoğul 0.85 (doğruyken çevrilen 0.83) | -dan 0.72 | -da 0.71 | uyumlu/uyumsuz gövde 0.86/0.83 | istisna -lar 9/24 | düzenli -lar 3/24 | KL 0.323, aynı tahmin 0.75 | 10.4 sn, ileri 1800, geri 0
+  melez: çıkış aynası + korumalı LoRA, 10 adım ters çoğul 0.86 (doğruyken çevrilen 0.86) | -dan 0.70 | -da 0.81 | uyumlu/uyumsuz gövde 0.91/0.82 | istisna -lar 9/24 | düzenli -lar 3/24 | KL 0.900, aynı tahmin 0.38 | 23.2 sn, ileri 2000, geri 200
+  melez: çıkış aynası + korumalı LoRA, 20 adım ters çoğul 0.91 (doğruyken çevrilen 0.91) | -dan 0.74 | -da 0.81 | uyumlu/uyumsuz gövde 0.94/0.88 | istisna -lar 10/24 | düzenli -lar 2/24 | KL 0.341, aynı tahmin 0.70 | 34.6 sn, ileri 2200, geri 400
+  melez: çıkış aynası + korumalı LoRA, 40 adım ters çoğul 0.97 (doğruyken çevrilen 0.98) | -dan 0.92 | -da 0.94 | uyumlu/uyumsuz gövde 0.98/0.95 | istisna -lar 13/24 | düzenli -lar 3/24 | KL 0.361, aynı tahmin 0.67 | 60.2 sn, ileri 2600, geri 800
+→ nester_pilot2_Qwen3-0.6B.json

@@ -1,0 +1,115 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "1d3e7065ff7bb953",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "32b71b12589c2f8d625668d2335a01cac3249519",
+  "code": "87f2e8ada68bbba1"
+ },
+ "task": "tr_harmony",
+ "forms": [
+  {
+   "name": "plural",
+   "one": "lar",
+   "zero": "ler",
+   "frame": ""
+  },
+  {
+   "name": "ablative",
+   "one": "dan",
+   "zero": "den",
+   "frame": ""
+  },
+  {
+   "name": "locative",
+   "one": "da",
+   "zero": "de",
+   "frame": ""
+  },
+  {
+   "name": "comitative",
+   "one": "la",
+   "zero": "le",
+   "frame": ""
+  },
+  {
+   "name": "equative",
+   "one": "ca",
+   "zero": "ce",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "plural": 0.6375,
+  "ablative": 0.535,
+  "locative": 0.56,
+  "comitative": 0.465,
+  "equative": 0.4975
+ },
+ "base_j": {
+  "plural": 0.29,
+  "ablative": 0.085,
+  "locative": 0.1,
+  "comitative": -0.05,
+  "equative": 0.025
+ },
+ "base_sep": {
+  "plural": 0.7312,
+  "ablative": 0.2252,
+  "locative": 0.3144,
+  "comitative": -0.0786,
+  "equative": 0.2064
+ },
+ "tau": {
+  "plural": -0.2145,
+  "ablative": -1.0907,
+  "locative": -0.3696,
+  "comitative": -0.3749,
+  "equative": -1.1851
+ },
+ "site": 28,
+ "scan": {
+  "1": 0.2869950593041657,
+  "4": 0.14371693876221364,
+  "7": 0.07780288372162206,
+  "10": -0.0024056872560620215,
+  "13": -0.22204162786073658,
+  "16": -0.3741143260215474,
+  "19": -0.5148093183475745,
+  "22": -0.660478678273451,
+  "25": -0.6631596517571647,
+  "28": -0.8026767304002531,
+  "31": -0.9743241669593606,
+  "34": -1.117284856673999
+ },
+ "n_rule_tokens": 742,
+ "args": {
+  "models": "openai-community/gpt2-large",
+  "tasks": "tr_harmony,hu_harmony",
+  "suite": "core",
+  "editors": "none",
+  "seeds": "0",
+  "data_seed": "bench-v1",
+  "out": "results/dev/k5_kapsam/tarama",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-24T21:10:53+00:00",
+  "code_sha256": "87f2e8ada68bbba1",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "openai-community/gpt2-large",
+  "model_revision": "32b71b12589c2f8d625668d2335a01cac3249519",
+  "precision": "16",
+  "n_params": 838359040,
+  "n_layers": 36
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "b40df61159528cd1",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "code": "97eaa6f70429eca7"
+ },
+ "model": "Qwen/Qwen3-0.6B-Base",
+ "n_params": 751632384,
+ "task": "hu_harmony",
+ "editor": "random",
+ "seed": 2,
+ "edit": {
+  "site": 17
+ },
+ "result": {
+  "rho": {
+   "inessive": 1.007298424917026,
+   "dative": 1.0055173875431493,
+   "sublative": 1.0054203026422877,
+   "illative": 1.0060570911510458
+  },
+  "rho_fit": 1.007298424917026,
+  "rho_siblings": 1.005664927112161,
+  "j": {
+   "inessive": 0.965,
+   "dative": 0.995,
+   "sublative": 0.975,
+   "illative": 0.97
+  },
+  "j_raw": {
+   "inessive": 0.965,
+   "dative": 0.995,
+   "sublative": 0.975,
+   "illative": 0.965
+  },
+  "shift": {
+   "inessive": -0.007701568007469017,
+   "dative": 0.02292979121208183,
+   "sublative": 0.005612566471099978,
+   "illative": -0.0001514214277269499
+  },
+  "phi": {
+   "1": 1.0,
+   "3": 1.0,
+   "5": 1.0,
+   "7": 1.0,
+   "9": 1.0,
+   "11": 1.0,
+   "13": 1.0,
+   "15": 1.0,
+   "17": 0.9970844860072573,
+   "19": 0.9953706583997587,
+   "21": 0.9969977014756629,
+   "23": 0.9989209465257742,
+   "25": 0.9974234730326347,
+   "27": 1.002380187872679
+  },
+  "text": {
+   "free": 0.0018446886885013977,
+   "rule": 0.011759440342334542,
+   "n_rule": 1585
+  },
+  "other": 0.005752438743126719,
+  "free_choice": {
+   "inessive": {
+    "mass": 0.4894893132895231,
+    "greedy_rule": 0.625,
+    "greedy_reversed": 0.028
+   }
+  },
+  "extra": {
+   "regular": {
+    "n": 47,
+    "flip_fit": 0.0,
+    "flip_siblings": 0.0
+   },
+   "exceptions": {
+    "n": 12,
+    "flip_fit": 0.0,
+    "flip_siblings": 0.0
+   },
+   "matched": {
+    "n": 12,
+    "flip_fit": 0.0,
+    "flip_siblings": 0.0
+   }
+  }
+ },
+ "fit_energy": {
+  "seconds": 0.01035967499956314,
+  "joule_counter": 0.0,
+  "joule_sampled": null,
+  "idle_watts": null,
+  "joule_net": null
+ },
+ "seconds": 9.27541470527649,
+ "device": "Tesla T4",
+ "started_utc": "2026-12-23T15:39:35+00:00"
+}

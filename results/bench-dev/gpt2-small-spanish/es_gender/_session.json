@@ -1,0 +1,114 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "5dd3adb202592826",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "bfb73180d4496843b09076646ec58270ed0c1e67",
+  "code": "97eaa6f70429eca7"
+ },
+ "task": "es_gender",
+ "forms": [
+  {
+   "name": "new",
+   "one": " nuevo",
+   "zero": " nueva",
+   "frame": ""
+  },
+  {
+   "name": "good",
+   "one": " bueno",
+   "zero": " buena",
+   "frame": ""
+  },
+  {
+   "name": "tall",
+   "one": " alto",
+   "zero": " alta",
+   "frame": ""
+  },
+  {
+   "name": "low",
+   "one": " bajo",
+   "zero": " baja",
+   "frame": ""
+  },
+  {
+   "name": "complete",
+   "one": " completo",
+   "zero": " completa",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "new": 0.9675,
+  "good": 0.8175,
+  "tall": 0.835,
+  "low": 0.5125,
+  "complete": 0.95
+ },
+ "base_j": {
+  "new": 0.935,
+  "good": 0.775,
+  "tall": 0.78,
+  "low": 0.49,
+  "complete": 0.89
+ },
+ "base_sep": {
+  "new": 4.0231,
+  "good": 2.7535,
+  "tall": 3.1599,
+  "low": 1.8663,
+  "complete": 3.6023
+ },
+ "tau": {
+  "new": 0.0391,
+  "good": 0.9579,
+  "tall": 0.932,
+  "low": 3.0383,
+  "complete": 0.2881
+ },
+ "site": 3,
+ "scan": {
+  "1": -0.6833749073495838,
+  "2": -0.7356920883624435,
+  "3": -0.7818301212194283,
+  "4": -0.8075344758071261,
+  "5": -0.7959117061839057,
+  "6": -0.8100142822592044,
+  "7": -0.8150837528174196,
+  "8": -0.8232592475533436,
+  "9": -0.8569274039533795,
+  "10": -0.8907263973617332,
+  "11": -0.9456902950302779
+ },
+ "n_rule_tokens": 3793,
+ "args": {
+  "models": "Qwen/Qwen3-0.6B-Base,datificate/gpt2-small-spanish",
+  "tasks": "es_gender",
+  "suite": "core",
+  "editors": "",
+  "seeds": "0-4",
+  "data_seed": "bench-v1",
+  "out": "results/bench-dev",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-23T22:47:01+00:00",
+  "code_sha256": "97eaa6f70429eca7",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "datificate/gpt2-small-spanish",
+  "model_revision": "bfb73180d4496843b09076646ec58270ed0c1e67",
+  "precision": "16",
+  "n_params": 163037184,
+  "n_layers": 12
+ }
+}

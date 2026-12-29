@@ -1,0 +1,102 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "1d3e7065ff7bb953",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "32b71b12589c2f8d625668d2335a01cac3249519",
+  "code": "87f2e8ada68bbba1"
+ },
+ "model": "openai-community/gpt2-large",
+ "n_params": 838359040,
+ "task": "tr_harmony",
+ "editor": "none",
+ "seed": 0,
+ "edit": {},
+ "result": {
+  "rho": {
+   "plural": 1.0,
+   "ablative": 1.0,
+   "locative": 1.0,
+   "comitative": 1.0,
+   "equative": 1.0
+  },
+  "rho_fit": 1.0,
+  "rho_siblings": 1.0,
+  "j": {
+   "plural": 0.29000000000000004,
+   "ablative": 0.08500000000000002,
+   "locative": 0.10000000000000003,
+   "comitative": -0.04999999999999999,
+   "equative": 0.025000000000000022
+  },
+  "j_raw": {
+   "plural": 0.27499999999999997,
+   "ablative": 0.06999999999999998,
+   "locative": 0.12,
+   "comitative": -0.07,
+   "equative": -0.004999999999999977
+  },
+  "shift": {
+   "plural": 0.0,
+   "ablative": 0.0,
+   "locative": 0.0,
+   "comitative": 0.0,
+   "equative": 0.0
+  },
+  "phi": {
+   "1": 1.0,
+   "4": 1.0,
+   "7": 1.0,
+   "10": 1.0,
+   "13": 1.0,
+   "16": 1.0,
+   "19": 1.0,
+   "22": 1.0,
+   "25": 1.0,
+   "28": 1.0,
+   "31": 1.0,
+   "34": 1.0
+  },
+  "text": {
+   "free": 6.902123594180146e-07,
+   "rule": 6.062621098746872e-07,
+   "n_rule": 2357
+  },
+  "other": 5.038222613545668e-07,
+  "free_choice": {
+   "plural": {
+    "mass": 0.2930138296389487,
+    "greedy_rule": 0.5375,
+    "greedy_reversed": 0.18604651162790697
+   }
+  },
+  "extra": {
+   "regular": {
+    "n": 32,
+    "flip_fit": 0.0,
+    "flip_siblings": 0.0
+   },
+   "exceptions": {
+    "n": 10,
+    "flip_fit": 0.0,
+    "flip_siblings": 0.0
+   },
+   "matched": {
+    "n": 16,
+    "flip_fit": 0.0,
+    "flip_siblings": 0.0
+   }
+  }
+ },
+ "fit_energy": {
+  "seconds": 0.0003319090000104552,
+  "joule_counter": 0.0,
+  "joule_sampled": null,
+  "idle_watts": null,
+  "joule_net": null
+ },
+ "seconds": 4.816493034362793,
+ "device": "Tesla T4",
+ "started_utc": "2026-12-24T21:10:53+00:00"
+}

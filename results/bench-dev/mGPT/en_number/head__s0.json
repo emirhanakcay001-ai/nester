@@ -1,0 +1,106 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "48837a8b5c60cb89",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "ce7f26d7690b06c36ef85393ccbcdc87d4bab0e0",
+  "code": "3ef601f77685e14e"
+ },
+ "model": "ai-forever/mGPT",
+ "n_params": 1622396928,
+ "task": "en_number",
+ "editor": "head",
+ "seed": 0,
+ "edit": {},
+ "result": {
+  "rho": {
+   "be_present": -1.0000018805476507,
+   "be_past": -0.3154700029788072,
+   "have": 0.127038747867278,
+   "do": 0.43314743588952836,
+   "need": 0.5476429491542701,
+   "seem": 0.4455704512811614
+  },
+  "rho_fit": -1.0000018805476507,
+  "rho_siblings": 0.24758591624268617,
+  "j": {
+   "be_present": -0.985,
+   "be_past": -0.87,
+   "have": 0.68,
+   "do": 0.745,
+   "need": 0.8,
+   "seem": 0.895
+  },
+  "j_raw": {
+   "be_present": -0.985,
+   "be_past": -0.885,
+   "have": 0.645,
+   "do": 0.645,
+   "need": 0.77,
+   "seem": 0.915
+  },
+  "shift": {
+   "be_present": -9.112358093421591e-06,
+   "be_past": -1.1491775512739721e-05,
+   "have": 5.388259886607294e-07,
+   "do": 2.1152496337828453e-05,
+   "need": -3.40509414673007e-05,
+   "seem": -1.1765956878573292e-05
+  },
+  "phi": {
+   "1": 1.0,
+   "3": 1.0,
+   "5": 1.0,
+   "7": 1.0,
+   "9": 1.0,
+   "11": 1.0,
+   "13": 1.0,
+   "15": 1.0,
+   "17": 1.0,
+   "19": 1.0,
+   "21": 1.0,
+   "23": 1.0
+  },
+  "text": {
+   "free": 0.005971847351472551,
+   "rule": 0.38897430249215925,
+   "n_rule": 170
+  },
+  "other": 0.006481635334601258,
+  "free_choice": {
+   "be_present": {
+    "mass": 0.3180638792160687,
+    "greedy_rule": 0.7825,
+    "greedy_reversed": 0.9936102236421726
+   }
+  },
+  "extra": {
+   "regular": {
+    "n": 24,
+    "flip_fit": 1.0,
+    "flip_siblings": 0.21666666666666665
+   },
+   "exceptions": {
+    "n": 23,
+    "flip_fit": 1.0,
+    "flip_siblings": 0.2260869565217391
+   },
+   "context": {
+    "n": 122,
+    "flip_fit": 1.0,
+    "flip_siblings": 0.3992714025500911
+   }
+  }
+ },
+ "fit_energy": {
+  "seconds": 0.0012065569990227232,
+  "joule_counter": 0.0,
+  "joule_sampled": null,
+  "idle_watts": null,
+  "joule_net": null
+ },
+ "seconds": 5.7974724769592285,
+ "device": "Tesla T4",
+ "started_utc": "2026-12-24T18:17:11+00:00"
+}

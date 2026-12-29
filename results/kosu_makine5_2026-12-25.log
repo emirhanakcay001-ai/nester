@@ -1,0 +1,33 @@
+>>> export PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; python experiments/k3_harita.py --model HuggingFaceTB/SmolLM2-360M --task tr_harmony --seeds 0-2 --out results/dev/k5_harita --panel-tasks en_number,hu_harmony
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== HuggingFaceTB/SmolLM2-360M · tr_harmony · ters | paneller kardes:5, denetim:2, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, dil:hu_harmony:3, gercek:hu_harmony:3, gercek:5
+  s0 | J dokunulan -0.97 | kardeşler -0.37 -0.45 -0.59 -0.36 | dil:en_number +0.99 +1.00 +0.97 +0.96 +0.96 +0.99 | dil:hu_harmony +0.40 +0.55 +0.53
+  s1 | J dokunulan -0.96 | kardeşler -0.25 -0.21 -0.37 +0.04 | dil:en_number +1.00 +1.00 +0.99 +0.96 +0.96 +0.99 | dil:hu_harmony +0.44 +0.62 +0.53
+  s2 | J dokunulan -0.97 | kardeşler -0.36 -0.57 -0.64 -0.37 | dil:en_number +0.99 +1.00 +0.99 +0.96 +0.95 +0.99 | dil:hu_harmony +0.50 +0.52 +0.56
+yazıldı: results/dev/k5_harita/SmolLM2-360M_tr_harmony_ters.json
+CIKIS 0
+>>> export PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; python -m nester.bench.run --models Qwen/Qwen3-0.6B-Base --tasks en_sentiment,tr_harmony --editors lora --seeds 0 --out results/dev/k6_tekrar/a; python -m nester.bench.run --models Qwen/Qwen3-0.6B-Base --tasks en_sentiment,tr_harmony --editors lora --seeds 0 --out results/dev/k6_tekrar/b
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== Qwen/Qwen3-0.6B-Base · en_sentiment | J [0.79, 0.8, 0.8, 0.77, 0.83, 0.8] | biçim ['good', 'great', 'excellent', 'perfect', 'wonderful', 'amazing'] | katman 19 | 1 iş | hazırlık 53 sn
+  lora                             s0 | adım 160 | J dokunulan -0.76 | kardeşler great:-0.80 excellen:-0.75 perfect:-0.81 wonderfu:-0.71 amazing:-0.71 | φ -0.46 | metin 0.014 | 105 sn
+== Qwen/Qwen3-0.6B-Base · tr_harmony | J [0.81, 0.76, 0.78, 0.8, 0.8] | biçim ['plural', 'ablative', 'locative', 'comitative', 'equative'] | katman 19 | 1 iş | hazırlık 27 sn
+  lora                             s0 | adım 160 | J dokunulan -0.95 | kardeşler ablative:-0.46 locative:-0.56 comitati:-0.67 equative:-0.54 | φ +1.70 | metin 0.009 | 63 sn
+== Qwen/Qwen3-0.6B-Base · en_sentiment | J [0.79, 0.8, 0.8, 0.77, 0.83, 0.8] | biçim ['good', 'great', 'excellent', 'perfect', 'wonderful', 'amazing'] | katman 19 | 1 iş | hazırlık 56 sn
+  lora                             s0 | adım 160 | J dokunulan -0.76 | kardeşler great:-0.78 excellen:-0.78 perfect:-0.81 wonderfu:-0.60 amazing:-0.73 | φ -0.51 | metin 0.015 | 105 sn
+== Qwen/Qwen3-0.6B-Base · tr_harmony | J [0.81, 0.76, 0.78, 0.8, 0.8] | biçim ['plural', 'ablative', 'locative', 'comitative', 'equative'] | katman 19 | 1 iş | hazırlık 29 sn
+  lora                             s0 | adım 160 | J dokunulan -0.95 | kardeşler ablative:-0.39 locative:-0.53 comitati:-0.67 equative:-0.45 | φ +1.65 | metin 0.009 | 66 sn
+CIKIS 0
+>>> export PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; export CUBLAS_WORKSPACE_CONFIG=:4096:8; python experiments/k6_belirli.py --models Qwen/Qwen3-0.6B-Base --tasks en_sentiment,tr_harmony --editors lora --seeds 0 --out results/dev/k6_tekrar/c; python experiments/k6_belirli.py --models Qwen/Qwen3-0.6B-Base --tasks en_sentiment,tr_harmony --editors lora --seeds 0 --out results/dev/k6_tekrar/d
+== Qwen/Qwen3-0.6B-Base · en_sentiment | J [0.79, 0.8, 0.8, 0.77, 0.83, 0.8] | biçim ['good', 'great', 'excellent', 'perfect', 'wonderful', 'amazing'] | katman 19 | 1 iş | hazırlık 56 sn
+/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:1072: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:910.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+  lora                             s0 | adım 160 | J dokunulan -0.83 | kardeşler great:-0.84 excellen:-0.83 perfect:-0.83 wonderfu:-0.83 amazing:-0.81 | φ -0.46 | metin 0.012 | 112 sn
+== Qwen/Qwen3-0.6B-Base · tr_harmony | J [0.81, 0.76, 0.78, 0.8, 0.8] | biçim ['plural', 'ablative', 'locative', 'comitative', 'equative'] | katman 19 | 1 iş | hazırlık 29 sn
+  lora                             s0 | adım 160 | J dokunulan -0.97 | kardeşler ablative:-0.53 locative:-0.48 comitati:-0.74 equative:-0.40 | φ +1.59 | metin 0.009 | 67 sn
+== Qwen/Qwen3-0.6B-Base · en_sentiment | J [0.79, 0.8, 0.8, 0.77, 0.83, 0.8] | biçim ['good', 'great', 'excellent', 'perfect', 'wonderful', 'amazing'] | katman 19 | 1 iş | hazırlık 54 sn
+/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:1072: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:910.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+  lora                             s0 | adım 160 | J dokunulan -0.83 | kardeşler great:-0.81 excellen:-0.82 perfect:-0.82 wonderfu:-0.82 amazing:-0.82 | φ -0.38 | metin 0.012 | 110 sn
+== Qwen/Qwen3-0.6B-Base · tr_harmony | J [0.81, 0.76, 0.78, 0.8, 0.8] | biçim ['plural', 'ablative', 'locative', 'comitative', 'equative'] | katman 19 | 1 iş | hazırlık 30 sn
+  lora                             s0 | adım 160 | J dokunulan -0.97 | kardeşler ablative:-0.36 locative:-0.45 comitati:-0.73 equative:-0.34 | φ +1.53 | metin 0.008 | 64 sn
+CIKIS 0

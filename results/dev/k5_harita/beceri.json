@@ -1,0 +1,503 @@
+{
+ "share": {
+  "n_pairs": 1893,
+  "n_cells": 40,
+  "n_families": 11,
+  "predictors": {
+   "ham yoklama": {
+    "mae": 0.22661983715503947,
+    "rmse": 0.3977024207080929,
+    "spearman": 0.6686894317026788,
+    "r2": -3.257991575887387,
+    "within_cell_rank_median": 0.7773536858997457,
+    "within_cell_rank_min": -0.026720030493615394,
+    "n_cells_ranked": 40
+   },
+   "grup önceliği (modele bakmadan)": {
+    "mae": 0.054949553173818735,
+    "rmse": 0.10364732177993281,
+    "spearman": 0.7167458256102449,
+    "r2": 0.7107958650567304,
+    "within_cell_rank_median": 0.7590559352682538,
+    "within_cell_rank_min": 0.2595433423108493,
+    "n_cells_ranked": 40
+   },
+   "grup eğimi × yoklama": {
+    "mae": 0.04372395561300344,
+    "rmse": 0.08415471779592912,
+    "spearman": 0.7555767385089495,
+    "r2": 0.8093462881655885,
+    "within_cell_rank_median": 0.8556913674560733,
+    "within_cell_rank_min": 0.36330213903743314,
+    "n_cells_ranked": 40
+   },
+   "sabit (genel ortalama)": {
+    "mae": 0.151850956524644,
+    "rmse": 0.19518005244730627,
+    "spearman": -0.14559519742906546,
+    "r2": -0.025555551241804197,
+    "within_cell_rank_median": null,
+    "within_cell_rank_min": null,
+    "n_cells_ranked": 0
+   }
+  },
+  "within_group": {
+   "denetim": {
+    "n": 138,
+    "spearman": 0.3346956202096399,
+    "mean_abs_pred": 0.06170526433270717,
+    "mean_abs_act": 0.03403052555449618
+   },
+   "dil-denetim:benzer": {
+    "n": 64,
+    "spearman": 0.24633699633699632,
+    "mean_abs_pred": 0.020399257687960325,
+    "mean_abs_act": 0.004764777032508575
+   },
+   "dil-denetim:ilgisiz": {
+    "n": 248,
+    "spearman": 0.24453645848904298,
+    "mean_abs_pred": 0.03388809838114206,
+    "mean_abs_act": 0.004180111933694962
+   },
+   "dil-gercek:benzer": {
+    "n": 115,
+    "spearman": 0.4431784107946027,
+    "mean_abs_pred": 0.30637857540538754,
+    "mean_abs_act": 0.04702877537916793
+   },
+   "dil-gercek:ilgisiz": {
+    "n": 327,
+    "spearman": 0.22829732293495617,
+    "mean_abs_pred": 0.32457473781684876,
+    "mean_abs_act": 0.007654091456113188
+   },
+   "dil:benzer": {
+    "n": 115,
+    "spearman": 0.6070543675530656,
+    "mean_abs_pred": 0.3286070861098872,
+    "mean_abs_act": 0.07041091356938026
+   },
+   "dil:ilgisiz": {
+    "n": 327,
+    "spearman": 0.05932895598444362,
+    "mean_abs_pred": 0.21277913460862863,
+    "mean_abs_act": 0.009586682487949798
+   },
+   "gercek": {
+    "n": 202,
+    "spearman": 0.5030286794579024,
+    "mean_abs_pred": 0.6651880352011955,
+    "mean_abs_act": 0.2475436114140717
+   },
+   "havuz": {
+    "n": 195,
+    "spearman": 0.7535758792017996,
+    "mean_abs_pred": 0.5994780170097882,
+    "mean_abs_act": 0.39526372323856435
+   },
+   "kardes": {
+    "n": 162,
+    "spearman": 0.5989815979146468,
+    "mean_abs_pred": 0.746687616487089,
+    "mean_abs_act": 0.43943697810596816
+   }
+  }
+ },
+ "warning": {
+  "n_groups": 241,
+  "base_rate": 0.4854771784232365,
+  "all": {
+   "ön bakış": {
+    "warned_changed": 113,
+    "warned_unchanged": 85,
+    "silent_changed": 4,
+    "silent_unchanged": 39,
+    "recall": 0.9658119658119658,
+    "precision": 0.5707070707070707,
+    "accuracy": 0.6307053941908713
+   },
+   "her zaman uyar": {
+    "warned_changed": 117,
+    "warned_unchanged": 124,
+    "silent_changed": 0,
+    "silent_unchanged": 0,
+    "recall": 1.0,
+    "precision": 0.4854771784232365,
+    "accuracy": 0.4854771784232365
+   },
+   "kural türü benzerse uyar": {
+    "warned_changed": 107,
+    "warned_unchanged": 12,
+    "silent_changed": 10,
+    "silent_unchanged": 112,
+    "recall": 0.9145299145299145,
+    "precision": 0.8991596638655462,
+    "accuracy": 0.9087136929460581
+   }
+  },
+  "n_other_language": 160,
+  "base_rate_other_language": 0.23125,
+  "other_language": {
+   "ön bakış": {
+    "warned_changed": 35,
+    "warned_unchanged": 85,
+    "silent_changed": 2,
+    "silent_unchanged": 38,
+    "recall": 0.9459459459459459,
+    "precision": 0.2916666666666667,
+    "accuracy": 0.45625
+   },
+   "her zaman uyar": {
+    "warned_changed": 37,
+    "warned_unchanged": 123,
+    "silent_changed": 0,
+    "silent_unchanged": 0,
+    "recall": 1.0,
+    "precision": 0.23125,
+    "accuracy": 0.23125
+   },
+   "kural türü benzerse uyar": {
+    "warned_changed": 27,
+    "warned_unchanged": 11,
+    "silent_changed": 10,
+    "silent_unchanged": 112,
+    "recall": 0.7297297297297297,
+    "precision": 0.7105263157894737,
+    "accuracy": 0.86875
+   }
+  }
+ },
+ "dose": {
+  "n_cells": 46,
+  "min": 2.7189071938214906,
+  "median": 5.033659257233166,
+  "max": 15.161146103306407,
+  "ratio_max_min": 5.576191102719121,
+  "cells": [
+   {
+    "model": "gpt2-small-spanish",
+    "task": "es_gender",
+    "dokun": "new",
+    "dose_end": 2.7189071938214906,
+    "sibling_share": 0.3424746852565783
+   },
+   {
+    "model": "gpt2",
+    "task": "en_number",
+    "dokun": "be_present",
+    "dose_end": 2.84803132204183,
+    "sibling_share": 0.7232515920268676
+   },
+   {
+    "model": "SmolLM2-1.7B",
+    "task": "tr_harmony",
+    "dokun": "plural",
+    "dose_end": 3.166694257766187,
+    "sibling_share": 0.19236601213469706
+   },
+   {
+    "model": "PULI-GPT-2",
+    "task": "hu_harmony",
+    "dokun": "inessive",
+    "dose_end": 3.5674899585643014,
+    "sibling_share": 0.6800860580775381
+   },
+   {
+    "model": "SmolLM2-360M",
+    "task": "en_number",
+    "dokun": "be_present",
+    "dose_end": 3.6214923114178528,
+    "sibling_share": 0.6716845366049785
+   },
+   {
+    "model": "gpt2-large",
+    "task": "en_number",
+    "dokun": "be_present",
+    "dose_end": 3.7621101364817418,
+    "sibling_share": 0.6719243459375008
+   },
+   {
+    "model": "text-generation-news-gpt2-small-hungarian",
+    "task": "hu_harmony",
+    "dokun": "inessive",
+    "dose_end": 3.7659359084366564,
+    "sibling_share": 0.5601066878979121
+   },
+   {
+    "model": "Qwen3-0.6B-Base",
+    "task": "en_number",
+    "dokun": "be_present",
+    "dose_end": 3.78800133062327,
+    "sibling_share": 0.6586749446513094
+   },
+   {
+    "model": "SmolLM2-360M",
+    "task": "tr_harmony",
+    "dokun": "plural",
+    "dose_end": 3.9827061145376192,
+    "sibling_share": 0.24714974802875223
+   },
+   {
+    "model": "gpt2-finnish",
+    "task": "en_number",
+    "dokun": "be_present",
+    "dose_end": 4.138784241057026,
+    "sibling_share": 0.37283827200509556
+   },
+   {
+    "model": "Qwen3-0.6B-Base",
+    "task": "hu_harmony",
+    "dokun": "inessive",
+    "dose_end": 4.2652875493776445,
+    "sibling_share": 0.264715408717388
+   },
+   {
+    "model": "Phi-4-mini-instruct",
+    "task": "hu_harmony",
+    "dokun": "elative",
+    "dose_end": 4.306078605195627,
+    "sibling_share": 0.48159100413403116
+   },
+   {
+    "model": "turkish-gpt2",
+    "task": "tr_harmony",
+    "dokun": "plural",
+    "dose_end": 4.515494786764301,
+    "sibling_share": 0.7500100190433723
+   },
+   {
+    "model": "SmolLM2-1.7B",
+    "task": "hu_harmony",
+    "dokun": "inessive",
+    "dose_end": 4.530004063468581,
+    "sibling_share": 0.14936574817870943
+   },
+   {
+    "model": "mGPT",
+    "task": "hu_harmony",
+    "dokun": "elative",
+    "dose_end": 4.575119499908945,
+    "sibling_share": 0.4693048719949207
+   },
+   {
+    "model": "Qwen3-1.7B-Base",
+    "task": "tr_harmony",
+    "dokun": "plural",
+    "dose_end": 4.586110060784546,
+    "sibling_share": 0.31882913767429794
+   },
+   {
+    "model": "Qwen3-0.6B-Base",
+    "task": "es_gender",
+    "dokun": "new",
+    "dose_end": 4.637437607674038,
+    "sibling_share": 0.5199231266163036
+   },
+   {
+    "model": "Qwen3-1.7B-Base",
+    "task": "hu_harmony",
+    "dokun": "inessive",
+    "dose_end": 4.638612750944627,
+    "sibling_share": 0.3010054457706379
+   },
+   {
+    "model": "mGPT",
+    "task": "hu_harmony",
+    "dokun": "inessive",
+    "dose_end": 4.666899771601525,
+    "sibling_share": 0.3931000389323434
+   },
+   {
+    "model": "SmolLM2-1.7B",
+    "task": "en_number",
+    "dokun": "be_present",
+    "dose_end": 4.668877431302887,
+    "sibling_share": 0.5677268613605372
+   },
+   {
+    "model": "SmolLM2-360M",
+    "task": "hu_harmony",
+    "dokun": "inessive",
+    "dose_end": 4.730783745956266,
+    "sibling_share": 0.0635486433740964
+   },
+   {
+    "model": "turkish-gpt2-large",
+    "task": "en_number",
+    "dokun": "be_present",
+    "dose_end": 4.848665068482434,
+    "sibling_share": 0.37907585613408534
+   },
+   {
+    "model": "turkish-gpt2-medium",
+    "task": "en_number",
+    "dokun": "be_present",
+    "dose_end": 5.008402418633664,
+    "sibling_share": 0.37893179150595924
+   },
+   {
+    "model": "OLMo-2-0425-1B",
+    "task": "tr_harmony",
+    "dokun": "plural",
+    "dose_end": 5.058916095832669,
+    "sibling_share": 0.3368464029795962
+   },
+   {
+    "model": "Qwen3-0.6B-Base",
+    "task": "tr_harmony",
+    "dokun": "plural",
+    "dose_end": 5.146836758821658,
+    "sibling_share": 0.28978912380500776
+   },
+   {
+    "model": "Phi-4-mini-instruct",
+    "task": "en_number",
+    "dokun": "be_present",
+    "dose_end": 5.166890157393789,
+    "sibling_share": 0.5905444168943423
+   },
+   {
+    "model": "Phi-4-mini-instruct",
+    "task": "hu_harmony",
+    "dokun": "inessive",
+    "dose_end": 5.31004204448114,
+    "sibling_share": 0.19706145341524434
+   },
+   {
+    "model": "mGPT",
+    "task": "tr_harmony",
+    "dokun": "plural",
+    "dose_end": 5.367737520568388,
+    "sibling_share": 0.47754164775335484
+   },
+   {
+    "model": "mGPT",
+    "task": "fi_harmony",
+    "dokun": "inessive",
+    "dose_end": 5.391590666085486,
+    "sibling_share": 0.45059680692518206
+   },
+   {
+    "model": "OLMo-2-0425-1B",
+    "task": "en_number",
+    "dokun": "be_present",
+    "dose_end": 5.604094761045839,
+    "sibling_share": 0.4969972822828872
+   },
+   {
+    "model": "Qwen3-1.7B-Base",
+    "task": "en_number",
+    "dokun": "be_present",
+    "dose_end": 5.736373250362048,
+    "sibling_share": 0.5516718088877186
+   },
+   {
+    "model": "gpt2-finnish",
+    "task": "fi_harmony",
+    "dokun": "inessive",
+    "dose_end": 5.799050936801826,
+    "sibling_share": 0.5238973106579625
+   },
+   {
+    "model": "turkish-gpt2-medium",
+    "task": "tr_harmony",
+    "dokun": "plural",
+    "dose_end": 5.854623636600766,
+    "sibling_share": 0.7604781631105046
+   },
+   {
+    "model": "Phi-4-mini-instruct",
+    "task": "tr_harmony",
+    "dokun": "plural",
+    "dose_end": 6.174838420432013,
+    "sibling_share": 0.23037616819690757
+   },
+   {
+    "model": "mGPT",
+    "task": "en_number",
+    "dokun": "be_present",
+    "dose_end": 6.261140322572546,
+    "sibling_share": 0.36595601056076404
+   },
+   {
+    "model": "turkish-gpt2-large",
+    "task": "tr_harmony",
+    "dokun": "plural",
+    "dose_end": 6.307711517713242,
+    "sibling_share": 0.600711610615558
+   },
+   {
+    "model": "turkish-gpt2",
+    "task": "en_number",
+    "dokun": "be_present",
+    "dose_end": 6.325987946980221,
+    "sibling_share": 0.34175453773540987
+   },
+   {
+    "model": "mGPT",
+    "task": "es_gender",
+    "dokun": "new",
+    "dose_end": 6.3823960216810915,
+    "sibling_share": 0.43581641752330563
+   },
+   {
+    "model": "Phi-4-mini-instruct",
+    "task": "es_gender",
+    "dokun": "new",
+    "dose_end": 6.497825723052838,
+    "sibling_share": 0.4280318638815813
+   },
+   {
+    "model": "Qwen3-1.7B-Base",
+    "task": "es_gender",
+    "dokun": "new",
+    "dose_end": 7.479729725927325,
+    "sibling_share": 0.37112115958030767
+   },
+   {
+    "model": "OLMo-2-0425-1B",
+    "task": "hu_harmony",
+    "dokun": "inessive",
+    "dose_end": 7.983297913662744,
+    "sibling_share": 0.10180112403918862
+   },
+   {
+    "model": "turkish-gpt2-large",
+    "task": "hu_harmony",
+    "dokun": "inessive",
+    "dose_end": 8.194372403504726,
+    "sibling_share": 0.05666991466884274
+   },
+   {
+    "model": "Phi-4-mini-instruct",
+    "task": "fi_harmony",
+    "dokun": "inessive",
+    "dose_end": 9.716187638854084,
+    "sibling_share": 0.2504810172111971
+   },
+   {
+    "model": "turkish-gpt2-medium",
+    "task": "hu_harmony",
+    "dokun": "inessive",
+    "dose_end": 11.331921604823728,
+    "sibling_share": 0.015091329298081125
+   },
+   {
+    "model": "turkish-gpt2",
+    "task": "hu_harmony",
+    "dokun": "inessive",
+    "dose_end": 14.211569081172525,
+    "sibling_share": 0.04167201395404193
+   },
+   {
+    "model": "OLMo-2-0425-1B",
+    "task": "es_gender",
+    "dokun": "new",
+    "dose_end": 15.161146103306407,
+    "sibling_share": 0.05177715441222956
+   }
+  ],
+  "spearman_dose_vs_sibling_share": -0.3911810052420598
+ }
+}

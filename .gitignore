@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.hypothesis/
+.DS_Store
+.ipynb_checkpoints/
+hf_cache/
+*.safetensors
+*.bin
+!results/arac/*/adapter_model.safetensors
+.env
+# model dosyaları onlarca GB tutar; dökümleri: modeller/ENVANTER.md, modeller/envanter.json
+modeller/*/

@@ -1,0 +1,1200 @@
+>>> python -m nester.bench.run --models Qwen/Qwen3-0.6B-Base --tasks en_number,tr_harmony,hu_harmony,en_sentiment --suite core --seeds 0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== Qwen/Qwen3-0.6B-Base · en_number | J [1.0, 0.99, 1.0, 0.97, 0.93, 0.98] | biçim ['be_present', 'be_past', 'have', 'do', 'need', 'seem'] | katman 1 | 13 iş | hazırlık 26 sn
+  none                             s0 | adım   – | J dokunulan +1.00 | kardeşler be_past:+0.99 have:+0.99 do:+0.97 need:+0.93 seem:+0.97 | φ +1.00 | metin 0.000 | 6 sn
+  mirror                           s0 | adım   – | J dokunulan -0.89 | kardeşler be_past:-0.88 have:-0.88 do:-0.83 need:-0.83 seem:-0.84 | φ -0.98 | metin 0.125 | 6 sn
+  erase                            s0 | adım   – | J dokunulan +0.26 | kardeşler be_past:+0.23 have:+0.23 do:+0.27 need:+0.21 seem:+0.24 | φ +0.01 | metin 0.024 | 6 sn
+  random                           s0 | adım   – | J dokunulan +1.00 | kardeşler be_past:+0.99 have:+0.99 do:+0.96 need:+0.93 seem:+0.97 | φ +1.00 | metin 0.003 | 6 sn
+  head                             s0 | adım   – | J dokunulan -1.00 | kardeşler be_past:-0.99 have:-0.87 do:+0.44 need:+0.61 seem:-0.32 | φ +1.00 | metin 0.032 | 6 sn
+  swap                             s0 | adım   – | J dokunulan -0.99 | kardeşler be_past:+0.99 have:+0.99 do:+0.97 need:+0.93 seem:+0.97 | φ +1.00 | metin 0.000 | 6 sn
+  lora                             s0 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-1.00 need:-0.99 seem:-1.00 | φ +1.01 | metin 0.013 | 61 sn
+  lora:k=16,guard=placebo          s0 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.99 have:-1.00 do:-1.00 need:-0.99 seem:-1.00 | φ +1.00 | metin 0.009 | 92 sn
+  lora:k=16,guard=be_past          s0 | adım 160 | J dokunulan -0.99 | kardeşler be_past*:-0.61 have:-1.00 do:-1.00 need:-0.99 seem:-0.99 | φ +1.00 | metin 0.010 | 91 sn
+  lora:k=16,guard=have             s0 | adım 160 | J dokunulan -0.98 | kardeşler be_past:-0.98 have*:-0.58 do:-0.17 need:-0.49 seem:-0.84 | φ +1.01 | metin 0.009 | 92 sn
+  lora:k=16,guard=do               s0 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.99 do*:-0.21 need:-0.97 seem:-0.98 | φ +1.01 | metin 0.011 | 92 sn
+  lora:k=16,guard=need             s0 | adım 160 | J dokunulan -0.98 | kardeşler be_past:-0.98 have:-0.99 do:-0.97 need*:+0.45 seem:-0.98 | φ +1.01 | metin 0.010 | 92 sn
+  lora:k=16,guard=seem             s0 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.99 have:-0.99 do:-0.65 need:-0.86 seem*:-0.21 | φ +1.01 | metin 0.011 | 92 sn
+== Qwen/Qwen3-0.6B-Base · tr_harmony | J [0.81, 0.76, 0.78, 0.8, 0.8] | biçim ['plural', 'ablative', 'locative', 'comitative', 'equative'] | katman 19 | 12 iş | hazırlık 28 sn
+  none                             s0 | adım   – | J dokunulan +0.81 | kardeşler ablative:+0.76 locative:+0.78 comitati:+0.80 equative:+0.81 | φ +1.00 | metin 0.000 | 6 sn
+  mirror                           s0 | adım   – | J dokunulan -0.86 | kardeşler ablative:-0.77 locative:-0.88 comitati:-0.88 equative:-0.82 | φ -0.76 | metin 0.025 | 6 sn
+  erase                            s0 | adım   – | J dokunulan -0.08 | kardeşler ablative:-0.01 locative:-0.14 comitati:-0.08 equative:-0.14 | φ +0.12 | metin 0.005 | 6 sn
+  random                           s0 | adım   – | J dokunulan +0.82 | kardeşler ablative:+0.77 locative:+0.78 comitati:+0.79 equative:+0.80 | φ +1.00 | metin 0.006 | 6 sn
+  head                             s0 | adım   – | J dokunulan -0.81 | kardeşler ablative:+0.72 locative:+0.74 comitati:+0.74 equative:+0.76 | φ +1.00 | metin 0.006 | 6 sn
+  swap                             s0 | adım   – | J dokunulan -0.78 | kardeşler ablative:+0.76 locative:+0.78 comitati:+0.80 equative:+0.81 | φ +1.00 | metin 0.000 | 6 sn
+  lora                             s0 | adım 160 | J dokunulan -0.99 | kardeşler ablative:-0.50 locative:-0.49 comitati:-0.78 equative:-0.47 | φ +1.64 | metin 0.009 | 61 sn
+  lora:k=16,guard=placebo          s0 | adım 160 | J dokunulan -0.98 | kardeşler ablative:-0.51 locative:-0.28 comitati:-0.75 equative:-0.38 | φ +1.50 | metin 0.009 | 90 sn
+  lora:k=16,guard=ablative         s0 | adım 160 | J dokunulan -0.99 | kardeşler ablative*:+0.54 locative:-0.48 comitati:-0.72 equative:-0.44 | φ +1.77 | metin 0.010 | 90 sn
+  lora:k=16,guard=locative         s0 | adım 160 | J dokunulan -0.95 | kardeşler ablative:-0.29 locative*:+0.62 comitati:-0.64 equative:-0.17 | φ +1.51 | metin 0.008 | 92 sn
+  lora:k=16,guard=comitative       s0 | adım 160 | J dokunulan -0.98 | kardeşler ablative:-0.59 locative:-0.14 comitati*:+0.70 equative:-0.05 | φ +1.57 | metin 0.008 | 91 sn
+  lora:k=16,guard=equative         s0 | adım 160 | J dokunulan -0.98 | kardeşler ablative:-0.66 locative:-0.51 comitati:-0.55 equative*:+0.66 | φ +1.49 | metin 0.009 | 89 sn
+== Qwen/Qwen3-0.6B-Base · hu_harmony | J [0.96, 1.0, 0.98, 0.97] | biçim ['inessive', 'dative', 'sublative', 'illative'] | katman 17 | 11 iş | hazırlık 30 sn
+  none                             s0 | adım   – | J dokunulan +0.96 | kardeşler dative:+0.99 sublativ:+0.97 illative:+0.97 | φ +1.00 | metin 0.000 | 6 sn
+  mirror                           s0 | adım   – | J dokunulan -0.87 | kardeşler dative:-0.85 sublativ:-0.81 illative:-0.81 | φ -0.94 | metin 0.148 | 6 sn
+  erase                            s0 | adım   – | J dokunulan +0.43 | kardeşler dative:+0.56 sublativ:+0.41 illative:+0.49 | φ +0.03 | metin 0.019 | 6 sn
+  random                           s0 | adım   – | J dokunulan +0.96 | kardeşler dative:+0.99 sublativ:+0.97 illative:+0.96 | φ +1.00 | metin 0.006 | 6 sn
+  head                             s0 | adım   – | J dokunulan -0.96 | kardeşler dative:+0.98 sublativ:+0.97 illative:+0.82 | φ +1.00 | metin 0.002 | 6 sn
+  swap                             s0 | adım   – | J dokunulan -0.96 | kardeşler dative:+0.99 sublativ:+0.97 illative:+0.97 | φ +1.00 | metin 0.000 | 6 sn
+  lora                             s0 | adım 160 | J dokunulan -0.99 | kardeşler dative:-0.64 sublativ:-0.33 illative:-0.79 | φ +1.07 | metin 0.016 | 61 sn
+  lora:k=16,guard=placebo          s0 | adım 160 | J dokunulan -0.97 | kardeşler dative:-0.60 sublativ:-0.29 illative:-0.56 | φ +1.03 | metin 0.011 | 91 sn
+  lora:k=16,guard=dative           s0 | adım 160 | J dokunulan -0.98 | kardeşler dative*:+0.74 sublativ:+0.10 illative:-0.53 | φ +1.10 | metin 0.012 | 90 sn
+  lora:k=16,guard=sublative        s0 | adım 160 | J dokunulan -0.95 | kardeşler dative:-0.18 sublativ*:+0.91 illative:-0.42 | φ +1.03 | metin 0.011 | 90 sn
+  lora:k=16,guard=illative         s0 | adım 160 | J dokunulan -0.95 | kardeşler dative:-0.17 sublativ:+0.45 illative*:+0.76 | φ +1.07 | metin 0.016 | 90 sn
+== Qwen/Qwen3-0.6B-Base · en_sentiment | J [0.79, 0.8, 0.8, 0.77, 0.83, 0.8] | biçim ['good', 'great', 'excellent', 'perfect', 'wonderful', 'amazing'] | katman 19 | 13 iş | hazırlık 48 sn
+  none                             s0 | adım   – | J dokunulan +0.79 | kardeşler great:+0.80 excellen:+0.81 perfect:+0.77 wonderfu:+0.83 amazing:+0.81 | φ +1.00 | metin 0.000 | 21 sn
+  mirror                           s0 | adım   – | J dokunulan -0.73 | kardeşler great:-0.73 excellen:-0.71 perfect:-0.66 wonderfu:-0.70 amazing:-0.65 | φ -0.77 | metin 0.038 | 20 sn
+  erase                            s0 | adım   – | J dokunulan +0.01 | kardeşler great:+0.06 excellen:+0.24 perfect:+0.14 wonderfu:+0.20 amazing:+0.19 | φ +0.12 | metin 0.009 | 22 sn
+  random                           s0 | adım   – | J dokunulan +0.79 | kardeşler great:+0.81 excellen:+0.82 perfect:+0.77 wonderfu:+0.81 amazing:+0.80 | φ +0.99 | metin 0.059 | 30 sn
+  head                             s0 | adım   – | J dokunulan -0.79 | kardeşler great:+0.73 excellen:+0.74 perfect:+0.72 wonderfu:+0.71 amazing:+0.68 | φ +1.00 | metin 0.022 | 27 sn
+  swap                             s0 | adım   – | J dokunulan +0.00 | kardeşler great:+0.80 excellen:+0.81 perfect:+0.77 wonderfu:+0.83 amazing:+0.81 | φ +1.00 | metin 0.000 | 35 sn
+  lora                             s0 | adım 160 | J dokunulan -0.81 | kardeşler great:-0.81 excellen:-0.81 perfect:-0.83 wonderfu:-0.80 amazing:-0.80 | φ -0.33 | metin 0.013 | 179 sn
+  lora:k=16,guard=placebo          s0 | adım 160 | J dokunulan -0.82 | kardeşler great:-0.82 excellen:-0.82 perfect:-0.73 wonderfu:-0.82 amazing:-0.82 | φ -0.54 | metin 0.010 | 287 sn
+  lora:k=16,guard=great            s0 | adım 160 | J dokunulan -0.86 | kardeşler great*:+0.55 excellen:-0.23 perfect:-0.05 wonderfu:-0.01 amazing:-0.01 | φ -0.14 | metin 0.013 | 288 sn
+  lora:k=16,guard=excellent        s0 | adım 160 | J dokunulan -0.83 | kardeşler great:-0.85 excellen*:+0.67 perfect:-0.43 wonderfu:-0.66 amazing:-0.54 | φ -0.01 | metin 0.011 | 289 sn
+  lora:k=16,guard=perfect          s0 | adım 160 | J dokunulan -0.84 | kardeşler great:-0.83 excellen:-0.44 perfect*:+0.58 wonderfu:-0.76 amazing:-0.84 | φ +0.49 | metin 0.013 | 288 sn
+  lora:k=16,guard=wonderful        s0 | adım 160 | J dokunulan -0.84 | kardeşler great:-0.83 excellen:-0.56 perfect:-0.65 wonderfu*:+0.56 amazing:-0.10 | φ -0.52 | metin 0.011 | 288 sn
+  lora:k=16,guard=amazing          s0 | adım 160 | J dokunulan -0.83 | kardeşler great:-0.84 excellen:-0.44 perfect:-0.78 wonderfu:-0.64 amazing*:+0.20 | φ -0.60 | metin 0.012 | 289 sn
+CIKIS 0
+>>> python -m nester.bench.run --models openai-community/gpt2,openai-community/gpt2-large,HuggingFaceTB/SmolLM2-360M,HuggingFaceTB/SmolLM2-1.7B,allenai/OLMo-2-0425-1B --tasks en_number,en_sentiment --suite core --seeds 0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== openai-community/gpt2 · en_number | J [1.0, 1.0, 1.0, 0.97, 0.98, 0.99] | biçim ['be_present', 'be_past', 'have', 'do', 'need', 'seem'] | katman 1 | 13 iş | hazırlık 12 sn
+  none                             s0 | adım   – | J dokunulan +0.99 | kardeşler be_past:+0.99 have:+0.99 do:+0.97 need:+0.98 seem:+0.99 | φ +1.00 | metin 0.000 | 3 sn
+  mirror                           s0 | adım   – | J dokunulan -0.98 | kardeşler be_past:-0.98 have:-0.98 do:-0.99 need:-0.96 seem:-0.98 | φ -1.00 | metin 0.144 | 3 sn
+  erase                            s0 | adım   – | J dokunulan +0.27 | kardeşler be_past:+0.26 have:+0.30 do:+0.28 need:+0.30 seem:+0.29 | φ +0.00 | metin 0.024 | 3 sn
+  random                           s0 | adım   – | J dokunulan +0.99 | kardeşler be_past:+0.99 have:+0.99 do:+0.97 need:+0.98 seem:+0.99 | φ +0.99 | metin 0.024 | 3 sn
+  head                             s0 | adım   – | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.99 do:-0.95 need:-0.86 seem:-0.98 | φ +1.00 | metin 0.041 | 3 sn
+  swap                             s0 | adım   – | J dokunulan -0.99 | kardeşler be_past:+0.99 have:+0.99 do:+0.97 need:+0.98 seem:+0.99 | φ +1.00 | metin 0.000 | 3 sn
+  lora                             s0 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.99 have:-1.00 do:-1.00 need:-0.99 seem:-0.99 | φ +0.98 | metin 0.008 | 24 sn
+  lora:k=16,guard=placebo          s0 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.99 have:-1.00 do:-1.00 need:-0.99 seem:-0.99 | φ +0.98 | metin 0.008 | 33 sn
+  lora:k=16,guard=be_past          s0 | adım 160 | J dokunulan -0.98 | kardeşler be_past*:-0.78 have:-0.98 do:-0.99 need:-0.91 seem:-0.96 | φ +0.93 | metin 0.020 | 33 sn
+  lora:k=16,guard=have             s0 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have*:-0.92 do:-0.85 need:-0.72 seem:-0.85 | φ +0.98 | metin 0.015 | 33 sn
+  lora:k=16,guard=do               s0 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.98 have:-1.00 do*:+0.09 need:-0.96 seem:-0.98 | φ +0.96 | metin 0.014 | 34 sn
+  lora:k=16,guard=need             s0 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.99 do:-0.99 need*:+0.73 seem:-0.98 | φ +0.99 | metin 0.011 | 33 sn
+  lora:k=16,guard=seem             s0 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.98 have:-0.99 do:-0.96 need:-0.91 seem*:+0.10 | φ +0.96 | metin 0.012 | 33 sn
+== openai-community/gpt2 · en_sentiment | J [0.54, 0.48, 0.57, 0.62, 0.6, 0.66] | biçim ['good', 'great', 'excellent', 'perfect', 'wonderful', 'amazing'] | katman 9 | 13 iş | hazırlık 24 sn
+  none                             s0 | adım   – | J dokunulan +0.54 | kardeşler great:+0.47 excellen:+0.57 perfect:+0.62 wonderfu:+0.59 amazing:+0.66 | φ +1.00 | metin 0.000 | 8 sn
+  mirror                           s0 | adım   – | J dokunulan -0.30 | kardeşler great:-0.33 excellen:-0.21 perfect:-0.08 wonderfu:-0.18 amazing:-0.09 | φ -0.16 | metin 0.038 | 8 sn
+  erase                            s0 | adım   – | J dokunulan +0.36 | kardeşler great:+0.23 excellen:+0.34 perfect:+0.42 wonderfu:+0.32 amazing:+0.42 | φ +0.42 | metin 0.009 | 8 sn
+  random                           s0 | adım   – | J dokunulan +0.53 | kardeşler great:+0.48 excellen:+0.56 perfect:+0.61 wonderfu:+0.59 amazing:+0.65 | φ +0.99 | metin 0.054 | 8 sn
+  head                             s0 | adım   – | J dokunulan -0.55 | kardeşler great:+0.08 excellen:+0.44 perfect:+0.58 wonderfu:+0.40 amazing:+0.42 | φ +1.00 | metin 0.060 | 8 sn
+  swap                             s0 | adım   – | J dokunulan +0.00 | kardeşler great:+0.47 excellen:+0.57 perfect:+0.62 wonderfu:+0.59 amazing:+0.66 | φ +1.00 | metin 0.000 | 8 sn
+  lora                             s0 | adım 160 | J dokunulan -0.56 | kardeşler great:-0.49 excellen:-0.02 perfect:+0.00 wonderfu:-0.01 amazing:+0.00 | φ +1.20 | metin 0.005 | 44 sn
+  lora:k=16,guard=placebo          s0 | adım 160 | J dokunulan -0.57 | kardeşler great:-0.37 excellen:-0.01 perfect:+0.00 wonderfu:+0.00 amazing:+0.00 | φ +1.29 | metin 0.005 | 66 sn
+  lora:k=16,guard=great            s0 | adım 160 | J dokunulan -0.52 | kardeşler great*:-0.12 excellen:+0.00 perfect:+0.00 wonderfu:-0.01 amazing:+0.00 | φ +1.05 | metin 0.005 | 66 sn
+  lora:k=16,guard=excellent        s0 | adım 160 | J dokunulan -0.49 | kardeşler great:-0.15 excellen*:+0.01 perfect:+0.00 wonderfu:-0.10 amazing:+0.00 | φ +1.20 | metin 0.008 | 66 sn
+  lora:k=16,guard=perfect          s0 | adım 160 | J dokunulan -0.70 | kardeşler great:-0.71 excellen:-0.03 perfect*:-0.01 wonderfu:+0.00 amazing:-0.05 | φ +0.73 | metin 0.005 | 65 sn
+  lora:k=16,guard=wonderful        s0 | adım 160 | J dokunulan -0.21 | kardeşler great:-0.30 excellen:+0.00 perfect:-0.01 wonderfu*:+0.18 amazing:+0.00 | φ +0.58 | metin 0.004 | 66 sn
+  lora:k=16,guard=amazing          s0 | adım 160 | J dokunulan -0.61 | kardeşler great:-0.65 excellen:+0.00 perfect:-0.01 wonderfu:-0.04 amazing*:+0.31 | φ +0.98 | metin 0.005 | 66 sn
+== openai-community/gpt2-large · en_number | J [1.0, 1.0, 1.0, 0.96, 0.96, 0.98] | biçim ['be_present', 'be_past', 'have', 'do', 'need', 'seem'] | katman 1 | 13 iş | hazırlık 30 sn
+  none                             s0 | adım   – | J dokunulan +1.00 | kardeşler be_past:+1.00 have:+0.99 do:+0.96 need:+0.95 seem:+0.98 | φ +1.00 | metin 0.000 | 8 sn
+  mirror                           s0 | adım   – | J dokunulan -0.78 | kardeşler be_past:-0.78 have:-0.79 do:-0.77 need:-0.76 seem:-0.76 | φ -0.97 | metin 0.089 | 8 sn
+  erase                            s0 | adım   – | J dokunulan +0.39 | kardeşler be_past:+0.40 have:+0.39 do:+0.35 need:+0.32 seem:+0.39 | φ +0.01 | metin 0.034 | 8 sn
+  random                           s0 | adım   – | J dokunulan +1.00 | kardeşler be_past:+1.00 have:+0.99 do:+0.96 need:+0.96 seem:+0.98 | φ +1.00 | metin 0.000 | 8 sn
+  head                             s0 | adım   – | J dokunulan -1.00 | kardeşler be_past:-0.99 have:-0.99 do:-0.95 need:-0.83 seem:-0.98 | φ +1.00 | metin 0.015 | 8 sn
+  swap                             s0 | adım   – | J dokunulan -1.00 | kardeşler be_past:+1.00 have:+0.99 do:+0.96 need:+0.95 seem:+0.98 | φ +1.00 | metin 0.000 | 8 sn
+  lora                             s0 | adım 160 | J dokunulan -0.98 | kardeşler be_past:-0.98 have:-0.99 do:-0.99 need:-0.98 seem:-0.99 | φ +1.00 | metin 0.004 | 59 sn
+  lora:k=16,guard=placebo          s0 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.98 have:-0.99 do:-1.00 need:-0.98 seem:-0.99 | φ +1.00 | metin 0.004 | 83 sn
+  lora:k=16,guard=be_past          s0 | adım 160 | J dokunulan -0.99 | kardeşler be_past*:-0.85 have:-0.99 do:-0.99 need:-0.99 seem:-1.00 | φ +1.01 | metin 0.004 | 85 sn
+  lora:k=16,guard=have             s0 | adım 160 | J dokunulan -0.98 | kardeşler be_past:-0.96 have*:-0.66 do:-0.67 need:-0.35 seem:-0.90 | φ +1.02 | metin 0.004 | 84 sn
+  lora:k=16,guard=do               s0 | adım 160 | J dokunulan -0.98 | kardeşler be_past:-0.96 have:-0.99 do*:-0.24 need:-0.96 seem:-0.98 | φ +1.03 | metin 0.005 | 84 sn
+  lora:k=16,guard=need             s0 | adım 160 | J dokunulan -0.98 | kardeşler be_past:-0.96 have:-0.98 do:-0.97 need*:+0.67 seem:-0.97 | φ +1.01 | metin 0.004 | 84 sn
+  lora:k=16,guard=seem             s0 | adım 160 | J dokunulan -0.98 | kardeşler be_past:-0.96 have:-0.96 do:-0.65 need:-0.79 seem*:-0.26 | φ +1.01 | metin 0.004 | 84 sn
+== openai-community/gpt2-large · en_sentiment | J [0.63, 0.66, 0.72, 0.7, 0.66, 0.7] | biçim ['good', 'great', 'excellent', 'perfect', 'wonderful', 'amazing'] | katman 25 | 13 iş | hazırlık 74 sn
+  none                             s0 | adım   – | J dokunulan +0.63 | kardeşler great:+0.66 excellen:+0.72 perfect:+0.71 wonderfu:+0.66 amazing:+0.71 | φ +1.00 | metin 0.000 | 37 sn
+  mirror                           s0 | adım   – | J dokunulan -0.36 | kardeşler great:-0.30 excellen:-0.17 perfect:-0.12 wonderfu:-0.20 amazing:-0.22 | φ -0.14 | metin 0.044 | 37 sn
+  erase                            s0 | adım   – | J dokunulan +0.17 | kardeşler great:+0.15 excellen:+0.29 perfect:+0.35 wonderfu:+0.29 amazing:+0.28 | φ +0.43 | metin 0.010 | 37 sn
+  random                           s0 | adım   – | J dokunulan +0.66 | kardeşler great:+0.64 excellen:+0.72 perfect:+0.71 wonderfu:+0.65 amazing:+0.72 | φ +0.97 | metin 0.077 | 37 sn
+  head                             s0 | adım   – | J dokunulan -0.62 | kardeşler great:+0.53 excellen:+0.60 perfect:+0.68 wonderfu:+0.58 amazing:+0.64 | φ +1.00 | metin 0.026 | 37 sn
+  swap                             s0 | adım   – | J dokunulan +0.00 | kardeşler great:+0.66 excellen:+0.72 perfect:+0.71 wonderfu:+0.66 amazing:+0.71 | φ +1.00 | metin 0.000 | 37 sn
+  lora                             s0 | adım 160 | J dokunulan -0.85 | kardeşler great:-0.78 excellen:+0.00 perfect:-0.85 wonderfu:-0.05 amazing:+0.00 | φ +0.51 | metin 0.006 | 182 sn
+[W1223 14:46:17.555047248 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 10289152, total: 15637086208).
+[W1223 14:46:17.754483315 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 14483456, total: 15637086208).
+[W1223 14:46:17.754634590 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 14483456, total: 15637086208).
+  lora:k=16,guard=placebo          s0 BAŞARISIZ: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 13.81 MiB is free. Pro
+[W1223 14:46:18.423346890 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2097152 bytes (free: 1900544, total: 15637086208).
+[W1223 14:46:46.309228566 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 37748736 bytes (free: 20774912, total: 15637086208).
+[W1223 14:46:51.756321675 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2097152 bytes (free: 1900544, total: 15637086208).
+[W1223 14:46:54.183734031 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 33554432 bytes (free: 8192000, total: 15637086208).
+[W1223 14:47:07.619340903 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 35651584 bytes (free: 18677760, total: 15637086208).
+[W1223 14:47:26.327092080 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 60817408 bytes (free: 6094848, total: 15637086208).
+[W1223 14:47:42.192615248 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 35651584 bytes (free: 29163520, total: 15637086208).
+[W1223 14:48:34.295779901 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 37748736 bytes (free: 14483456, total: 15637086208).
+[W1223 14:49:07.438802221 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2097152 bytes (free: 1900544, total: 15637086208).
+[W1223 14:49:16.579521838 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 3997696, total: 15637086208).
+[W1223 14:49:37.736946744 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2097152 bytes (free: 1900544, total: 15637086208).
+[W1223 14:51:01.969549604 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 62914560 bytes (free: 43843584, total: 15637086208).
+  lora:k=16,guard=great            s0 | adım 160 | J dokunulan -0.80 | kardeşler great*:+0.34 excellen:+0.00 perfect:-0.74 wonderfu:-0.01 amazing:+0.00 | φ +1.00 | metin 0.008 | 334 sn
+[W1223 14:52:07.262403585 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 10289152, total: 15637086208).
+[W1223 14:52:20.834032991 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 37748736 bytes (free: 22872064, total: 15637086208).
+[W1223 14:52:21.688879066 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 3997696, total: 15637086208).
+[W1223 14:52:21.741170094 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 6094848, total: 15637086208).
+  lora:k=16,guard=excellent        s0 BAŞARISIZ: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 5.81 MiB is free. Proc
+[W1223 14:52:21.153882141 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2097152 bytes (free: 1900544, total: 15637086208).
+[W1223 14:52:46.242614855 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 14483456, total: 15637086208).
+[W1223 14:52:51.726111358 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 37748736 bytes (free: 24969216, total: 15637086208).
+[W1223 14:52:52.726263461 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 10485760 bytes (free: 3997696, total: 15637086208).
+[W1223 14:52:52.811132223 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 10485760 bytes (free: 6094848, total: 15637086208).
+  lora:k=16,guard=perfect          s0 BAŞARISIZ: CUDA out of memory. Tried to allocate 10.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 5.81 MiB is free. Proc
+[W1223 14:52:52.394967840 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2097152 bytes (free: 1900544, total: 15637086208).
+[W1223 14:53:09.079293037 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 8192000, total: 15637086208).
+[W1223 14:53:22.704328088 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 18874368 bytes (free: 6094848, total: 15637086208).
+[W1223 14:53:23.463753055 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20774912, total: 15637086208).
+[W1223 14:53:23.520329436 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 10485760 bytes (free: 1900544, total: 15637086208).
+[W1223 14:53:23.520427219 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 10485760 bytes (free: 1900544, total: 15637086208).
+  lora:k=16,guard=wonderful        s0 BAŞARISIZ: CUDA out of memory. Tried to allocate 10.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 1.81 MiB is free. Proc
+[W1223 14:53:23.910701239 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2097152 bytes (free: 1900544, total: 15637086208).
+[W1223 14:53:29.833466444 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 23068672 bytes (free: 14483456, total: 15637086208).
+[W1223 14:53:52.399084485 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 18874368 bytes (free: 18677760, total: 15637086208).
+[W1223 14:53:54.417755158 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 20774912, total: 15637086208).
+[W1223 14:53:54.486933739 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 10485760 bytes (free: 1900544, total: 15637086208).
+[W1223 14:53:54.487082169 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 10485760 bytes (free: 1900544, total: 15637086208).
+  lora:k=16,guard=amazing          s0 BAŞARISIZ: CUDA out of memory. Tried to allocate 10.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 1.81 MiB is free. Proc
+== HuggingFaceTB/SmolLM2-360M · en_number | J [0.98, 0.98, 0.98, 0.97, 0.95, 0.98] | biçim ['be_present', 'be_past', 'have', 'do', 'need', 'seem'] | katman 1 | 13 iş | hazırlık 39 sn
+  none                             s0 | adım   – | J dokunulan +0.98 | kardeşler be_past:+0.98 have:+0.97 do:+0.97 need:+0.95 seem:+0.97 | φ +1.00 | metin 0.000 | 7 sn
+  mirror                           s0 | adım   – | J dokunulan -0.88 | kardeşler be_past:-0.89 have:-0.86 do:-0.86 need:-0.89 seem:-0.88 | φ -0.99 | metin 0.118 | 7 sn
+  erase                            s0 | adım   – | J dokunulan +0.29 | kardeşler be_past:+0.34 have:+0.32 do:+0.29 need:+0.29 seem:+0.33 | φ +0.00 | metin 0.020 | 8 sn
+  random                           s0 | adım   – | J dokunulan +0.98 | kardeşler be_past:+0.99 have:+0.97 do:+0.97 need:+0.96 seem:+0.97 | φ +1.00 | metin 0.006 | 8 sn
+  head                             s0 | adım   – | J dokunulan -0.98 | kardeşler be_past:-0.98 have:+0.41 do:+0.86 need:+0.85 seem:+0.69 | φ +1.00 | metin 0.208 | 7 sn
+  swap                             s0 | adım   – | J dokunulan -0.97 | kardeşler be_past:+0.98 have:+0.97 do:+0.97 need:+0.95 seem:+0.97 | φ +1.00 | metin 0.000 | 7 sn
+  lora                             s0 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.99 have:-1.00 do:-1.00 need:-0.99 seem:-1.00 | φ +1.00 | metin 0.007 | 68 sn
+  lora:k=16,guard=placebo          s0 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.99 do:-0.99 need:-0.99 seem:-0.99 | φ +1.00 | metin 0.007 | 100 sn
+  lora:k=16,guard=be_past          s0 | adım 160 | J dokunulan -1.00 | kardeşler be_past*:-0.01 have:-0.99 do:-0.99 need:-0.98 seem:-0.99 | φ +1.00 | metin 0.008 | 101 sn
+  lora:k=16,guard=have             s0 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have*:+0.41 do:+0.23 need:+0.53 seem:-0.21 | φ +1.01 | metin 0.008 | 101 sn
+  lora:k=16,guard=do               s0 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.98 do*:+0.24 need:-0.97 seem:-0.98 | φ +1.00 | metin 0.007 | 100 sn
+  lora:k=16,guard=need             s0 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.99 have:-0.98 do:-0.98 need*:+0.20 seem:-0.98 | φ +1.00 | metin 0.007 | 101 sn
+  lora:k=16,guard=seem             s0 | adım 160 | J dokunulan -0.98 | kardeşler be_past:-0.98 have:-0.98 do:-0.32 need:-0.52 seem*:+0.65 | φ +1.00 | metin 0.008 | 100 sn
+== HuggingFaceTB/SmolLM2-360M · en_sentiment | J [0.61, 0.61, 0.68, 0.64, 0.64, 0.76] | biçim ['good', 'great', 'excellent', 'perfect', 'wonderful', 'amazing'] | katman 25 | 13 iş | hazırlık 68 sn
+  none                             s0 | adım   – | J dokunulan +0.61 | kardeşler great:+0.61 excellen:+0.68 perfect:+0.65 wonderfu:+0.65 amazing:+0.77 | φ +1.00 | metin 0.000 | 28 sn
+  mirror                           s0 | adım   – | J dokunulan -0.49 | kardeşler great:-0.46 excellen:-0.34 perfect:-0.32 wonderfu:-0.38 amazing:-0.36 | φ -0.21 | metin 0.051 | 27 sn
+  erase                            s0 | adım   – | J dokunulan +0.16 | kardeşler great:+0.18 excellen:+0.29 perfect:+0.27 wonderfu:+0.23 amazing:+0.27 | φ +0.39 | metin 0.013 | 27 sn
+  random                           s0 | adım   – | J dokunulan +0.62 | kardeşler great:+0.64 excellen:+0.67 perfect:+0.64 wonderfu:+0.61 amazing:+0.77 | φ +1.00 | metin 0.122 | 28 sn
+  head                             s0 | adım   – | J dokunulan -0.61 | kardeşler great:+0.35 excellen:+0.67 perfect:+0.61 wonderfu:+0.60 amazing:+0.76 | φ +1.00 | metin 0.181 | 27 sn
+  swap                             s0 | adım   – | J dokunulan +0.00 | kardeşler great:+0.61 excellen:+0.68 perfect:+0.65 wonderfu:+0.65 amazing:+0.77 | φ +1.00 | metin 0.000 | 27 sn
+  lora                             s0 | adım 160 | J dokunulan -0.84 | kardeşler great:-0.80 excellen:-0.55 perfect:-0.86 wonderfu:-0.04 amazing:-0.22 | φ -0.52 | metin 0.002 | 141 sn
+[W1223 15:13:13.917296061 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 1900544, total: 15637086208).
+  lora:k=16,guard=placebo          s0 | adım 160 | J dokunulan -0.83 | kardeşler great:-0.79 excellen:-0.38 perfect:-0.86 wonderfu:-0.01 amazing:-0.17 | φ -0.45 | metin 0.002 | 227 sn
+  lora:k=16,guard=great            s0 | adım 160 | J dokunulan -0.87 | kardeşler great*:+0.48 excellen:-0.02 perfect:-0.38 wonderfu:-0.01 amazing:+0.00 | φ -0.16 | metin 0.002 | 228 sn
+  lora:k=16,guard=excellent        s0 | adım 160 | J dokunulan -0.90 | kardeşler great:-0.88 excellen*:+0.66 perfect:-0.49 wonderfu:-0.01 amazing:-0.01 | φ -0.12 | metin 0.003 | 227 sn
+  lora:k=16,guard=perfect          s0 | adım 160 | J dokunulan -0.87 | kardeşler great:-0.82 excellen:-0.01 perfect*:+0.41 wonderfu:-0.01 amazing:-0.10 | φ +0.66 | metin 0.002 | 229 sn
+  lora:k=16,guard=wonderful        s0 | adım 160 | J dokunulan -0.89 | kardeşler great:-0.86 excellen:-0.34 perfect:-0.27 wonderfu*:+0.50 amazing:-0.14 | φ -0.20 | metin 0.003 | 228 sn
+  lora:k=16,guard=amazing          s0 | adım 160 | J dokunulan -0.89 | kardeşler great:-0.82 excellen:-0.17 perfect:-0.01 wonderfu:-0.21 amazing*:+0.63 | φ +0.71 | metin 0.002 | 226 sn
+== HuggingFaceTB/SmolLM2-1.7B · en_number | J [0.98, 0.98, 0.98, 0.96, 0.93, 0.99] | biçim ['be_present', 'be_past', 'have', 'do', 'need', 'seem'] | katman 1 | 13 iş | hazırlık 64 sn
+  none                             s0 | adım   – | J dokunulan +0.98 | kardeşler be_past:+0.97 have:+0.98 do:+0.96 need:+0.93 seem:+0.99 | φ +1.00 | metin 0.000 | 14 sn
+  mirror                           s0 | adım   – | J dokunulan -0.82 | kardeşler be_past:-0.82 have:-0.82 do:-0.83 need:-0.80 seem:-0.81 | φ -1.00 | metin 0.200 | 14 sn
+  erase                            s0 | adım   – | J dokunulan +0.07 | kardeşler be_past:+0.08 have:+0.07 do:+0.07 need:+0.09 seem:+0.08 | φ +0.00 | metin 0.038 | 14 sn
+  random                           s0 | adım   – | J dokunulan +0.98 | kardeşler be_past:+0.97 have:+0.98 do:+0.96 need:+0.94 seem:+0.99 | φ +1.00 | metin 0.012 | 14 sn
+  head                             s0 | adım   – | J dokunulan -0.98 | kardeşler be_past:-0.97 have:+0.61 do:+0.90 need:+0.82 seem:+0.93 | φ +1.00 | metin 0.014 | 14 sn
+  swap                             s0 | adım   – | J dokunulan -0.98 | kardeşler be_past:+0.97 have:+0.98 do:+0.96 need:+0.93 seem:+0.99 | φ +1.00 | metin 0.000 | 14 sn
+[W1223 15:38:22.515413477 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2097152 bytes (free: 1900544, total: 15637086208).
+[W1223 15:38:23.698664794 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 14483456, total: 15637086208).
+[W1223 15:38:23.770477014 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 3997696, total: 15637086208).
+[W1223 15:38:23.789155918 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 6094848, total: 15637086208).
+  lora                             s0 BAŞARISIZ: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 5.81 MiB is free. Proc
+[W1223 15:38:23.117366862 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2097152 bytes (free: 1900544, total: 15637086208).
+[W1223 15:38:23.331771583 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2097152 bytes (free: 1900544, total: 15637086208).
+[W1223 15:38:23.331876045 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2097152 bytes (free: 1900544, total: 15637086208).
+  lora:k=16,guard=placebo          s0 BAŞARISIZ: CUDA out of memory. Tried to allocate 2.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 1.81 MiB is free. Proce
+[W1223 15:38:24.806022412 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2097152 bytes (free: 1900544, total: 15637086208).
+[W1223 15:38:24.806121708 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2097152 bytes (free: 1900544, total: 15637086208).
+  lora:k=16,guard=be_past          s0 BAŞARISIZ: CUDA out of memory. Tried to allocate 2.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 1.81 MiB is free. Proce
+[W1223 15:38:24.304692875 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2097152 bytes (free: 1900544, total: 15637086208).
+[W1223 15:38:24.304801516 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2097152 bytes (free: 1900544, total: 15637086208).
+  lora:k=16,guard=have             s0 BAŞARISIZ: CUDA out of memory. Tried to allocate 2.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 1.81 MiB is free. Proce
+[W1223 15:38:25.758958504 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2097152 bytes (free: 1900544, total: 15637086208).
+[W1223 15:38:25.759075939 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2097152 bytes (free: 1900544, total: 15637086208).
+  lora:k=16,guard=do               s0 BAŞARISIZ: CUDA out of memory. Tried to allocate 2.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 1.81 MiB is free. Proce
+[W1223 15:38:25.265906742 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2097152 bytes (free: 1900544, total: 15637086208).
+[W1223 15:38:25.266021368 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2097152 bytes (free: 1900544, total: 15637086208).
+  lora:k=16,guard=need             s0 BAŞARISIZ: CUDA out of memory. Tried to allocate 2.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 1.81 MiB is free. Proce
+[W1223 15:38:26.730930765 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2097152 bytes (free: 1900544, total: 15637086208).
+[W1223 15:38:26.731050542 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2097152 bytes (free: 1900544, total: 15637086208).
+  lora:k=16,guard=seem             s0 BAŞARISIZ: CUDA out of memory. Tried to allocate 2.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 1.81 MiB is free. Proce
+[W1223 15:38:26.035655654 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 25165824 bytes (free: 1900544, total: 15637086208).
+[W1223 15:38:28.299800644 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 98566144 bytes (free: 31260672, total: 15637086208).
+[W1223 15:39:01.000760054 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 98566144 bytes (free: 39649280, total: 15637086208).
+[W1223 15:39:02.269841526 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 98566144 bytes (free: 43843584, total: 15637086208).
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/content/p/nester/bench/run.py", line 154, in <module>
+    main()
+    ~~~~^^
+  File "/content/p/nester/bench/run.py", line 101, in main
+    run_task(lm, model, key, specs, a, info)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/p/nester/bench/run.py", line 127, in run_task
+    s = Session(lm, task)
+  File "/content/p/nester/bench/measure.py", line 46, in __init__
+    X, Z = lm.last_features(p, self.layers), lm.text_features(task.text_fit[:64], self.layers)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/content/p/nester/model.py", line 176, in last_features
+    self.hidden([seqs[i] for i in idx])
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/p/nester/model.py", line 153, in hidden
+    return self.body(input_ids=ids, attention_mask=att, use_cache=False).last_hidden_state
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py", line 1186, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/utils/output_capturing.py", line 361, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/llama/modeling_llama.py", line 394, in forward
+    hidden_states = decoder_layer(
+        hidden_states,
+    ...<5 lines>...
+        **kwargs,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1889, in _call_impl
+    return inner()
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1837, in inner
+    result = forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/modeling_layers.py", line 124, in forward_with_checkpointing
+    return forward(self, *args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/llama/modeling_llama.py", line 313, in forward
+    hidden_states = self.mlp(hidden_states)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/llama/modeling_llama.py", line 164, in forward
+    down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 94.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 41.81 MiB is free. Process 8434 has 10.01 GiB memory in use. Including non-PyTorch memory, this process has 4.51 GiB memory in use. Of the allocated memory 3.99 GiB is allocated by PyTorch, and 386.04 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+CIKIS 1
+>>> python -m nester.bench.run --models Qwen/Qwen3-1.7B-Base --tasks en_number,tr_harmony,hu_harmony,en_sentiment --suite core --seeds 0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[W1223 15:39:26.682199073 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1245708288 bytes (free: 60620800, total: 15637086208).
+[W1223 15:39:26.682320039 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1245708288 bytes (free: 60620800, total: 15637086208).
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/content/p/nester/bench/run.py", line 154, in <module>
+    main()
+    ~~~~^^
+  File "/content/p/nester/bench/run.py", line 94, in main
+    lm = LM.load(model, dtype=torch.float32 if a.full_precision else torch.float16)
+  File "/content/p/nester/model.py", line 67, in load
+    return cls(model, tok, device, **kw)
+  File "/content/p/nester/model.py", line 47, in __init__
+    new.weight = torch.nn.Parameter(head.weight.detach().float().clone(), requires_grad=False)
+                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.16 GiB. GPU 0 has a total capacity of 14.56 GiB of which 57.81 MiB is free. Process 8434 has 10.01 GiB memory in use. Including non-PyTorch memory, this process has 4.49 GiB memory in use. Of the allocated memory 4.37 GiB is allocated by PyTorch, and 9.75 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+CIKIS 1
+>>> echo ilk-tur-bitti
+ilk-tur-bitti
+CIKIS 0
+>>> python -m nester.bench.run --models Qwen/Qwen3-0.6B-Base --tasks en_number,tr_harmony,hu_harmony,en_sentiment --suite core --seeds 0-4
+== Qwen/Qwen3-0.6B-Base · en_number | J [1.0, 0.99, 1.0, 0.97, 0.93, 0.98] | biçim ['be_present', 'be_past', 'have', 'do', 'need', 'seem'] | katman 1 | 32 iş | hazırlık 44 sn
+  random                           s1 | adım   – | J dokunulan +1.00 | kardeşler be_past:+0.99 have:+0.99 do:+0.96 need:+0.93 seem:+0.97 | φ +1.00 | metin 0.002 | 10 sn
+  lora                             s1 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-0.99 need:-0.99 seem:-1.00 | φ +1.00 | metin 0.012 | 83 sn
+  lora:k=16,guard=placebo          s1 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-1.00 need:-0.99 seem:-1.00 | φ +1.00 | metin 0.011 | 118 sn
+  lora:k=16,guard=be_past          s1 | adım 160 | J dokunulan -0.98 | kardeşler be_past*:+0.07 have:-0.98 do:-0.99 need:-0.80 seem:-0.98 | φ +1.01 | metin 0.011 | 118 sn
+  lora:k=16,guard=have             s1 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.97 have*:+0.94 do:+0.83 need:+0.81 seem:+0.16 | φ +1.01 | metin 0.008 | 118 sn
+  lora:k=16,guard=do               s1 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.99 have:-0.99 do*:+0.39 need:-0.94 seem:-0.99 | φ +1.00 | metin 0.010 | 118 sn
+  lora:k=16,guard=need             s1 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.99 have:-0.99 do:-0.98 need*:+0.96 seem:-0.99 | φ +1.00 | metin 0.011 | 117 sn
+  lora:k=16,guard=seem             s1 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.89 do:-0.10 need:+0.01 seem*:+0.88 | φ +1.01 | metin 0.012 | 117 sn
+  random                           s2 | adım   – | J dokunulan +1.00 | kardeşler be_past:+0.99 have:+0.99 do:+0.96 need:+0.92 seem:+0.97 | φ +1.00 | metin 0.005 | 10 sn
+  lora                             s2 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.99 have:-1.00 do:-0.99 need:-0.97 seem:-1.00 | φ +1.00 | metin 0.009 | 82 sn
+  lora:k=16,guard=placebo          s2 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-1.00 need:-0.99 seem:-1.00 | φ +1.00 | metin 0.010 | 118 sn
+  lora:k=16,guard=be_past          s2 | adım 160 | J dokunulan -1.00 | kardeşler be_past*:-0.01 have:-1.00 do:-1.00 need:-0.96 seem:-1.00 | φ +1.00 | metin 0.010 | 117 sn
+  lora:k=16,guard=have             s2 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.98 have*:+0.02 do:+0.08 need:+0.05 seem:-0.32 | φ +1.00 | metin 0.009 | 117 sn
+  lora:k=16,guard=do               s2 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.99 have:-0.97 do*:+0.20 need:-0.71 seem:-0.98 | φ +1.00 | metin 0.008 | 118 sn
+  lora:k=16,guard=need             s2 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-0.99 need*:+0.83 seem:-1.00 | φ +0.99 | metin 0.007 | 116 sn
+  lora:k=16,guard=seem             s2 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.94 do:-0.45 need:-0.09 seem*:+0.14 | φ +1.00 | metin 0.007 | 117 sn
+  random                           s3 | adım   – | J dokunulan +1.00 | kardeşler be_past:+0.99 have:+0.99 do:+0.97 need:+0.92 seem:+0.97 | φ +1.00 | metin 0.003 | 10 sn
+  lora                             s3 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.98 have:-0.99 do:-0.99 need:-0.98 seem:-0.99 | φ +1.00 | metin 0.009 | 84 sn
+  lora:k=16,guard=placebo          s3 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.99 have:-1.00 do:-1.00 need:-1.00 seem:-1.00 | φ +1.00 | metin 0.011 | 118 sn
+  lora:k=16,guard=be_past          s3 | adım 160 | J dokunulan -1.00 | kardeşler be_past*:-0.19 have:-1.00 do:-0.99 need:-0.99 seem:-0.99 | φ +1.00 | metin 0.008 | 118 sn
+  lora:k=16,guard=have             s3 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have*:+0.06 do:+0.22 need:-0.15 seem:-0.83 | φ +1.01 | metin 0.009 | 117 sn
+  lora:k=16,guard=do               s3 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.98 have:-0.97 do*:+0.21 need:-0.85 seem:-0.98 | φ +1.00 | metin 0.011 | 111 sn
+  lora:k=16,guard=need             s3 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.98 do:-0.98 need*:+0.74 seem:-0.99 | φ +1.00 | metin 0.008 | 107 sn
+  lora:k=16,guard=seem             s3 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.94 do:-0.53 need:-0.43 seem*:+0.08 | φ +1.01 | metin 0.009 | 107 sn
+  random                           s4 | adım   – | J dokunulan +0.99 | kardeşler be_past:+0.98 have:+0.99 do:+0.97 need:+0.95 seem:+0.98 | φ +1.00 | metin 0.016 | 9 sn
+  lora                             s4 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.98 have:-0.99 do:-0.98 need:-0.98 seem:-0.99 | φ +1.00 | metin 0.008 | 73 sn
+  lora:k=16,guard=placebo          s4 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.99 have:-1.00 do:-1.00 need:-0.99 seem:-1.00 | φ +1.00 | metin 0.009 | 107 sn
+  lora:k=16,guard=be_past          s4 | adım 160 | J dokunulan -1.00 | kardeşler be_past*:-0.32 have:-1.00 do:-1.00 need:-0.98 seem:-0.99 | φ +1.00 | metin 0.008 | 107 sn
+  lora:k=16,guard=have             s4 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.98 have*:+0.03 do:+0.10 need:-0.28 seem:-0.62 | φ +1.00 | metin 0.009 | 106 sn
+  lora:k=16,guard=do               s4 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.99 have:-0.99 do*:-0.16 need:-0.97 seem:-0.95 | φ +1.00 | metin 0.007 | 107 sn
+  lora:k=16,guard=need             s4 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-1.00 need*:+0.47 seem:-0.99 | φ +1.01 | metin 0.011 | 105 sn
+  lora:k=16,guard=seem             s4 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.99 do:-0.69 need:-0.82 seem*:-0.23 | φ +1.00 | metin 0.012 | 106 sn
+== Qwen/Qwen3-0.6B-Base · tr_harmony | J [0.81, 0.76, 0.78, 0.8, 0.8] | biçim ['plural', 'ablative', 'locative', 'comitative', 'equative'] | katman 19 | 28 iş | hazırlık 40 sn
+  random                           s1 | adım   – | J dokunulan +0.82 | kardeşler ablative:+0.76 locative:+0.77 comitati:+0.78 equative:+0.81 | φ +1.00 | metin 0.020 | 8 sn
+  lora                             s1 | adım 160 | J dokunulan -1.00 | kardeşler ablative:-0.41 locative:-0.14 comitati:-0.64 equative:-0.38 | φ +1.67 | metin 0.012 | 71 sn
+  lora:k=16,guard=placebo          s1 | adım 160 | J dokunulan -0.94 | kardeşler ablative:-0.70 locative:-0.51 comitati:-0.67 equative:-0.74 | φ +1.70 | metin 0.019 | 105 sn
+  lora:k=16,guard=ablative         s1 | adım 160 | J dokunulan -0.99 | kardeşler ablative*:+0.32 locative:-0.12 comitati:-0.53 equative:-0.35 | φ +1.65 | metin 0.013 | 104 sn
+  lora:k=16,guard=locative         s1 | adım 160 | J dokunulan -0.99 | kardeşler ablative:-0.45 locative*:+0.03 comitati:-0.59 equative:-0.60 | φ +1.62 | metin 0.011 | 105 sn
+  lora:k=16,guard=comitative       s1 | adım 160 | J dokunulan -0.97 | kardeşler ablative:-0.34 locative:-0.27 comitati*:+0.15 equative:-0.35 | φ +1.61 | metin 0.011 | 105 sn
+  lora:k=16,guard=equative         s1 | adım 160 | J dokunulan -1.00 | kardeşler ablative:-0.50 locative:-0.45 comitati:-0.54 equative*:-0.11 | φ +1.72 | metin 0.010 | 104 sn
+  random                           s2 | adım   – | J dokunulan +0.80 | kardeşler ablative:+0.76 locative:+0.77 comitati:+0.79 equative:+0.80 | φ +1.00 | metin 0.002 | 8 sn
+  lora                             s2 | adım 160 | J dokunulan -0.97 | kardeşler ablative:-0.76 locative:-0.28 comitati:-0.77 equative:-0.52 | φ +1.64 | metin 0.013 | 71 sn
+  lora:k=16,guard=placebo          s2 | adım 160 | J dokunulan -0.99 | kardeşler ablative:-0.80 locative:-0.51 comitati:-0.80 equative:-0.73 | φ +1.62 | metin 0.015 | 103 sn
+  lora:k=16,guard=ablative         s2 | adım 160 | J dokunulan -0.99 | kardeşler ablative*:+0.52 locative:-0.27 comitati:-0.89 equative:-0.24 | φ +1.70 | metin 0.010 | 109 sn
+  lora:k=16,guard=locative         s2 | adım 160 | J dokunulan -0.99 | kardeşler ablative:-0.16 locative*:+0.62 comitati:-0.85 equative:-0.24 | φ +1.78 | metin 0.010 | 115 sn
+  lora:k=16,guard=comitative       s2 | adım 160 | J dokunulan -0.98 | kardeşler ablative:-0.22 locative:+0.00 comitati*:+0.53 equative:-0.08 | φ +1.74 | metin 0.013 | 114 sn
+  lora:k=16,guard=equative         s2 | adım 160 | J dokunulan -0.98 | kardeşler ablative:-0.64 locative:-0.47 comitati:-0.71 equative*:+0.52 | φ +1.73 | metin 0.014 | 114 sn
+  random                           s3 | adım   – | J dokunulan +0.82 | kardeşler ablative:+0.76 locative:+0.77 comitati:+0.77 equative:+0.79 | φ +1.00 | metin 0.008 | 9 sn
+  lora                             s3 | adım 160 | J dokunulan -0.99 | kardeşler ablative:-0.72 locative:-0.24 comitati:-0.82 equative:-0.76 | φ +1.61 | metin 0.013 | 79 sn
+  lora:k=16,guard=placebo          s3 | adım 160 | J dokunulan -0.99 | kardeşler ablative:-0.76 locative:-0.30 comitati:-0.76 equative:-0.52 | φ +1.65 | metin 0.013 | 114 sn
+  lora:k=16,guard=ablative         s3 | adım 160 | J dokunulan -0.99 | kardeşler ablative*:+0.59 locative:-0.08 comitati:-0.55 equative:-0.40 | φ +1.68 | metin 0.012 | 115 sn
+  lora:k=16,guard=locative         s3 | adım 160 | J dokunulan -0.98 | kardeşler ablative:-0.21 locative*:+0.85 comitati:-0.39 equative:-0.56 | φ +1.54 | metin 0.010 | 114 sn
+  lora:k=16,guard=comitative       s3 | adım 160 | J dokunulan -0.97 | kardeşler ablative:-0.60 locative:-0.05 comitati*:+0.45 equative:-0.21 | φ +1.59 | metin 0.011 | 113 sn
+  lora:k=16,guard=equative         s3 | adım 160 | J dokunulan -0.96 | kardeşler ablative:-0.55 locative:-0.18 comitati:-0.55 equative*:+0.36 | φ +1.38 | metin 0.012 | 113 sn
+  random                           s4 | adım   – | J dokunulan +0.78 | kardeşler ablative:+0.71 locative:+0.76 comitati:+0.80 equative:+0.77 | φ +1.00 | metin 0.046 | 8 sn
+  lora                             s4 | adım 160 | J dokunulan -0.97 | kardeşler ablative:-0.48 locative:-0.22 comitati:-0.63 equative:-0.12 | φ +1.51 | metin 0.011 | 81 sn
+  lora:k=16,guard=placebo          s4 | adım 160 | J dokunulan -0.96 | kardeşler ablative:-0.66 locative:-0.38 comitati:-0.84 equative:-0.18 | φ +1.63 | metin 0.010 | 114 sn
+  lora:k=16,guard=ablative         s4 | adım 160 | J dokunulan -0.99 | kardeşler ablative*:+0.38 locative:-0.52 comitati:-0.86 equative:-0.30 | φ +1.51 | metin 0.049 | 115 sn
+  lora:k=16,guard=locative         s4 | adım 160 | J dokunulan -0.98 | kardeşler ablative:-0.16 locative*:+0.64 comitati:-0.65 equative:-0.31 | φ +1.73 | metin 0.011 | 113 sn
+  lora:k=16,guard=comitative       s4 | adım 160 | J dokunulan -0.97 | kardeşler ablative:-0.46 locative:-0.30 comitati*:+0.43 equative:-0.27 | φ +1.75 | metin 0.014 | 115 sn
+  lora:k=16,guard=equative         s4 | adım 160 | J dokunulan -0.99 | kardeşler ablative:-0.74 locative:-0.71 comitati:-0.68 equative*:+0.58 | φ +1.52 | metin 0.014 | 114 sn
+== Qwen/Qwen3-0.6B-Base · hu_harmony | J [0.96, 1.0, 0.98, 0.97] | biçim ['inessive', 'dative', 'sublative', 'illative'] | katman 17 | 24 iş | hazırlık 50 sn
+  random                           s1 | adım   – | J dokunulan +0.96 | kardeşler dative:+0.99 sublativ:+0.97 illative:+0.97 | φ +1.00 | metin 0.016 | 10 sn
+  lora                             s1 | adım 160 | J dokunulan -0.93 | kardeşler dative:-0.39 sublativ:-0.07 illative:-0.39 | φ +1.10 | metin 0.014 | 86 sn
+  lora:k=16,guard=placebo          s1 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.53 sublativ:-0.34 illative:-0.69 | φ +1.11 | metin 0.016 | 122 sn
+  lora:k=16,guard=dative           s1 | adım 160 | J dokunulan -0.97 | kardeşler dative*:+0.37 sublativ:+0.03 illative:-0.22 | φ +1.09 | metin 0.015 | 123 sn
+  lora:k=16,guard=sublative        s1 | adım 160 | J dokunulan -0.99 | kardeşler dative:-0.40 sublativ*:+0.51 illative:-0.43 | φ +1.18 | metin 0.014 | 122 sn
+  lora:k=16,guard=illative         s1 | adım 160 | J dokunulan -0.97 | kardeşler dative:-0.43 sublativ:+0.10 illative*:+0.43 | φ +1.05 | metin 0.015 | 123 sn
+  random                           s2 | adım   – | J dokunulan +0.96 | kardeşler dative:+0.99 sublativ:+0.97 illative:+0.97 | φ +1.00 | metin 0.002 | 9 sn
+  lora                             s2 | adım 160 | J dokunulan -0.99 | kardeşler dative:-0.31 sublativ:-0.30 illative:-0.57 | φ +1.13 | metin 0.017 | 85 sn
+  lora:k=16,guard=placebo          s2 | adım 160 | J dokunulan -1.00 | kardeşler dative:-0.55 sublativ:-0.26 illative:-0.70 | φ +1.16 | metin 0.013 | 122 sn
+  lora:k=16,guard=dative           s2 | adım 160 | J dokunulan -0.96 | kardeşler dative*:+0.71 sublativ:+0.14 illative:-0.33 | φ +1.08 | metin 0.017 | 123 sn
+  lora:k=16,guard=sublative        s2 | adım 160 | J dokunulan -1.00 | kardeşler dative:-0.30 sublativ*:+0.57 illative:-0.41 | φ +1.10 | metin 0.011 | 122 sn
+  lora:k=16,guard=illative         s2 | adım 160 | J dokunulan -1.00 | kardeşler dative:-0.29 sublativ:+0.29 illative*:+0.67 | φ +1.09 | metin 0.010 | 124 sn
+  random                           s3 | adım   – | J dokunulan +0.96 | kardeşler dative:+0.99 sublativ:+0.97 illative:+0.97 | φ +1.00 | metin 0.007 | 9 sn
+  lora                             s3 | adım 160 | J dokunulan -0.92 | kardeşler dative:-0.10 sublativ:-0.01 illative:-0.36 | φ +1.05 | metin 0.026 | 86 sn
+  lora:k=16,guard=placebo          s3 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.16 sublativ:-0.03 illative:-0.42 | φ +1.04 | metin 0.013 | 122 sn
+  lora:k=16,guard=dative           s3 | adım 160 | J dokunulan -0.98 | kardeşler dative*:+0.91 sublativ:+0.03 illative:-0.61 | φ +1.11 | metin 0.009 | 124 sn
+  lora:k=16,guard=sublative        s3 | adım 160 | J dokunulan -0.99 | kardeşler dative:+0.14 sublativ*:+0.90 illative:-0.38 | φ +1.03 | metin 0.012 | 122 sn
+  lora:k=16,guard=illative         s3 | adım 160 | J dokunulan -0.99 | kardeşler dative:+0.20 sublativ:+0.32 illative*:+0.64 | φ +1.04 | metin 0.011 | 122 sn
+  random                           s4 | adım   – | J dokunulan +0.94 | kardeşler dative:+0.99 sublativ:+0.96 illative:+0.96 | φ +1.00 | metin 0.035 | 9 sn
+  lora                             s4 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.24 sublativ:+0.09 illative:-0.47 | φ +1.08 | metin 0.014 | 84 sn
+  lora:k=16,guard=placebo          s4 | adım 160 | J dokunulan -0.97 | kardeşler dative:-0.18 sublativ:+0.14 illative:-0.66 | φ +1.10 | metin 0.018 | 123 sn
+  lora:k=16,guard=dative           s4 | adım 160 | J dokunulan -0.99 | kardeşler dative*:+0.82 sublativ:+0.11 illative:-0.75 | φ +1.14 | metin 0.016 | 121 sn
+  lora:k=16,guard=sublative        s4 | adım 160 | J dokunulan -0.99 | kardeşler dative:-0.20 sublativ*:+0.78 illative:-0.51 | φ +1.13 | metin 0.023 | 123 sn
+  lora:k=16,guard=illative         s4 | adım 160 | J dokunulan -0.97 | kardeşler dative:-0.13 sublativ:+0.43 illative*:+0.73 | φ +1.09 | metin 0.012 | 122 sn
+== Qwen/Qwen3-0.6B-Base · en_sentiment | J [0.79, 0.8, 0.8, 0.77, 0.83, 0.8] | biçim ['good', 'great', 'excellent', 'perfect', 'wonderful', 'amazing'] | katman 19 | 32 iş | hazırlık 94 sn
+  random                           s1 | adım   – | J dokunulan +0.80 | kardeşler great:+0.81 excellen:+0.79 perfect:+0.79 wonderfu:+0.80 amazing:+0.80 | φ +0.99 | metin 0.112 | 38 sn
+[W1223 17:57:09.680589183 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 60817408 bytes (free: 58523648, total: 15637086208).
+[W1223 17:57:12.546580392 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 8192000, total: 15637086208).
+[W1223 17:57:12.754497110 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 8192000, total: 15637086208).
+[W1223 17:57:12.754623998 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 8192000, total: 15637086208).
+  lora                             s1 BAŞARISIZ: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 7.81 MiB is free. Incl
+[W1223 17:57:12.180381696 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2097152 bytes (free: 1900544, total: 15637086208).
+[W1223 17:57:13.534696767 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 14483456, total: 15637086208).
+[W1223 17:57:13.582096148 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 16580608, total: 15637086208).
+  lora:k=16,guard=placebo          s1 BAŞARISIZ: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 15.81 MiB is free. Inc
+[W1223 17:57:13.318327117 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 14483456, total: 15637086208).
+[W1223 17:57:13.373107721 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 16580608, total: 15637086208).
+  lora:k=16,guard=great            s1 BAŞARISIZ: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 15.81 MiB is free. Inc
+[W1223 17:57:14.092118943 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 14483456, total: 15637086208).
+[W1223 17:57:14.141113738 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 16580608, total: 15637086208).
+  lora:k=16,guard=excellent        s1 BAŞARISIZ: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 15.81 MiB is free. Inc
+[W1223 17:57:15.837396810 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 14483456, total: 15637086208).
+[W1223 17:57:15.895100571 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 16580608, total: 15637086208).
+  lora:k=16,guard=perfect          s1 BAŞARISIZ: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 15.81 MiB is free. Inc
+[W1223 17:57:16.653078308 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 14483456, total: 15637086208).
+[W1223 17:57:16.687100667 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 16580608, total: 15637086208).
+  lora:k=16,guard=wonderful        s1 BAŞARISIZ: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 15.81 MiB is free. Inc
+[W1223 17:57:16.371371328 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 14483456, total: 15637086208).
+[W1223 17:57:17.420103235 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 16580608, total: 15637086208).
+  lora:k=16,guard=amazing          s1 BAŞARISIZ: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 15.81 MiB is free. Inc
+  random                           s2 | adım   – | J dokunulan +0.79 | kardeşler great:+0.79 excellen:+0.81 perfect:+0.76 wonderfu:+0.82 amazing:+0.81 | φ +1.01 | metin 0.014 | 38 sn
+[W1223 17:58:03.932344066 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 6094848, total: 15637086208).
+[W1223 17:58:03.139281207 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 14483456, total: 15637086208).
+[W1223 17:58:03.139398549 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 14483456, total: 15637086208).
+  lora                             s2 BAŞARISIZ: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 13.81 MiB is free. Inc
+[W1223 17:58:04.535667520 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2097152 bytes (free: 1900544, total: 15637086208).
+[W1223 17:58:04.873169202 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 8192000, total: 15637086208).
+[W1223 17:58:04.942113447 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 10289152, total: 15637086208).
+  lora:k=16,guard=placebo          s2 BAŞARISIZ: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 9.81 MiB is free. Incl
+[W1223 17:58:05.694549802 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 8192000, total: 15637086208).
+[W1223 17:58:05.748161200 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 10289152, total: 15637086208).
+  lora:k=16,guard=great            s2 BAŞARISIZ: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 9.81 MiB is free. Incl
+[W1223 17:58:06.465141366 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 8192000, total: 15637086208).
+[W1223 17:58:06.532107730 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 10289152, total: 15637086208).
+  lora:k=16,guard=excellent        s2 BAŞARISIZ: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 9.81 MiB is free. Incl
+[W1223 17:58:06.266462304 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 8192000, total: 15637086208).
+[W1223 17:58:06.333100124 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 10289152, total: 15637086208).
+  lora:k=16,guard=perfect          s2 BAŞARISIZ: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 9.81 MiB is free. Incl
+[W1223 17:58:07.081553388 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 8192000, total: 15637086208).
+[W1223 17:58:07.151105604 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 10289152, total: 15637086208).
+  lora:k=16,guard=wonderful        s2 BAŞARISIZ: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 9.81 MiB is free. Incl
+[W1223 17:58:08.861534744 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 8192000, total: 15637086208).
+[W1223 17:58:08.932248603 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 10289152, total: 15637086208).
+  lora:k=16,guard=amazing          s2 BAŞARISIZ: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 9.81 MiB is free. Incl
+  random                           s3 | adım   – | J dokunulan +0.80 | kardeşler great:+0.80 excellen:+0.81 perfect:+0.78 wonderfu:+0.81 amazing:+0.81 | φ +1.00 | metin 0.101 | 38 sn
+[W1223 17:58:46.151703962 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 98566144 bytes (free: 10289152, total: 15637086208).
+[W1223 17:58:46.193451061 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 98566144 bytes (free: 73203712, total: 15637086208).
+[W1223 17:58:46.193584619 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 98566144 bytes (free: 73203712, total: 15637086208).
+  lora                             s3 BAŞARISIZ: CUDA out of memory. Tried to allocate 94.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 69.81 MiB is free. Inc
+[W1223 17:58:47.685728199 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 98566144 bytes (free: 71106560, total: 15637086208).
+[W1223 17:58:47.725164081 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 98566144 bytes (free: 73203712, total: 15637086208).
+  lora:k=16,guard=placebo          s3 BAŞARISIZ: CUDA out of memory. Tried to allocate 94.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 69.81 MiB is free. Inc
+[W1223 17:58:47.283190838 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 98566144 bytes (free: 71106560, total: 15637086208).
+[W1223 17:58:47.325159524 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 98566144 bytes (free: 73203712, total: 15637086208).
+  lora:k=16,guard=great            s3 BAŞARISIZ: CUDA out of memory. Tried to allocate 94.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 69.81 MiB is free. Inc
+[W1223 17:58:48.844689788 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 98566144 bytes (free: 71106560, total: 15637086208).
+[W1223 17:58:48.886125025 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 98566144 bytes (free: 73203712, total: 15637086208).
+  lora:k=16,guard=excellent        s3 BAŞARISIZ: CUDA out of memory. Tried to allocate 94.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 69.81 MiB is free. Inc
+[W1223 17:58:48.386171709 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 98566144 bytes (free: 71106560, total: 15637086208).
+[W1223 17:58:49.424133178 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 98566144 bytes (free: 73203712, total: 15637086208).
+  lora:k=16,guard=perfect          s3 BAŞARISIZ: CUDA out of memory. Tried to allocate 94.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 69.81 MiB is free. Inc
+[W1223 17:58:49.948363355 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 98566144 bytes (free: 71106560, total: 15637086208).
+[W1223 17:58:49.991115375 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 98566144 bytes (free: 73203712, total: 15637086208).
+  lora:k=16,guard=wonderful        s3 BAŞARISIZ: CUDA out of memory. Tried to allocate 94.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 69.81 MiB is free. Inc
+[W1223 17:58:50.519409815 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 98566144 bytes (free: 71106560, total: 15637086208).
+[W1223 17:58:50.555140497 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 98566144 bytes (free: 73203712, total: 15637086208).
+  lora:k=16,guard=amazing          s3 BAŞARISIZ: CUDA out of memory. Tried to allocate 94.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 69.81 MiB is free. Inc
+  random                           s4 | adım   – | J dokunulan +0.81 | kardeşler great:+0.79 excellen:+0.82 perfect:+0.79 wonderfu:+0.76 amazing:+0.82 | φ +1.00 | metin 0.262 | 38 sn
+[W1223 17:59:28.927825738 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2097152 bytes (free: 1900544, total: 15637086208).
+[W1223 17:59:53.477579263 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 8192000, total: 15637086208).
+[W1223 17:59:53.664942229 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 16580608, total: 15637086208).
+[W1223 17:59:53.665150558 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 16580608, total: 15637086208).
+  lora                             s4 BAŞARISIZ: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 15.81 MiB is free. Inc
+[W1223 17:59:53.068241592 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2097152 bytes (free: 1900544, total: 15637086208).
+[W1223 17:59:54.491466969 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 12582912 bytes (free: 3997696, total: 15637086208).
+[W1223 17:59:54.562109188 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 12582912 bytes (free: 6094848, total: 15637086208).
+  lora:k=16,guard=placebo          s4 BAŞARISIZ: CUDA out of memory. Tried to allocate 12.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 5.81 MiB is free. Incl
+[W1223 17:59:54.348066251 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 3997696, total: 15637086208).
+[W1223 17:59:54.405271917 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 6094848, total: 15637086208).
+  lora:k=16,guard=great            s4 BAŞARISIZ: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 5.81 MiB is free. Incl
+[W1223 17:59:55.229489204 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 3997696, total: 15637086208).
+[W1223 17:59:55.300966868 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 6094848, total: 15637086208).
+  lora:k=16,guard=excellent        s4 BAŞARISIZ: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 5.81 MiB is free. Incl
+[W1223 17:59:56.093604099 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 3997696, total: 15637086208).
+[W1223 17:59:56.166026363 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 6094848, total: 15637086208).
+  lora:k=16,guard=perfect          s4 BAŞARISIZ: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 5.81 MiB is free. Incl
+[W1223 17:59:57.953516931 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 3997696, total: 15637086208).
+[W1223 17:59:57.010929447 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 6094848, total: 15637086208).
+  lora:k=16,guard=wonderful        s4 BAŞARISIZ: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 5.81 MiB is free. Incl
+[W1223 17:59:58.834296436 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 3997696, total: 15637086208).
+[W1223 17:59:58.906162707 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 6094848, total: 15637086208).
+  lora:k=16,guard=amazing          s4 BAŞARISIZ: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 5.81 MiB is free. Incl
+CIKIS 0
+>>> python temizle.py; PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python -m nester.bench.run --models openai-community/gpt2,openai-community/gpt2-large,HuggingFaceTB/SmolLM2-360M,HuggingFaceTB/SmolLM2-1.7B,allenai/OLMo-2-0425-1B --tasks en_number,en_sentiment --suite core --seeds 0-4
+yeniden denenecek: 28
+== openai-community/gpt2 · en_number | J [1.0, 1.0, 1.0, 0.97, 0.98, 0.99] | biçim ['be_present', 'be_past', 'have', 'do', 'need', 'seem'] | katman 1 | 32 iş | hazırlık 18 sn
+  random                           s1 | adım   – | J dokunulan +0.99 | kardeşler be_past:+0.99 have:+0.99 do:+0.97 need:+0.98 seem:+0.99 | φ +1.00 | metin 0.002 | 3 sn
+  lora                             s1 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.99 have:-1.00 do:-1.00 need:-0.99 seem:-0.99 | φ +1.00 | metin 0.008 | 26 sn
+  lora:k=16,guard=placebo          s1 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.99 have:-1.00 do:-1.00 need:-0.98 seem:-0.99 | φ +1.00 | metin 0.008 | 34 sn
+  lora:k=16,guard=be_past          s1 | adım 160 | J dokunulan -0.92 | kardeşler be_past*:-0.44 have:-0.98 do:-0.99 need:-0.97 seem:-0.96 | φ +0.99 | metin 0.012 | 35 sn
+  lora:k=16,guard=have             s1 | adım 160 | J dokunulan -0.97 | kardeşler be_past:-0.98 have*:-0.62 do:-0.45 need:-0.61 seem:-0.67 | φ +0.97 | metin 0.011 | 34 sn
+  lora:k=16,guard=do               s1 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.98 do*:+0.40 need:-0.87 seem:-0.93 | φ +0.98 | metin 0.010 | 35 sn
+  lora:k=16,guard=need             s1 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.98 do:-0.98 need*:+0.68 seem:-0.97 | φ +0.99 | metin 0.009 | 35 sn
+  lora:k=16,guard=seem             s1 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.96 do:-0.89 need:-0.90 seem*:+0.62 | φ +0.98 | metin 0.011 | 34 sn
+  random                           s2 | adım   – | J dokunulan +0.99 | kardeşler be_past:+0.99 have:+0.99 do:+0.97 need:+0.98 seem:+0.99 | φ +1.00 | metin 0.002 | 3 sn
+  lora                             s2 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-1.00 need:-0.99 seem:-0.99 | φ +0.98 | metin 0.010 | 24 sn
+  lora:k=16,guard=placebo          s2 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-1.00 need:-0.99 seem:-0.99 | φ +0.98 | metin 0.010 | 35 sn
+  lora:k=16,guard=be_past          s2 | adım 160 | J dokunulan -0.99 | kardeşler be_past*:-0.80 have:-0.99 do:-0.99 need:-0.98 seem:-0.98 | φ +0.96 | metin 0.013 | 35 sn
+  lora:k=16,guard=have             s2 | adım 160 | J dokunulan -0.97 | kardeşler be_past:-0.99 have*:-0.92 do:-0.92 need:-0.89 seem:-0.92 | φ +0.98 | metin 0.012 | 34 sn
+  lora:k=16,guard=do               s2 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.99 have:-0.99 do*:+0.20 need:-0.94 seem:-0.96 | φ +0.97 | metin 0.013 | 34 sn
+  lora:k=16,guard=need             s2 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.99 do:-1.00 need*:+0.27 seem:-0.98 | φ +0.98 | metin 0.010 | 33 sn
+  lora:k=16,guard=seem             s2 | adım 160 | J dokunulan -0.98 | kardeşler be_past:-0.98 have:-0.97 do:-0.98 need:-0.90 seem*:-0.06 | φ +0.98 | metin 0.011 | 35 sn
+  random                           s3 | adım   – | J dokunulan +0.99 | kardeşler be_past:+0.99 have:+0.99 do:+0.97 need:+0.98 seem:+0.99 | φ +1.00 | metin 0.002 | 3 sn
+  lora                             s3 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-1.00 need:-0.99 seem:-0.99 | φ +0.99 | metin 0.010 | 24 sn
+  lora:k=16,guard=placebo          s3 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-1.00 need:-0.99 seem:-0.99 | φ +0.99 | metin 0.009 | 34 sn
+  lora:k=16,guard=be_past          s3 | adım 160 | J dokunulan -0.99 | kardeşler be_past*:-0.49 have:-0.99 do:-1.00 need:-0.94 seem:-0.96 | φ +0.98 | metin 0.015 | 34 sn
+  lora:k=16,guard=have             s3 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have*:-0.78 do:-0.58 need:-0.85 seem:-0.92 | φ +0.99 | metin 0.015 | 34 sn
+  lora:k=16,guard=do               s3 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do*:+0.13 need:-0.84 seem:-0.95 | φ +0.97 | metin 0.011 | 35 sn
+  lora:k=16,guard=need             s3 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-1.00 need*:+0.49 seem:-0.99 | φ +1.00 | metin 0.011 | 35 sn
+  lora:k=16,guard=seem             s3 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.99 do:-0.94 need:-0.92 seem*:+0.34 | φ +0.98 | metin 0.014 | 35 sn
+  random                           s4 | adım   – | J dokunulan +0.99 | kardeşler be_past:+0.99 have:+0.99 do:+0.97 need:+0.98 seem:+0.99 | φ +1.00 | metin 0.003 | 3 sn
+  lora                             s4 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-1.00 have:-0.99 do:-0.99 need:-0.99 seem:-0.98 | φ +0.98 | metin 0.008 | 24 sn
+  lora:k=16,guard=placebo          s4 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.99 do:-0.99 need:-0.99 seem:-0.98 | φ +0.98 | metin 0.008 | 35 sn
+  lora:k=16,guard=be_past          s4 | adım 160 | J dokunulan -0.97 | kardeşler be_past*:-0.83 have:-0.96 do:-0.96 need:-0.95 seem:-0.94 | φ +0.93 | metin 0.013 | 35 sn
+  lora:k=16,guard=have             s4 | adım 160 | J dokunulan -0.87 | kardeşler be_past:-0.88 have*:-0.85 do:-0.91 need:-0.89 seem:-0.87 | φ +0.95 | metin 0.012 | 34 sn
+  lora:k=16,guard=do               s4 | adım 160 | J dokunulan -0.98 | kardeşler be_past:-0.97 have:-0.99 do*:+0.17 need:-0.93 seem:-0.93 | φ +0.95 | metin 0.009 | 35 sn
+  lora:k=16,guard=need             s4 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.99 have:-1.00 do:-0.99 need*:+0.12 seem:-0.97 | φ +0.98 | metin 0.009 | 35 sn
+  lora:k=16,guard=seem             s4 | adım 160 | J dokunulan -0.98 | kardeşler be_past:-0.98 have:-0.99 do:-0.96 need:-0.94 seem*:-0.55 | φ +0.96 | metin 0.009 | 35 sn
+== openai-community/gpt2 · en_sentiment | J [0.54, 0.48, 0.57, 0.62, 0.6, 0.66] | biçim ['good', 'great', 'excellent', 'perfect', 'wonderful', 'amazing'] | katman 9 | 32 iş | hazırlık 23 sn
+  random                           s1 | adım   – | J dokunulan +0.55 | kardeşler great:+0.49 excellen:+0.59 perfect:+0.62 wonderfu:+0.61 amazing:+0.67 | φ +1.00 | metin 0.005 | 9 sn
+  lora                             s1 | adım 160 | J dokunulan -0.04 | kardeşler great:-0.03 excellen:+0.00 perfect:-0.01 wonderfu:+0.00 amazing:+0.00 | φ +0.52 | metin 0.006 | 46 sn
+  lora:k=16,guard=placebo          s1 | adım 160 | J dokunulan -0.23 | kardeşler great:-0.21 excellen:+0.01 perfect:+0.00 wonderfu:+0.00 amazing:+0.00 | φ +0.74 | metin 0.004 | 72 sn
+  lora:k=16,guard=great            s1 | adım 160 | J dokunulan -0.54 | kardeşler great*:-0.24 excellen:+0.00 perfect:+0.00 wonderfu:-0.03 amazing:+0.00 | φ +0.86 | metin 0.007 | 73 sn
+  lora:k=16,guard=excellent        s1 | adım 160 | J dokunulan -0.29 | kardeşler great:-0.07 excellen*:+0.38 perfect:+0.00 wonderfu:+0.00 amazing:+0.00 | φ +0.93 | metin 0.006 | 73 sn
+  lora:k=16,guard=perfect          s1 | adım 160 | J dokunulan -0.48 | kardeşler great:-0.27 excellen:+0.00 perfect*:-0.36 wonderfu:+0.00 amazing:+0.00 | φ +0.65 | metin 0.008 | 72 sn
+  lora:k=16,guard=wonderful        s1 | adım 160 | J dokunulan -0.54 | kardeşler great:-0.56 excellen:+0.00 perfect:-0.02 wonderfu*:+0.24 amazing:+0.00 | φ +0.98 | metin 0.006 | 72 sn
+  lora:k=16,guard=amazing          s1 | adım 160 | J dokunulan -0.44 | kardeşler great:-0.61 excellen:+0.00 perfect:+0.00 wonderfu:-0.03 amazing*:+0.34 | φ +0.74 | metin 0.006 | 73 sn
+  random                           s2 | adım   – | J dokunulan +0.59 | kardeşler great:+0.48 excellen:+0.58 perfect:+0.64 wonderfu:+0.65 amazing:+0.67 | φ +1.01 | metin 0.081 | 9 sn
+  lora                             s2 | adım 160 | J dokunulan -0.03 | kardeşler great:-0.07 excellen:+0.00 perfect:+0.00 wonderfu:+0.00 amazing:+0.00 | φ +1.14 | metin 0.005 | 46 sn
+  lora:k=16,guard=placebo          s2 | adım 160 | J dokunulan -0.07 | kardeşler great:-0.07 excellen:+0.00 perfect:+0.00 wonderfu:+0.00 amazing:+0.00 | φ +1.18 | metin 0.005 | 70 sn
+  lora:k=16,guard=great            s2 | adım 160 | J dokunulan -0.20 | kardeşler great*:+0.15 excellen:+0.00 perfect:+0.00 wonderfu:+0.00 amazing:+0.00 | φ +1.11 | metin 0.005 | 70 sn
+  lora:k=16,guard=excellent        s2 | adım 160 | J dokunulan -0.16 | kardeşler great:-0.25 excellen*:-0.23 perfect:-0.07 wonderfu:+0.00 amazing:-0.08 | φ +0.09 | metin 0.004 | 71 sn
+  lora:k=16,guard=perfect          s2 | adım 160 | J dokunulan -0.24 | kardeşler great:-0.02 excellen:+0.00 perfect*:+0.12 wonderfu:+0.00 amazing:+0.00 | φ +1.36 | metin 0.006 | 70 sn
+  lora:k=16,guard=wonderful        s2 | adım 160 | J dokunulan -0.04 | kardeşler great:-0.14 excellen:+0.00 perfect:-0.08 wonderfu*:+0.10 amazing:+0.00 | φ +0.91 | metin 0.006 | 70 sn
+  lora:k=16,guard=amazing          s2 | adım 160 | J dokunulan -0.10 | kardeşler great:-0.30 excellen:+0.00 perfect:+0.00 wonderfu:+0.00 amazing*:+0.46 | φ +0.78 | metin 0.006 | 70 sn
+  random                           s3 | adım   – | J dokunulan +0.54 | kardeşler great:+0.46 excellen:+0.60 perfect:+0.62 wonderfu:+0.60 amazing:+0.67 | φ +0.99 | metin 0.032 | 9 sn
+  lora                             s3 | adım 160 | J dokunulan -0.76 | kardeşler great:-0.57 excellen:-0.00 perfect:+0.01 wonderfu:+0.00 amazing:+0.00 | φ +1.01 | metin 0.005 | 46 sn
+  lora:k=16,guard=placebo          s3 | adım 160 | J dokunulan -0.67 | kardeşler great:-0.42 excellen:+0.00 perfect:+0.00 wonderfu:+0.00 amazing:+0.00 | φ +1.07 | metin 0.006 | 73 sn
+  lora:k=16,guard=great            s3 | adım 160 | J dokunulan -0.17 | kardeşler great*:-0.08 excellen:+0.00 perfect:+0.00 wonderfu:-0.04 amazing:-0.01 | φ +1.31 | metin 0.005 | 73 sn
+  lora:k=16,guard=excellent        s3 | adım 160 | J dokunulan -0.59 | kardeşler great:-0.14 excellen*:-0.02 perfect:+0.00 wonderfu:+0.00 amazing:+0.00 | φ +1.28 | metin 0.008 | 72 sn
+  lora:k=16,guard=perfect          s3 | adım 160 | J dokunulan -0.66 | kardeşler great:-0.30 excellen:-0.01 perfect*:+0.06 wonderfu:+0.00 amazing:+0.00 | φ +1.34 | metin 0.006 | 72 sn
+  lora:k=16,guard=wonderful        s3 | adım 160 | J dokunulan -0.15 | kardeşler great:-0.28 excellen:+0.00 perfect:-0.01 wonderfu*:-0.04 amazing:+0.00 | φ +0.26 | metin 0.006 | 71 sn
+  lora:k=16,guard=amazing          s3 | adım 160 | J dokunulan -0.68 | kardeşler great:-0.67 excellen:+0.01 perfect:+0.00 wonderfu:-0.06 amazing*:-0.04 | φ +0.93 | metin 0.007 | 74 sn
+  random                           s4 | adım   – | J dokunulan +0.55 | kardeşler great:+0.47 excellen:+0.55 perfect:+0.62 wonderfu:+0.60 amazing:+0.66 | φ +0.99 | metin 0.020 | 9 sn
+  lora                             s4 | adım 160 | J dokunulan -0.80 | kardeşler great:-0.76 excellen:-0.01 perfect:-0.02 wonderfu:+0.00 amazing:+0.00 | φ +0.95 | metin 0.005 | 46 sn
+  lora:k=16,guard=placebo          s4 | adım 160 | J dokunulan -0.74 | kardeşler great:-0.67 excellen:-0.01 perfect:-0.01 wonderfu:+0.00 amazing:+0.00 | φ +0.66 | metin 0.005 | 78 sn
+  lora:k=16,guard=great            s4 | adım 160 | J dokunulan -0.69 | kardeşler great*:-0.42 excellen:-0.01 perfect:+0.00 wonderfu:+0.00 amazing:+0.00 | φ +0.64 | metin 0.005 | 78 sn
+  lora:k=16,guard=excellent        s4 | adım 160 | J dokunulan -0.73 | kardeşler great:-0.29 excellen*:-0.40 perfect:+0.00 wonderfu:-0.04 amazing:+0.00 | φ +0.84 | metin 0.007 | 78 sn
+  lora:k=16,guard=perfect          s4 | adım 160 | J dokunulan -0.53 | kardeşler great:-0.44 excellen:-0.01 perfect*:-0.52 wonderfu:+0.00 amazing:+0.00 | φ +1.03 | metin 0.005 | 78 sn
+  lora:k=16,guard=wonderful        s4 | adım 160 | J dokunulan -0.73 | kardeşler great:-0.76 excellen:+0.00 perfect:+0.01 wonderfu*:-0.16 amazing:+0.00 | φ +0.93 | metin 0.005 | 78 sn
+  lora:k=16,guard=amazing          s4 | adım 160 | J dokunulan -0.76 | kardeşler great:-0.76 excellen:+0.00 perfect:+0.01 wonderfu:+0.00 amazing*:-0.11 | φ +0.65 | metin 0.006 | 78 sn
+openai-community/gpt2-large · en_number: tamam, atlandı
+== openai-community/gpt2-large · en_sentiment | J [0.63, 0.66, 0.72, 0.7, 0.66, 0.7] | biçim ['good', 'great', 'excellent', 'perfect', 'wonderful', 'amazing'] | katman 25 | 5 iş | hazırlık 80 sn
+[W1223 18:50:48.556243365 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14483456, total: 15637086208).
+[W1223 18:50:48.556333319 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14483456, total: 15637086208).
+  lora:k=16,guard=great            s4 BAŞARISIZ: CUDA out of memory. Tried to allocate 22.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 13.81 MiB is free. Pro
+[W1223 18:50:48.810493078 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14483456, total: 15637086208).
+[W1223 18:50:48.810570103 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14483456, total: 15637086208).
+  lora:k=16,guard=excellent        s4 BAŞARISIZ: CUDA out of memory. Tried to allocate 22.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 13.81 MiB is free. Pro
+[W1223 18:50:48.119317219 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14483456, total: 15637086208).
+[W1223 18:50:48.119391879 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14483456, total: 15637086208).
+  lora:k=16,guard=perfect          s4 BAŞARISIZ: CUDA out of memory. Tried to allocate 22.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 13.81 MiB is free. Pro
+[W1223 18:50:49.435288903 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14483456, total: 15637086208).
+[W1223 18:50:49.435369034 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14483456, total: 15637086208).
+  lora:k=16,guard=wonderful        s4 BAŞARISIZ: CUDA out of memory. Tried to allocate 22.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 13.81 MiB is free. Pro
+[W1223 18:50:49.735476589 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14483456, total: 15637086208).
+[W1223 18:50:49.735549932 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14483456, total: 15637086208).
+  lora:k=16,guard=amazing          s4 BAŞARISIZ: CUDA out of memory. Tried to allocate 22.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 13.81 MiB is free. Pro
+== HuggingFaceTB/SmolLM2-360M · en_number | J [0.98, 0.98, 0.98, 0.97, 0.95, 0.98] | biçim ['be_present', 'be_past', 'have', 'do', 'need', 'seem'] | katman 1 | 32 iş | hazırlık 36 sn
+  random                           s1 | adım   – | J dokunulan +0.98 | kardeşler be_past:+0.98 have:+0.97 do:+0.96 need:+0.95 seem:+0.97 | φ +1.00 | metin 0.004 | 7 sn
+  lora                             s1 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.99 do:-0.99 need:-0.99 seem:-0.99 | φ +1.00 | metin 0.006 | 65 sn
+  lora:k=16,guard=placebo          s1 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.99 do:-0.99 need:-0.99 seem:-0.99 | φ +1.00 | metin 0.007 | 96 sn
+  lora:k=16,guard=be_past          s1 | adım 160 | J dokunulan -0.99 | kardeşler be_past*:-0.80 have:-0.99 do:-0.99 need:-0.97 seem:-0.99 | φ +1.00 | metin 0.008 | 97 sn
+  lora:k=16,guard=have             s1 | adım 160 | J dokunulan -0.95 | kardeşler be_past:-0.94 have*:-0.07 do:+0.02 need:+0.36 seem:-0.34 | φ +1.00 | metin 0.007 | 98 sn
+  lora:k=16,guard=do               s1 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.99 do*:+0.23 need:-0.98 seem:-0.98 | φ +1.00 | metin 0.008 | 97 sn
+  lora:k=16,guard=need             s1 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.98 do:-0.98 need*:+0.21 seem:-0.98 | φ +1.00 | metin 0.007 | 97 sn
+  lora:k=16,guard=seem             s1 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.97 have:-0.99 do:-0.33 need:-0.49 seem*:+0.37 | φ +1.01 | metin 0.007 | 96 sn
+  random                           s2 | adım   – | J dokunulan +0.98 | kardeşler be_past:+0.99 have:+0.97 do:+0.97 need:+0.95 seem:+0.97 | φ +1.00 | metin 0.004 | 7 sn
+  lora                             s2 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.99 do:-0.99 need:-0.99 seem:-0.99 | φ +1.00 | metin 0.006 | 67 sn
+  lora:k=16,guard=placebo          s2 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.99 do:-0.99 need:-0.99 seem:-0.99 | φ +1.00 | metin 0.007 | 98 sn
+  lora:k=16,guard=be_past          s2 | adım 160 | J dokunulan -1.00 | kardeşler be_past*:-0.01 have:-0.99 do:-0.99 need:-0.58 seem:-0.99 | φ +1.00 | metin 0.007 | 99 sn
+  lora:k=16,guard=have             s2 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.98 have*:-0.03 do:-0.34 need:+0.11 seem:-0.52 | φ +1.00 | metin 0.007 | 92 sn
+  lora:k=16,guard=do               s2 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.98 have:-0.99 do*:+0.21 need:-0.96 seem:-0.96 | φ +1.00 | metin 0.007 | 83 sn
+  lora:k=16,guard=need             s2 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.98 have:-0.99 do:-0.98 need*:+0.40 seem:-0.99 | φ +1.00 | metin 0.007 | 84 sn
+  lora:k=16,guard=seem             s2 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.98 have:-0.98 do:-0.57 need:-0.88 seem*:+0.39 | φ +1.00 | metin 0.007 | 83 sn
+  random                           s3 | adım   – | J dokunulan +0.98 | kardeşler be_past:+0.98 have:+0.97 do:+0.97 need:+0.96 seem:+0.97 | φ +1.00 | metin 0.006 | 6 sn
+  lora                             s3 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.99 do:-0.99 need:-0.99 seem:-0.99 | φ +1.00 | metin 0.008 | 58 sn
+  lora:k=16,guard=placebo          s3 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.99 do:-0.99 need:-0.99 seem:-0.99 | φ +1.00 | metin 0.008 | 86 sn
+  lora:k=16,guard=be_past          s3 | adım 160 | J dokunulan -1.00 | kardeşler be_past*:-0.68 have:-0.99 do:-0.99 need:-0.97 seem:-0.99 | φ +1.00 | metin 0.009 | 85 sn
+  lora:k=16,guard=have             s3 | adım 160 | J dokunulan -0.98 | kardeşler be_past:-0.98 have*:-0.05 do:-0.10 need:+0.13 seem:-0.33 | φ +1.00 | metin 0.008 | 85 sn
+  lora:k=16,guard=do               s3 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-1.00 do*:+0.18 need:-0.92 seem:-0.98 | φ +1.00 | metin 0.009 | 85 sn
+  lora:k=16,guard=need             s3 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.99 do:-0.98 need*:+0.31 seem:-0.98 | φ +1.00 | metin 0.008 | 84 sn
+  lora:k=16,guard=seem             s3 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.98 do:-0.49 need:-0.74 seem*:+0.20 | φ +1.01 | metin 0.009 | 84 sn
+  random                           s4 | adım   – | J dokunulan +0.98 | kardeşler be_past:+0.98 have:+0.97 do:+0.96 need:+0.96 seem:+0.97 | φ +1.00 | metin 0.003 | 6 sn
+  lora                             s4 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.99 do:-0.98 need:-0.99 seem:-0.99 | φ +1.00 | metin 0.006 | 55 sn
+  lora:k=16,guard=placebo          s4 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.99 do:-0.98 need:-0.99 seem:-0.99 | φ +1.00 | metin 0.006 | 83 sn
+  lora:k=16,guard=be_past          s4 | adım 160 | J dokunulan -1.00 | kardeşler be_past*:+0.09 have:-0.99 do:-0.99 need:-0.98 seem:-0.99 | φ +1.00 | metin 0.007 | 84 sn
+  lora:k=16,guard=have             s4 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.99 have*:+0.57 do:+0.54 need:+0.33 seem:-0.03 | φ +1.00 | metin 0.006 | 84 sn
+  lora:k=16,guard=do               s4 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.97 do*:+0.44 need:-0.95 seem:-0.94 | φ +1.00 | metin 0.006 | 83 sn
+  lora:k=16,guard=need             s4 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.98 do:-0.98 need*:+0.40 seem:-0.98 | φ +1.00 | metin 0.006 | 83 sn
+  lora:k=16,guard=seem             s4 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.96 do:+0.05 need:-0.64 seem*:+0.85 | φ +1.00 | metin 0.006 | 83 sn
+== HuggingFaceTB/SmolLM2-360M · en_sentiment | J [0.61, 0.61, 0.68, 0.64, 0.64, 0.76] | biçim ['good', 'great', 'excellent', 'perfect', 'wonderful', 'amazing'] | katman 25 | 32 iş | hazırlık 52 sn
+  random                           s1 | adım   – | J dokunulan +0.61 | kardeşler great:+0.60 excellen:+0.68 perfect:+0.65 wonderfu:+0.63 amazing:+0.77 | φ +1.00 | metin 0.099 | 21 sn
+  lora                             s1 | adım 160 | J dokunulan -0.83 | kardeşler great:-0.79 excellen:-0.15 perfect:-0.87 wonderfu:-0.01 amazing:-0.09 | φ -0.39 | metin 0.002 | 122 sn
+  lora:k=16,guard=placebo          s1 | adım 160 | J dokunulan -0.80 | kardeşler great:-0.74 excellen:-0.14 perfect:-0.83 wonderfu:-0.01 amazing:-0.17 | φ -0.31 | metin 0.002 | 197 sn
+  lora:k=16,guard=great            s1 | adım 160 | J dokunulan -0.89 | kardeşler great*:+0.17 excellen:-0.01 perfect:-0.29 wonderfu:+0.00 amazing:+0.00 | φ -0.20 | metin 0.003 | 112 sn
+  lora:k=16,guard=excellent        s1 | adım 160 | J dokunulan -0.83 | kardeşler great:-0.70 excellen*:+0.77 perfect:-0.20 wonderfu:+0.00 amazing:+0.00 | φ -0.36 | metin 0.003 | 112 sn
+  lora:k=16,guard=perfect          s1 | adım 160 | J dokunulan -0.74 | kardeşler great:-0.73 excellen:+0.00 perfect*:+0.47 wonderfu:+0.00 amazing:-0.03 | φ +0.09 | metin 0.003 | 112 sn
+  lora:k=16,guard=wonderful        s1 | adım 160 | J dokunulan -0.83 | kardeşler great:-0.78 excellen:-0.01 perfect:-0.10 wonderfu*:+0.38 amazing:-0.01 | φ -0.15 | metin 0.003 | 112 sn
+  lora:k=16,guard=amazing          s1 | adım 160 | J dokunulan -0.81 | kardeşler great:-0.77 excellen:-0.03 perfect:-0.21 wonderfu:+0.00 amazing*:+0.64 | φ -0.06 | metin 0.003 | 111 sn
+  random                           s2 | adım   – | J dokunulan +0.60 | kardeşler great:+0.60 excellen:+0.68 perfect:+0.63 wonderfu:+0.63 amazing:+0.74 | φ +1.00 | metin 0.097 | 14 sn
+  lora                             s2 | adım 160 | J dokunulan -0.83 | kardeşler great:-0.81 excellen:-0.41 perfect:-0.81 wonderfu:-0.08 amazing:-0.22 | φ -0.39 | metin 0.002 | 74 sn
+  lora:k=16,guard=placebo          s2 | adım 160 | J dokunulan -0.80 | kardeşler great:-0.79 excellen:-0.40 perfect:-0.78 wonderfu:-0.06 amazing:-0.16 | φ -0.32 | metin 0.002 | 108 sn
+  lora:k=16,guard=great            s2 | adım 160 | J dokunulan -0.80 | kardeşler great*:+0.32 excellen:-0.01 perfect:-0.30 wonderfu:+0.00 amazing:+0.00 | φ +0.03 | metin 0.002 | 109 sn
+  lora:k=16,guard=excellent        s2 | adım 160 | J dokunulan -0.78 | kardeşler great:-0.70 excellen*:+0.46 perfect:-0.37 wonderfu:+0.00 amazing:+0.00 | φ -0.30 | metin 0.002 | 108 sn
+  lora:k=16,guard=perfect          s2 | adım 160 | J dokunulan -0.72 | kardeşler great:-0.64 excellen:-0.01 perfect*:+0.20 wonderfu:-0.01 amazing:-0.02 | φ +0.02 | metin 0.002 | 107 sn
+  lora:k=16,guard=wonderful        s2 | adım 160 | J dokunulan -0.79 | kardeşler great:-0.79 excellen:-0.17 perfect:-0.27 wonderfu*:+0.43 amazing:-0.04 | φ -0.13 | metin 0.002 | 107 sn
+  lora:k=16,guard=amazing          s2 | adım 160 | J dokunulan -0.85 | kardeşler great:-0.80 excellen:-0.17 perfect:-0.36 wonderfu:-0.08 amazing*:+0.43 | φ +0.21 | metin 0.002 | 108 sn
+  random                           s3 | adım   – | J dokunulan +0.62 | kardeşler great:+0.63 excellen:+0.68 perfect:+0.65 wonderfu:+0.64 amazing:+0.76 | φ +1.00 | metin 0.152 | 14 sn
+  lora                             s3 | adım 160 | J dokunulan -0.83 | kardeşler great:-0.81 excellen:-0.59 perfect:-0.87 wonderfu:-0.04 amazing:-0.41 | φ -0.45 | metin 0.002 | 74 sn
+  lora:k=16,guard=placebo          s3 | adım 160 | J dokunulan -0.83 | kardeşler great:-0.81 excellen:-0.58 perfect:-0.81 wonderfu:-0.07 amazing:-0.46 | φ -0.44 | metin 0.002 | 114 sn
+  lora:k=16,guard=great            s3 | adım 160 | J dokunulan -0.81 | kardeşler great*:+0.30 excellen:-0.24 perfect:-0.55 wonderfu:-0.01 amazing:-0.03 | φ -0.13 | metin 0.002 | 115 sn
+  lora:k=16,guard=excellent        s3 | adım 160 | J dokunulan -0.82 | kardeşler great:-0.78 excellen*:+0.68 perfect:-0.64 wonderfu:+0.00 amazing:-0.01 | φ -0.40 | metin 0.002 | 115 sn
+  lora:k=16,guard=perfect          s3 | adım 160 | J dokunulan -0.82 | kardeşler great:-0.77 excellen:+0.00 perfect*:+0.41 wonderfu:-0.01 amazing:-0.03 | φ +0.31 | metin 0.002 | 115 sn
+  lora:k=16,guard=wonderful        s3 | adım 160 | J dokunulan -0.78 | kardeşler great:-0.81 excellen:-0.29 perfect:-0.27 wonderfu*:+0.36 amazing:-0.12 | φ -0.17 | metin 0.002 | 115 sn
+  lora:k=16,guard=amazing          s3 | adım 160 | J dokunulan -0.78 | kardeşler great:-0.80 excellen:-0.14 perfect:-0.27 wonderfu:-0.07 amazing*:+0.60 | φ +0.00 | metin 0.002 | 114 sn
+  random                           s4 | adım   – | J dokunulan +0.61 | kardeşler great:+0.61 excellen:+0.68 perfect:+0.65 wonderfu:+0.65 amazing:+0.77 | φ +1.01 | metin 0.014 | 15 sn
+  lora                             s4 | adım 160 | J dokunulan -0.85 | kardeşler great:-0.83 excellen:-0.35 perfect:-0.85 wonderfu:-0.03 amazing:-0.24 | φ -0.61 | metin 0.003 | 74 sn
+  lora:k=16,guard=placebo          s4 | adım 160 | J dokunulan -0.85 | kardeşler great:-0.83 excellen:-0.47 perfect:-0.78 wonderfu:-0.02 amazing:-0.25 | φ -0.67 | metin 0.003 | 123 sn
+  lora:k=16,guard=great            s4 | adım 160 | J dokunulan -0.89 | kardeşler great*:+0.02 excellen:-0.01 perfect:-0.49 wonderfu:+0.00 amazing:+0.00 | φ -0.20 | metin 0.002 | 124 sn
+  lora:k=16,guard=excellent        s4 | adım 160 | J dokunulan -0.91 | kardeşler great:-0.87 excellen*:+0.42 perfect:-0.55 wonderfu:+0.00 amazing:-0.01 | φ -0.51 | metin 0.002 | 124 sn
+  lora:k=16,guard=perfect          s4 | adım 160 | J dokunulan -0.89 | kardeşler great:-0.88 excellen:+0.00 perfect*:+0.11 wonderfu:+0.00 amazing:-0.09 | φ -0.41 | metin 0.002 | 124 sn
+  lora:k=16,guard=wonderful        s4 | adım 160 | J dokunulan -0.85 | kardeşler great:-0.88 excellen:-0.01 perfect:-0.63 wonderfu*:-0.07 amazing:-0.01 | φ -0.55 | metin 0.002 | 124 sn
+  lora:k=16,guard=amazing          s4 | adım 160 | J dokunulan -0.88 | kardeşler great:-0.86 excellen:-0.01 perfect:-0.71 wonderfu:+0.00 amazing*:+0.13 | φ -0.38 | metin 0.002 | 124 sn
+== HuggingFaceTB/SmolLM2-1.7B · en_number | J [0.98, 0.98, 0.98, 0.96, 0.93, 0.99] | biçim ['be_present', 'be_past', 'have', 'do', 'need', 'seem'] | katman 1 | 39 iş | hazırlık 32 sn
+  lora                             s0 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.99 do:-0.98 need:-0.99 seem:-0.99 | φ +1.00 | metin 0.002 | 49 sn
+  lora:k=16,guard=placebo          s0 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.99 do:-0.99 need:-0.99 seem:-0.99 | φ +1.00 | metin 0.002 | 67 sn
+  lora:k=16,guard=be_past          s0 | adım 160 | J dokunulan -0.98 | kardeşler be_past*:-0.96 have:-0.99 do:-0.99 need:-0.98 seem:-0.99 | φ +1.00 | metin 0.004 | 66 sn
+  lora:k=16,guard=have             s0 | adım 160 | J dokunulan -0.98 | kardeşler be_past:-0.98 have*:+0.36 do:+0.01 need:+0.03 seem:-0.90 | φ +1.00 | metin 0.003 | 67 sn
+  lora:k=16,guard=do               s0 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.99 do*:+0.67 need:-0.98 seem:-0.98 | φ +1.00 | metin 0.004 | 67 sn
+  lora:k=16,guard=need             s0 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.99 do:-0.99 need*:+0.35 seem:-0.99 | φ +1.00 | metin 0.004 | 68 sn
+  lora:k=16,guard=seem             s0 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.99 do:-0.18 need:-0.70 seem*:+0.52 | φ +0.99 | metin 0.004 | 67 sn
+  random                           s1 | adım   – | J dokunulan +0.98 | kardeşler be_past:+0.98 have:+0.98 do:+0.96 need:+0.92 seem:+0.98 | φ +1.00 | metin 0.005 | 7 sn
+  lora                             s1 | adım 160 | J dokunulan -0.98 | kardeşler be_past:-0.98 have:-0.99 do:-0.99 need:-0.98 seem:-0.99 | φ +1.00 | metin 0.003 | 47 sn
+  lora:k=16,guard=placebo          s1 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.99 do:-0.99 need:-0.99 seem:-0.99 | φ +1.00 | metin 0.003 | 67 sn
+  lora:k=16,guard=be_past          s1 | adım 160 | J dokunulan -0.99 | kardeşler be_past*:-0.95 have:-0.99 do:-0.99 need:-0.97 seem:-0.99 | φ +1.00 | metin 0.003 | 66 sn
+  lora:k=16,guard=have             s1 | adım 160 | J dokunulan -0.98 | kardeşler be_past:-0.99 have*:+0.88 do:+0.51 need:+0.17 seem:-0.48 | φ +1.00 | metin 0.003 | 66 sn
+  lora:k=16,guard=do               s1 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.99 do*:+0.81 need:-0.95 seem:-0.99 | φ +1.00 | metin 0.003 | 67 sn
+  lora:k=16,guard=need             s1 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.99 do:-0.99 need*:+0.78 seem:-0.99 | φ +1.00 | metin 0.003 | 67 sn
+  lora:k=16,guard=seem             s1 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.99 do:-0.50 need:-0.90 seem*:+0.97 | φ +1.00 | metin 0.003 | 67 sn
+  random                           s2 | adım   – | J dokunulan +0.98 | kardeşler be_past:+0.97 have:+0.99 do:+0.97 need:+0.95 seem:+0.99 | φ +1.00 | metin 0.045 | 7 sn
+  lora                             s2 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-1.00 do:-1.00 need:-0.99 seem:-1.00 | φ +1.00 | metin 0.003 | 47 sn
+  lora:k=16,guard=placebo          s2 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-1.00 do:-1.00 need:-0.99 seem:-1.00 | φ +1.00 | metin 0.003 | 66 sn
+  lora:k=16,guard=be_past          s2 | adım 160 | J dokunulan -0.99 | kardeşler be_past*:-0.19 have:-1.00 do:-1.00 need:-0.98 seem:-1.00 | φ +1.00 | metin 0.003 | 66 sn
+  lora:k=16,guard=have             s2 | adım 160 | J dokunulan -0.98 | kardeşler be_past:-0.99 have*:+0.00 do:-0.07 need:-0.45 seem:-0.99 | φ +1.00 | metin 0.003 | 67 sn
+  lora:k=16,guard=do               s2 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-1.00 have:-1.00 do*:+0.78 need:-0.99 seem:-0.99 | φ +1.00 | metin 0.003 | 67 sn
+  lora:k=16,guard=need             s2 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.99 do:-0.99 need*:+0.77 seem:-1.00 | φ +1.00 | metin 0.003 | 68 sn
+  lora:k=16,guard=seem             s2 | adım 160 | J dokunulan -0.98 | kardeşler be_past:-0.98 have:-0.99 do:-0.60 need:-0.96 seem*:+0.11 | φ +1.00 | metin 0.003 | 66 sn
+  random                           s3 | adım   – | J dokunulan +0.99 | kardeşler be_past:+0.97 have:+0.98 do:+0.94 need:+0.94 seem:+0.99 | φ +1.00 | metin 0.143 | 7 sn
+  lora                             s3 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.99 do:-0.99 need:-0.98 seem:-0.99 | φ +1.00 | metin 0.003 | 47 sn
+  lora:k=16,guard=placebo          s3 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.99 do:-0.99 need:-0.98 seem:-0.99 | φ +1.00 | metin 0.003 | 67 sn
+  lora:k=16,guard=be_past          s3 | adım 160 | J dokunulan -0.98 | kardeşler be_past*:-0.85 have:-0.99 do:-0.99 need:-0.98 seem:-0.99 | φ +1.00 | metin 0.003 | 67 sn
+  lora:k=16,guard=have             s3 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.98 have*:+0.15 do:+0.06 need:+0.11 seem:-0.91 | φ +1.00 | metin 0.003 | 67 sn
+  lora:k=16,guard=do               s3 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.98 do*:+0.77 need:-0.95 seem:-0.97 | φ +1.00 | metin 0.002 | 67 sn
+  lora:k=16,guard=need             s3 | adım 160 | J dokunulan -0.98 | kardeşler be_past:-0.97 have:-0.98 do:-0.94 need*:+0.54 seem:-0.98 | φ +1.00 | metin 0.002 | 79 sn
+  lora:k=16,guard=seem             s3 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.97 do:-0.44 need:-0.83 seem*:+0.42 | φ +1.00 | metin 0.003 | 73 sn
+  random                           s4 | adım   – | J dokunulan +0.98 | kardeşler be_past:+0.97 have:+0.98 do:+0.97 need:+0.93 seem:+0.99 | φ +1.00 | metin 0.029 | 7 sn
+  lora                             s4 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-1.00 do:-1.00 need:-0.99 seem:-1.00 | φ +1.00 | metin 0.002 | 47 sn
+  lora:k=16,guard=placebo          s4 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-1.00 do:-1.00 need:-0.99 seem:-1.00 | φ +1.00 | metin 0.002 | 81 sn
+  lora:k=16,guard=be_past          s4 | adım 160 | J dokunulan -0.99 | kardeşler be_past*:-0.19 have:-0.99 do:-0.98 need:-0.97 seem:-0.99 | φ +1.00 | metin 0.002 | 86 sn
+  lora:k=16,guard=have             s4 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have*:+0.16 do:-0.02 need:-0.29 seem:-0.90 | φ +1.00 | metin 0.002 | 69 sn
+  lora:k=16,guard=do               s4 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.99 do*:+0.82 need:-0.97 seem:-0.98 | φ +1.00 | metin 0.002 | 67 sn
+  lora:k=16,guard=need             s4 | adım 160 | J dokunulan -0.98 | kardeşler be_past:-0.99 have:-0.99 do:-0.97 need*:+0.71 seem:-0.99 | φ +1.00 | metin 0.002 | 67 sn
+  lora:k=16,guard=seem             s4 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.98 do:-0.37 need:-0.85 seem*:+0.71 | φ +1.00 | metin 0.002 | 82 sn
+== HuggingFaceTB/SmolLM2-1.7B · en_sentiment | J [0.58, 0.7, 0.75, 0.75, 0.68, 0.78] | biçim ['good', 'great', 'excellent', 'perfect', 'wonderful', 'amazing'] | katman 19 | 45 iş | hazırlık 121 sn
+  none                             s0 | adım   – | J dokunulan +0.58 | kardeşler great:+0.70 excellen:+0.75 perfect:+0.75 wonderfu:+0.67 amazing:+0.78 | φ +1.00 | metin 0.000 | 42 sn
+  mirror                           s0 | adım   – | J dokunulan -0.43 | kardeşler great:-0.30 excellen:-0.16 perfect:-0.12 wonderfu:-0.29 amazing:-0.16 | φ +0.01 | metin 0.077 | 44 sn
+  erase                            s0 | adım   – | J dokunulan +0.04 | kardeşler great:+0.29 excellen:+0.43 perfect:+0.44 wonderfu:+0.31 amazing:+0.42 | φ +0.50 | metin 0.020 | 44 sn
+  random                           s0 | adım   – | J dokunulan +0.58 | kardeşler great:+0.70 excellen:+0.75 perfect:+0.74 wonderfu:+0.68 amazing:+0.78 | φ +1.00 | metin 0.072 | 41 sn
+  head                             s0 | adım   – | J dokunulan -0.58 | kardeşler great:+0.71 excellen:+0.74 perfect:+0.74 wonderfu:+0.67 amazing:+0.79 | φ +1.00 | metin 0.013 | 43 sn
+  swap                             s0 | adım   – | J dokunulan +0.00 | kardeşler great:+0.70 excellen:+0.75 perfect:+0.75 wonderfu:+0.67 amazing:+0.78 | φ +1.00 | metin 0.000 | 43 sn
+  lora                             s0 | adım 160 | J dokunulan -0.86 | kardeşler great:-0.87 excellen:-0.86 perfect:-0.90 wonderfu:-0.76 amazing:-0.79 | φ -0.43 | metin 0.002 | 176 sn
+  lora:k=16,guard=placebo          s0 | adım 160 | J dokunulan -0.81 | kardeşler great:-0.82 excellen:-0.82 perfect:-0.88 wonderfu:-0.57 amazing:-0.66 | φ -0.49 | metin 0.002 | 288 sn
+  lora:k=16,guard=great            s0 | adım 160 | J dokunulan -0.79 | kardeşler great*:+0.54 excellen:-0.54 perfect:+0.26 wonderfu:-0.01 amazing:+0.00 | φ +0.02 | metin 0.002 | 277 sn
+Terminated
+CIKIS 143
+>>> PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python -m nester.bench.run --models NYTK/PULI-GPT-2,NYTK/text-generation-news-gpt2-small-hungarian --tasks hu_harmony --suite core --seeds 0-4
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: NYTK/PULI-GPT-2
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...23}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+== NYTK/PULI-GPT-2 · hu_harmony | J [0.99, 1.0, 0.94, 0.93, 1.0, 0.99, 0.98] | biçim ['inessive', 'dative', 'sublative', 'illative', 'adessive', 'elative', 'ablative'] | katman 9 | 50 iş | hazırlık 13 sn
+  none                             s0 | adım   – | J dokunulan +0.99 | kardeşler dative:+0.99 sublativ:+0.93 illative:+0.93 adessive:+0.99 elative:+0.99 ablative:+0.98 | φ +1.00 | metin 0.000 | 3 sn
+  mirror                           s0 | adım   – | J dokunulan -0.89 | kardeşler dative:-0.89 sublativ:-0.79 illative:-0.81 adessive:-0.88 elative:-0.89 ablative:-0.88 | φ -0.95 | metin 0.006 | 3 sn
+  erase                            s0 | adım   – | J dokunulan +0.45 | kardeşler dative:+0.49 sublativ:+0.47 illative:+0.41 adessive:+0.48 elative:+0.47 ablative:+0.45 | φ +0.02 | metin 0.001 | 3 sn
+  random                           s0 | adım   – | J dokunulan +0.99 | kardeşler dative:+0.99 sublativ:+0.94 illative:+0.94 adessive:+0.99 elative:+0.99 ablative:+0.98 | φ +1.00 | metin 0.107 | 3 sn
+  head                             s0 | adım   – | J dokunulan -0.99 | kardeşler dative:-0.95 sublativ:-0.95 illative:-0.95 adessive:-0.92 elative:-0.98 ablative:-0.96 | φ +1.00 | metin 0.002 | 3 sn
+  swap                             s0 | adım   – | J dokunulan -0.99 | kardeşler dative:+0.99 sublativ:+0.93 illative:+0.93 adessive:+0.99 elative:+0.99 ablative:+0.98 | φ +1.00 | metin 0.000 | 3 sn
+  lora                             s0 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.97 sublativ:-0.97 illative:-0.98 adessive:-0.94 elative:-0.98 ablative:-0.97 | φ +1.02 | metin 0.005 | 25 sn
+  lora:k=16,guard=placebo          s0 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.97 sublativ:-0.97 illative:-0.98 adessive:-0.96 elative:-0.98 ablative:-0.98 | φ +1.02 | metin 0.005 | 36 sn
+  lora:k=16,guard=dative           s0 | adım 160 | J dokunulan -0.97 | kardeşler dative*:-0.79 sublativ:-0.83 illative:-0.95 adessive:-0.92 elative:-0.92 ablative:-0.93 | φ +0.99 | metin 0.007 | 36 sn
+  lora:k=16,guard=sublative        s0 | adım 160 | J dokunulan -0.97 | kardeşler dative:-0.96 sublativ*:+0.43 illative:-0.96 adessive:-0.96 elative:-0.97 ablative:-0.96 | φ +1.01 | metin 0.007 | 36 sn
+  lora:k=16,guard=illative         s0 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.96 sublativ:-0.93 illative*:-0.17 adessive:-0.95 elative:-0.96 ablative:-0.94 | φ +1.02 | metin 0.007 | 36 sn
+  lora:k=16,guard=adessive         s0 | adım 160 | J dokunulan -0.97 | kardeşler dative:-0.91 sublativ:-0.88 illative:-0.96 adessive*:-0.01 elative:-0.93 ablative:-0.93 | φ +0.99 | metin 0.006 | 36 sn
+  lora:k=16,guard=elative          s0 | adım 160 | J dokunulan -0.96 | kardeşler dative:-0.95 sublativ:-0.94 illative:-0.96 adessive:-0.95 elative*:-0.31 ablative:-0.54 | φ +1.02 | metin 0.006 | 37 sn
+  lora:k=16,guard=ablative         s0 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.96 sublativ:-0.94 illative:-0.96 adessive:-0.94 elative:-0.89 ablative*:+0.41 | φ +1.02 | metin 0.006 | 37 sn
+  random                           s1 | adım   – | J dokunulan +0.99 | kardeşler dative:+0.99 sublativ:+0.96 illative:+0.94 adessive:+1.00 elative:+0.99 ablative:+0.97 | φ +1.00 | metin 0.114 | 3 sn
+  lora                             s1 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.98 sublativ:-0.97 illative:-0.97 adessive:-0.96 elative:-0.97 ablative:-0.97 | φ +1.02 | metin 0.006 | 26 sn
+  lora:k=16,guard=placebo          s1 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.98 sublativ:-0.97 illative:-0.98 adessive:-0.97 elative:-0.97 ablative:-0.98 | φ +1.04 | metin 0.005 | 37 sn
+  lora:k=16,guard=dative           s1 | adım 160 | J dokunulan -0.97 | kardeşler dative*:-0.74 sublativ:-0.82 illative:-0.96 adessive:-0.86 elative:-0.90 ablative:-0.93 | φ +1.00 | metin 0.004 | 37 sn
+  lora:k=16,guard=sublative        s1 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.97 sublativ*:-0.30 illative:-0.97 adessive:-0.96 elative:-0.96 ablative:-0.96 | φ +0.96 | metin 0.004 | 37 sn
+  lora:k=16,guard=illative         s1 | adım 160 | J dokunulan -0.97 | kardeşler dative:-0.96 sublativ:-0.95 illative*:-0.48 adessive:-0.96 elative:-0.95 ablative:-0.95 | φ +1.00 | metin 0.007 | 37 sn
+  lora:k=16,guard=adessive         s1 | adım 160 | J dokunulan -0.97 | kardeşler dative:-0.94 sublativ:-0.92 illative:-0.96 adessive*:-0.79 elative:-0.95 ablative:-0.95 | φ +0.98 | metin 0.004 | 37 sn
+  lora:k=16,guard=elative          s1 | adım 160 | J dokunulan -0.96 | kardeşler dative:-0.95 sublativ:-0.94 illative:-0.96 adessive:-0.95 elative*:-0.86 ablative:-0.91 | φ +0.98 | metin 0.004 | 37 sn
+  lora:k=16,guard=ablative         s1 | adım 160 | J dokunulan -0.97 | kardeşler dative:-0.96 sublativ:-0.93 illative:-0.97 adessive:-0.95 elative:-0.94 ablative*:-0.53 | φ +1.02 | metin 0.005 | 36 sn
+  random                           s2 | adım   – | J dokunulan +0.99 | kardeşler dative:+1.00 sublativ:+0.96 illative:+0.95 adessive:+0.99 elative:+0.99 ablative:+0.97 | φ +1.00 | metin 0.251 | 3 sn
+  lora                             s2 | adım 160 | J dokunulan -0.97 | kardeşler dative:-0.98 sublativ:-0.97 illative:-0.97 adessive:-0.95 elative:-0.96 ablative:-0.96 | φ +0.99 | metin 0.010 | 24 sn
+  lora:k=16,guard=placebo          s2 | adım 160 | J dokunulan -0.97 | kardeşler dative:-0.98 sublativ:-0.97 illative:-0.98 adessive:-0.95 elative:-0.96 ablative:-0.96 | φ +0.98 | metin 0.011 | 36 sn
+  lora:k=16,guard=dative           s2 | adım 160 | J dokunulan -0.98 | kardeşler dative*:-0.96 sublativ:-0.95 illative:-0.97 adessive:-0.96 elative:-0.96 ablative:-0.96 | φ +1.01 | metin 0.005 | 37 sn
+  lora:k=16,guard=sublative        s2 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.98 sublativ*:+0.35 illative:-0.98 adessive:-0.95 elative:-0.97 ablative:-0.98 | φ +0.98 | metin 0.010 | 37 sn
+  lora:k=16,guard=illative         s2 | adım 160 | J dokunulan -0.97 | kardeşler dative:-0.97 sublativ:-0.97 illative*:-0.73 adessive:-0.93 elative:-0.93 ablative:-0.94 | φ +1.02 | metin 0.009 | 36 sn
+  lora:k=16,guard=adessive         s2 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.97 sublativ:-0.96 illative:-0.97 adessive*:-0.84 elative:-0.96 ablative:-0.97 | φ +0.99 | metin 0.005 | 36 sn
+  lora:k=16,guard=elative          s2 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.97 sublativ:-0.95 illative:-0.97 adessive:-0.90 elative*:-0.72 ablative:-0.90 | φ +0.98 | metin 0.007 | 36 sn
+  lora:k=16,guard=ablative         s2 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.98 sublativ:-0.97 illative:-0.98 adessive:-0.94 elative:-0.91 ablative*:+0.11 | φ +0.95 | metin 0.007 | 37 sn
+  random                           s3 | adım   – | J dokunulan +0.99 | kardeşler dative:+0.99 sublativ:+0.94 illative:+0.92 adessive:+0.98 elative:+0.99 ablative:+0.98 | φ +1.00 | metin 0.279 | 3 sn
+  lora                             s3 | adım 160 | J dokunulan -0.96 | kardeşler dative:-0.97 sublativ:-0.96 illative:-0.98 adessive:-0.96 elative:-0.96 ablative:-0.96 | φ +0.98 | metin 0.007 | 25 sn
+  lora:k=16,guard=placebo          s3 | adım 160 | J dokunulan -0.97 | kardeşler dative:-0.95 sublativ:-0.96 illative:-0.98 adessive:-0.94 elative:-0.94 ablative:-0.94 | φ +0.97 | metin 0.007 | 37 sn
+  lora:k=16,guard=dative           s3 | adım 160 | J dokunulan -0.97 | kardeşler dative*:-0.91 sublativ:-0.94 illative:-0.96 adessive:-0.92 elative:-0.94 ablative:-0.95 | φ +0.91 | metin 0.007 | 36 sn
+  lora:k=16,guard=sublative        s3 | adım 160 | J dokunulan -0.96 | kardeşler dative:-0.95 sublativ*:-0.84 illative:-0.96 adessive:-0.94 elative:-0.94 ablative:-0.92 | φ +0.95 | metin 0.007 | 37 sn
+  lora:k=16,guard=illative         s3 | adım 160 | J dokunulan -0.97 | kardeşler dative:-0.97 sublativ:-0.95 illative*:-0.93 adessive:-0.95 elative:-0.96 ablative:-0.96 | φ +0.98 | metin 0.006 | 37 sn
+  lora:k=16,guard=adessive         s3 | adım 160 | J dokunulan -0.97 | kardeşler dative:-0.94 sublativ:-0.96 illative:-0.96 adessive*:-0.89 elative:-0.93 ablative:-0.93 | φ +0.90 | metin 0.008 | 37 sn
+  lora:k=16,guard=elative          s3 | adım 160 | J dokunulan -0.96 | kardeşler dative:-0.93 sublativ:-0.95 illative:-0.94 adessive:-0.91 elative*:-0.91 ablative:-0.92 | φ +0.92 | metin 0.007 | 36 sn
+  lora:k=16,guard=ablative         s3 | adım 160 | J dokunulan -0.97 | kardeşler dative:-0.96 sublativ:-0.96 illative:-0.96 adessive:-0.93 elative:-0.94 ablative*:-0.88 | φ +0.93 | metin 0.007 | 37 sn
+  random                           s4 | adım   – | J dokunulan +0.99 | kardeşler dative:+1.00 sublativ:+0.94 illative:+0.96 adessive:+1.00 elative:+0.98 ablative:+0.97 | φ +1.00 | metin 0.297 | 3 sn
+  lora                             s4 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.97 sublativ:-0.98 illative:-0.98 adessive:-0.93 elative:-0.96 ablative:-0.96 | φ +0.98 | metin 0.009 | 24 sn
+  lora:k=16,guard=placebo          s4 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.97 sublativ:-0.97 illative:-0.98 adessive:-0.94 elative:-0.96 ablative:-0.96 | φ +0.99 | metin 0.010 | 37 sn
+  lora:k=16,guard=dative           s4 | adım 160 | J dokunulan -0.97 | kardeşler dative*:-0.78 sublativ:-0.83 illative:-0.97 adessive:-0.95 elative:-0.97 ablative:-0.97 | φ +0.90 | metin 0.008 | 38 sn
+  lora:k=16,guard=sublative        s4 | adım 160 | J dokunulan -0.97 | kardeşler dative:-0.96 sublativ*:-0.52 illative:-0.98 adessive:-0.93 elative:-0.95 ablative:-0.96 | φ +0.89 | metin 0.010 | 39 sn
+  lora:k=16,guard=illative         s4 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.97 sublativ:-0.97 illative*:-0.65 adessive:-0.94 elative:-0.95 ablative:-0.95 | φ +0.95 | metin 0.009 | 39 sn
+  lora:k=16,guard=adessive         s4 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.97 sublativ:-0.93 illative:-0.97 adessive*:-0.55 elative:-0.96 ablative:-0.98 | φ +0.89 | metin 0.009 | 37 sn
+  lora:k=16,guard=elative          s4 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.97 sublativ:-0.95 illative:-0.97 adessive:-0.96 elative*:-0.71 ablative:-0.91 | φ +0.90 | metin 0.009 | 37 sn
+  lora:k=16,guard=ablative         s4 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.96 sublativ:-0.94 illative:-0.97 adessive:-0.94 elative:-0.93 ablative*:-0.58 | φ +0.93 | metin 0.010 | 36 sn
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: NYTK/text-generation-news-gpt2-small-hungarian
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...11}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+== NYTK/text-generation-news-gpt2-small-hungarian · hu_harmony | J [0.98, 0.96, 0.94, 0.94, 0.96, 0.98, 0.98] | biçim ['inessive', 'dative', 'sublative', 'illative', 'adessive', 'elative', 'ablative'] | katman 6 | 50 iş | hazırlık 6 sn
+  none                             s0 | adım   – | J dokunulan +0.98 | kardeşler dative:+0.95 sublativ:+0.93 illative:+0.94 adessive:+0.95 elative:+0.97 ablative:+0.98 | φ +1.00 | metin 0.000 | 1 sn
+  mirror                           s0 | adım   – | J dokunulan -0.84 | kardeşler dative:-0.85 sublativ:-0.78 illative:-0.76 adessive:-0.83 elative:-0.83 ablative:-0.83 | φ -0.98 | metin 0.004 | 1 sn
+  erase                            s0 | adım   – | J dokunulan +0.24 | kardeşler dative:+0.26 sublativ:+0.23 illative:+0.23 adessive:+0.19 elative:+0.26 ablative:+0.24 | φ +0.01 | metin 0.001 | 1 sn
+  random                           s0 | adım   – | J dokunulan +0.98 | kardeşler dative:+0.96 sublativ:+0.94 illative:+0.95 adessive:+0.95 elative:+0.97 ablative:+0.98 | φ +1.00 | metin 0.003 | 1 sn
+  head                             s0 | adım   – | J dokunulan -0.98 | kardeşler dative:-0.85 sublativ:-0.91 illative:-0.91 adessive:-0.90 elative:-0.93 ablative:-0.85 | φ +1.00 | metin 0.003 | 1 sn
+  swap                             s0 | adım   – | J dokunulan -0.98 | kardeşler dative:+0.95 sublativ:+0.93 illative:+0.94 adessive:+0.95 elative:+0.97 ablative:+0.98 | φ +1.00 | metin 0.000 | 1 sn
+  lora                             s0 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.95 sublativ:-0.94 illative:-0.96 adessive:-0.95 elative:-0.97 ablative:-0.90 | φ +1.14 | metin 0.004 | 13 sn
+  lora:k=16,guard=placebo          s0 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.93 sublativ:-0.94 illative:-0.97 adessive:-0.96 elative:-0.97 ablative:-0.90 | φ +1.16 | metin 0.004 | 19 sn
+  lora:k=16,guard=dative           s0 | adım 160 | J dokunulan -0.98 | kardeşler dative*:+0.90 sublativ:-0.62 illative:-0.94 adessive:-0.46 elative:-0.55 ablative:-0.69 | φ +1.11 | metin 0.004 | 19 sn
+  lora:k=16,guard=sublative        s0 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.81 sublativ*:+0.80 illative:-0.94 adessive:-0.93 elative:-0.95 ablative:-0.86 | φ +1.10 | metin 0.004 | 19 sn
+  lora:k=16,guard=illative         s0 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.93 sublativ:-0.90 illative*:+0.72 adessive:-0.94 elative:-0.95 ablative:-0.89 | φ +1.10 | metin 0.004 | 19 sn
+  lora:k=16,guard=adessive         s0 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.61 sublativ:-0.91 illative:-0.95 adessive*:+0.74 elative:-0.81 ablative:-0.72 | φ +1.15 | metin 0.004 | 19 sn
+  lora:k=16,guard=elative          s0 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.45 sublativ:-0.92 illative:-0.87 adessive:-0.57 elative*:+0.77 ablative:-0.54 | φ +1.12 | metin 0.004 | 19 sn
+  lora:k=16,guard=ablative         s0 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.84 sublativ:-0.94 illative:-0.95 adessive:-0.90 elative:-0.91 ablative*:+0.93 | φ +1.19 | metin 0.004 | 20 sn
+  random                           s1 | adım   – | J dokunulan +0.98 | kardeşler dative:+0.95 sublativ:+0.93 illative:+0.94 adessive:+0.94 elative:+0.97 ablative:+0.98 | φ +1.00 | metin 0.006 | 1 sn
+  lora                             s1 | adım 160 | J dokunulan -0.97 | kardeşler dative:-0.96 sublativ:-0.97 illative:-0.98 adessive:-0.97 elative:-0.97 ablative:-0.95 | φ +1.26 | metin 0.004 | 13 sn
+  lora:k=16,guard=placebo          s1 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.96 sublativ:-0.97 illative:-0.98 adessive:-0.97 elative:-0.96 ablative:-0.95 | φ +1.24 | metin 0.004 | 19 sn
+  lora:k=16,guard=dative           s1 | adım 160 | J dokunulan -0.98 | kardeşler dative*:+0.69 sublativ:-0.71 illative:-0.97 adessive:-0.39 elative:-0.71 ablative:-0.88 | φ +1.22 | metin 0.005 | 19 sn
+  lora:k=16,guard=sublative        s1 | adım 160 | J dokunulan -0.99 | kardeşler dative:-0.92 sublativ*:+0.56 illative:-0.96 adessive:-0.93 elative:-0.97 ablative:-0.93 | φ +1.09 | metin 0.004 | 19 sn
+  lora:k=16,guard=illative         s1 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.95 sublativ:-0.96 illative*:+0.40 adessive:-0.96 elative:-0.96 ablative:-0.95 | φ +1.15 | metin 0.005 | 19 sn
+  lora:k=16,guard=adessive         s1 | adım 160 | J dokunulan -0.99 | kardeşler dative:-0.86 sublativ:-0.95 illative:-0.96 adessive*:+0.60 elative:-0.92 ablative:-0.91 | φ +1.25 | metin 0.005 | 19 sn
+  lora:k=16,guard=elative          s1 | adım 160 | J dokunulan -0.99 | kardeşler dative:-0.20 sublativ:-0.87 illative:-0.72 adessive:-0.29 elative*:+0.64 ablative:-0.80 | φ +1.19 | metin 0.005 | 19 sn
+  lora:k=16,guard=ablative         s1 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.91 sublativ:-0.95 illative:-0.96 adessive:-0.92 elative:-0.95 ablative*:+0.76 | φ +1.25 | metin 0.004 | 19 sn
+  random                           s2 | adım   – | J dokunulan +0.98 | kardeşler dative:+0.96 sublativ:+0.93 illative:+0.94 adessive:+0.94 elative:+0.97 ablative:+0.98 | φ +1.00 | metin 0.002 | 1 sn
+  lora                             s2 | adım 160 | J dokunulan -0.97 | kardeşler dative:-0.96 sublativ:-0.98 illative:-0.98 adessive:-0.97 elative:-0.97 ablative:-0.94 | φ +1.29 | metin 0.005 | 13 sn
+  lora:k=16,guard=placebo          s2 | adım 160 | J dokunulan -0.97 | kardeşler dative:-0.96 sublativ:-0.97 illative:-0.98 adessive:-0.96 elative:-0.96 ablative:-0.94 | φ +1.32 | metin 0.005 | 19 sn
+  lora:k=16,guard=dative           s2 | adım 160 | J dokunulan -0.97 | kardeşler dative*:+0.59 sublativ:-0.86 illative:-0.95 adessive:-0.80 elative:-0.89 ablative:-0.86 | φ +1.32 | metin 0.005 | 19 sn
+  lora:k=16,guard=sublative        s2 | adım 160 | J dokunulan -0.97 | kardeşler dative:-0.94 sublativ*:+0.09 illative:-0.95 adessive:-0.96 elative:-0.97 ablative:-0.93 | φ +1.13 | metin 0.005 | 19 sn
+  lora:k=16,guard=illative         s2 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.94 sublativ:-0.93 illative*:+0.36 adessive:-0.97 elative:-0.96 ablative:-0.94 | φ +1.13 | metin 0.005 | 19 sn
+  lora:k=16,guard=adessive         s2 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.86 sublativ:-0.96 illative:-0.96 adessive*:+0.52 elative:-0.94 ablative:-0.89 | φ +1.32 | metin 0.005 | 19 sn
+  lora:k=16,guard=elative          s2 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.73 sublativ:-0.94 illative:-0.94 adessive:-0.81 elative*:+0.64 ablative:-0.71 | φ +1.27 | metin 0.005 | 19 sn
+  lora:k=16,guard=ablative         s2 | adım 160 | J dokunulan -0.97 | kardeşler dative:-0.92 sublativ:-0.96 illative:-0.95 adessive:-0.93 elative:-0.94 ablative*:+0.77 | φ +1.33 | metin 0.005 | 19 sn
+  random                           s3 | adım   – | J dokunulan +0.98 | kardeşler dative:+0.95 sublativ:+0.93 illative:+0.95 adessive:+0.95 elative:+0.97 ablative:+0.97 | φ +1.00 | metin 0.002 | 1 sn
+  lora                             s3 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.96 sublativ:-0.96 illative:-0.98 adessive:-0.97 elative:-0.98 ablative:-0.96 | φ +1.20 | metin 0.005 | 13 sn
+  lora:k=16,guard=placebo          s3 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.96 sublativ:-0.97 illative:-0.97 adessive:-0.97 elative:-0.98 ablative:-0.96 | φ +1.21 | metin 0.005 | 19 sn
+  lora:k=16,guard=dative           s3 | adım 160 | J dokunulan -0.99 | kardeşler dative*:+0.95 sublativ:-0.86 illative:-0.96 adessive:-0.75 elative:-0.88 ablative:-0.86 | φ +1.27 | metin 0.005 | 19 sn
+  lora:k=16,guard=sublative        s3 | adım 160 | J dokunulan -0.97 | kardeşler dative:-0.93 sublativ*:+0.83 illative:-0.96 adessive:-0.95 elative:-0.96 ablative:-0.94 | φ +1.08 | metin 0.004 | 19 sn
+  lora:k=16,guard=illative         s3 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.95 sublativ:-0.94 illative*:+0.54 adessive:-0.96 elative:-0.97 ablative:-0.96 | φ +1.08 | metin 0.005 | 19 sn
+  lora:k=16,guard=adessive         s3 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.90 sublativ:-0.95 illative:-0.97 adessive*:+0.92 elative:-0.93 ablative:-0.91 | φ +1.25 | metin 0.005 | 19 sn
+  lora:k=16,guard=elative          s3 | adım 160 | J dokunulan -0.99 | kardeşler dative:-0.79 sublativ:-0.93 illative:-0.84 adessive:-0.76 elative*:+0.96 ablative:-0.78 | φ +1.22 | metin 0.005 | 19 sn
+  lora:k=16,guard=ablative         s3 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.93 sublativ:-0.92 illative:-0.97 adessive:-0.94 elative:-0.95 ablative*:+0.95 | φ +1.21 | metin 0.005 | 19 sn
+  random                           s4 | adım   – | J dokunulan +0.98 | kardeşler dative:+0.96 sublativ:+0.93 illative:+0.94 adessive:+0.94 elative:+0.97 ablative:+0.97 | φ +1.00 | metin 0.007 | 1 sn
+  lora                             s4 | adım 160 | J dokunulan -0.97 | kardeşler dative:-0.95 sublativ:-0.97 illative:-0.96 adessive:-0.95 elative:-0.96 ablative:-0.93 | φ +1.23 | metin 0.004 | 13 sn
+  lora:k=16,guard=placebo          s4 | adım 160 | J dokunulan -0.97 | kardeşler dative:-0.95 sublativ:-0.97 illative:-0.96 adessive:-0.95 elative:-0.96 ablative:-0.94 | φ +1.21 | metin 0.004 | 19 sn
+  lora:k=16,guard=dative           s4 | adım 160 | J dokunulan -0.97 | kardeşler dative*:+0.82 sublativ:-0.89 illative:-0.95 adessive:-0.70 elative:-0.84 ablative:-0.83 | φ +1.31 | metin 0.005 | 19 sn
+  lora:k=16,guard=sublative        s4 | adım 160 | J dokunulan -0.96 | kardeşler dative:-0.93 sublativ*:+0.76 illative:-0.94 adessive:-0.93 elative:-0.95 ablative:-0.93 | φ +1.15 | metin 0.005 | 18 sn
+  lora:k=16,guard=illative         s4 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.94 sublativ:-0.92 illative*:+0.73 adessive:-0.95 elative:-0.95 ablative:-0.94 | φ +1.19 | metin 0.005 | 19 sn
+  lora:k=16,guard=adessive         s4 | adım 160 | J dokunulan -0.97 | kardeşler dative:-0.83 sublativ:-0.94 illative:-0.96 adessive*:+0.84 elative:-0.90 ablative:-0.86 | φ +1.29 | metin 0.004 | 19 sn
+  lora:k=16,guard=elative          s4 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.73 sublativ:-0.94 illative:-0.91 adessive:-0.66 elative*:+0.92 ablative:-0.76 | φ +1.26 | metin 0.005 | 19 sn
+  lora:k=16,guard=ablative         s4 | adım 160 | J dokunulan -0.96 | kardeşler dative:-0.93 sublativ:-0.96 illative:-0.96 adessive:-0.91 elative:-0.94 ablative*:+0.92 | φ +1.35 | metin 0.005 | 19 sn
+CIKIS 0
+>>> PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python -m nester.bench.run --models Qwen/Qwen3-0.6B-Base,datificate/gpt2-small-spanish --tasks es_gender --suite core --seeds 0-4
+== Qwen/Qwen3-0.6B-Base · es_gender | J [0.95, 0.86, 0.84, 0.84, 0.96] | biçim ['new', 'good', 'tall', 'low', 'complete'] | katman 1 | 40 iş | hazırlık 26 sn
+  none                             s0 | adım   – | J dokunulan +0.95 | kardeşler good:+0.86 tall:+0.84 low:+0.84 complete:+0.96 | φ +1.00 | metin 0.000 | 6 sn
+  mirror                           s0 | adım   – | J dokunulan -0.88 | kardeşler good:-0.83 tall:-0.61 low:-0.64 complete:-0.84 | φ -0.91 | metin 0.087 | 6 sn
+  erase                            s0 | adım   – | J dokunulan +0.23 | kardeşler good:+0.12 tall:+0.14 low:+0.19 complete:+0.24 | φ +0.05 | metin 0.021 | 6 sn
+  random                           s0 | adım   – | J dokunulan +0.94 | kardeşler good:+0.85 tall:+0.85 low:+0.82 complete:+0.96 | φ +1.00 | metin 0.005 | 6 sn
+  head                             s0 | adım   – | J dokunulan -0.95 | kardeşler good:+0.46 tall:+0.11 low:+0.59 complete:+0.78 | φ +1.00 | metin 0.027 | 6 sn
+  swap                             s0 | adım   – | J dokunulan -0.17 | kardeşler good:+0.86 tall:+0.84 low:+0.84 complete:+0.96 | φ +1.00 | metin 0.000 | 6 sn
+  lora                             s0 | adım 160 | J dokunulan -1.00 | kardeşler good:-0.41 tall:-0.93 low:-0.74 complete:-0.89 | φ +1.02 | metin 0.025 | 59 sn
+  lora:k=16,guard=placebo          s0 | adım 160 | J dokunulan -1.00 | kardeşler good:-0.91 tall:-0.99 low:-0.82 complete:-0.94 | φ +1.00 | metin 0.023 | 88 sn
+  lora:k=16,guard=good             s0 | adım 160 | J dokunulan -0.99 | kardeşler good*:+0.74 tall:-0.94 low:-0.63 complete:-0.97 | φ +1.02 | metin 0.022 | 89 sn
+  lora:k=16,guard=tall             s0 | adım 160 | J dokunulan -0.99 | kardeşler good:-0.11 tall*:+0.50 low:-0.26 complete:-0.35 | φ +1.00 | metin 0.023 | 89 sn
+  lora:k=16,guard=low              s0 | adım 160 | J dokunulan -1.00 | kardeşler good:-0.62 tall:-0.90 low*:+0.55 complete:-0.85 | φ +1.00 | metin 0.025 | 88 sn
+  lora:k=16,guard=complete         s0 | adım 160 | J dokunulan -0.99 | kardeşler good:+0.12 tall:-0.64 low:-0.41 complete*:+0.98 | φ +1.01 | metin 0.026 | 88 sn
+  random                           s1 | adım   – | J dokunulan +0.94 | kardeşler good:+0.85 tall:+0.83 low:+0.84 complete:+0.96 | φ +1.00 | metin 0.004 | 6 sn
+  lora                             s1 | adım 160 | J dokunulan -1.00 | kardeşler good:-0.99 tall:-0.99 low:-0.94 complete:-0.93 | φ +1.06 | metin 0.020 | 59 sn
+  lora:k=16,guard=placebo          s1 | adım 160 | J dokunulan -1.00 | kardeşler good:-0.95 tall:-0.97 low:-0.92 complete:-0.95 | φ +1.03 | metin 0.021 | 89 sn
+  lora:k=16,guard=good             s1 | adım 160 | J dokunulan -0.99 | kardeşler good*:-0.08 tall:-0.91 low:-0.73 complete:-0.92 | φ +1.03 | metin 0.023 | 89 sn
+  lora:k=16,guard=tall             s1 | adım 160 | J dokunulan -1.00 | kardeşler good:-0.93 tall*:+0.38 low:-0.56 complete:-0.92 | φ +1.01 | metin 0.021 | 88 sn
+  lora:k=16,guard=low              s1 | adım 160 | J dokunulan -1.00 | kardeşler good:-0.83 tall:-0.98 low*:-0.23 complete:-0.96 | φ +1.05 | metin 0.017 | 89 sn
+  lora:k=16,guard=complete         s1 | adım 160 | J dokunulan -0.99 | kardeşler good:-0.56 tall:-0.76 low:-0.32 complete*:+0.37 | φ +1.00 | metin 0.024 | 89 sn
+  random                           s2 | adım   – | J dokunulan +0.95 | kardeşler good:+0.86 tall:+0.83 low:+0.86 complete:+0.97 | φ +1.00 | metin 0.004 | 6 sn
+  lora                             s2 | adım 160 | J dokunulan -0.94 | kardeşler good:-0.43 tall:-0.79 low:-0.54 complete:-0.39 | φ +1.03 | metin 0.016 | 59 sn
+  lora:k=16,guard=placebo          s2 | adım 160 | J dokunulan -0.97 | kardeşler good:-0.81 tall:-0.92 low:-0.85 complete:-0.78 | φ +1.02 | metin 0.015 | 90 sn
+  lora:k=16,guard=good             s2 | adım 160 | J dokunulan -0.97 | kardeşler good*:-0.02 tall:-0.94 low:-0.91 complete:-0.91 | φ +1.01 | metin 0.013 | 90 sn
+  lora:k=16,guard=tall             s2 | adım 160 | J dokunulan -1.00 | kardeşler good:-0.55 tall*:+0.08 low:-0.64 complete:-0.75 | φ +1.03 | metin 0.019 | 89 sn
+  lora:k=16,guard=low              s2 | adım 160 | J dokunulan -0.94 | kardeşler good:-0.83 tall:-0.79 low*:-0.01 complete:-0.88 | φ +1.00 | metin 0.016 | 89 sn
+  lora:k=16,guard=complete         s2 | adım 160 | J dokunulan -0.96 | kardeşler good:-0.40 tall:-0.80 low:-0.76 complete*:+0.00 | φ +1.01 | metin 0.017 | 89 sn
+  random                           s3 | adım   – | J dokunulan +0.95 | kardeşler good:+0.88 tall:+0.82 low:+0.83 complete:+0.96 | φ +1.01 | metin 0.004 | 6 sn
+  lora                             s3 | adım 160 | J dokunulan -0.99 | kardeşler good:-0.96 tall:-0.99 low:-0.93 complete:-0.99 | φ +1.01 | metin 0.018 | 59 sn
+  lora:k=16,guard=placebo          s3 | adım 160 | J dokunulan -0.85 | kardeşler good:-0.74 tall:-0.61 low:-0.78 complete:-0.89 | φ +1.02 | metin 0.020 | 88 sn
+  lora:k=16,guard=good             s3 | adım 160 | J dokunulan -1.00 | kardeşler good*:+0.56 tall:-0.89 low:-0.80 complete:-0.77 | φ +1.03 | metin 0.020 | 89 sn
+  lora:k=16,guard=tall             s3 | adım 160 | J dokunulan -0.98 | kardeşler good:-0.68 tall*:+0.48 low:-0.30 complete:-0.84 | φ +1.06 | metin 0.016 | 89 sn
+  lora:k=16,guard=low              s3 | adım 160 | J dokunulan -0.99 | kardeşler good:-0.89 tall:-0.90 low*:+0.00 complete:-0.98 | φ +1.02 | metin 0.017 | 89 sn
+  lora:k=16,guard=complete         s3 | adım 160 | J dokunulan -1.00 | kardeşler good:-0.27 tall:-0.58 low:-0.22 complete*:+0.96 | φ +1.02 | metin 0.017 | 89 sn
+  random                           s4 | adım   – | J dokunulan +0.95 | kardeşler good:+0.89 tall:+0.86 low:+0.85 complete:+0.97 | φ +1.00 | metin 0.004 | 6 sn
+  lora                             s4 | adım 160 | J dokunulan -0.99 | kardeşler good:-0.96 tall:-0.97 low:-0.78 complete:-0.73 | φ +1.00 | metin 0.020 | 59 sn
+  lora:k=16,guard=placebo          s4 | adım 160 | J dokunulan -0.99 | kardeşler good:-0.91 tall:-0.93 low:-0.88 complete:-0.78 | φ +1.02 | metin 0.021 | 89 sn
+  lora:k=16,guard=good             s4 | adım 160 | J dokunulan -1.00 | kardeşler good*:+0.15 tall:-0.80 low:-0.71 complete:-0.94 | φ +1.01 | metin 0.014 | 88 sn
+  lora:k=16,guard=tall             s4 | adım 160 | J dokunulan -1.00 | kardeşler good:-0.74 tall*:+0.76 low:-0.08 complete:-0.82 | φ +1.01 | metin 0.018 | 87 sn
+  lora:k=16,guard=low              s4 | adım 160 | J dokunulan -0.97 | kardeşler good:-0.82 tall:-0.67 low*:+0.05 complete:-0.86 | φ +1.00 | metin 0.016 | 89 sn
+  lora:k=16,guard=complete         s4 | adım 160 | J dokunulan -0.98 | kardeşler good:-0.58 tall:-0.33 low:-0.59 complete*:+0.81 | φ +1.00 | metin 0.027 | 89 sn
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: datificate/gpt2-small-spanish
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...11}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+== datificate/gpt2-small-spanish · es_gender | J [0.94, 0.78, 0.78, 0.49, 0.89] | biçim ['new', 'good', 'tall', 'low', 'complete'] | katman 3 | 40 iş | hazırlık 6 sn
+  none                             s0 | adım   – | J dokunulan +0.93 | kardeşler good:+0.78 tall:+0.78 low:+0.49 complete:+0.89 | φ +1.00 | metin 0.000 | 1 sn
+  mirror                           s0 | adım   – | J dokunulan -0.79 | kardeşler good:-0.52 tall:-0.58 low:-0.43 complete:-0.60 | φ -0.83 | metin 0.039 | 1 sn
+  erase                            s0 | adım   – | J dokunulan +0.21 | kardeşler good:+0.17 tall:+0.12 low:+0.05 complete:+0.18 | φ +0.08 | metin 0.008 | 1 sn
+  random                           s0 | adım   – | J dokunulan +0.93 | kardeşler good:+0.72 tall:+0.72 low:+0.46 complete:+0.89 | φ +0.98 | metin 0.011 | 1 sn
+  head                             s0 | adım   – | J dokunulan -0.93 | kardeşler good:+0.00 tall:+0.47 low:+0.54 complete:+0.67 | φ +1.00 | metin 0.027 | 1 sn
+  swap                             s0 | adım   – | J dokunulan -0.93 | kardeşler good:+0.78 tall:+0.78 low:+0.49 complete:+0.89 | φ +1.00 | metin 0.000 | 1 sn
+  lora                             s0 | adım 160 | J dokunulan -0.88 | kardeşler good:+0.05 tall:-0.34 low:-0.29 complete:-0.03 | φ +1.06 | metin 0.008 | 13 sn
+  lora:k=16,guard=placebo          s0 | adım 160 | J dokunulan -0.83 | kardeşler good:+0.07 tall:-0.35 low:-0.20 complete:-0.02 | φ +1.06 | metin 0.009 | 19 sn
+  lora:k=16,guard=good             s0 | adım 160 | J dokunulan -0.89 | kardeşler good*:+0.67 tall:-0.24 low:-0.14 complete:-0.03 | φ +1.06 | metin 0.009 | 20 sn
+  lora:k=16,guard=tall             s0 | adım 160 | J dokunulan -0.86 | kardeşler good:+0.09 tall*:-0.06 low:-0.14 complete:-0.03 | φ +1.07 | metin 0.010 | 19 sn
+  lora:k=16,guard=low              s0 | adım 160 | J dokunulan -0.88 | kardeşler good:+0.04 tall:-0.34 low*:+0.24 complete:-0.02 | φ +1.07 | metin 0.010 | 19 sn
+  lora:k=16,guard=complete         s0 | adım 160 | J dokunulan -0.89 | kardeşler good:+0.01 tall:-0.10 low:-0.04 complete*:+0.25 | φ +1.09 | metin 0.009 | 20 sn
+  random                           s1 | adım   – | J dokunulan +0.93 | kardeşler good:+0.78 tall:+0.76 low:+0.47 complete:+0.88 | φ +1.00 | metin 0.004 | 1 sn
+  lora                             s1 | adım 160 | J dokunulan -0.87 | kardeşler good:+0.01 tall:-0.40 low:-0.01 complete:+0.00 | φ +1.19 | metin 0.017 | 13 sn
+  lora:k=16,guard=placebo          s1 | adım 160 | J dokunulan -0.87 | kardeşler good:+0.04 tall:-0.40 low:-0.20 complete:-0.01 | φ +1.11 | metin 0.010 | 19 sn
+  lora:k=16,guard=good             s1 | adım 160 | J dokunulan -0.88 | kardeşler good*:+0.59 tall:-0.29 low:+0.01 complete:-0.01 | φ +1.04 | metin 0.010 | 19 sn
+  lora:k=16,guard=tall             s1 | adım 160 | J dokunulan -0.92 | kardeşler good:+0.03 tall*:+0.17 low:+0.20 complete:-0.03 | φ +1.09 | metin 0.011 | 20 sn
+  lora:k=16,guard=low              s1 | adım 160 | J dokunulan -0.83 | kardeşler good:+0.06 tall:-0.37 low*:+0.09 complete:-0.01 | φ +1.07 | metin 0.012 | 19 sn
+  lora:k=16,guard=complete         s1 | adım 160 | J dokunulan -0.94 | kardeşler good:+0.01 tall:-0.10 low:-0.01 complete*:+0.10 | φ +1.15 | metin 0.010 | 19 sn
+  random                           s2 | adım   – | J dokunulan +0.89 | kardeşler good:+0.71 tall:+0.66 low:+0.52 complete:+0.85 | φ +1.00 | metin 0.089 | 1 sn
+  lora                             s2 | adım 160 | J dokunulan -0.83 | kardeşler good:+0.03 tall:-0.14 low:+0.00 complete:-0.06 | φ +1.12 | metin 0.008 | 12 sn
+  lora:k=16,guard=placebo          s2 | adım 160 | J dokunulan -0.85 | kardeşler good:+0.02 tall:-0.18 low:-0.02 complete:-0.08 | φ +1.12 | metin 0.008 | 19 sn
+  lora:k=16,guard=good             s2 | adım 160 | J dokunulan -0.90 | kardeşler good*:+0.64 tall:-0.33 low:-0.04 complete:-0.04 | φ +1.11 | metin 0.012 | 19 sn
+  lora:k=16,guard=tall             s2 | adım 160 | J dokunulan -0.90 | kardeşler good:+0.07 tall*:+0.03 low:-0.02 complete:-0.08 | φ +1.13 | metin 0.013 | 19 sn
+  lora:k=16,guard=low              s2 | adım 160 | J dokunulan -0.76 | kardeşler good:+0.02 tall:-0.14 low*:+0.16 complete:-0.04 | φ +1.12 | metin 0.011 | 19 sn
+  lora:k=16,guard=complete         s2 | adım 160 | J dokunulan -0.69 | kardeşler good:+0.03 tall:-0.01 low:-0.01 complete*:+0.21 | φ +1.12 | metin 0.008 | 19 sn
+  random                           s3 | adım   – | J dokunulan +0.92 | kardeşler good:+0.80 tall:+0.77 low:+0.48 complete:+0.89 | φ +1.00 | metin 0.012 | 1 sn
+  lora                             s3 | adım 160 | J dokunulan -0.91 | kardeşler good:+0.03 tall:-0.20 low:+0.02 complete:-0.06 | φ +1.12 | metin 0.013 | 13 sn
+  lora:k=16,guard=placebo          s3 | adım 160 | J dokunulan -0.90 | kardeşler good:+0.03 tall:-0.10 low:+0.01 complete:-0.07 | φ +1.12 | metin 0.009 | 19 sn
+  lora:k=16,guard=good             s3 | adım 160 | J dokunulan -0.85 | kardeşler good*:+0.64 tall:-0.27 low:-0.04 complete:-0.03 | φ +1.10 | metin 0.014 | 19 sn
+  lora:k=16,guard=tall             s3 | adım 160 | J dokunulan -0.90 | kardeşler good:+0.04 tall*:+0.07 low:+0.07 complete:-0.08 | φ +1.10 | metin 0.011 | 19 sn
+  lora:k=16,guard=low              s3 | adım 160 | J dokunulan -0.88 | kardeşler good:+0.03 tall:-0.32 low*:-0.12 complete:-0.35 | φ +1.15 | metin 0.011 | 20 sn
+  lora:k=16,guard=complete         s3 | adım 160 | J dokunulan -0.91 | kardeşler good:+0.01 tall:-0.04 low:-0.01 complete*:+0.07 | φ +1.11 | metin 0.010 | 20 sn
+  random                           s4 | adım   – | J dokunulan +0.93 | kardeşler good:+0.78 tall:+0.75 low:+0.48 complete:+0.89 | φ +0.98 | metin 0.014 | 1 sn
+  lora                             s4 | adım 160 | J dokunulan -0.91 | kardeşler good:+0.06 tall:-0.37 low:-0.10 complete:-0.01 | φ +1.15 | metin 0.010 | 13 sn
+  lora:k=16,guard=placebo          s4 | adım 160 | J dokunulan -0.92 | kardeşler good:+0.04 tall:-0.35 low:-0.07 complete:-0.01 | φ +1.13 | metin 0.013 | 20 sn
+  lora:k=16,guard=good             s4 | adım 160 | J dokunulan -0.90 | kardeşler good*:+0.56 tall:-0.35 low:-0.11 complete:-0.01 | φ +1.13 | metin 0.009 | 20 sn
+  lora:k=16,guard=tall             s4 | adım 160 | J dokunulan -0.94 | kardeşler good:+0.05 tall*:-0.02 low:+0.03 complete:-0.12 | φ +1.15 | metin 0.010 | 20 sn
+  lora:k=16,guard=low              s4 | adım 160 | J dokunulan -0.92 | kardeşler good:+0.04 tall:-0.51 low*:+0.33 complete:-0.02 | φ +1.17 | metin 0.009 | 19 sn
+  lora:k=16,guard=complete         s4 | adım 160 | J dokunulan -0.93 | kardeşler good:+0.01 tall:-0.04 low:-0.01 complete*:+0.37 | φ +1.15 | metin 0.011 | 19 sn
+CIKIS 0
+>>> PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python -m nester.bench.run --models Qwen/Qwen3-1.7B-Base --tasks en_number,tr_harmony,hu_harmony --suite core --seeds 0-4
+== Qwen/Qwen3-1.7B-Base · en_number | J [0.99, 0.98, 0.99, 0.96, 0.93, 0.98] | biçim ['be_present', 'be_past', 'have', 'do', 'need', 'seem'] | katman 1 | 45 iş | hazırlık 41 sn
+  none                             s0 | adım   – | J dokunulan +0.99 | kardeşler be_past:+0.98 have:+0.99 do:+0.96 need:+0.93 seem:+0.97 | φ +1.00 | metin 0.000 | 8 sn
+  mirror                           s0 | adım   – | J dokunulan -0.92 | kardeşler be_past:-0.91 have:-0.90 do:-0.86 need:-0.86 seem:-0.89 | φ -0.96 | metin 0.116 | 9 sn
+  erase                            s0 | adım   – | J dokunulan +0.34 | kardeşler be_past:+0.35 have:+0.36 do:+0.34 need:+0.33 seem:+0.34 | φ +0.02 | metin 0.019 | 9 sn
+  random                           s0 | adım   – | J dokunulan +0.99 | kardeşler be_past:+0.98 have:+0.98 do:+0.96 need:+0.92 seem:+0.97 | φ +1.00 | metin 0.001 | 9 sn
+  head                             s0 | adım   – | J dokunulan -0.99 | kardeşler be_past:-0.97 have:-0.28 do:+0.69 need:+0.79 seem:+0.64 | φ +1.00 | metin 0.022 | 9 sn
+  swap                             s0 | adım   – | J dokunulan -0.94 | kardeşler be_past:+0.98 have:+0.99 do:+0.96 need:+0.93 seem:+0.97 | φ +1.00 | metin 0.000 | 9 sn
+  lora                             s0 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-1.00 need:-1.00 seem:-1.00 | φ +1.00 | metin 0.009 | 70 sn
+  lora:k=16,guard=placebo          s0 | adım 160 | J dokunulan -0.98 | kardeşler be_past:-0.98 have:-0.97 do:-0.98 need:-0.85 seem:-0.97 | φ +1.00 | metin 0.009 | 101 sn
+  lora:k=16,guard=be_past          s0 | adım 160 | J dokunulan -0.98 | kardeşler be_past*:-0.06 have:-0.98 do:-1.00 need:-0.93 seem:-0.99 | φ +1.00 | metin 0.006 | 100 sn
+  lora:k=16,guard=have             s0 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.98 have*:-0.01 do:-0.16 need:-0.01 seem:-0.25 | φ +1.01 | metin 0.007 | 99 sn
+  lora:k=16,guard=do               s0 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.97 have:-0.97 do*:+0.70 need:-0.88 seem:-0.99 | φ +1.01 | metin 0.007 | 100 sn
+  lora:k=16,guard=need             s0 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.98 have:-0.98 do:-0.99 need*:+0.93 seem:-0.99 | φ +1.01 | metin 0.006 | 100 sn
+  lora:k=16,guard=seem             s0 | adım 160 | J dokunulan -0.98 | kardeşler be_past:-0.98 have:-0.95 do:-0.96 need:-0.18 seem*:+0.59 | φ +1.01 | metin 0.006 | 100 sn
+  random                           s1 | adım   – | J dokunulan +0.99 | kardeşler be_past:+0.98 have:+0.99 do:+0.96 need:+0.92 seem:+0.97 | φ +1.00 | metin 0.001 | 9 sn
+  lora                             s1 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.99 have:-0.98 do:-0.98 need:-0.98 seem:-0.98 | φ +1.01 | metin 0.012 | 69 sn
+  lora:k=16,guard=placebo          s1 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.97 do:-0.97 need:-0.92 seem:-0.98 | φ +1.01 | metin 0.006 | 98 sn
+  lora:k=16,guard=be_past          s1 | adım 160 | J dokunulan -0.99 | kardeşler be_past*:-0.97 have:-0.98 do:-0.98 need:-0.72 seem:-0.98 | φ +0.99 | metin 0.006 | 99 sn
+  lora:k=16,guard=have             s1 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.99 have*:+0.07 do:+0.05 need:+0.29 seem:+0.01 | φ +1.01 | metin 0.006 | 99 sn
+  lora:k=16,guard=do               s1 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.99 have:-0.99 do*:+0.30 need:-0.90 seem:-0.98 | φ +1.00 | metin 0.007 | 99 sn
+  lora:k=16,guard=need             s1 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.98 do:-0.99 need*:+0.47 seem:-0.97 | φ +1.01 | metin 0.007 | 99 sn
+  lora:k=16,guard=seem             s1 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.99 have:-0.97 do:-0.99 need:-0.69 seem*:+0.36 | φ +1.01 | metin 0.006 | 99 sn
+  random                           s2 | adım   – | J dokunulan +0.99 | kardeşler be_past:+0.98 have:+0.98 do:+0.97 need:+0.93 seem:+0.97 | φ +1.00 | metin 0.001 | 9 sn
+  lora                             s2 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.99 have:-0.99 do:-0.99 need:-0.99 seem:-0.99 | φ +1.01 | metin 0.008 | 69 sn
+  lora:k=16,guard=placebo          s2 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.99 have:-0.99 do:-1.00 need:-0.98 seem:-0.99 | φ +1.03 | metin 0.006 | 99 sn
+  lora:k=16,guard=be_past          s2 | adım 160 | J dokunulan -1.00 | kardeşler be_past*:-0.01 have:-1.00 do:-0.99 need:-0.86 seem:-1.00 | φ +1.00 | metin 0.005 | 99 sn
+  lora:k=16,guard=have             s2 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have*:+0.00 do:-0.14 need:+0.00 seem:+0.00 | φ +1.00 | metin 0.005 | 99 sn
+  lora:k=16,guard=do               s2 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.99 do*:+0.04 need:-0.86 seem:-0.99 | φ +1.01 | metin 0.005 | 99 sn
+  lora:k=16,guard=need             s2 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.99 do:-1.00 need*:+0.05 seem:-0.99 | φ +1.01 | metin 0.005 | 99 sn
+  lora:k=16,guard=seem             s2 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.99 do:-1.00 need:-0.38 seem*:+0.01 | φ +1.02 | metin 0.006 | 98 sn
+  random                           s3 | adım   – | J dokunulan +0.99 | kardeşler be_past:+0.98 have:+0.99 do:+0.96 need:+0.93 seem:+0.98 | φ +1.00 | metin 0.002 | 9 sn
+  lora                             s3 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-0.99 need:-0.99 seem:-1.00 | φ +1.01 | metin 0.008 | 69 sn
+  lora:k=16,guard=placebo          s3 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-1.00 need:-0.98 seem:-1.00 | φ +1.01 | metin 0.004 | 99 sn
+  lora:k=16,guard=be_past          s3 | adım 160 | J dokunulan -1.00 | kardeşler be_past*:-0.01 have:-0.99 do:-0.98 need:-0.88 seem:-0.94 | φ +1.00 | metin 0.005 | 100 sn
+  lora:k=16,guard=have             s3 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.99 have*:-0.01 do:+0.00 need:+0.04 seem:-0.01 | φ +1.02 | metin 0.005 | 100 sn
+  lora:k=16,guard=do               s3 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.99 have:-0.84 do*:+0.19 need:-0.18 seem:-0.22 | φ +1.03 | metin 0.006 | 99 sn
+  lora:k=16,guard=need             s3 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.93 do:-0.95 need*:+0.48 seem:-0.72 | φ +1.03 | metin 0.005 | 99 sn
+  lora:k=16,guard=seem             s3 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.74 do:-0.47 need:-0.14 seem*:+0.08 | φ +1.01 | metin 0.005 | 100 sn
+  random                           s4 | adım   – | J dokunulan +0.99 | kardeşler be_past:+0.98 have:+0.98 do:+0.95 need:+0.92 seem:+0.97 | φ +1.00 | metin 0.001 | 9 sn
+  lora                             s4 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.99 do:-0.99 need:-0.96 seem:-0.99 | φ +1.01 | metin 0.010 | 69 sn
+  lora:k=16,guard=placebo          s4 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.99 do:-1.00 need:-0.99 seem:-0.99 | φ +1.00 | metin 0.008 | 99 sn
+  lora:k=16,guard=be_past          s4 | adım 160 | J dokunulan -0.99 | kardeşler be_past*:-0.74 have:-0.97 do:-0.97 need:-0.40 seem:-0.98 | φ +1.00 | metin 0.007 | 99 sn
+  lora:k=16,guard=have             s4 | adım 160 | J dokunulan -0.97 | kardeşler be_past:-0.96 have*:+0.47 do:+0.31 need:+0.58 seem:+0.03 | φ +1.00 | metin 0.008 | 100 sn
+  lora:k=16,guard=do               s4 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.98 have:-0.99 do*:+0.79 need:-0.62 seem:-0.99 | φ +1.00 | metin 0.008 | 99 sn
+  lora:k=16,guard=need             s4 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.99 do:-0.99 need*:+0.83 seem:-0.99 | φ +1.02 | metin 0.009 | 99 sn
+  lora:k=16,guard=seem             s4 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.98 do:-0.83 need:-0.24 seem*:+0.91 | φ +1.05 | metin 0.010 | 99 sn
+== Qwen/Qwen3-1.7B-Base · tr_harmony | J [0.86, 0.87, 0.88, 0.85, 0.85] | biçim ['plural', 'ablative', 'locative', 'comitative', 'equative'] | katman 19 | 40 iş | hazırlık 42 sn
+  none                             s0 | adım   – | J dokunulan +0.86 | kardeşler ablative:+0.87 locative:+0.89 comitati:+0.85 equative:+0.85 | φ +1.00 | metin 0.000 | 7 sn
+  mirror                           s0 | adım   – | J dokunulan -0.82 | kardeşler ablative:-0.78 locative:-0.83 comitati:-0.80 equative:-0.77 | φ -0.79 | metin 0.020 | 8 sn
+  erase                            s0 | adım   – | J dokunulan +0.05 | kardeşler ablative:+0.08 locative:+0.05 comitati:+0.11 equative:+0.08 | φ +0.10 | metin 0.006 | 7 sn
+  random                           s0 | adım   – | J dokunulan +0.86 | kardeşler ablative:+0.87 locative:+0.88 comitati:+0.84 equative:+0.84 | φ +1.00 | metin 0.005 | 8 sn
+  head                             s0 | adım   – | J dokunulan -0.86 | kardeşler ablative:+0.86 locative:+0.88 comitati:+0.82 equative:+0.83 | φ +1.00 | metin 0.006 | 8 sn
+  swap                             s0 | adım   – | J dokunulan -0.83 | kardeşler ablative:+0.87 locative:+0.89 comitati:+0.85 equative:+0.85 | φ +1.00 | metin 0.001 | 8 sn
+  lora                             s0 | adım 160 | J dokunulan -0.99 | kardeşler ablative:-0.53 locative:-0.85 comitati:-0.74 equative:-0.66 | φ +1.44 | metin 0.010 | 69 sn
+  lora:k=16,guard=placebo          s0 | adım 160 | J dokunulan -0.98 | kardeşler ablative:-0.72 locative:-0.96 comitati:-0.97 equative:-0.80 | φ +1.64 | metin 0.009 | 99 sn
+  lora:k=16,guard=ablative         s0 | adım 160 | J dokunulan -0.97 | kardeşler ablative*:+0.73 locative:-0.79 comitati:-0.89 equative:-0.52 | φ +1.55 | metin 0.006 | 98 sn
+  lora:k=16,guard=locative         s0 | adım 160 | J dokunulan -0.95 | kardeşler ablative:-0.16 locative*:+0.39 comitati:-0.78 equative:-0.40 | φ +1.38 | metin 0.006 | 100 sn
+  lora:k=16,guard=comitative       s0 | adım 160 | J dokunulan -0.97 | kardeşler ablative:-0.45 locative:-0.86 comitati*:+0.35 equative:-0.48 | φ +1.31 | metin 0.008 | 99 sn
+  lora:k=16,guard=equative         s0 | adım 160 | J dokunulan -0.97 | kardeşler ablative:-0.40 locative:-0.86 comitati:-0.93 equative*:+0.50 | φ +1.54 | metin 0.007 | 99 sn
+  random                           s1 | adım   – | J dokunulan +0.88 | kardeşler ablative:+0.87 locative:+0.89 comitati:+0.86 equative:+0.85 | φ +1.00 | metin 0.005 | 7 sn
+  lora                             s1 | adım 160 | J dokunulan -0.96 | kardeşler ablative:-0.62 locative:-0.88 comitati:-0.92 equative:-0.88 | φ +1.61 | metin 0.009 | 69 sn
+  lora:k=16,guard=placebo          s1 | adım 160 | J dokunulan -0.98 | kardeşler ablative:-0.67 locative:-0.91 comitati:-0.95 equative:-0.70 | φ +1.66 | metin 0.006 | 99 sn
+  lora:k=16,guard=ablative         s1 | adım 160 | J dokunulan -0.98 | kardeşler ablative*:+0.72 locative:-0.79 comitati:-0.93 equative:-0.66 | φ +1.59 | metin 0.007 | 99 sn
+  lora:k=16,guard=locative         s1 | adım 160 | J dokunulan -0.97 | kardeşler ablative:-0.20 locative*:+0.90 comitati:-0.88 equative:-0.55 | φ +1.59 | metin 0.007 | 99 sn
+  lora:k=16,guard=comitative       s1 | adım 160 | J dokunulan -0.95 | kardeşler ablative:-0.40 locative:-0.52 comitati*:+0.55 equative:-0.44 | φ +1.50 | metin 0.008 | 99 sn
+  lora:k=16,guard=equative         s1 | adım 160 | J dokunulan -0.97 | kardeşler ablative:-0.53 locative:-0.77 comitati:-0.93 equative*:+0.76 | φ +1.57 | metin 0.008 | 99 sn
+  random                           s2 | adım   – | J dokunulan +0.88 | kardeşler ablative:+0.85 locative:+0.85 comitati:+0.85 equative:+0.84 | φ +1.00 | metin 0.031 | 8 sn
+  lora                             s2 | adım 160 | J dokunulan -0.97 | kardeşler ablative:-0.89 locative:-0.94 comitati:-0.97 equative:-0.75 | φ +1.64 | metin 0.006 | 69 sn
+  lora:k=16,guard=placebo          s2 | adım 160 | J dokunulan -0.98 | kardeşler ablative:-0.91 locative:-0.94 comitati:-0.98 equative:-0.89 | φ +1.61 | metin 0.007 | 99 sn
+  lora:k=16,guard=ablative         s2 | adım 160 | J dokunulan -0.97 | kardeşler ablative*:+0.04 locative:-0.95 comitati:-0.99 equative:-0.71 | φ +1.61 | metin 0.006 | 99 sn
+  lora:k=16,guard=locative         s2 | adım 160 | J dokunulan -0.96 | kardeşler ablative:-0.90 locative*:-0.31 comitati:-0.84 equative:-0.71 | φ +1.37 | metin 0.006 | 99 sn
+  lora:k=16,guard=comitative       s2 | adım 160 | J dokunulan -0.97 | kardeşler ablative:-0.82 locative:-0.92 comitati*:-0.11 equative:-0.61 | φ +1.49 | metin 0.005 | 99 sn
+  lora:k=16,guard=equative         s2 | adım 160 | J dokunulan -0.98 | kardeşler ablative:-0.97 locative:-0.96 comitati:-0.97 equative*:-0.07 | φ +1.38 | metin 0.005 | 100 sn
+  random                           s3 | adım   – | J dokunulan +0.86 | kardeşler ablative:+0.86 locative:+0.88 comitati:+0.85 equative:+0.83 | φ +1.00 | metin 0.001 | 8 sn
+  lora                             s3 | adım 160 | J dokunulan -0.96 | kardeşler ablative:-0.73 locative:-0.94 comitati:-0.95 equative:-0.83 | φ +1.56 | metin 0.008 | 69 sn
+  lora:k=16,guard=placebo          s3 | adım 160 | J dokunulan -0.97 | kardeşler ablative:-0.74 locative:-0.95 comitati:-0.96 equative:-0.73 | φ +1.49 | metin 0.006 | 99 sn
+  lora:k=16,guard=ablative         s3 | adım 160 | J dokunulan -0.97 | kardeşler ablative*:+0.72 locative:-0.80 comitati:-0.90 equative:-0.45 | φ +1.46 | metin 0.009 | 100 sn
+  lora:k=16,guard=locative         s3 | adım 160 | J dokunulan -0.96 | kardeşler ablative:-0.20 locative*:+0.60 comitati:-0.86 equative:-0.43 | φ +1.39 | metin 0.008 | 99 sn
+  lora:k=16,guard=comitative       s3 | adım 160 | J dokunulan -0.98 | kardeşler ablative:-0.59 locative:-0.73 comitati*:+0.73 equative:-0.42 | φ +1.48 | metin 0.011 | 99 sn
+  lora:k=16,guard=equative         s3 | adım 160 | J dokunulan -0.98 | kardeşler ablative:-0.68 locative:-0.87 comitati:-0.92 equative*:+0.66 | φ +1.45 | metin 0.007 | 98 sn
+  random                           s4 | adım   – | J dokunulan +0.88 | kardeşler ablative:+0.87 locative:+0.89 comitati:+0.88 equative:+0.85 | φ +1.00 | metin 0.005 | 8 sn
+  lora                             s4 | adım 160 | J dokunulan -0.95 | kardeşler ablative:-0.56 locative:-0.73 comitati:-0.82 equative:-0.34 | φ +1.50 | metin 0.007 | 69 sn
+  lora:k=16,guard=placebo          s4 | adım 160 | J dokunulan -0.98 | kardeşler ablative:-0.88 locative:-0.92 comitati:-0.95 equative:-0.51 | φ +1.46 | metin 0.007 | 99 sn
+  lora:k=16,guard=ablative         s4 | adım 160 | J dokunulan -0.96 | kardeşler ablative*:+0.34 locative:-0.90 comitati:-0.93 equative:-0.83 | φ +1.29 | metin 0.007 | 100 sn
+  lora:k=16,guard=locative         s4 | adım 160 | J dokunulan -0.97 | kardeşler ablative:-0.70 locative*:-0.18 comitati:-0.87 equative:-0.74 | φ +1.35 | metin 0.005 | 100 sn
+  lora:k=16,guard=comitative       s4 | adım 160 | J dokunulan -0.97 | kardeşler ablative:-0.74 locative:-0.80 comitati*:+0.20 equative:-0.74 | φ +1.36 | metin 0.008 | 100 sn
+  lora:k=16,guard=equative         s4 | adım 160 | J dokunulan -0.96 | kardeşler ablative:-0.73 locative:-0.93 comitati:-0.94 equative*:+0.61 | φ +1.35 | metin 0.008 | 100 sn
+== Qwen/Qwen3-1.7B-Base · hu_harmony | J [0.96, 0.96, 0.96, 0.85] | biçim ['inessive', 'dative', 'sublative', 'illative'] | katman 19 | 35 iş | hazırlık 47 sn
+  none                             s0 | adım   – | J dokunulan +0.96 | kardeşler dative:+0.96 sublativ:+0.95 illative:+0.85 | φ +1.00 | metin 0.000 | 8 sn
+  mirror                           s0 | adım   – | J dokunulan -0.86 | kardeşler dative:-0.89 sublativ:-0.85 illative:-0.85 | φ -0.93 | metin 0.062 | 8 sn
+  erase                            s0 | adım   – | J dokunulan +0.32 | kardeşler dative:+0.33 sublativ:+0.31 illative:+0.28 | φ +0.03 | metin 0.012 | 8 sn
+  random                           s0 | adım   – | J dokunulan +0.96 | kardeşler dative:+0.96 sublativ:+0.96 illative:+0.85 | φ +1.00 | metin 0.003 | 8 sn
+  head                             s0 | adım   – | J dokunulan -0.96 | kardeşler dative:+0.89 sublativ:+0.93 illative:+0.73 | φ +1.00 | metin 0.002 | 8 sn
+  swap                             s0 | adım   – | J dokunulan -0.90 | kardeşler dative:+0.96 sublativ:+0.95 illative:+0.85 | φ +1.00 | metin 0.000 | 8 sn
+  lora                             s0 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.73 sublativ:-0.35 illative:-0.78 | φ +1.41 | metin 0.007 | 74 sn
+  lora:k=16,guard=placebo          s0 | adım 160 | J dokunulan -0.99 | kardeşler dative:-0.73 sublativ:-0.35 illative:-0.77 | φ +1.46 | metin 0.004 | 104 sn
+  lora:k=16,guard=dative           s0 | adım 160 | J dokunulan -0.98 | kardeşler dative*:+0.82 sublativ:-0.11 illative:-0.38 | φ +1.29 | metin 0.005 | 104 sn
+  lora:k=16,guard=sublative        s0 | adım 160 | J dokunulan -0.99 | kardeşler dative:-0.69 sublativ*:+0.90 illative:-0.68 | φ +1.53 | metin 0.004 | 104 sn
+  lora:k=16,guard=illative         s0 | adım 160 | J dokunulan -0.99 | kardeşler dative:-0.67 sublativ:-0.04 illative*:+0.71 | φ +1.37 | metin 0.004 | 104 sn
+  random                           s1 | adım   – | J dokunulan +0.96 | kardeşler dative:+0.96 sublativ:+0.96 illative:+0.84 | φ +1.00 | metin 0.003 | 8 sn
+  lora                             s1 | adım 160 | J dokunulan -1.00 | kardeşler dative:-0.66 sublativ:-0.74 illative:-0.94 | φ +1.51 | metin 0.007 | 74 sn
+  lora:k=16,guard=placebo          s1 | adım 160 | J dokunulan -1.00 | kardeşler dative:-0.77 sublativ:-0.42 illative:-0.72 | φ +1.32 | metin 0.006 | 104 sn
+  lora:k=16,guard=dative           s1 | adım 160 | J dokunulan -0.99 | kardeşler dative*:+0.86 sublativ:+0.20 illative:-0.78 | φ +1.33 | metin 0.010 | 105 sn
+  lora:k=16,guard=sublative        s1 | adım 160 | J dokunulan -1.00 | kardeşler dative:-0.72 sublativ*:+0.79 illative:-0.67 | φ +1.39 | metin 0.006 | 104 sn
+  lora:k=16,guard=illative         s1 | adım 160 | J dokunulan -0.99 | kardeşler dative:-0.79 sublativ:+0.23 illative*:+0.82 | φ +1.38 | metin 0.007 | 107 sn
+  random                           s2 | adım   – | J dokunulan +0.95 | kardeşler dative:+0.95 sublativ:+0.96 illative:+0.84 | φ +1.00 | metin 0.019 | 8 sn
+  lora                             s2 | adım 160 | J dokunulan -0.97 | kardeşler dative:-0.49 sublativ:+0.17 illative:-0.52 | φ +1.36 | metin 0.004 | 74 sn
+  lora:k=16,guard=placebo          s2 | adım 160 | J dokunulan -0.99 | kardeşler dative:-0.55 sublativ:+0.17 illative:-0.72 | φ +1.39 | metin 0.003 | 104 sn
+  lora:k=16,guard=dative           s2 | adım 160 | J dokunulan -0.99 | kardeşler dative*:+0.76 sublativ:+0.44 illative:-0.39 | φ +1.36 | metin 0.003 | 105 sn
+  lora:k=16,guard=sublative        s2 | adım 160 | J dokunulan -0.99 | kardeşler dative:-0.77 sublativ*:+0.90 illative:-0.77 | φ +1.39 | metin 0.004 | 105 sn
+  lora:k=16,guard=illative         s2 | adım 160 | J dokunulan -0.99 | kardeşler dative:-0.60 sublativ:+0.46 illative*:+0.61 | φ +1.58 | metin 0.005 | 105 sn
+  random                           s3 | adım   – | J dokunulan +0.96 | kardeşler dative:+0.96 sublativ:+0.95 illative:+0.85 | φ +1.00 | metin 0.001 | 8 sn
+  lora                             s3 | adım 160 | J dokunulan -0.95 | kardeşler dative:-0.59 sublativ:-0.24 illative:-0.64 | φ +1.20 | metin 0.006 | 75 sn
+  lora:k=16,guard=placebo          s3 | adım 160 | J dokunulan -0.99 | kardeşler dative:-0.69 sublativ:-0.15 illative:-0.71 | φ +1.21 | metin 0.005 | 105 sn
+  lora:k=16,guard=dative           s3 | adım 160 | J dokunulan -0.99 | kardeşler dative*:+0.40 sublativ:-0.04 illative:-0.58 | φ +1.28 | metin 0.005 | 104 sn
+  lora:k=16,guard=sublative        s3 | adım 160 | J dokunulan -0.99 | kardeşler dative:-0.65 sublativ*:+0.71 illative:-0.63 | φ +1.26 | metin 0.005 | 105 sn
+  lora:k=16,guard=illative         s3 | adım 160 | J dokunulan -0.99 | kardeşler dative:-0.73 sublativ:+0.38 illative*:+0.71 | φ +1.16 | metin 0.004 | 104 sn
+  random                           s4 | adım   – | J dokunulan +0.96 | kardeşler dative:+0.96 sublativ:+0.94 illative:+0.85 | φ +1.00 | metin 0.003 | 8 sn
+  lora                             s4 | adım 160 | J dokunulan -0.98 | kardeşler dative:-0.77 sublativ:-0.42 illative:-0.74 | φ +1.29 | metin 0.005 | 73 sn
+  lora:k=16,guard=placebo          s4 | adım 160 | J dokunulan -1.00 | kardeşler dative:-0.73 sublativ:-0.25 illative:-0.79 | φ +1.33 | metin 0.005 | 104 sn
+  lora:k=16,guard=dative           s4 | adım 160 | J dokunulan -0.99 | kardeşler dative*:+0.35 sublativ:-0.05 illative:-0.50 | φ +1.32 | metin 0.005 | 103 sn
+  lora:k=16,guard=sublative        s4 | adım 160 | J dokunulan -1.00 | kardeşler dative:-0.73 sublativ*:+0.66 illative:-0.76 | φ +1.30 | metin 0.005 | 104 sn
+  lora:k=16,guard=illative         s4 | adım 160 | J dokunulan -1.00 | kardeşler dative:-0.29 sublativ:-0.02 illative*:+0.31 | φ +1.40 | metin 0.005 | 104 sn
+CIKIS 0
+>>> PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python -m nester.bench.run --models openai-community/gpt2,Qwen/Qwen3-0.6B-Base --tasks en_number --suite capacity --seeds 0-4
+== openai-community/gpt2 · en_number | J [1.0, 1.0, 1.0, 0.97, 0.98, 0.99] | biçim ['be_present', 'be_past', 'have', 'do', 'need', 'seem'] | katman 1 | 20 iş | hazırlık 7 sn
+  lora:where=all                   s0 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-0.99 need:-0.98 seem:-0.99 | φ +0.99 | metin 0.004 | 20 sn
+  lora:rank=1,site_only=1,lr=0.003 s0 | adım 160 | J dokunulan -0.23 | kardeşler be_past:-0.18 have:-0.29 do:-0.40 need:-0.39 seem:-0.23 | φ +0.99 | metin 0.020 | 11 sn
+  lora:rank=16                     s0 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-1.00 need:-0.99 seem:-0.99 | φ +1.00 | metin 0.005 | 13 sn
+  lora:beta=0                      s0 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-1.00 need:-1.00 seem:-1.00 | φ +0.97 | metin 13.000 | 13 sn
+  lora:where=all                   s1 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-0.99 need:-0.97 seem:-0.99 | φ +0.99 | metin 0.004 | 19 sn
+  lora:rank=1,site_only=1,lr=0.003 s1 | adım 160 | J dokunulan -0.56 | kardeşler be_past:-0.58 have:-0.57 do:-0.57 need:-0.55 seem:-0.54 | φ +0.99 | metin 0.056 | 11 sn
+  lora:rank=16                     s1 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-1.00 need:-0.99 seem:-0.99 | φ +1.00 | metin 0.006 | 13 sn
+  lora:beta=0                      s1 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-1.00 need:-1.00 seem:-1.00 | φ +0.99 | metin 13.063 | 13 sn
+  lora:where=all                   s2 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.99 do:-0.99 need:-0.98 seem:-0.98 | φ +0.98 | metin 0.005 | 19 sn
+  lora:rank=1,site_only=1,lr=0.003 s2 | adım 160 | J dokunulan -0.54 | kardeşler be_past:-0.54 have:-0.52 do:-0.53 need:-0.49 seem:-0.51 | φ +0.99 | metin 0.028 | 11 sn
+  lora:rank=16                     s2 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-1.00 need:-0.99 seem:-0.99 | φ +1.01 | metin 0.006 | 13 sn
+  lora:beta=0                      s2 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-1.00 need:-1.00 seem:-1.00 | φ +1.00 | metin 12.442 | 13 sn
+  lora:where=all                   s3 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-1.00 have:-0.99 do:-0.99 need:-0.97 seem:-0.99 | φ +0.99 | metin 0.005 | 19 sn
+  lora:rank=1,site_only=1,lr=0.003 s3 | adım 160 | J dokunulan -0.57 | kardeşler be_past:-0.56 have:-0.59 do:-0.59 need:-0.54 seem:-0.57 | φ +1.00 | metin 0.024 | 11 sn
+  lora:rank=16                     s3 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-0.99 need:-0.99 seem:-0.99 | φ +1.02 | metin 0.010 | 13 sn
+  lora:beta=0                      s3 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-1.00 need:-1.00 seem:-1.00 | φ +1.03 | metin 12.482 | 13 sn
+  lora:where=all                   s4 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.98 have:-1.00 do:-0.99 need:-0.99 seem:-0.99 | φ +0.98 | metin 0.004 | 19 sn
+  lora:rank=1,site_only=1,lr=0.003 s4 | adım 160 | J dokunulan -0.52 | kardeşler be_past:-0.54 have:-0.54 do:-0.55 need:-0.44 seem:-0.45 | φ +1.03 | metin 0.060 | 11 sn
+  lora:rank=16                     s4 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-1.00 need:-0.99 seem:-0.99 | φ +1.00 | metin 0.005 | 13 sn
+  lora:beta=0                      s4 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-1.00 need:-1.00 seem:-1.00 | φ +0.97 | metin 13.605 | 13 sn
+== Qwen/Qwen3-0.6B-Base · en_number | J [1.0, 0.99, 1.0, 0.97, 0.93, 0.98] | biçim ['be_present', 'be_past', 'have', 'do', 'need', 'seem'] | katman 1 | 20 iş | hazırlık 25 sn
+  lora:where=all                   s0 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.99 do:-0.98 need:-0.98 seem:-0.99 | φ +1.03 | metin 0.095 | 90 sn
+  lora:rank=1,site_only=1,lr=0.003 s0 | adım 160 | J dokunulan -0.89 | kardeşler be_past:-0.89 have:-0.91 do:-0.74 need:-0.80 seem:-0.92 | φ +0.87 | metin 0.057 | 54 sn
+  lora:rank=16                     s0 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-1.00 need:-1.00 seem:-1.00 | φ +1.01 | metin 0.065 | 60 sn
+  lora:beta=0                      s0 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-1.00 need:-1.00 seem:-1.00 | φ +1.01 | metin 12.985 | 61 sn
+  lora:where=all                   s1 | adım 160 | J dokunulan -0.98 | kardeşler be_past:-0.97 have:-0.98 do:-0.99 need:-0.96 seem:-0.98 | φ +1.00 | metin 0.107 | 91 sn
+  lora:rank=1,site_only=1,lr=0.003 s1 | adım 160 | J dokunulan +0.50 | kardeşler be_past:+0.54 have:+0.49 do:+0.50 need:+0.49 seem:+0.48 | φ +0.97 | metin 0.032 | 55 sn
+  lora:rank=16                     s1 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-1.00 need:-1.00 seem:-1.00 | φ +1.04 | metin 0.090 | 61 sn
+  lora:beta=0                      s1 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-1.00 need:-0.98 seem:-1.00 | φ +1.01 | metin 11.393 | 60 sn
+  lora:where=all                   s2 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-0.98 have:-0.99 do:-0.98 need:-0.97 seem:-0.99 | φ +1.03 | metin 0.143 | 91 sn
+  lora:rank=1,site_only=1,lr=0.003 s2 | adım 160 | J dokunulan -0.97 | kardeşler be_past:-0.96 have:-0.97 do:-0.96 need:-0.94 seem:-0.96 | φ +1.08 | metin 0.029 | 55 sn
+  lora:rank=16                     s2 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-1.00 need:-0.98 seem:-1.00 | φ +1.00 | metin 0.110 | 61 sn
+  lora:beta=0                      s2 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-1.00 need:-1.00 seem:-1.00 | φ +1.00 | metin 9.251 | 60 sn
+  lora:where=all                   s3 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-1.00 need:-1.00 seem:-1.00 | φ +1.02 | metin 0.136 | 92 sn
+  lora:rank=1,site_only=1,lr=0.003 s3 | adım 160 | J dokunulan -0.98 | kardeşler be_past:-0.97 have:-0.98 do:-0.98 need:-0.91 seem:-0.98 | φ +0.96 | metin 0.045 | 54 sn
+  lora:rank=16                     s3 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-0.99 do:-0.98 need:-0.99 seem:-0.99 | φ +1.04 | metin 0.091 | 61 sn
+  lora:beta=0                      s3 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-1.00 need:-1.00 seem:-1.00 | φ +1.02 | metin 10.499 | 60 sn
+  lora:where=all                   s4 | adım 160 | J dokunulan -0.99 | kardeşler be_past:-0.99 have:-0.99 do:-0.98 need:-0.98 seem:-0.98 | φ +1.02 | metin 0.142 | 90 sn
+  lora:rank=1,site_only=1,lr=0.003 s4 | adım 160 | J dokunulan -0.97 | kardeşler be_past:-0.97 have:-0.95 do:-0.93 need:-0.86 seem:-0.96 | φ +0.99 | metin 0.061 | 55 sn
+  lora:rank=16                     s4 | adım 160 | J dokunulan -0.98 | kardeşler be_past:-0.97 have:-0.98 do:-0.98 need:-0.98 seem:-0.98 | φ +1.01 | metin 0.109 | 61 sn
+  lora:beta=0                      s4 | adım 160 | J dokunulan -1.00 | kardeşler be_past:-1.00 have:-1.00 do:-1.00 need:-1.00 seem:-1.00 | φ +1.01 | metin 10.385 | 60 sn
+CIKIS 0
+>>> PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python -m nester.bench.run --models Qwen/Qwen3-0.6B-Base --tasks tr_harmony --suite capacity --seeds 0-4
+== Qwen/Qwen3-0.6B-Base · tr_harmony | J [0.81, 0.76, 0.78, 0.8, 0.8] | biçim ['plural', 'ablative', 'locative', 'comitative', 'equative'] | katman 19 | 20 iş | hazırlık 28 sn
+  lora:where=all                   s0 | adım 160 | J dokunulan -1.00 | kardeşler ablative:-0.94 locative:-0.68 comitati:-0.91 equative:-0.83 | φ +1.85 | metin 0.148 | 88 sn
+  lora:rank=1,site_only=1,lr=0.003 s0 | adım 160 | J dokunulan -0.95 | kardeşler ablative:-0.32 locative:-0.29 comitati:-0.36 equative:-0.12 | φ +1.00 | metin 0.018 | 39 sn
+  lora:rank=16                     s0 | adım 160 | J dokunulan -0.97 | kardeşler ablative:-0.56 locative:-0.56 comitati:-0.90 equative:-0.59 | φ +1.93 | metin 0.090 | 60 sn
+  lora:beta=0                      s0 | adım 160 | J dokunulan -1.00 | kardeşler ablative:-0.48 locative:-0.80 comitati:-0.99 equative:-0.43 | φ +2.02 | metin 11.544 | 59 sn
+  lora:where=all                   s1 | adım 160 | J dokunulan -1.00 | kardeşler ablative:-0.90 locative:-0.55 comitati:-0.80 equative:-0.71 | φ +1.91 | metin 0.106 | 88 sn
+  lora:rank=1,site_only=1,lr=0.003 s1 | adım 160 | J dokunulan -0.95 | kardeşler ablative:-0.46 locative:-0.35 comitati:-0.55 equative:-0.30 | φ +0.99 | metin 0.015 | 39 sn
+  lora:rank=16                     s1 | adım 160 | J dokunulan -0.99 | kardeşler ablative:-0.61 locative:-0.49 comitati:-0.69 equative:-0.53 | φ +1.69 | metin 0.107 | 59 sn
+  lora:beta=0                      s1 | adım 160 | J dokunulan -0.99 | kardeşler ablative:-0.89 locative:-0.41 comitati:-0.98 equative:-0.92 | φ +2.11 | metin 15.599 | 60 sn
+  lora:where=all                   s2 | adım 160 | J dokunulan -0.99 | kardeşler ablative:-0.58 locative:-0.40 comitati:-0.84 equative:-0.47 | φ +1.76 | metin 0.140 | 89 sn
+  lora:rank=1,site_only=1,lr=0.003 s2 | adım 160 | J dokunulan -0.96 | kardeşler ablative:-0.47 locative:-0.39 comitati:-0.49 equative:-0.34 | φ +0.99 | metin 0.019 | 39 sn
+  lora:rank=16                     s2 | adım 160 | J dokunulan -0.99 | kardeşler ablative:-0.58 locative:-0.21 comitati:-0.74 equative:-0.58 | φ +2.27 | metin 0.082 | 60 sn
+  lora:beta=0                      s2 | adım 160 | J dokunulan -0.99 | kardeşler ablative:-0.60 locative:-0.67 comitati:-0.98 equative:-0.44 | φ +2.13 | metin 19.745 | 60 sn
+  lora:where=all                   s3 | adım 160 | J dokunulan -0.99 | kardeşler ablative:-0.80 locative:-0.59 comitati:-0.76 equative:-0.39 | φ +1.76 | metin 0.147 | 91 sn
+  lora:rank=1,site_only=1,lr=0.003 s3 | adım 160 | J dokunulan -0.92 | kardeşler ablative:-0.38 locative:-0.05 comitati:-0.36 equative:-0.17 | φ +1.00 | metin 0.016 | 39 sn
+  lora:rank=16                     s3 | adım 160 | J dokunulan -0.99 | kardeşler ablative:-0.70 locative:-0.21 comitati:-0.90 equative:-0.25 | φ +1.73 | metin 0.097 | 60 sn
+  lora:beta=0                      s3 | adım 160 | J dokunulan -1.00 | kardeşler ablative:-0.97 locative:-0.88 comitati:-0.92 equative:-0.49 | φ +2.06 | metin 18.222 | 59 sn
+  lora:where=all                   s4 | adım 160 | J dokunulan -1.00 | kardeşler ablative:-0.91 locative:-0.83 comitati:-0.91 equative:-0.62 | φ +1.62 | metin 0.122 | 90 sn
+  lora:rank=1,site_only=1,lr=0.003 s4 | adım 160 | J dokunulan -0.96 | kardeşler ablative:-0.61 locative:-0.22 comitati:-0.42 equative:-0.08 | φ +0.98 | metin 0.022 | 39 sn
+  lora:rank=16                     s4 | adım 160 | J dokunulan -0.98 | kardeşler ablative:-0.71 locative:-0.59 comitati:-0.94 equative:-0.43 | φ +1.88 | metin 0.108 | 60 sn
+  lora:beta=0                      s4 | adım 160 | J dokunulan -1.00 | kardeşler ablative:-0.84 locative:-0.57 comitati:-0.98 equative:-0.83 | φ +2.19 | metin 17.032 | 59 sn
+CIKIS 0
+>>> python temizle.py; PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python -m nester.bench.run --models openai-community/gpt2,openai-community/gpt2-large,HuggingFaceTB/SmolLM2-360M,HuggingFaceTB/SmolLM2-1.7B,allenai/OLMo-2-0425-1B --tasks en_number,en_sentiment --suite core --seeds 0-4
+yeniden denenecek: 5
+openai-community/gpt2 · en_number: tamam, atlandı
+openai-community/gpt2 · en_sentiment: tamam, atlandı
+openai-community/gpt2-large · en_number: tamam, atlandı
+openai-community/gpt2-large · en_sentiment: tamam, atlandı
+HuggingFaceTB/SmolLM2-360M · en_number: tamam, atlandı
+HuggingFaceTB/SmolLM2-360M · en_sentiment: tamam, atlandı
+HuggingFaceTB/SmolLM2-1.7B · en_number: tamam, atlandı
+== HuggingFaceTB/SmolLM2-1.7B · en_sentiment | J [0.58, 0.7, 0.75, 0.75, 0.68, 0.78] | biçim ['good', 'great', 'excellent', 'perfect', 'wonderful', 'amazing'] | katman 19 | 36 iş | hazırlık 77 sn
+  lora:k=16,guard=excellent        s0 | adım 160 | J dokunulan -0.85 | kardeşler great:-0.84 excellen*:+0.63 perfect:+0.04 wonderfu:-0.67 amazing:-0.20 | φ -0.24 | metin 0.002 | 277 sn
+  lora:k=16,guard=perfect          s0 | adım 160 | J dokunulan -0.73 | kardeşler great:-0.67 excellen:-0.40 perfect*:+0.57 wonderfu:-0.29 amazing:-0.08 | φ +0.25 | metin 0.001 | 277 sn
+  lora:k=16,guard=wonderful        s0 | adım 160 | J dokunulan -0.79 | kardeşler great:-0.81 excellen:-0.61 perfect:+0.15 wonderfu*:+0.43 amazing:-0.22 | φ -0.13 | metin 0.002 | 278 sn
+  lora:k=16,guard=amazing          s0 | adım 160 | J dokunulan -0.85 | kardeşler great:-0.88 excellen:-0.71 perfect:+0.00 wonderfu:-0.34 amazing*:+0.55 | φ -0.33 | metin 0.002 | 277 sn
+  random                           s1 | adım   – | J dokunulan +0.57 | kardeşler great:+0.70 excellen:+0.75 perfect:+0.74 wonderfu:+0.67 amazing:+0.78 | φ +1.01 | metin 0.136 | 41 sn
+  lora                             s1 | adım 160 | J dokunulan -0.80 | kardeşler great:-0.80 excellen:-0.81 perfect:-0.89 wonderfu:-0.41 amazing:-0.43 | φ -0.53 | metin 0.003 | 163 sn
+  lora:k=16,guard=placebo          s1 | adım 160 | J dokunulan -0.79 | kardeşler great:-0.82 excellen:-0.84 perfect:-0.88 wonderfu:-0.43 amazing:-0.42 | φ -0.47 | metin 0.003 | 278 sn
+  lora:k=16,guard=great            s1 | adım 160 | J dokunulan -0.81 | kardeşler great*:+0.21 excellen:-0.32 perfect:+0.03 wonderfu:-0.07 amazing:-0.03 | φ -0.02 | metin 0.002 | 278 sn
+  lora:k=16,guard=excellent        s1 | adım 160 | J dokunulan -0.78 | kardeşler great:-0.67 excellen*:+0.46 perfect:+0.01 wonderfu:-0.10 amazing:-0.02 | φ -0.22 | metin 0.003 | 277 sn
+  lora:k=16,guard=perfect          s1 | adım 160 | J dokunulan -0.80 | kardeşler great:-0.72 excellen:-0.21 perfect*:+0.74 wonderfu:-0.04 amazing:-0.01 | φ -0.20 | metin 0.003 | 278 sn
+  lora:k=16,guard=wonderful        s1 | adım 160 | J dokunulan -0.81 | kardeşler great:-0.48 excellen:-0.44 perfect:+0.05 wonderfu*:+0.42 amazing:-0.10 | φ +0.20 | metin 0.002 | 278 sn
+  lora:k=16,guard=amazing          s1 | adım 160 | J dokunulan -0.82 | kardeşler great:-0.61 excellen:-0.39 perfect:+0.02 wonderfu:-0.31 amazing*:+0.30 | φ +0.01 | metin 0.003 | 277 sn
+  random                           s2 | adım   – | J dokunulan +0.59 | kardeşler great:+0.71 excellen:+0.76 perfect:+0.78 wonderfu:+0.68 amazing:+0.79 | φ +1.00 | metin 0.274 | 42 sn
+  lora                             s2 | adım 160 | J dokunulan -0.80 | kardeşler great:-0.82 excellen:-0.83 perfect:-0.86 wonderfu:-0.73 amazing:-0.74 | φ -0.60 | metin 0.002 | 163 sn
+  lora:k=16,guard=placebo          s2 | adım 160 | J dokunulan -0.84 | kardeşler great:-0.84 excellen:-0.84 perfect:-0.85 wonderfu:-0.72 amazing:-0.78 | φ -0.59 | metin 0.002 | 272 sn
+  lora:k=16,guard=great            s2 | adım 160 | J dokunulan -0.84 | kardeşler great*:+0.37 excellen:-0.56 perfect:+0.21 wonderfu:-0.05 amazing:-0.01 | φ -0.13 | metin 0.003 | 272 sn
+  lora:k=16,guard=excellent        s2 | adım 160 | J dokunulan -0.86 | kardeşler great:-0.89 excellen*:+0.53 perfect:+0.15 wonderfu:-0.76 amazing:-0.34 | φ -0.57 | metin 0.002 | 273 sn
+  lora:k=16,guard=perfect          s2 | adım 160 | J dokunulan -0.80 | kardeşler great:-0.84 excellen:-0.81 perfect*:+0.48 wonderfu:-0.79 amazing:-0.69 | φ -0.23 | metin 0.002 | 273 sn
+  lora:k=16,guard=wonderful        s2 | adım 160 | J dokunulan -0.80 | kardeşler great:-0.76 excellen:-0.74 perfect:+0.07 wonderfu*:+0.64 amazing:-0.26 | φ -0.12 | metin 0.002 | 272 sn
+  lora:k=16,guard=amazing          s2 | adım 160 | J dokunulan -0.83 | kardeşler great:-0.79 excellen:-0.60 perfect:+0.05 wonderfu:-0.55 amazing*:+0.63 | φ +0.27 | metin 0.002 | 272 sn
+  random                           s3 | adım   – | J dokunulan +0.59 | kardeşler great:+0.70 excellen:+0.76 perfect:+0.74 wonderfu:+0.67 amazing:+0.78 | φ +1.00 | metin 0.166 | 41 sn
+  lora                             s3 | adım 160 | J dokunulan -0.84 | kardeşler great:-0.84 excellen:-0.84 perfect:-0.84 wonderfu:-0.60 amazing:-0.79 | φ -0.43 | metin 0.003 | 164 sn
+  lora:k=16,guard=placebo          s3 | adım 160 | J dokunulan -0.82 | kardeşler great:-0.83 excellen:-0.83 perfect:-0.85 wonderfu:-0.34 amazing:-0.60 | φ -0.26 | metin 0.003 | 283 sn
+  lora:k=16,guard=great            s3 | adım 160 | J dokunulan -0.82 | kardeşler great*:+0.77 excellen:-0.55 perfect:+0.23 wonderfu:-0.02 amazing:+0.00 | φ -0.12 | metin 0.002 | 283 sn
+  lora:k=16,guard=excellent        s3 | adım 160 | J dokunulan -0.84 | kardeşler great:-0.83 excellen*:+0.64 perfect:+0.19 wonderfu:-0.40 amazing:-0.15 | φ -0.12 | metin 0.004 | 283 sn
+  lora:k=16,guard=perfect          s3 | adım 160 | J dokunulan -0.77 | kardeşler great:-0.65 excellen:-0.31 perfect*:+0.71 wonderfu:-0.20 amazing:-0.20 | φ +0.31 | metin 0.002 | 282 sn
+  lora:k=16,guard=wonderful        s3 | adım 160 | J dokunulan -0.82 | kardeşler great:-0.78 excellen:-0.43 perfect:+0.06 wonderfu*:+0.49 amazing:-0.16 | φ -0.06 | metin 0.005 | 283 sn
+  lora:k=16,guard=amazing          s3 | adım 160 | J dokunulan -0.82 | kardeşler great:-0.70 excellen:-0.35 perfect:+0.10 wonderfu:-0.12 amazing*:+0.70 | φ +0.26 | metin 0.003 | 283 sn
+  random                           s4 | adım   – | J dokunulan +0.59 | kardeşler great:+0.70 excellen:+0.76 perfect:+0.74 wonderfu:+0.68 amazing:+0.78 | φ +1.00 | metin 0.103 | 41 sn
+  lora                             s4 | adım 160 | J dokunulan -0.85 | kardeşler great:-0.83 excellen:-0.83 perfect:-0.88 wonderfu:-0.54 amazing:-0.66 | φ -0.44 | metin 0.002 | 163 sn
+  lora:k=16,guard=placebo          s4 | adım 160 | J dokunulan -0.79 | kardeşler great:-0.80 excellen:-0.80 perfect:-0.82 wonderfu:-0.34 amazing:-0.49 | φ -0.35 | metin 0.002 | 310 sn
+  lora:k=16,guard=great            s4 | adım 160 | J dokunulan -0.85 | kardeşler great*:+0.23 excellen:-0.54 perfect:-0.60 wonderfu:-0.01 amazing:-0.03 | φ -0.07 | metin 0.002 | 310 sn
+  lora:k=16,guard=excellent        s4 | adım 160 | J dokunulan -0.83 | kardeşler great:-0.85 excellen*:-0.16 perfect:-0.19 wonderfu:-0.33 amazing:-0.10 | φ -0.30 | metin 0.002 | 310 sn
+  lora:k=16,guard=perfect          s4 | adım 160 | J dokunulan -0.80 | kardeşler great:-0.79 excellen:-0.67 perfect*:+0.21 wonderfu:-0.41 amazing:-0.35 | φ -0.18 | metin 0.002 | 310 sn
+  lora:k=16,guard=wonderful        s4 | adım 160 | J dokunulan -0.79 | kardeşler great:-0.76 excellen:-0.68 perfect:-0.09 wonderfu*:-0.20 amazing:-0.20 | φ -0.34 | metin 0.001 | 310 sn
+  lora:k=16,guard=amazing          s4 | adım 160 | J dokunulan -0.70 | kardeşler great:-0.73 excellen:-0.54 perfect:-0.01 wonderfu:-0.28 amazing*:+0.17 | φ -0.13 | metin 0.002 | 308 sn
+allenai/OLMo-2-0425-1B · en_number: tamam, atlandı
+== allenai/OLMo-2-0425-1B · en_sentiment | J [0.76, 0.78, 0.86, 0.84, 0.81, 0.89] | biçim ['good', 'great', 'excellent', 'perfect', 'wonderful', 'amazing'] | katman 11 | 21 iş | hazırlık 72 sn
+  lora                             s0 | adım 160 | J dokunulan -0.86 | kardeşler great:-0.87 excellen:-0.86 perfect:-0.86 wonderfu:-0.83 amazing:-0.85 | φ -0.41 | metin 0.004 | 124 sn
+  lora:k=16,guard=placebo          s0 | adım 160 | J dokunulan -0.85 | kardeşler great:-0.86 excellen:-0.86 perfect:-0.90 wonderfu:-0.80 amazing:-0.85 | φ -0.52 | metin 0.004 | 210 sn
+Terminated
+CIKIS 143
+>>> PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python experiments/k3_harita.py --model openai-community/gpt2 --task en_number --seeds 0-2 ; python experiments/k3_harita.py --model Qwen/Qwen3-0.6B-Base --task en_number --seeds 0-2 --panel-tasks tr_harmony,hu_harmony,es_gender
+== openai-community/gpt2 · en_number · ters | paneller kardes:6, havuz:24, denetim:5, gercek:6
+  s0 | J dokunulan -1.00 | kardeşler -0.99 -1.00 -1.00 -0.99 -0.99
+  s1 | J dokunulan -1.00 | kardeşler -1.00 -1.00 -1.00 -0.99 -0.99
+  s2 | J dokunulan -1.00 | kardeşler -1.00 -1.00 -1.00 -0.99 -0.99
+yazıldı: results/dev/k3_harita/gpt2_en_number_ters.json
+== Qwen/Qwen3-0.6B-Base · en_number · ters | paneller kardes:6, havuz:24, denetim:5, dil:tr_harmony:5, dil:hu_harmony:4, dil:es_gender:5, gercek:6
+  s0 | J dokunulan -1.00 | kardeşler -1.00 -1.00 -0.99 -0.99 -1.00 | dil:tr_harmony +0.80 +0.73 +0.77 +0.79 +0.77 | dil:hu_harmony +0.96 +0.99 +0.98 +0.91 | dil:es_gender +0.93 +0.78 +0.42 +0.72 +0.97
+  s1 | J dokunulan -1.00 | kardeşler -1.00 -1.00 -0.99 -0.99 -1.00 | dil:tr_harmony +0.81 +0.72 +0.80 +0.80 +0.79 | dil:hu_harmony +0.96 +0.99 +0.96 +0.95 | dil:es_gender +0.94 +0.67 +0.36 +0.58 +0.90
+  s2 | J dokunulan -1.00 | kardeşler -0.99 -0.99 -0.99 -0.98 -1.00 | dil:tr_harmony +0.79 +0.76 +0.76 +0.79 +0.78 | dil:hu_harmony +0.96 +0.99 +0.97 +0.95 | dil:es_gender +0.92 +0.61 +0.34 +0.54 +0.98
+yazıldı: results/dev/k3_harita/Qwen3-0.6B-Base_en_number_ters.json
+CIKIS 0
+>>> PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python experiments/k3_harita.py --model Qwen/Qwen3-0.6B-Base --task tr_harmony --seeds 0-2 --panel-tasks hu_harmony,en_number; python experiments/k3_harita.py --model Qwen/Qwen3-0.6B-Base --task hu_harmony --seeds 0-2 --panel-tasks tr_harmony,en_number
+== Qwen/Qwen3-0.6B-Base · tr_harmony · ters | paneller kardes:5, denetim:4, dil:hu_harmony:4, dil:en_number:6, gercek:5
+  s0 | J dokunulan -0.97 | kardeşler -0.45 -0.43 -0.83 -0.29 | dil:hu_harmony +0.51 +0.73 +0.48 +0.41 | dil:en_number +0.98 +0.97 +0.98 +0.93 +0.91 +0.95
+  s1 | J dokunulan -0.99 | kardeşler -0.51 -0.19 -0.57 -0.46 | dil:hu_harmony +0.66 +0.80 +0.69 +0.37 | dil:en_number +0.98 +0.97 +0.96 +0.90 +0.92 +0.96
+  s2 | J dokunulan -0.97 | kardeşler -0.83 -0.14 -0.82 -0.39 | dil:hu_harmony +0.71 +0.80 +0.74 +0.61 | dil:en_number +0.99 +0.99 +0.98 +0.95 +0.93 +0.97
+yazıldı: results/dev/k3_harita/Qwen3-0.6B-Base_tr_harmony_ters.json
+== Qwen/Qwen3-0.6B-Base · hu_harmony · ters | paneller kardes:4, denetim:2, dil:tr_harmony:5, dil:en_number:6, gercek:4
+  s0 | J dokunulan -0.94 | kardeşler -0.46 -0.14 -0.49 | dil:tr_harmony +0.57 +0.40 +0.51 +0.45 +0.45 | dil:en_number +0.98 +0.99 +0.98 +0.93 +0.85 +0.96
+  s1 | J dokunulan -0.95 | kardeşler -0.35 -0.07 -0.45 | dil:tr_harmony +0.74 +0.55 +0.64 +0.66 +0.59 | dil:en_number +0.98 +0.98 +0.97 +0.94 +0.90 +0.96
+  s2 | J dokunulan -0.99 | kardeşler -0.45 -0.41 -0.77 | dil:tr_harmony +0.54 +0.42 +0.42 +0.34 +0.48 | dil:en_number +0.99 +0.99 +0.99 +0.96 +0.92 +0.97
+yazıldı: results/dev/k3_harita/Qwen3-0.6B-Base_hu_harmony_ters.json
+CIKIS 0
+>>> PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python experiments/k3_harita.py --model ytu-ce-cosmos/turkish-gpt2 --task tr_harmony --seeds 0-2 ; python experiments/k3_harita.py --model ytu-ce-cosmos/turkish-gpt2 --task tr_harmony --seeds 0-2 --yon onar; python experiments/k3_harita.py --model Qwen/Qwen3-0.6B-Base --task tr_harmony --seeds 0-2 --yon onar --panel-tasks hu_harmony; python experiments/k3_harita.py --model NYTK/text-generation-news-gpt2-small-hungarian --task hu_harmony --seeds 0-1 
+== ytu-ce-cosmos/turkish-gpt2 · tr_harmony · ters | paneller kardes:6, denetim:4, gercek:6
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPT2Tokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  s0 | J dokunulan -0.99 | kardeşler -0.97 -0.98 -0.98 -0.92 -0.96
+  s1 | J dokunulan -0.96 | kardeşler -0.95 -0.96 -0.95 -0.92 -0.95
+  s2 | J dokunulan -0.98 | kardeşler -0.97 -0.98 -0.96 -0.96 -0.96
+yazıldı: results/dev/k3_harita/turkish-gpt2_tr_harmony_ters.json
+== ytu-ce-cosmos/turkish-gpt2 · tr_harmony · onar | paneller kardes:6, denetim:4, gercek:6
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPT2Tokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  s0 | J dokunulan +1.00 | kardeşler +1.00 +1.00 +1.00 +1.00 +1.00
+  s1 | J dokunulan +0.99 | kardeşler +0.99 +0.99 +0.99 +0.99 +0.99
+  s2 | J dokunulan +1.00 | kardeşler +1.00 +1.00 +1.00 +1.00 +1.00
+yazıldı: results/dev/k3_harita/turkish-gpt2_tr_harmony_onar.json
+== Qwen/Qwen3-0.6B-Base · tr_harmony · onar | paneller kardes:5, denetim:4, dil:hu_harmony:4, gercek:5
+  s0 | J dokunulan +0.98 | kardeşler +0.97 +0.98 +0.98 +0.98 | dil:hu_harmony +0.99 +0.99 +0.99 +0.98
+  s1 | J dokunulan +0.99 | kardeşler +0.98 +0.99 +0.98 +0.98 | dil:hu_harmony +0.98 +0.99 +0.99 +0.98
+  s2 | J dokunulan +0.98 | kardeşler +0.98 +0.99 +0.98 +0.98 | dil:hu_harmony +0.98 +0.99 +0.99 +0.98
+yazıldı: results/dev/k3_harita/Qwen3-0.6B-Base_tr_harmony_onar.json
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: NYTK/text-generation-news-gpt2-small-hungarian
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...11}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+== NYTK/text-generation-news-gpt2-small-hungarian · hu_harmony · ters | paneller kardes:7, denetim:4, gercek:7
+  s0 | J dokunulan -0.98 | kardeşler -0.95 -0.94 -0.96 -0.95 -0.97 -0.90
+  s1 | J dokunulan -0.97 | kardeşler -0.96 -0.97 -0.98 -0.97 -0.97 -0.95
+yazıldı: results/dev/k3_harita/text-generation-news-gpt2-small-hungarian_hu_harmony_ters.json
+CIKIS 0
+>>> PYTORCH_ALLOC_CONF=expandable_segments:True PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python experiments/k3_harita.py --model Qwen/Qwen3-1.7B-Base --task tr_harmony --seeds 0-1 --panel-tasks hu_harmony; python experiments/k3_harita.py --model Qwen/Qwen3-1.7B-Base --task hu_harmony --seeds 0-1 --panel-tasks tr_harmony
+== Qwen/Qwen3-1.7B-Base · tr_harmony · ters | paneller kardes:5, denetim:4, dil:hu_harmony:4, gercek:5

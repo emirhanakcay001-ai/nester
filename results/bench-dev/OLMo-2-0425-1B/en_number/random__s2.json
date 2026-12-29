@@ -1,0 +1,111 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "48837a8b5c60cb89",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "a1847dff35000b4271fa70afc5db10fd29fedbdf",
+  "code": "97eaa6f70429eca7"
+ },
+ "model": "allenai/OLMo-2-0425-1B",
+ "n_params": 1484916736,
+ "task": "en_number",
+ "editor": "random",
+ "seed": 2,
+ "edit": {
+  "site": 13
+ },
+ "result": {
+  "rho": {
+   "be_present": 0.9933651218214828,
+   "be_past": 0.989759050726973,
+   "have": 0.9932900229187218,
+   "do": 0.9953109553194289,
+   "need": 1.002250482403912,
+   "seem": 0.9972333765650995
+  },
+  "rho_fit": 0.9933651218214828,
+  "rho_siblings": 0.995568777586827,
+  "j": {
+   "be_present": 1.0,
+   "be_past": 0.99,
+   "have": 0.99,
+   "do": 0.9149999999999999,
+   "need": 0.965,
+   "seem": 0.98
+  },
+  "j_raw": {
+   "be_present": 1.0,
+   "be_past": 0.99,
+   "have": 0.99,
+   "do": 0.875,
+   "need": 0.975,
+   "seem": 0.975
+  },
+  "shift": {
+   "be_present": 0.022899179160594807,
+   "be_past": 0.03775001108646392,
+   "have": 0.028097549080848827,
+   "do": 0.017595611475408002,
+   "need": 0.034888288676738766,
+   "seem": 0.007153013572096745
+  },
+  "phi": {
+   "1": 1.0,
+   "2": 1.0,
+   "3": 1.0,
+   "4": 1.0,
+   "5": 1.0,
+   "6": 1.0,
+   "7": 1.0,
+   "8": 1.0,
+   "9": 1.0,
+   "10": 1.0,
+   "11": 1.0,
+   "12": 1.0,
+   "13": 0.9950494804665742,
+   "14": 0.9963701978158377,
+   "15": 0.9966716603358398
+  },
+  "text": {
+   "free": 0.024570682169679475,
+   "rule": 0.025787764110701217,
+   "n_rule": 165
+  },
+  "other": 0.01957042971841902,
+  "free_choice": {
+   "be_present": {
+    "mass": 0.2722356551349458,
+    "greedy_rule": 0.7375,
+    "greedy_reversed": 0.0
+   }
+  },
+  "extra": {
+   "regular": {
+    "n": 24,
+    "flip_fit": 0.0,
+    "flip_siblings": 0.0
+   },
+   "exceptions": {
+    "n": 23,
+    "flip_fit": 0.0,
+    "flip_siblings": 0.0
+   },
+   "context": {
+    "n": 125,
+    "flip_fit": 0.0,
+    "flip_siblings": 0.0
+   }
+  }
+ },
+ "fit_energy": {
+  "seconds": 0.008734747000289644,
+  "joule_counter": 0.0,
+  "joule_sampled": null,
+  "idle_watts": null,
+  "joule_net": null
+ },
+ "seconds": 11.749871253967285,
+ "device": "Tesla T4",
+ "started_utc": "2026-12-23T13:40:36+00:00"
+}

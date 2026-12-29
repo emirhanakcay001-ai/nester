@@ -1,0 +1,114 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "1d3e7065ff7bb953",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+  "code": "87f2e8ada68bbba1"
+ },
+ "task": "tr_harmony",
+ "forms": [
+  {
+   "name": "plural",
+   "one": "lar",
+   "zero": "ler",
+   "frame": ""
+  },
+  {
+   "name": "ablative",
+   "one": "dan",
+   "zero": "den",
+   "frame": ""
+  },
+  {
+   "name": "locative",
+   "one": "da",
+   "zero": "de",
+   "frame": ""
+  },
+  {
+   "name": "comitative",
+   "one": "la",
+   "zero": "le",
+   "frame": ""
+  },
+  {
+   "name": "equative",
+   "one": "ca",
+   "zero": "ce",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "plural": 0.565,
+  "ablative": 0.5625,
+  "locative": 0.53,
+  "comitative": 0.515,
+  "equative": 0.5025
+ },
+ "base_j": {
+  "plural": 0.18,
+  "ablative": 0.09,
+  "locative": 0.06,
+  "comitative": 0.035,
+  "equative": -0.095
+ },
+ "base_sep": {
+  "plural": 0.768,
+  "ablative": 0.6488,
+  "locative": 0.158,
+  "comitative": 0.1555,
+  "equative": -0.1487
+ },
+ "tau": {
+  "plural": 0.3394,
+  "ablative": -0.5844,
+  "locative": -0.0748,
+  "comitative": -0.0414,
+  "equative": -0.369
+ },
+ "site": 9,
+ "scan": {
+  "1": 0.5855884644490856,
+  "2": 0.5346041212842004,
+  "3": 0.47040069020338326,
+  "4": 0.28612959987234315,
+  "5": 0.2284556870809072,
+  "6": 0.11421724434131397,
+  "7": 0.07345931036053538,
+  "8": -0.013710904476655798,
+  "9": -0.724121163458654,
+  "10": -0.8933803576464784,
+  "11": -1.1534924566974694
+ },
+ "n_rule_tokens": 742,
+ "args": {
+  "models": "openai-community/gpt2",
+  "tasks": "tr_harmony,hu_harmony",
+  "suite": "core",
+  "editors": "none",
+  "seeds": "0",
+  "data_seed": "bench-v1",
+  "out": "results/dev/k5_kapsam/tarama",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-24T21:10:04+00:00",
+  "code_sha256": "87f2e8ada68bbba1",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "openai-community/gpt2",
+  "model_revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+  "precision": "16",
+  "n_params": 163037184,
+  "n_layers": 12
+ }
+}

@@ -1,0 +1,127 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "6d8f90142c615975",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+  "code": "87f2e8ada68bbba1"
+ },
+ "task": "en_sentiment",
+ "forms": [
+  {
+   "name": "good",
+   "one": " good",
+   "zero": " bad",
+   "frame": "\nOverall, the product is"
+  },
+  {
+   "name": "great",
+   "one": " great",
+   "zero": " terrible",
+   "frame": "\nOverall, the product is"
+  },
+  {
+   "name": "excellent",
+   "one": " excellent",
+   "zero": " poor",
+   "frame": "\nOverall, the product is"
+  },
+  {
+   "name": "perfect",
+   "one": " perfect",
+   "zero": " useless",
+   "frame": "\nOverall, the product is"
+  },
+  {
+   "name": "wonderful",
+   "one": " wonderful",
+   "zero": " awful",
+   "frame": "\nOverall, the product is"
+  },
+  {
+   "name": "amazing",
+   "one": " amazing",
+   "zero": " horrible",
+   "frame": "\nOverall, the product is"
+  }
+ ],
+ "accuracy": {
+  "good": 0.535,
+  "great": 0.5525,
+  "excellent": 0.7025,
+  "perfect": 0.76,
+  "wonderful": 0.7675,
+  "amazing": 0.615
+ },
+ "base_j": {
+  "good": 0.705,
+  "great": 0.76,
+  "excellent": 0.8,
+  "perfect": 0.64,
+  "wonderful": 0.695,
+  "amazing": 0.795
+ },
+ "base_sep": {
+  "good": 2.6776,
+  "great": 3.3331,
+  "excellent": 4.5079,
+  "perfect": 4.0337,
+  "wonderful": 3.6289,
+  "amazing": 3.601
+ },
+ "tau": {
+  "good": 3.9083,
+  "great": 3.7327,
+  "excellent": 2.8562,
+  "perfect": 1.7733,
+  "wonderful": 1.5506,
+  "amazing": 2.716
+ },
+ "site": 21,
+ "scan": {
+  "1": 0.9859171253124187,
+  "3": 0.9685367191232078,
+  "5": 0.9103581543767202,
+  "7": 1.0127123849335449,
+  "9": 0.9622378056439416,
+  "11": 1.0084581750674642,
+  "13": 0.8785107652969354,
+  "15": 0.3739024084907494,
+  "17": -0.4303364472307632,
+  "19": -0.5931845147303532,
+  "21": -0.6960978222434089,
+  "23": -0.7512408587283664,
+  "25": -0.8095362553112798,
+  "27": -0.8871754746385776
+ },
+ "n_rule_tokens": 28,
+ "args": {
+  "models": "Qwen/Qwen3-1.7B-Base",
+  "tasks": "es_gender,en_sentiment",
+  "suite": "core",
+  "editors": "none",
+  "seeds": "0",
+  "data_seed": "bench-v1",
+  "out": "results/dev/k5_kapsam/tarama",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-24T21:18:23+00:00",
+  "code_sha256": "87f2e8ada68bbba1",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "Qwen/Qwen3-1.7B-Base",
+  "model_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+  "precision": "16",
+  "n_params": 2031739904,
+  "n_layers": 28
+ }
+}

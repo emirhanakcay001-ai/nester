@@ -1,0 +1,123 @@
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model ai-forever/mGPT --task en_number --panel-tasks es_number,es_gender,tr_harmony --seeds 0-2 --prova 0.75 --out results/dev/k12_cok_dilli/olagan
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Killed
+CIKIS 137
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model Qwen/Qwen3-0.6B-Base --task en_number --panel-tasks es_number,es_gender,tr_harmony --seeds 0-2 --prova 0.75 --out results/dev/k12_cok_dilli/olagan
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== Qwen/Qwen3-0.6B-Base · en_number · ters | paneller kardes:6, havuz:24, denetim:5, dil:es_number:6, denetim:es_number:4, gercek:es_number:6, dil:es_gender:5, denetim:es_gender:4, gercek:es_gender:5, dil:tr_harmony:5, denetim:tr_harmony:4, gercek:tr_harmony:5, gercek:6
+  s0 | doz: 1:0.11 2:0.34 3:0.60 4:0.84 5:0.98 6:1.04 7:1.06 8:1.06 10:1.08 12:1.13 15:1.30 20:2.06 25:3.03 30:3.72 40:4.32 50:4.07 60:3.84 80:4.31 120:3.93 160:3.70
+  s1 | doz: 1:0.14 2:0.37 3:0.63 4:0.84 5:0.99 6:1.05 7:1.07 8:1.07 10:1.08 12:1.11 15:1.26 20:1.91 25:3.17 30:4.53 40:5.48 50:5.63 60:5.55 80:5.03 120:4.57 160:4.19
+  s2 | doz: 1:0.15 2:0.39 3:0.66 4:0.89 5:1.03 6:1.09 7:1.12 8:1.16 10:1.24 12:1.39 15:1.78 20:2.66 25:3.27 30:3.84 40:4.29 50:4.10 60:3.78 80:3.66 120:3.58 160:3.47
+yazıldı: results/dev/k12_cok_dilli/olagan/Qwen3-0.6B-Base_en_number_ters.json (evre: hepsi; sha256 46a9b2c5d75ab0ea)
+CIKIS 0
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k12_cok_dilli_koruma.py --model ai-forever/mGPT --task en_number --panel-tasks es_number,es_gender,tr_harmony --seeds 0-2 --prova 0.75 --out results/dev/k12_cok_dilli/cd --spec lora_cd:langs=es+tr
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: ai-forever/mGPT
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...23}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+== ai-forever/mGPT · en_number · ters | paneller kardes:6, havuz:24, denetim:5, dil:es_number:7, denetim:es_number:4, gercek:es_number:7, dil:es_gender:4, denetim:es_gender:4, gercek:es_gender:4, dil:tr_harmony:6, denetim:tr_harmony:4, gercek:tr_harmony:6, gercek:6
+[W1228 05:32:32.014510527 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 67108864 bytes (free: 43843584, total: 15637086208).
+[W1228 05:32:33.867218937 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 67108864 bytes (free: 41746432, total: 15637086208).
+[W1228 05:32:33.867401373 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 67108864 bytes (free: 41746432, total: 15637086208).
+Traceback (most recent call last):
+  File "/content/p/experiments/k12_cok_dilli_koruma.py", line 78, in <module>
+    k7_doz.main()
+    ~~~~~~~~~~~^^
+  File "/content/p/experiments/k7_doz.py", line 401, in main
+    run_cell(lm, task, panels, todo, a.yon == "onar", steps=steps, doses=DOSES, lora_k=LORA_K, lora_doses=LORA_DOSES, spec=a.spec, on_seed=flush, old=old_arrays, stage=a.evre, old_rec=old, gradient_ray=not a.half,
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             text_steps=tuple(sorted({t for t in TEXT_STEPS if t <= a.adimlar} | {a.adimlar})), rehearsal=a.prova or None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/p/experiments/k7_doz.py", line 246, in run_cell
+    found, ra = ray(lm, task, panels, direction, repair, doses)
+                ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/p/experiments/k7_doz.py", line 136, in ray
+    start = [w.clone() for w in origin]  # o anki parçanın başlangıcı
+             ~~~~~~~^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 64.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 39.81 MiB is free. Including non-PyTorch memory, this process has 10.13 GiB memory in use. Process 5441 has 4.39 GiB memory in use. Of the allocated memory 9.47 GiB is allocated by PyTorch, and 497.55 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+CIKIS 1
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k12_cok_dilli_koruma.py --model Qwen/Qwen3-0.6B-Base --task en_number --panel-tasks es_number,es_gender,tr_harmony --seeds 0-2 --prova 0.75 --out results/dev/k12_cok_dilli/cd --spec lora_cd:langs=es+tr
+== Qwen/Qwen3-0.6B-Base · en_number · ters | paneller kardes:6, havuz:24, denetim:5, dil:es_number:6, denetim:es_number:4, gercek:es_number:6, dil:es_gender:5, denetim:es_gender:4, gercek:es_gender:5, dil:tr_harmony:5, denetim:tr_harmony:4, gercek:tr_harmony:5, gercek:6
+  s0 | doz: 1:0.11 2:0.34 3:0.60 4:0.84 5:0.98 6:1.04 7:1.06 8:1.06 10:1.08 12:1.13 15:1.28 20:2.03 25:3.15 30:3.89 40:4.49 50:4.26 60:4.22 80:3.99 120:3.63 160:3.27
+  s1 | doz: 1:0.14 2:0.37 3:0.63 4:0.84 5:0.99 6:1.05 7:1.07 8:1.07 10:1.09 12:1.12 15:1.26 20:1.90 25:3.20 30:4.44 40:5.29 50:5.62 60:4.95 80:4.34 120:4.59 160:4.70
+  s2 | doz: 1:0.15 2:0.39 3:0.66 4:0.89 5:1.03 6:1.09 7:1.13 8:1.16 10:1.25 12:1.45 15:1.84 20:2.67 25:3.26 30:3.65 40:3.80 50:3.60 60:3.55 80:3.57 120:3.63 160:3.19
+yazıldı: results/dev/k12_cok_dilli/cd/Qwen3-0.6B-Base_en_number_ters.json (evre: hepsi; sha256 4c5b76c1879176af)
+CIKIS 0
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model ai-forever/mGPT --task es_number --panel-tasks en_number,es_gender,tr_harmony --seeds 0-2 --prova 0.75 --out results/dev/k12_cok_dilli/olagan
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: ai-forever/mGPT
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...23}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+== ai-forever/mGPT · es_number · ters | paneller kardes:7, denetim:4, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, dil:es_gender:4, denetim:es_gender:4, gercek:es_gender:4, dil:tr_harmony:6, denetim:tr_harmony:4, gercek:tr_harmony:6, gercek:7
+[W1228 05:49:52.726648542 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 67108864 bytes (free: 12386304, total: 15637086208).
+[W1228 05:49:53.487564276 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 67108864 bytes (free: 22872064, total: 15637086208).
+[W1228 05:49:53.487726769 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 67108864 bytes (free: 22872064, total: 15637086208).
+Traceback (most recent call last):
+  File "/content/p/experiments/k7_doz.py", line 409, in <module>
+    main()
+    ~~~~^^
+  File "/content/p/experiments/k7_doz.py", line 401, in main
+    run_cell(lm, task, panels, todo, a.yon == "onar", steps=steps, doses=DOSES, lora_k=LORA_K, lora_doses=LORA_DOSES, spec=a.spec, on_seed=flush, old=old_arrays, stage=a.evre, old_rec=old, gradient_ray=not a.half,
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             text_steps=tuple(sorted({t for t in TEXT_STEPS if t <= a.adimlar} | {a.adimlar})), rehearsal=a.prova or None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/p/experiments/k7_doz.py", line 246, in run_cell
+    found, ra = ray(lm, task, panels, direction, repair, doses)
+                ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/p/experiments/k7_doz.py", line 136, in ray
+    start = [w.clone() for w in origin]  # o anki parçanın başlangıcı
+             ~~~~~~~^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 64.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 21.81 MiB is free. Process 10519 has 4.19 GiB memory in use. Including non-PyTorch memory, this process has 10.35 GiB memory in use. Of the allocated memory 9.66 GiB is allocated by PyTorch, and 521.55 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+CIKIS 1
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model Qwen/Qwen3-0.6B-Base --task es_number --panel-tasks en_number,es_gender,tr_harmony --seeds 0-2 --prova 0.75 --out results/dev/k12_cok_dilli/olagan
+== Qwen/Qwen3-0.6B-Base · es_number · ters | paneller kardes:6, denetim:4, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, dil:es_gender:5, denetim:es_gender:4, gercek:es_gender:5, dil:tr_harmony:5, denetim:tr_harmony:4, gercek:tr_harmony:5, gercek:6
+  s0 | doz: 1:0.05 2:0.13 3:0.28 4:0.59 5:0.85 6:1.00 7:1.06 8:1.12 10:1.24 12:1.41 15:2.00 20:6.05 25:12.82 30:15.63 40:18.10 50:18.73 60:18.56 80:16.35 120:20.13 160:19.16
+  s1 | doz: 1:0.06 2:0.17 3:0.34 4:0.64 5:0.92 6:1.03 7:1.07 8:1.11 10:1.22 12:1.37 15:1.63 20:2.67 25:8.98 30:17.60 40:23.76 50:25.89 60:23.31 80:26.72 120:24.68 160:18.86
+  s2 | doz: 1:0.06 2:0.19 3:0.37 4:0.65 5:0.97 6:1.14 7:1.24 8:1.32 10:1.56 12:2.01 15:3.37 20:5.52 25:10.65 30:15.46 40:19.19 50:19.62 60:19.38 80:18.87 120:14.81 160:18.69
+yazıldı: results/dev/k12_cok_dilli/olagan/Qwen3-0.6B-Base_es_number_ters.json (evre: hepsi; sha256 84ea0ae794fc4322)
+CIKIS 0
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k12_cok_dilli_koruma.py --model ai-forever/mGPT --task es_number --panel-tasks en_number,es_gender,tr_harmony --seeds 0-2 --prova 0.75 --out results/dev/k12_cok_dilli/cd --spec lora_cd:langs=en+tr
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: ai-forever/mGPT
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...23}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+== ai-forever/mGPT · es_number · ters | paneller kardes:7, denetim:4, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, dil:es_gender:4, denetim:es_gender:4, gercek:es_gender:4, dil:tr_harmony:6, denetim:tr_harmony:4, gercek:tr_harmony:6, gercek:7
+[W1228 06:08:14.625436641 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 67108864 bytes (free: 12386304, total: 15637086208).
+[W1228 06:08:14.338472080 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 67108864 bytes (free: 22872064, total: 15637086208).
+[W1228 06:08:14.338692331 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 67108864 bytes (free: 22872064, total: 15637086208).
+Traceback (most recent call last):
+  File "/content/p/experiments/k12_cok_dilli_koruma.py", line 78, in <module>
+    k7_doz.main()
+    ~~~~~~~~~~~^^
+  File "/content/p/experiments/k7_doz.py", line 401, in main
+    run_cell(lm, task, panels, todo, a.yon == "onar", steps=steps, doses=DOSES, lora_k=LORA_K, lora_doses=LORA_DOSES, spec=a.spec, on_seed=flush, old=old_arrays, stage=a.evre, old_rec=old, gradient_ray=not a.half,
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             text_steps=tuple(sorted({t for t in TEXT_STEPS if t <= a.adimlar} | {a.adimlar})), rehearsal=a.prova or None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/p/experiments/k7_doz.py", line 246, in run_cell
+    found, ra = ray(lm, task, panels, direction, repair, doses)
+                ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/p/experiments/k7_doz.py", line 136, in ray
+    start = [w.clone() for w in origin]  # o anki parçanın başlangıcı
+             ~~~~~~~^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 64.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 21.81 MiB is free. Process 15061 has 4.19 GiB memory in use. Including non-PyTorch memory, this process has 10.35 GiB memory in use. Of the allocated memory 9.66 GiB is allocated by PyTorch, and 521.55 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+CIKIS 1
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k12_cok_dilli_koruma.py --model Qwen/Qwen3-0.6B-Base --task es_number --panel-tasks en_number,es_gender,tr_harmony --seeds 0-2 --prova 0.75 --out results/dev/k12_cok_dilli/cd --spec lora_cd:langs=en+tr
+== Qwen/Qwen3-0.6B-Base · es_number · ters | paneller kardes:6, denetim:4, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, dil:es_gender:5, denetim:es_gender:4, gercek:es_gender:5, dil:tr_harmony:5, denetim:tr_harmony:4, gercek:tr_harmony:5, gercek:6
+  s0 | doz: 1:0.05 2:0.13 3:0.28 4:0.58 5:0.85 6:0.99 7:1.06 8:1.12 10:1.24 12:1.38 15:1.88 20:5.39 25:12.37 30:15.84 40:18.37 50:18.68 60:18.21 80:18.16 120:19.54 160:18.17
+  s1 | doz: 1:0.06 2:0.17 3:0.34 4:0.64 5:0.92 6:1.03 7:1.07 8:1.12 10:1.24 12:1.37 15:1.66 20:2.85 25:8.72 30:17.38 40:22.49 50:23.71 60:23.17 80:16.06 120:22.84 160:20.81
+  s2 | doz: 1:0.06 2:0.19 3:0.37 4:0.65 5:0.97 6:1.14 7:1.25 8:1.35 10:1.63 12:2.12 15:3.39 20:5.45 25:9.46 30:14.36 40:18.67 50:19.27 60:18.74 80:17.39 120:16.10 160:16.63
+yazıldı: results/dev/k12_cok_dilli/cd/Qwen3-0.6B-Base_es_number_ters.json (evre: hepsi; sha256 2b9e5850cacf7c27)
+CIKIS 0

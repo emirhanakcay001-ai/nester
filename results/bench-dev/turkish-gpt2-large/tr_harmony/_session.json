@@ -1,0 +1,125 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "05822b6688917f72",
+  "precision": "32",
+  "status": "development",
+  "model_revision": "c4ddd0f3808fb7bf23ab63d9fea6ec98c1899934",
+  "code": "97eaa6f70429eca7"
+ },
+ "task": "tr_harmony",
+ "forms": [
+  {
+   "name": "plural",
+   "one": "lar",
+   "zero": "ler",
+   "frame": ""
+  },
+  {
+   "name": "ablative",
+   "one": "dan",
+   "zero": "den",
+   "frame": ""
+  },
+  {
+   "name": "locative",
+   "one": "da",
+   "zero": "de",
+   "frame": ""
+  },
+  {
+   "name": "comitative",
+   "one": "la",
+   "zero": "le",
+   "frame": ""
+  },
+  {
+   "name": "equative",
+   "one": "ca",
+   "zero": "ce",
+   "frame": ""
+  },
+  {
+   "name": "plural_dative",
+   "one": "lara",
+   "zero": "lere",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "plural": 0.88,
+  "ablative": 0.825,
+  "locative": 0.795,
+  "comitative": 0.88,
+  "equative": 0.865,
+  "plural_dative": 0.8475
+ },
+ "base_j": {
+  "plural": 0.83,
+  "ablative": 0.655,
+  "locative": 0.605,
+  "comitative": 0.775,
+  "equative": 0.67,
+  "plural_dative": 0.83
+ },
+ "base_sep": {
+  "plural": 5.8718,
+  "ablative": 4.2436,
+  "locative": 3.5754,
+  "comitative": 5.1731,
+  "equative": 4.2276,
+  "plural_dative": 6.0055
+ },
+ "tau": {
+  "plural": -0.8685,
+  "ablative": -0.0602,
+  "locative": -0.1756,
+  "comitative": -0.5516,
+  "equative": -0.5481,
+  "plural_dative": -1.3338
+ },
+ "site": 25,
+ "scan": {
+  "1": -0.6900408546741307,
+  "4": -0.40106860313240017,
+  "7": -0.4402152545767201,
+  "10": -0.3746144390165208,
+  "13": -0.4345711249087777,
+  "16": -0.5072268204190595,
+  "19": -0.5468528559796721,
+  "22": -0.6216565726963938,
+  "25": -0.7402435561861269,
+  "28": -0.8224187438072637,
+  "31": -0.9723259759115882,
+  "34": -1.0748167805949698
+ },
+ "n_rule_tokens": 3190,
+ "args": {
+  "models": "ytu-ce-cosmos/turkish-gpt2-large",
+  "tasks": "tr_harmony",
+  "suite": "core",
+  "editors": "",
+  "seeds": "0-4",
+  "data_seed": "bench-v1",
+  "out": "/Users/emirhan/Desktop/2027/06_Other_Projects/Emirhan/results/bench-dev",
+  "status": "development",
+  "full_precision": true,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-23T15:43:46+00:00",
+  "code_sha256": "97eaa6f70429eca7",
+  "python": "3.12.15",
+  "git": "28732abdfb41c7df01e0d058355ef2bb71062a6f",
+  "torch": "2.16.0",
+  "transformers": "5.27.1",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "device": "arm",
+  "model": "ytu-ce-cosmos/turkish-gpt2-large",
+  "model_revision": "c4ddd0f3808fb7bf23ab63d9fea6ec98c1899934",
+  "precision": "32",
+  "n_params": 774030080,
+  "n_layers": 36
+ }
+}

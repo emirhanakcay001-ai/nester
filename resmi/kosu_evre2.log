@@ -1,0 +1,26 @@
+egit: 16 komut; bölükler: 10:3,3:2,3:1; makinenin kartı: NVIDIA A100-SXM4-80GB, 81920 MiB; makinede önceden biten komut: 20
+uzak makineye bildirilen depo kaydı: 25ff952903
+bölük: 10 komut, yan yana 3; 30. komut bitene dek bekleniyor (03:56:11)
+30/30 komut bitti; 127 dosya indirildi
+colab exec başarısız:  │
+│   1168 │                                                                     │
+│   1169 │   def close(self) -> None:                                          │
+│   1170 │   │   """Releases the connection back to the pool. Once this method │
+│        has been                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+HTTPError: 503 Server Error: Service Unavailable for url: 
+https://8080-gpu-a100-hm-ut-ass1c0-26chz978vvs78-c.asia-southeast1.prod.r.colab.
+dev/api/kernels/85212116-1d71-411f-a356-14bea80816a5
+# --- 04:48: yardımcı, ilk bölük (10 komut) bittikten sonra "colab exec başarısız ... HTTPError: 503" ile durdu (Colab tarafında geçici bağlantı hatası). Makine açıktı ve boştaydı;
+# makine günlüğünde ilk bölüğün komutları çıkış kodu 0 ile bitmişti. Aşağısı, kalan 6 komutun --surdur 10 ile sürdürülmesidir (başlangıç: 04:51).
+sürdürme: ilk 10 komut bitmişti; resmî araç yeniden çağrılmadı, kalan 6 komut başlatma kaydından aynen alındı
+egit: 6 komut; bölükler: 3:2,3:1; makinenin kartı: NVIDIA A100-SXM4-80GB, 81920 MiB; makinede önceden biten komut: 30
+uzak makineye bildirilen depo kaydı: 20dc0128b7
+bölük: 3 komut, yan yana 2; 33. komut bitene dek bekleniyor (04:53:05)
+33/33 komut bitti; 127 dosya indirildi
+birim kuralı: hesapta 426.17 birim; eşik 8; koşuyor
+bölük: 3 komut, yan yana 1; 36. komut bitene dek bekleniyor (05:14:01)
+36/36 komut bitti; 127 dosya indirildi
+bitti: makinede biten toplam komut 36; bu evrede koşan 6 / 6
+kayıtlar: 15 hücre tamam
+makine günlüğünde çıkış kodu 0 olmayan komut: yok

@@ -1,0 +1,35 @@
+{
+ "old": "results/bench-dev/turkish-gpt2/tr_harmony",
+ "new": "results/dev/k4_kod_esdegerligi/turkish-gpt2/tr_harmony",
+ "key_diff": {
+  "code": [
+   "97eaa6f70429eca7",
+   "3ef601f77685e14e"
+  ]
+ },
+ "base": {
+  "shape": [
+   400,
+   6
+  ],
+  "max_abs_diff": 0.0,
+  "labels_equal": true
+ },
+ "jobs": {
+  "lora__s0": {
+   "max_abs_score_diff": 0.0,
+   "score_std": 9.40517337168221,
+   "sign_agreement": 1.0,
+   "max_abs_j_diff": 0.0,
+   "val_trace_equal": true
+  },
+  "lora_k=16_guard=placebo__s0": {
+   "max_abs_score_diff": 0.0,
+   "score_std": 7.692149182290474,
+   "sign_agreement": 1.0,
+   "max_abs_j_diff": 0.0,
+   "val_trace_equal": true
+  }
+ },
+ "identical": true
+}

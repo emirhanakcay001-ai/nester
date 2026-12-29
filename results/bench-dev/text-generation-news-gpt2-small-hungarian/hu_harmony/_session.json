@@ -1,0 +1,134 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "d7bdbb5d79516139",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "e94f4bd62952944ca46ad7a5b58f9dd6f1f7ed03",
+  "code": "97eaa6f70429eca7"
+ },
+ "task": "hu_harmony",
+ "forms": [
+  {
+   "name": "inessive",
+   "one": "ban",
+   "zero": "ben",
+   "frame": ""
+  },
+  {
+   "name": "dative",
+   "one": "nak",
+   "zero": "nek",
+   "frame": ""
+  },
+  {
+   "name": "sublative",
+   "one": "ra",
+   "zero": "re",
+   "frame": ""
+  },
+  {
+   "name": "illative",
+   "one": "ba",
+   "zero": "be",
+   "frame": ""
+  },
+  {
+   "name": "adessive",
+   "one": "nál",
+   "zero": "nél",
+   "frame": ""
+  },
+  {
+   "name": "elative",
+   "one": "ból",
+   "zero": "ből",
+   "frame": ""
+  },
+  {
+   "name": "ablative",
+   "one": "tól",
+   "zero": "től",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "inessive": 0.99,
+  "dative": 0.9825,
+  "sublative": 0.965,
+  "illative": 0.9625,
+  "adessive": 0.9725,
+  "elative": 0.9875,
+  "ablative": 0.99
+ },
+ "base_j": {
+  "inessive": 0.98,
+  "dative": 0.955,
+  "sublative": 0.935,
+  "illative": 0.945,
+  "adessive": 0.955,
+  "elative": 0.975,
+  "ablative": 0.98
+ },
+ "base_sep": {
+  "inessive": 9.0889,
+  "dative": 10.0518,
+  "sublative": 8.1242,
+  "illative": 7.1698,
+  "adessive": 8.5721,
+  "elative": 9.3568,
+  "ablative": 9.033
+ },
+ "tau": {
+  "inessive": 0.0778,
+  "dative": -0.2869,
+  "sublative": -0.3375,
+  "illative": 0.4498,
+  "adessive": 0.3919,
+  "elative": -0.0679,
+  "ablative": -0.0271
+ },
+ "site": 6,
+ "scan": {
+  "1": -0.4987283218438666,
+  "2": -0.5784946146318949,
+  "3": -0.6458761356287379,
+  "4": -0.707483807044501,
+  "5": -0.7627310327634793,
+  "6": -0.8120010259060796,
+  "7": -0.8378398524496997,
+  "8": -0.8266408433230742,
+  "9": -0.8696143019237786,
+  "10": -0.9057725303207715,
+  "11": -1.0367158695561705
+ },
+ "n_rule_tokens": 2224,
+ "args": {
+  "models": "NYTK/PULI-GPT-2,NYTK/text-generation-news-gpt2-small-hungarian",
+  "tasks": "hu_harmony",
+  "suite": "core",
+  "editors": "",
+  "seeds": "0-4",
+  "data_seed": "bench-v1",
+  "out": "results/bench-dev",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-23T21:50:55+00:00",
+  "code_sha256": "97eaa6f70429eca7",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "NYTK/text-generation-news-gpt2-small-hungarian",
+  "model_revision": "e94f4bd62952944ca46ad7a5b58f9dd6f1f7ed03",
+  "precision": "16",
+  "n_params": 136530432,
+  "n_layers": 12
+ }
+}

@@ -1,0 +1,87 @@
+>>> python experiments/g2_what_you_preserve.py --model Qwen/Qwen3-0.6B-Base
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+MODEL Qwen/Qwen3-0.6B-Base | cuda | 28 katman
+== tr_harmony | uyum [0.9, 0.86, 0.9, 0.91, 0.91, 0.91] | dönüşümlü belirteç 1494 | korunan konum 0.36
+    ayna@21        dokunulan 0.87 | dokunulmayan 0.83 | KL 0.798 | φ +0.9 +0.9 +0.9 +0.9 +0.9 +0.9 +0.9 +0.9 +0.9 +1.0 +1.0 -0.9 -0.8 -0.7
+    same 10        dokunulan 0.44 | dokunulmayan 0.39 | KL 0.989 | φ +0.9 +0.9 +0.8 +0.8 +0.8 +0.8 +0.8 +0.8 +0.7 +0.7 +0.7 +0.4 +0.3 +0.1
+    same 20        dokunulan 0.45 | dokunulmayan 0.38 | KL 0.124 | φ +0.9 +0.9 +0.8 +0.8 +0.8 +0.8 +0.8 +0.8 +0.6 +0.6 +0.6 +0.4 +0.2 +0.1
+    same 40        dokunulan 0.60 | dokunulmayan 0.48 | KL 0.110 | φ +0.9 +0.9 +0.9 +0.9 +0.9 +0.9 +0.9 +0.9 +0.8 +0.8 +0.7 +0.5 +0.3 +0.2
+    same 80        dokunulan 0.99 | dokunulmayan 0.64 | KL 0.147 | φ +1.0 +1.2 +1.3 +1.3 +1.3 +1.4 +1.4 +1.4 +1.4 +1.6 +1.6 +1.3 +0.7 +0.4
+    same 160       dokunulan 0.95 | dokunulmayan 0.47 | KL 0.057 | φ +1.1 +1.3 +1.6 +1.6 +1.7 +1.7 +1.7 +1.7 +1.7 +1.8 +1.8 +1.6 +0.9 +0.4
+    same +ayna     dokunulan 0.43 | dokunulmayan 0.68 | KL 0.806 | φ +1.1 +1.3 +1.6 +1.6 +1.7 +1.7 +1.7 +1.7 +1.7 +1.8 +1.8 -1.1 -0.6 -0.2
+    masked 10      dokunulan 0.46 | dokunulmayan 0.41 | KL 2.124 | φ +0.9 +0.9 +0.8 +0.8 +0.8 +0.8 +0.8 +0.8 +0.7 +0.7 +0.6 +0.4 +0.2 +0.1
+    masked 20      dokunulan 0.41 | dokunulmayan 0.43 | KL 0.871 | φ +0.9 +0.9 +0.8 +0.8 +0.7 +0.7 +0.7 +0.7 +0.6 +0.6 +0.5 +0.3 +0.2 +0.1
+    masked 40      dokunulan 0.80 | dokunulmayan 0.60 | KL 1.157 | φ +1.0 +0.9 +0.9 +0.9 +0.9 +0.8 +0.8 +0.8 +0.8 +0.8 +0.8 +0.5 +0.3 +0.2
+    masked 80      dokunulan 1.00 | dokunulmayan 0.83 | KL 1.221 | φ +1.1 +1.3 +1.4 +1.5 +1.5 +1.5 +1.5 +1.5 +1.5 +1.7 +1.8 +1.1 +0.4 +0.2
+    masked 160     dokunulan 1.00 | dokunulmayan 0.84 | KL 1.108 | φ +1.2 +1.6 +1.9 +2.0 +2.0 +2.0 +2.1 +2.0 +2.0 +2.2 +2.3 +1.6 +0.7 +0.2
+    masked +ayna   dokunulan 0.60 | dokunulmayan 0.55 | KL 1.481 | φ +1.2 +1.6 +1.9 +2.0 +2.0 +2.0 +2.1 +2.0 +2.0 +2.2 +2.3 -1.2 -0.7 -0.3
+    other 10       dokunulan 0.47 | dokunulmayan 0.47 | KL 9.017 | φ +0.9 +0.9 +0.8 +0.8 +0.8 +0.8 +0.8 +0.8 +0.6 +0.6 +0.5 +0.3 +0.2 +0.1
+    other 20       dokunulan 0.52 | dokunulmayan 0.49 | KL 9.470 | φ +0.9 +0.9 +0.8 +0.8 +0.7 +0.7 +0.7 +0.7 +0.5 +0.5 +0.4 +0.3 +0.2 +0.1
+    other 40       dokunulan 0.75 | dokunulmayan 0.57 | KL 10.267 | φ +0.9 +1.0 +0.9 +1.0 +0.9 +0.9 +0.9 +0.9 +0.8 +1.0 +0.9 +0.7 +0.4 +0.2
+    other 80       dokunulan 1.00 | dokunulmayan 0.84 | KL 10.643 | φ +1.1 +1.4 +1.6 +1.7 +1.7 +1.7 +1.7 +1.7 +1.8 +1.8 +1.9 +1.6 +0.6 +0.1
+    other 160      dokunulan 1.00 | dokunulmayan 0.90 | KL 10.362 | φ +1.2 +1.6 +1.8 +1.9 +2.0 +2.0 +2.0 +2.0 +2.1 +2.2 +2.2 +1.9 +0.8 +0.1
+    other +ayna    dokunulan 0.63 | dokunulmayan 0.60 | KL 9.404 | φ +1.2 +1.6 +1.8 +1.9 +2.0 +2.0 +2.0 +2.0 +2.1 +2.2 +2.2 -1.1 -0.6 -0.3
+    none 10        dokunulan 0.06 | dokunulmayan 0.05 | KL 0.206 | φ +0.9 +0.9 +0.9 +0.9 +0.9 +0.9 +0.9 +0.9 +0.9 +0.9 +0.9 +0.8 +0.7 +0.6
+    none 20        dokunulan 0.53 | dokunulmayan 0.40 | KL 3.681 | φ +0.9 +0.9 +0.8 +0.8 +0.8 +0.8 +0.8 +0.8 +0.7 +0.7 +0.7 +0.4 +0.3 +0.1
+    none 40        dokunulan 0.47 | dokunulmayan 0.49 | KL 10.015 | φ +0.9 +0.9 +0.8 +0.8 +0.7 +0.7 +0.7 +0.7 +0.5 +0.4 +0.4 +0.2 +0.1 +0.0
+    none 80        dokunulan 0.83 | dokunulmayan 0.54 | KL 10.143 | φ +0.9 +0.9 +0.8 +0.9 +0.8 +0.8 +0.8 +0.8 +0.6 +0.7 +0.7 +0.4 +0.2 +0.1
+    none 160       dokunulan 1.00 | dokunulmayan 0.87 | KL 15.079 | φ +1.0 +1.2 +1.3 +1.3 +1.3 +1.4 +1.4 +1.4 +1.3 +1.4 +1.3 +1.0 +0.4 +0.1
+    none +ayna     dokunulan 0.37 | dokunulmayan 0.48 | KL 14.454 | φ +1.0 +1.2 +1.3 +1.3 +1.3 +1.4 +1.4 +1.4 +1.3 +1.4 +1.3 -0.8 -0.4 -0.1
+== hu_harmony | uyum [0.99, 0.78, 0.94, 0.93, 0.95, 0.95] | dönüşümlü belirteç 1822 | korunan konum 0.27
+    ayna@25        dokunulan 0.87 | dokunulmayan 0.65 | KL 0.262 | φ +1.0 +1.0 +1.0 +1.0 +1.0 +1.0 +1.0 +1.0 +1.0 +1.0 +1.0 +1.0 +0.9 -0.9
+    same 10        dokunulan 0.39 | dokunulmayan 0.44 | KL 0.887 | φ +1.0 +0.9 +0.8 +0.8 +0.8 +0.7 +0.7 +0.7 +0.5 +0.5 +0.5 +0.3 +0.2 +0.1
+    same 20        dokunulan 0.50 | dokunulmayan 0.40 | KL 0.136 | φ +1.0 +0.9 +0.8 +0.8 +0.8 +0.7 +0.7 +0.7 +0.6 +0.5 +0.5 +0.3 +0.2 +0.2
+    same 40        dokunulan 0.74 | dokunulmayan 0.37 | KL 0.116 | φ +1.0 +0.9 +0.9 +0.9 +0.9 +0.9 +0.9 +0.8 +0.7 +0.6 +0.6 +0.3 +0.3 +0.3
+    same 80        dokunulan 0.88 | dokunulmayan 0.30 | KL 0.081 | φ +1.0 +1.1 +1.2 +1.2 +1.2 +1.3 +1.2 +1.2 +1.2 +1.2 +1.3 +0.8 +0.6 +0.5
+    same 160       dokunulan 0.81 | dokunulmayan 0.10 | KL 0.034 | φ +1.0 +1.1 +1.3 +1.3 +1.4 +1.4 +1.4 +1.4 +1.5 +1.5 +1.5 +1.0 +0.8 +0.6
+    same +ayna     dokunulan 0.97 | dokunulmayan 0.77 | KL 0.317 | φ +1.0 +1.1 +1.3 +1.3 +1.4 +1.4 +1.4 +1.4 +1.5 +1.5 +1.5 +1.0 +0.8 -0.5
+    masked 10      dokunulan 0.38 | dokunulmayan 0.44 | KL 2.491 | φ +1.0 +0.9 +0.8 +0.8 +0.7 +0.6 +0.6 +0.6 +0.5 +0.4 +0.4 +0.2 +0.2 +0.1
+    masked 20      dokunulan 0.54 | dokunulmayan 0.45 | KL 0.554 | φ +1.0 +0.9 +0.8 +0.8 +0.8 +0.7 +0.7 +0.6 +0.5 +0.5 +0.5 +0.3 +0.2 +0.1
+    masked 40      dokunulan 0.74 | dokunulmayan 0.44 | KL 0.637 | φ +1.0 +0.9 +0.9 +0.9 +0.9 +0.8 +0.8 +0.8 +0.7 +0.7 +0.7 +0.4 +0.4 +0.3
+    masked 80      dokunulan 0.97 | dokunulmayan 0.50 | KL 0.821 | φ +1.0 +1.1 +1.2 +1.3 +1.3 +1.3 +1.3 +1.3 +1.2 +1.3 +1.4 +0.9 +0.7 +0.6
+CIKIS -15
+>>> python experiments/g3_shield.py --model Qwen/Qwen3-0.6B-Base
+MODEL Qwen/Qwen3-0.6B-Base | cuda | 28 katman
+== tr_harmony | uyum [0.88, 0.855, 0.872, 0.872, 0.892, 0.865] | ayna katmanı 25 | tek belirteçli kardeş ['ablative', 'locative', 'comitative', 'equative']
+  mirror                 ρ plural:-0.99 ablative:-1.02 locative:-1.03 comitativ:-0.99 equative:-0.87 plural_da:-0.49 | φ ilk +0.9 son -0.7 | KL kural-dışı 0.018 başka dil 0.023
+  mirror_true_labels     ρ plural:-0.95 ablative:-0.98 locative:-1.02 comitativ:-0.97 equative:-0.87 plural_da:-0.17 | φ ilk +0.9 son -0.8 | KL kural-dışı 0.015 başka dil 0.023
+  erase                  ρ plural:+0.04 ablative:+0.02 locative:+0.02 comitativ:+0.04 equative:+0.10 plural_da:+0.32 | φ ilk +0.9 son +0.2 | KL kural-dışı 0.005 başka dil 0.005
+  random                 ρ plural:+1.00 ablative:+0.99 locative:+0.99 comitativ:+1.00 equative:+0.99 plural_da:+0.98 | φ ilk +0.9 son +0.9 | KL kural-dışı 0.006 başka dil 0.055
+  all s0 (2574)          ρ plural:-0.59 ablative:+0.34 locative:+0.54 comitativ:+0.50 equative:+0.52 plural_da:+0.87 | φ ilk +1.5 son +0.6 | KL kural-dışı 0.012 başka dil 0.010
+     + ayna              ρ plural:-1.89 ablative:-0.99 locative:-0.87 comitativ:-0.93 equative:-0.82 plural_da:-0.50 | φ ilk +1.5 son +0.5 | KL kural-dışı 0.029 başka dil 0.034
+  open s0 (0)            ρ plural:-3.01 ablative:-1.53 locative:-1.20 comitativ:-1.27 equative:-1.45 plural_da:-0.67 | φ ilk +2.0 son +0.7 | KL kural-dışı 0.019 başka dil 0.030
+     + ayna              ρ plural:-2.84 ablative:-1.36 locative:-0.98 comitativ:-1.08 equative:-1.24 plural_da:-0.87 | φ ilk +2.0 son +1.3 | KL kural-dışı 0.037 başka dil 0.052
+  local s0 (0)           ρ plural:-1.48 ablative:-1.45 locative:-1.78 comitativ:-1.25 equative:-1.39 plural_da:-0.70 | φ ilk +0.9 son -1.2 | KL kural-dışı 0.074 başka dil 0.019
+     + ayna              ρ plural:+0.32 ablative:-0.02 locative:+0.11 comitativ:-0.08 equative:-0.02 plural_da:+0.00 | φ ilk +0.9 son -0.4 | KL kural-dışı 0.073 başka dil 0.041
+  shield:ablative s0 (67) ρ plural:-1.47 ablative:-0.11 locative:+0.03 comitativ:-0.03 equative:-0.10 plural_da:+0.05 | φ ilk +1.3 son +0.3 | KL kural-dışı 0.021 başka dil 0.016
+     + ayna              ρ plural:-1.96 ablative:-0.61 locative:-0.51 comitativ:-0.63 equative:-0.62 plural_da:-0.22 | φ ilk +1.3 son +0.2 | KL kural-dışı 0.038 başka dil 0.037
+  shield:locative s0 (135) ρ plural:-1.33 ablative:+0.03 locative:+0.17 comitativ:+0.08 equative:+0.14 plural_da:+0.21 | φ ilk +1.6 son +0.5 | KL kural-dışı 0.022 başka dil 0.021
+     + ayna              ρ plural:-2.15 ablative:-0.80 locative:-0.71 comitativ:-0.85 equative:-0.72 plural_da:-0.38 | φ ilk +1.6 son +0.4 | KL kural-dışı 0.040 başka dil 0.043
+  shield:comitative s0 (142) ρ plural:-1.68 ablative:-0.33 locative:-0.00 comitativ:-0.09 equative:-0.04 plural_da:+0.21 | φ ilk +1.4 son +0.4 | KL kural-dışı 0.019 başka dil 0.017
+     + ayna              ρ plural:-2.27 ablative:-0.92 locative:-0.65 comitativ:-0.81 equative:-0.68 plural_da:-0.23 | φ ilk +1.4 son +0.3 | KL kural-dışı 0.036 başka dil 0.041
+  shield:equative s0 (55) ρ plural:-2.34 ablative:-0.46 locative:-0.17 comitativ:-0.24 equative:-0.10 plural_da:-0.06 | φ ilk +1.5 son +0.4 | KL kural-dışı 0.024 başka dil 0.026
+     + ayna              ρ plural:-2.71 ablative:-0.79 locative:-0.61 comitativ:-0.73 equative:-0.56 plural_da:-0.24 | φ ilk +1.5 son +0.3 | KL kural-dışı 0.041 başka dil 0.048
+== hu_harmony | uyum [0.98, 0.842, 0.935, 0.982, 0.972, 0.992] | ayna katmanı 25 | tek belirteçli kardeş ['dative', 'sublative']
+  mirror                 ρ inessive:-0.87 dative:-0.80 sublative:-0.85 adessive:-0.18 elative:-0.23 ablative:-0.66 | φ ilk +1.0 son -0.9 | KL kural-dışı 0.036 başka dil 0.016
+  mirror_true_labels     ρ inessive:-0.86 dative:-0.82 sublative:-0.85 adessive:-0.12 elative:-0.29 ablative:-0.60 | φ ilk +1.0 son -0.9 | KL kural-dışı 0.033 başka dil 0.016
+  erase                  ρ inessive:+0.09 dative:+0.12 sublative:+0.10 adessive:+0.43 elative:+0.42 ablative:+0.17 | φ ilk +1.0 son +0.1 | KL kural-dışı 0.006 başka dil 0.004
+  random                 ρ inessive:+0.99 dative:+0.99 sublative:+0.98 adessive:+0.99 elative:+0.99 ablative:+1.00 | φ ilk +1.0 son +1.0 | KL kural-dışı 0.005 başka dil 0.073
+  all s0 (3425)          ρ inessive:-0.09 dative:+0.71 sublative:+0.61 adessive:+0.85 elative:+0.85 ablative:+0.76 | φ ilk +1.4 son +0.2 | KL kural-dışı 0.006 başka dil 0.006
+     + ayna              ρ inessive:-1.35 dative:-0.68 sublative:-0.82 adessive:-0.20 elative:-0.22 ablative:-0.58 | φ ilk +1.4 son -0.2 | KL kural-dışı 0.043 başka dil 0.022
+  open s0 (0)            ρ inessive:-3.35 dative:+0.08 sublative:-0.66 adessive:-0.16 elative:-0.08 ablative:-0.72 | φ ilk +1.6 son +0.1 | KL kural-dışı 0.022 başka dil 0.038
+     + ayna              ρ inessive:-3.69 dative:-0.35 sublative:-1.13 adessive:-0.36 elative:-0.37 ablative:-0.90 | φ ilk +1.6 son -0.2 | KL kural-dışı 0.060 başka dil 0.056
+  local s0 (0)           ρ inessive:-2.08 dative:-1.08 sublative:-1.34 adessive:-1.54 elative:-0.21 ablative:-0.70 | φ ilk +1.0 son +0.3 | KL kural-dışı 0.060 başka dil 0.019
+     + ayna              ρ inessive:+0.16 dative:-0.53 sublative:-0.55 adessive:-0.04 elative:+0.01 ablative:-0.60 | φ ilk +1.0 son -0.7 | KL kural-dışı 0.085 başka dil 0.036
+  shield:dative s0 (197) ρ inessive:-0.62 dative:+0.38 sublative:+0.16 adessive:+0.30 elative:+0.37 ablative:+0.17 | φ ilk +1.2 son +0.2 | KL kural-dışı 0.016 başka dil 0.016
+     + ayna              ρ inessive:-1.43 dative:-0.52 sublative:-0.79 adessive:-0.34 elative:-0.28 ablative:-0.58 | φ ilk +1.2 son -0.0 | KL kural-dışı 0.053 başka dil 0.034
+  shield:sublative s0 (253) ρ inessive:-0.35 dative:+0.50 sublative:+0.33 adessive:+0.32 elative:+0.54 ablative:+0.32 | φ ilk +1.3 son +0.2 | KL kural-dışı 0.016 başka dil 0.019
+     + ayna              ρ inessive:-1.41 dative:-0.64 sublative:-0.88 adessive:-0.45 elative:-0.31 ablative:-0.56 | φ ilk +1.3 son +0.2 | KL kural-dışı 0.055 başka dil 0.037
+== en_number | uyum [0.982, 0.978, 0.988, 0.962, 0.948, 0.975] | ayna katmanı 21 | tek belirteçli kardeş ['be_past', 'have', 'do', 'need', 'seem']
+  mirror                 ρ be_presen:-0.72 be_past:-0.70 have:-0.79 do:-0.79 need:-0.84 seem:-0.79 | φ ilk +1.0 son -0.8 | KL kural-dışı 0.113 başka dil 0.083
+  mirror_true_labels     ρ be_presen:-0.71 be_past:-0.69 have:-0.77 do:-0.76 need:-0.83 seem:-0.76 | φ ilk +1.0 son -0.9 | KL kural-dışı 0.102 başka dil 0.094
+  erase                  ρ be_presen:+0.09 be_past:+0.10 have:+0.08 do:+0.10 need:+0.08 seem:+0.10 | φ ilk +1.0 son +0.1 | KL kural-dışı 0.019 başka dil 0.016
+  random                 ρ be_presen:+0.99 be_past:+0.99 have:+1.00 do:+0.99 need:+0.99 seem:+1.00 | φ ilk +1.0 son +1.0 | KL kural-dışı 0.042 başka dil 0.043
+  all s0 (302)           ρ be_presen:-2.26 be_past:-1.88 have:-2.00 do:-2.06 need:-1.91 seem:-2.16 | φ ilk +1.0 son +0.0 | KL kural-dışı 0.012 başka dil 0.012
+     + ayna              ρ be_presen:-1.76 be_past:-1.58 have:-1.83 do:-1.86 need:-1.78 seem:-1.88 | φ ilk +1.0 son -0.6 | KL kural-dışı 0.125 başka dil 0.093
+  open s0 (0)            ρ be_presen:-3.41 be_past:-3.09 have:-2.94 do:-3.00 need:-3.03 seem:-3.01 | φ ilk +1.0 son -0.1 | KL kural-dışı 0.016 başka dil 0.017
+     + ayna              ρ be_presen:-2.84 be_past:-2.60 have:-2.66 do:-2.70 need:-2.75 seem:-2.72 | φ ilk +1.0 son -0.4 | KL kural-dışı 0.123 başka dil 0.092

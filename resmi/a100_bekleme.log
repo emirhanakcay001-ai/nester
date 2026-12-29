@@ -1,0 +1,192 @@
+# A100 bekleme günlüğü (27 Aralık 2026, Türkiye saati). Bekleme döngülerinin ham çıktısı; elle düzenlenmez, sona eklenir.
+# İlk döngüden önce 17:12-17:27 arasında elle yapılan beş istek (hepsi aynı yanıt) bu dosyada yoktur. Beklerken makine açılmadı, birim harcanmadı.
+# --- 1. döngü (17:32-19:34; 19:34'te durduruldu ve yerine araclar/colab.py bekle başlatıldı) ---
+deneme 1: HTTP 503 while allocating A100 17:32:36
+deneme 2: HTTP 503 while allocating A100 17:37:53
+deneme 3: HTTP 503 while allocating A100 17:43:09
+deneme 4: HTTP 503 while allocating A100 17:48:25
+deneme 5: HTTP 503 while allocating A100 17:53:41
+deneme 6: HTTP 503 while allocating A100 17:58:59
+deneme 7: HTTP 503 while allocating A100 18:04:18
+deneme 8: HTTP 503 while allocating A100 18:09:34
+deneme 9: HTTP 503 while allocating A100 18:14:49
+deneme 10: HTTP 503 while allocating A100 18:20:05
+deneme 11: HTTP 503 while allocating A100 18:25:22
+deneme 12: HTTP 503 while allocating A100 18:30:37
+deneme 13: HTTP 503 while allocating A100 18:35:53
+deneme 14: HTTP 503 while allocating A100 18:41:09
+deneme 15: HTTP 503 while allocating A100 18:46:24
+deneme 16: HTTP 503 while allocating A100 18:51:40
+deneme 17: HTTP 503 while allocating A100 18:56:56
+deneme 18: HTTP 503 while allocating A100 19:02:12
+deneme 19: HTTP 503 while allocating A100 19:07:28
+deneme 20: HTTP 503 while allocating A100 19:12:44
+deneme 21: HTTP 503 while allocating A100 19:18:00
+deneme 22: HTTP 503 while allocating A100 19:23:16
+deneme 23: HTTP 503 while allocating A100 19:28:34
+deneme 24: HTTP 503 while allocating A100 19:33:49
+
+[killed]
+# --- 2. döngü (araclar/colab.py bekle --gpu A100 --deneme 200 --aralik 120 --emniyet 15; 19:35'te başladı) ---
+deneme 1/200 19:38:14: HTTP 503 while allocating A100.
+deneme 2/200 19:43:30: HTTP 503 while allocating A100.
+deneme 3/200 19:48:46: HTTP 503 while allocating A100.
+deneme 4/200 19:54:01: HTTP 503 while allocating A100.
+deneme 5/200 19:59:17: HTTP 503 while allocating A100.
+deneme 6/200 20:04:33: HTTP 503 while allocating A100.
+deneme 7/200 20:09:50: HTTP 503 while allocating A100.
+deneme 8/200 20:15:05: HTTP 503 while allocating A100.
+deneme 9/200 20:20:20: HTTP 503 while allocating A100.
+deneme 10/200 20:25:36: HTTP 503 while allocating A100.
+deneme 11/200 20:30:52: HTTP 503 while allocating A100.
+deneme 12/200 20:36:08: HTTP 503 while allocating A100.
+deneme 13/200 20:41:24: HTTP 503 while allocating A100.
+deneme 14/200 20:46:41: HTTP 503 while allocating A100.
+deneme 15/200 20:51:57: HTTP 503 while allocating A100.
+deneme 16/200 20:57:13: HTTP 503 while allocating A100.
+deneme 17/200 21:02:30: HTTP 503 while allocating A100.
+deneme 18/200 21:07:45: HTTP 503 while allocating A100.
+makine açık ama hazırlanamadı (colab exec başarısız: [colab] Session 'nester' not found.); boşta birim harcıyor: `hazirla` ya da `kapat`
+
+
+# Döngü 21:07'deki 18. denemeden sonra durdu: hesapta bu araçla açılmamış bir oturum vardı (colab sessions: 'Hardware: CPU | Shape: High-RAM'; benim
+# tarayıcıdan açtığım defter). Araç, başka bir oturum açıkken yeni makine istemez. Boşta kapatan bekçi elle durduruldu; o oturuma dokunulmadı.
+
+# --- 21:05 dolayı: Colab Pro+ aldım (hesap 32,51 -> 463,51 birim) ve daha güçlü kartları denemeye başladım. Aşağıdakiler tek tek isteklerdir. ---
+# 21:14 colab new -s nester --gpu H100 (olağan biçim):
+başladı 21:14:24
+[colab] Creating session 'nester'...
+[colab] Backend returned HTTP 503 while allocating H100. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+ÇIKIŞ 1
+bitti 21:17:39
+
+# 21:20-21:25 Colab'ın tarayıcı arayüzünde (bir örnek defterde) A100 seçilip bağlanıldı; arayüzün yanıtı:
+#   'The selected GPU type was not available. You are now connected to a L4.' (arayüz, seçilen kart yoksa kendiliğinden başka karta bağlanıyor).
+#   Deneme oturumu hemen kapatıldı. H100 seçilince arayüz 'Too many sessions' dedi (deneme oturumu o an açıktı); H100'ün arayüzden bağlanıp bağlanmadığı görülmedi.
+# 21:25 colab new -s nester --gpu A100 --high-mem (yüksek bellekli biçim):
+başladı 21:25:10
+[colab] Creating session 'nester'...
+[colab] Allocation refused (precondition failed). This can mean too many active sessions, or a temporary usage or capacity limit for the requested runtime. Run `colab stop` to free up a session, wait and retry, or try a different accelerator.
+ÇIKIŞ 1
+bitti 21:26:44
+[?] gpu-a100-hm-euw4a0-2veaspou3b1rl | Hardware: A100 | Shape: High-RAM | Variant: GPU
+
+#   (O an hesapta bu araçla açılmamış bir A100 oturumu vardı; 21:27'de kapandı. O sırada
+#   kendi Colab oturumumu kapatmıştım. Bu oturumda hiçbir şey koşturulmadı.)
+# 21:28 araclar/colab.py bekle --gpu A100 --yuksek --deneme 3 --aralik 60 --emniyet 20 (ikinci denemeden sonra elle durduruldu):
+deneme 1/3 21:31:11: HTTP 503 while allocating A100.
+deneme 2/3 21:35:27: HTTP 503 while allocating A100.
+# 21:36 sırayla üç seçenek (A100 yüksek bellek, A100, H100 yüksek bellek), her biri bekle --deneme 1 ile; 21:53'te elle durduruldu:
+TUR 1 21:36:08: A100 --yuksek isteniyor
+deneme 1/1 21:39:23: HTTP 503 while allocating A100.
+TUR 1 21:39:31: A100 isteniyor
+deneme 1/1 21:42:46: HTTP 503 while allocating A100.
+TUR 1 21:42:53: H100 --yuksek isteniyor
+deneme 1/1 21:42:55: You may not have quota or entitlement for this accelerator on your account. Try a different one (e.g. --gpu T4) or omit --gpu/--tpu for a CPU runtime.
+TUR 2 21:43:02: A100 --yuksek isteniyor
+deneme 1/1 21:46:17: HTTP 503 while allocating A100.
+TUR 2 21:46:24: A100 isteniyor
+deneme 1/1 21:49:40: HTTP 503 while allocating A100.
+TUR 2 21:49:47: H100 --yuksek isteniyor
+deneme 1/1 21:49:49: You may not have quota or entitlement for this accelerator on your account. Try a different one (e.g. --gpu T4) or omit --gpu/--tpu for a CPU runtime.
+TUR 3 21:49:55: A100 --yuksek isteniyor
+deneme 1/1 21:53:12: HTTP 503 while allocating A100.
+
+# --- 21:53: kalıcı nöbet (araclar/colab.py bekle --secenekler "A100:yuksek,A100" --deneme 400 --aralik 5 --emniyet 20). H100 nöbete alınmadı:
+# ön kayıt A100 diyor; H100 ancak koşudan önce yazılmış bir sapmayla kullanılabilir. Çıktısı nöbet bitince buraya eklenecek. ---
+
+# 21:53 nöbetinin çıktısı (bekle --secenekler "A100:yuksek,A100"; 22:03'te ekran kartı provası için elle durduruldu):
+deneme 1/400 21:56:36 [A100 yüksek bellek]: HTTP 503 while allocating A100.
+deneme 2/400 21:59:57 [A100]: HTTP 503 while allocating A100.
+deneme 3/400 22:03:17 [A100 yüksek bellek]: HTTP 503 while allocating A100.
+# 22:03-22:17: T4'te ekran kartı provası (results/dev/k10_ekran_karti_provasi/); nöbet bu sürede kapalıydı.
+# 22:19 nöbetinin çıktısı (aynı komut):
+deneme 1/400 22:22:08 [A100 yüksek bellek]: HTTP 503 while allocating A100.
+deneme 2/400 22:25:28 [A100]: HTTP 503 while allocating A100.
+deneme 3/400 22:28:49 [A100 yüksek bellek]: HTTP 503 while allocating A100.
+deneme 4/400 22:32:09 [A100]: HTTP 503 while allocating A100.
+deneme 5/400 22:35:30 [A100 yüksek bellek]: HTTP 503 while allocating A100.
+deneme 6/400 22:38:51 [A100]: HTTP 503 while allocating A100.
+deneme 7/400 22:42:13 [A100 yüksek bellek]: HTTP 503 while allocating A100.
+deneme 8/400 22:45:34 [A100]: HTTP 503 while allocating A100.
+deneme 9/400 22:48:55 [A100 yüksek bellek]: HTTP 503 while allocating A100.
+deneme 10/400 22:52:17 [A100]: HTTP 503 while allocating A100.
+deneme 11/400 22:55:39 [A100 yüksek bellek]: HTTP 503 while allocating A100.
+deneme 12/400 22:59:00 [A100]: HTTP 503 while allocating A100.
+deneme 13/400 23:02:22 [A100 yüksek bellek]: HTTP 503 while allocating A100.
+deneme 14/400 23:05:44 [A100]: HTTP 503 while allocating A100.
+deneme 15/400 23:09:05 [A100 yüksek bellek]: HTTP 503 while allocating A100.
+deneme 16/400 23:12:27 [A100]: HTTP 503 while allocating A100.
+deneme 17/400 23:15:48 [A100 yüksek bellek]: HTTP 503 while allocating A100.
+makine açık ama hazırlanamadı (colab exec başarısız: [colab] Session 'nester' not found.); boşta birim harcıyor: `hazirla` ya da `kapat`
+# Bu nöbet 23:15'teki 17. denemeden sonra durdu: yanlışlıkla bir Colab oturumu açmıştım; araç, hesapta başka bir oturum açıkken
+# yeni makine isteyemez. Nöbet o gece, böyle bir oturum kapanana dek bekleyip sürecek biçimde değiştirildi.
+
+# --- 23:19: A100 yanında H100 ve G4'ün de denenmesine karar verdim (resmi/sapmalar.md, Ek). 23:22 nöbeti: bekle --secenekler "A100:yuksek,A100,H100,G4"
+# (23:30'da, sağlamlaştırılmış sürümle değiştirmek için iki istek arasında elle durduruldu):
+deneme 1/600 23:24:11 [A100 yüksek bellek]: HTTP 503 while allocating A100.
+deneme 2/600 23:27:32 [A100]: HTTP 503 while allocating A100.
+deneme 3/600 23:30:54 [H100]: HTTP 503 while allocating H100.
+# 23:31: aynı seçeneklerle kalıcı nöbet (deneme 600, aralık 5 sn, bekçi 25 dk). Çıktısı nöbet bitince buraya eklenecek.
+# --- 23:31 nöbetinin ham çıktısı (27 Aralık 23:34 – 28 Aralık 01:11; proje klasörü SSD'ye taşınırken, iki istek arasında elle durduruldu):
+deneme 1/600 23:34:23 [A100 yüksek bellek]: HTTP 503 while allocating A100.
+deneme 2/600 23:37:45 [A100]: HTTP 503 while allocating A100.
+deneme 3/600 23:41:05 [H100]: HTTP 503 while allocating H100.
+deneme 4/600 23:44:26 [G4]: HTTP 503 while allocating G4.
+deneme 5/600 23:47:48 [A100 yüksek bellek]: HTTP 503 while allocating A100.
+deneme 6/600 23:51:09 [A100]: HTTP 503 while allocating A100.
+deneme 7/600 23:54:31 [H100]: HTTP 503 while allocating H100.
+deneme 8/600 23:57:53 [G4]: HTTP 503 while allocating G4.
+deneme 9/600 00:01:14 [A100 yüksek bellek]: HTTP 503 while allocating A100.
+deneme 10/600 00:04:35 [A100]: HTTP 503 while allocating A100.
+deneme 11/600 00:07:56 [H100]: HTTP 503 while allocating H100.
+deneme 12/600 00:11:18 [G4]: HTTP 503 while allocating G4.
+deneme 13/600 00:14:38 [A100 yüksek bellek]: HTTP 503 while allocating A100.
+deneme 14/600 00:17:59 [A100]: HTTP 503 while allocating A100.
+deneme 15/600 00:21:20 [H100]: HTTP 503 while allocating H100.
+deneme 16/600 00:24:41 [G4]: HTTP 503 while allocating G4.
+deneme 17/600 00:28:02 [A100 yüksek bellek]: HTTP 503 while allocating A100.
+deneme 18/600 00:31:23 [A100]: HTTP 503 while allocating A100.
+deneme 19/600 00:34:44 [H100]: HTTP 503 while allocating H100.
+deneme 20/600 00:38:04 [G4]: HTTP 503 while allocating G4.
+deneme 21/600 00:41:25 [A100 yüksek bellek]: HTTP 503 while allocating A100.
+deneme 22/600 00:44:47 [A100]: HTTP 503 while allocating A100.
+deneme 23/600 00:48:08 [H100]: HTTP 503 while allocating H100.
+deneme 24/600 00:51:27 [G4]: HTTP 503 while allocating G4.
+deneme 25/600 00:54:48 [A100 yüksek bellek]: HTTP 503 while allocating A100.
+deneme 26/600 00:58:09 [A100]: HTTP 503 while allocating A100.
+deneme 27/600 01:01:30 [H100]: HTTP 503 while allocating H100.
+deneme 28/600 01:04:51 [G4]: HTTP 503 while allocating G4.
+deneme 29/600 01:08:11 [A100 yüksek bellek]: HTTP 503 while allocating A100.
+deneme 30/600 01:11:34 [A100]: HTTP 503 while allocating A100.
+
+[exited with code 144]
+# --- 28 Aralık 01:15: aynı seçeneklerle nöbet SSD'deki klasörden yeniden başlatıldı. Ham çıktısı (21. denemede kart verildi):
+deneme 1/600 01:17:18 [A100 yüksek bellek]: HTTP 503 while allocating A100.
+deneme 2/600 01:20:39 [A100]: HTTP 503 while allocating A100.
+deneme 3/600 01:24:00 [H100]: HTTP 503 while allocating H100.
+deneme 4/600 01:27:22 [G4]: HTTP 503 while allocating G4.
+deneme 5/600 01:30:42 [A100 yüksek bellek]: HTTP 503 while allocating A100.
+deneme 6/600 01:34:03 [A100]: HTTP 503 while allocating A100.
+deneme 7/600 01:37:24 [H100]: HTTP 503 while allocating H100.
+deneme 8/600 01:40:45 [G4]: HTTP 503 while allocating G4.
+deneme 9/600 01:44:06 [A100 yüksek bellek]: HTTP 503 while allocating A100.
+deneme 10/600 01:47:29 [A100]: HTTP 503 while allocating A100.
+deneme 11/600 01:50:50 [H100]: HTTP 503 while allocating H100.
+deneme 12/600 01:54:11 [G4]: HTTP 503 while allocating G4.
+deneme 13/600 01:57:33 [A100 yüksek bellek]: HTTP 503 while allocating A100.
+deneme 14/600 02:00:53 [A100]: HTTP 503 while allocating A100.
+deneme 15/600 02:04:15 [H100]: HTTP 503 while allocating H100.
+deneme 16/600 02:07:37 [G4]: HTTP 503 while allocating G4.
+deneme 17/600 02:10:58 [A100 yüksek bellek]: HTTP 503 while allocating A100.
+deneme 18/600 02:14:19 [A100]: HTTP 503 while allocating A100.
+deneme 19/600 02:17:39 [H100]: HTTP 503 while allocating H100.
+deneme 20/600 02:21:00 [G4]: HTTP 503 while allocating G4.
+yuklendi
+depo kaydı: 7f42fcf5da
+makine hazır
+MAKİNE HAZIR: NVIDIA A100-SXM4-80GB, 81920 MiB (A100, yüksek bellekli biçim; 21. deneme, 02:23:30)
+
+[exited with code 0]
+# --- 28 Aralık 02:23:30: verilen kart NVIDIA A100-SXM4-80GB (81920 MiB). Ön kayıttaki kart A100 (40 GB) olduğu için, önceden yazılmış kural gereği
+# (resmi/sapmalar.md, Ek, madde 3) asıl deneyden önce kart denetimi başlatıldı: python araclar/kart_denetimi.py kos a100_80gb (02:25).

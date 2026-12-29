@@ -1,0 +1,210 @@
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python experiments/k14_arac_sinamasi.py --model flax-community/gpt-2-spanish --hucre en_number:be_present:ters --hucre es_gender:new:ters --hucre en_number:be_present:ters:bicim --hucre es_gender:low:onar --tohum 0 --kelime a9f45b8d7974a6e336951b4ce39f9053086016c2f2e6dc0026c9998d50965ffa --out results/arac-sinama
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: flax-community/gpt-2-spanish
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...11}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+== gpt-2-spanish (0.12 milyar, 16 bit, 36 sn) boşta 26.4 W
+  gpt-2-spanish_en_number_be_present_ters_t0 37 sn | düzeltilen %4→araç %94 yalın %94 | korunan - | dur 160 | öngörü hatası 10.8 | araç/yalın kardes:+30/+30 havuz:+6/+6 gercek:+46/+46 istisna:+14/+14 dil:es_gender:+3/+3
+  gpt-2-spanish_es_gender_new_ters_t0 34 sn | düzeltilen %6→araç %98 yalın %98 | korunan - | dur 160 | öngörü hatası 12.4 | araç/yalın kardes:+48/+48 gercek:+7/+7 istisna:+20/+20 dil:en_number:+14/+14 gercek:en_number:+4/+4
+  gpt-2-spanish_en_number_be_present_ters_bicim_t0 24 sn | düzeltilen %4→araç %94 yalın %94 | korunan öteki biçimler | dur 160 | öngörü hatası 10.8 | araç/yalın kardes:-2/+30 havuz:+0/+6 gercek:+46/+46 istisna:+9/+14 dil:es_gender:+3/+3
+  gpt-2-spanish_es_gender_low_onar_t0 36 sn | düzeltilen %46→araç %0 yalın %0 | korunan - | dur 160 | öngörü hatası 3.4 | araç/yalın kardes:-8/-8 gercek:-8/-8 gercek:en_number:+4/+4 istisna-en_number:+5/+5
+CIKIS 0
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python experiments/k14_arac_sinamasi.py --model DeepESP/gpt2-spanish-medium --hucre en_number:be_present:ters --hucre es_number:be:ters --hucre en_number:be_present:ters:bicim --hucre en_number:be_present:onar --hucre es_number:have:onar --tohum 0 --kelime a9f45b8d7974a6e336951b4ce39f9053086016c2f2e6dc0026c9998d50965ffa --out results/arac-sinama
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: DeepESP/gpt2-spanish-medium
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...23}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+== gpt2-spanish-medium (0.35 milyar, 16 bit, 34 sn) boşta 28.9 W
+  gpt2-spanish-medium_en_number_be_present_ters_t0 58 sn | düzeltilen %50→araç %100 yalın %100 | korunan - | dur 100 | öngörü hatası 5.7 | araç/yalın kardes:+32/+19 havuz:-5/-6 gercek:+29/+25 istisna:-5/-5
+  gpt2-spanish-medium_es_number_be_ters_t0 57 sn | düzeltilen %8→araç %100 yalın %100 | korunan en_number, es_gender | dur 80 | öngörü hatası 3.7 | araç/yalın kardes:+66/+68 gercek:+39/+57 gercek:en_number:-4/-4 istisna-en_number:+5/+9 dil:es_gender:-3/+1
+  gpt2-spanish-medium_en_number_be_present_ters_bicim_t0 33 sn | düzeltilen %50→araç %100 yalın %100 | korunan öteki biçimler | dur 100 | öngörü hatası 5.7 | araç/yalın kardes:-23/+19 havuz:-8/-6 gercek:+4/+25 istisna:+0/-5
+  gpt2-spanish-medium_en_number_be_present_onar_t0 48 sn | düzeltilen %50→araç %0 yalın %0 | korunan - | dur 60 | öngörü hatası 4.1 | araç/yalın kardes:-11/-14 gercek:-25/-25 istisna:+14/+18
+  gpt2-spanish-medium_es_number_have_onar_t0 49 sn | düzeltilen %43→araç %0 yalın %0 | korunan - | dur 80 | öngörü hatası 2.0 | araç/yalın kardes:-24/-24 gercek:-16/-16 istisna-en_number:-5/+0 dil:es_gender:-4/-4
+CIKIS 0
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python experiments/k14_arac_sinamasi.py --model TinyLlama/TinyLlama_v1.1 --hucre en_number:be_present:ters --hucre es_gender:new:ters --hucre en_number:be_present:ters:bicim --hucre es_number:go:onar --hucre es_gender:tall:onar --tohum 0 --kelime a9f45b8d7974a6e336951b4ce39f9053086016c2f2e6dc0026c9998d50965ffa --out results/arac-sinama
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== TinyLlama_v1.1 (1.10 milyar, 16 bit, 36 sn) boşta 30.1 W
+  TinyLlama_v1.1_en_number_be_present_ters_t0: 16 duyarlığında taştı (kardes, havuz: puanlarda sayı olmayan değer çıktı; model bu duyarlıkta taşıyor (); b16 ile baştan
+== TinyLlama_v1.1 (1.10 milyar, b16 bit, 13 sn) boşta 30.8 W
+  TinyLlama_v1.1_en_number_be_present_ters_t0 345 sn | düzeltilen %30→araç %100 yalın %100 | korunan es_gender | dur 60 | öngörü hatası 14.8 | araç/yalın kardes:+58/+57 havuz:+54/+48 gercek:+76/+79 istisna:+38/+50 dil:es_gender:-27/+0 gercek:es_gender:-8/+0
+  TinyLlama_v1.1_es_gender_new_ters_t0 321 sn | düzeltilen %44→araç %98 yalın %75 | korunan - | dur 60 | öngörü hatası 4.0 | araç/yalın kardes:+32/+1 gercek:+33/+17 istisna:+32/+18 gercek:en_number:-4/+1 istisna-en_number:-5/-3
+  TinyLlama_v1.1_en_number_be_present_ters_bicim_t0 205 sn | düzeltilen %30→araç %100 yalın %100 | korunan es_gender, öteki biçimler | dur 80 | öngörü hatası 14.8 | araç/yalın kardes:-30/+57 havuz:-23/+48 gercek:+6/+79 istisna:+27/+50 dil:es_gender:-43/+0 gercek:es_gender:-21/+0 istisna-es_gender:+14/+0
+  TinyLlama_v1.1_es_number_go_onar_t0 336 sn | düzeltilen %46→araç %0 yalın %0 | korunan - | dur 60 | öngörü hatası 4.8 | araç/yalın kardes:-26/-23 gercek:-38/-32 gercek:en_number:+8/+3 istisna-en_number:-3/-2 dil:es_gender:-4/-1
+  TinyLlama_v1.1_es_gender_tall_onar_t0 357 sn | düzeltilen %50→araç %7 yalın %17 | korunan en_number | dur 60 | öngörü hatası 4.0 | araç/yalın kardes:-30/-18 gercek:-4/+0 istisna:+5/+0 dil:en_number:-23/+1 gercek:en_number:-15/-1 istisna-en_number:-8/-2
+CIKIS 0
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python experiments/k14_arac_sinamasi.py --model amd/AMD-OLMo-1B --hucre en_number:be_present:ters --hucre tr_harmony:plural:ters --hucre en_number:be_present:ters:bicim --hucre es_number:go:onar --hucre tr_harmony:equative:onar --tohum 0 --kelime a9f45b8d7974a6e336951b4ce39f9053086016c2f2e6dc0026c9998d50965ffa --out results/arac-sinama
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== AMD-OLMo-1B (1.18 milyar, 16 bit, 47 sn) boşta 29.8 W
+  AMD-OLMo-1B_en_number_be_present_ters_t0 100 sn | düzeltilen %2→araç %100 yalın %100 | korunan es_number | dur 160 | öngörü hatası 8.6 | araç/yalın kardes:+98/+98 havuz:+93/+93 gercek:+74/+81 istisna:+30/+33 gercek:tr_harmony:+3/+1 istisna-tr_harmony:+4/+1 dil:hu_harmony:+2/+4 gercek:hu_harmony:+1/+4 istisna-hu_harmony:+10/+6 dil:es_number:-18/+42 gercek:es_number:+0/+39
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPTNeoXTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  AMD-OLMo-1B_tr_harmony_plural_ters_t0 129 sn | düzeltilen %9→araç %100 yalın %100 | korunan hu_harmony | dur 160 | öngörü hatası 6.1 | araç/yalın kardes:+26/+62 gercek:+13/+12 istisna:+5/+3 dil:hu_harmony:-4/+10 gercek:hu_harmony:-5/+12 istisna-hu_harmony:-8/+6 istisna-en_number:-3/-2 dil:es_number:+9/+7
+  AMD-OLMo-1B_en_number_be_present_ters_bicim_t0 37 sn | düzeltilen %2→araç %100 yalın %100 | korunan es_number, öteki biçimler | dur 80 | öngörü hatası 8.6 | araç/yalın kardes:-2/+98 havuz:-6/+93 gercek:+14/+81 istisna:+14/+33 dil:hu_harmony:+1/+4 gercek:hu_harmony:+3/+4 istisna-hu_harmony:-2/+6 dil:es_number:-18/+42 gercek:es_number:+0/+39
+  AMD-OLMo-1B_es_number_go_onar_t0 105 sn | düzeltilen %32→araç %0 yalın %0 | korunan tr_harmony, hu_harmony | dur 140 | öngörü hatası 3.0 | araç/yalın kardes:-23/-22 dil:tr_harmony:-7/+2 gercek:tr_harmony:-6/-2 istisna-tr_harmony:+13/+0 gercek:hu_harmony:-4/+5 istisna-hu_harmony:-10/+4 istisna-en_number:-3/-3
+  AMD-OLMo-1B_tr_harmony_equative_onar_t0 129 sn | düzeltilen %18→araç %0 yalın %0 | korunan hu_harmony, es_number | dur 160 | öngörü hatası 3.0 | araç/yalın kardes:-9/-4 istisna:-2/+9 dil:hu_harmony:-3/+4 gercek:hu_harmony:+8/+5 istisna-hu_harmony:-12/-4 dil:es_number:-18/+2
+CIKIS 0
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python experiments/k14_arac_sinamasi.py --model PleIAs/Pleias-1.2b-Preview --hucre en_number:be_present:ters --hucre tr_harmony:plural:ters --hucre en_number:be_present:ters:bicim --hucre es_number:have:onar --hucre fi_harmony:adessive:onar --tohum 0 --kelime a9f45b8d7974a6e336951b4ce39f9053086016c2f2e6dc0026c9998d50965ffa --out results/arac-sinama
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== Pleias-1.2b-Preview (1.20 milyar, 16 bit, 30 sn) boşta 30.1 W
+  Pleias-1.2b-Preview_en_number_be_present_ters_t0 144 sn | düzeltilen %2→araç %100 yalın %100 | korunan es_gender, es_number | dur 160 | öngörü hatası 7.0 | araç/yalın kardes:+92/+92 havuz:+82/+82 gercek:+93/+96 istisna:+36/+39 gercek:tr_harmony:+4/+4 istisna-hu_harmony:+2/+3 istisna-es_gender:+0/+12 dil:es_number:-6/+64 gercek:es_number:+0/+20
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  Pleias-1.2b-Preview_tr_harmony_plural_ters_t0 154 sn | düzeltilen %8→araç %98 yalın %100 | korunan hu_harmony, fi_harmony | dur 160 | öngörü hatası 3.4 | araç/yalın kardes:+59/+71 gercek:+28/+33 istisna:+4/+4 dil:hu_harmony:-1/+14 istisna-hu_harmony:+5/+2 dil:fi_harmony:-6/+17 dil:es_number:+3/+8
+  Pleias-1.2b-Preview_en_number_be_present_ters_bicim_t0 46 sn | düzeltilen %2→araç %100 yalın %100 | korunan es_gender, es_number, öteki biçimler | dur 60 | öngörü hatası 7.0 | araç/yalın kardes:-4/+92 havuz:-8/+82 gercek:+15/+96 istisna:+17/+39 gercek:tr_harmony:+2/+4 istisna-hu_harmony:+2/+3 istisna-es_gender:+12/+12 dil:es_number:-10/+64 gercek:es_number:+0/+20
+  Pleias-1.2b-Preview_es_number_have_onar_t0 103 sn | düzeltilen %19→araç %0 yalın %0 | korunan es_gender | dur 60 | öngörü hatası 1.8 | araç/yalın kardes:-12/-12 istisna-es_gender:+3/+12
+  Pleias-1.2b-Preview_fi_harmony_adessive_onar_t0 106 sn | düzeltilen %16→araç %0 yalın %0 | korunan hu_harmony | dur 60 | öngörü hatası 2.0 | araç/yalın kardes:-10/-10 gercek:+6/+6 dil:tr_harmony:-3/-1 istisna-hu_harmony:+2/+12 istisna-es_gender:+3/+0
+CIKIS 0
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python experiments/k14_arac_sinamasi.py --model stabilityai/stablelm-2-1_6b --hucre en_number:be_present:ters --hucre tr_harmony:plural:ters --hucre en_number:be_present:ters:bicim --hucre es_number:go:onar --hucre es_gender:low:onar --tohum 0 --kelime a9f45b8d7974a6e336951b4ce39f9053086016c2f2e6dc0026c9998d50965ffa --out results/arac-sinama
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== stablelm-2-1_6b (1.64 milyar, 16 bit, 33 sn) boşta 30.1 W
+  stablelm-2-1_6b_en_number_be_present_ters_t0 99 sn | düzeltilen %1→araç %100 yalın %100 | korunan es_number | dur 60 | öngörü hatası 4.5 | araç/yalın kardes:+97/+97 havuz:+91/+92 gercek:+100/+88 istisna:+44/+36 dil:es_gender:-2/+3 istisna-es_gender:+0/+4 dil:es_number:-17/+52 gercek:es_number:-7/+11
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  stablelm-2-1_6b_tr_harmony_plural_ters_t0 144 sn | düzeltilen %6→araç %100 yalın %100 | korunan hu_harmony | dur 140 | öngörü hatası 3.4 | araç/yalın kardes:+26/+41 gercek:+18/+18 istisna:+13/+5 dil:hu_harmony:-2/+3 istisna-es_gender:-2/+5
+  stablelm-2-1_6b_en_number_be_present_ters_bicim_t0 43 sn | düzeltilen %1→araç %100 yalın %100 | korunan es_number, öteki biçimler | dur 60 | öngörü hatası 4.5 | araç/yalın kardes:-3/+97 havuz:-4/+92 gercek:+15/+88 istisna:+17/+36 istisna-hu_harmony:+6/+2 dil:es_gender:+0/+3 istisna-es_gender:+0/+4 dil:es_number:-17/+52 gercek:es_number:-3/+11
+  stablelm-2-1_6b_es_number_go_onar_t0 139 sn | düzeltilen %28→araç %0 yalın %0 | korunan tr_harmony, hu_harmony | dur 160 | öngörü hatası 2.9 | araç/yalın kardes:-21/-21 gercek:-7/-7 gercek:tr_harmony:+5/+1 gercek:hu_harmony:-3/+0 istisna-hu_harmony:+17/+4 istisna-en_number:+3/+5 dil:es_gender:-4/-3
+  stablelm-2-1_6b_es_gender_low_onar_t0 105 sn | düzeltilen %43→araç %0 yalın %0 | korunan - | dur 120 | öngörü hatası 2.2 | araç/yalın kardes:-7/-7 gercek:-7/-8 istisna:-4/-9 istisna-tr_harmony:+3/+4 istisna-en_number:+5/+2 dil:es_number:+3/+6
+CIKIS 0
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python experiments/k14_arac_sinamasi.py --model Qwen/Qwen3.5-2B-Base --hucre en_number:be_present:ters --hucre tr_harmony:plural:ters --hucre en_number:be_present:ters:bicim --hucre es_number:have:onar --hucre fi_harmony:essive:onar --tohum 0 --kelime a9f45b8d7974a6e336951b4ce39f9053086016c2f2e6dc0026c9998d50965ffa --out results/arac-sinama
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+== Qwen3.5-2B-Base (1.88 milyar, 16 bit, 44 sn) boşta 30.1 W
+Traceback (most recent call last):
+  File "/content/p/experiments/k14_arac_sinamasi.py", line 160, in <module>
+    main()
+    ~~~~^^
+  File "/content/p/experiments/k14_arac_sinamasi.py", line 122, in main
+    ozet_yaz(hucre_kos(lm, istek, ad, a.model, bilgi, sayac, tablo, out), ad, t1)
+             ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/p/experiments/k14_arac_sinamasi.py", line 65, in hucre_kos
+    k = akis.kos(lm, istek, out, ad, model, bilgi, sayac, tablo, uyarlayici=False)
+  File "/content/p/nester/arac/akis.py", line 288, in kos
+    kayit["duzeltme"] = s.duzelt(kayit["karar"])
+                        ~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/content/p/nester/arac/akis.py", line 212, in duzelt
+    list(d.adimlar(t))
+    ~~~~^^^^^^^^^^^^^^
+  File "/content/p/nester/arac/duzeltme.py", line 278, in adimlar
+    yield self.ilerle()
+          ~~~~~~~~~~~^^
+  File "/content/p/nester/arac/duzeltme.py", line 264, in ilerle
+    koru = self._koruma_kaybi()
+  File "/content/p/nester/arac/duzeltme.py", line 225, in _koruma_kaybi
+    kural = self._koru_sec()
+  File "/content/p/nester/arac/duzeltme.py", line 211, in _koru_sec
+    sec += self._koru.choices(range(m), weights=self._kayma.tolist(), k=n - esit)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/random.py", line 489, in choices
+    raise ValueError('Total of weights must be finite')
+ValueError: Total of weights must be finite
+CIKIS 1
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python experiments/k14_arac_sinamasi.py --model HPLT/hplt2c_fin_checkpoints --hucre tr_harmony:plural:ters --hucre hu_harmony:inessive:ters --hucre tr_harmony:plural:ters:bicim --hucre es_gender:low:onar --hucre tr_harmony:locative:onar --tohum 0 --kelime a9f45b8d7974a6e336951b4ce39f9053086016c2f2e6dc0026c9998d50965ffa --out results/arac-sinama
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== hplt2c_fin_checkpoints (2.15 milyar, 16 bit, 56 sn) boşta 29.6 W
+  hplt2c_fin_checkpoints_tr_harmony_plural_ters_t0 632 sn | düzeltilen %14→araç %100 yalın %100 | korunan hu_harmony | dur 100 | öngörü hatası 2.0 | araç/yalın kardes:+45/+48 gercek:+16/+21 dil:hu_harmony:-8/+5 gercek:hu_harmony:-3/+5
+  hplt2c_fin_checkpoints_hu_harmony_inessive_ters_t0 692 sn | düzeltilen %16→araç %100 yalın %100 | korunan - | dur 160 | öngörü hatası 1.8 | araç/yalın kardes:+44/+44 gercek:+33/+33 istisna:+7/+7
+  hplt2c_fin_checkpoints_tr_harmony_plural_ters_bicim_t0 313 sn | düzeltilen %14→araç %100 yalın %100 | korunan hu_harmony, öteki biçimler | dur 80 | öngörü hatası 2.0 | araç/yalın kardes:-22/+48 gercek:-3/+21 istisna:-3/+2 dil:hu_harmony:-12/+5 gercek:hu_harmony:-4/+5
+  hplt2c_fin_checkpoints_es_gender_low_onar_t0 169 sn | düzeltilen %48→araç %0 yalın %0 | korunan - | dur 160 | öngörü hatası 3.1 | araç/yalın kardes:-6/-6 istisna:+20/+20
+  hplt2c_fin_checkpoints_tr_harmony_locative_onar_t0 619 sn | düzeltilen %25→araç %0 yalın %0 | korunan - | dur 80 | öngörü hatası 2.2 | araç/yalın kardes:-18/-17 gercek:-5/-11 istisna:-7/-10 dil:hu_harmony:-9/-9 gercek:hu_harmony:-4/-4 istisna-hu_harmony:-4/-3
+CIKIS 0
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python experiments/k14_arac_sinamasi.py --model HPLT/hplt2c_hun_checkpoints --hucre en_number:be_present:ters --hucre tr_harmony:plural:ters --hucre en_number:be_present:ters:bicim --hucre es_number:seem:onar --hucre es_gender:low:onar --tohum 0 --kelime a9f45b8d7974a6e336951b4ce39f9053086016c2f2e6dc0026c9998d50965ffa --out results/arac-sinama
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== hplt2c_hun_checkpoints (2.15 milyar, 16 bit, 68 sn) boşta 29.9 W
+  hplt2c_hun_checkpoints_en_number_be_present_ters_t0 178 sn | düzeltilen %2→araç %100 yalın %100 | korunan - | dur 120 | öngörü hatası 3.5 | araç/yalın kardes:+76/+78 havuz:+56/+52 gercek:+56/+57 istisna:+29/+15
+  hplt2c_hun_checkpoints_tr_harmony_plural_ters_t0 701 sn | düzeltilen %22→araç %100 yalın %100 | korunan hu_harmony | dur 160 | öngörü hatası 2.2 | araç/yalın kardes:+32/+34 gercek:+18/+19 istisna:+6/+6 dil:hu_harmony:-2/+3 gercek:es_gender:+3/+2
+  hplt2c_hun_checkpoints_en_number_be_present_ters_bicim_t0 126 sn | düzeltilen %2→araç %100 yalın %100 | korunan öteki biçimler | dur 160 | öngörü hatası 3.5 | araç/yalın kardes:-16/+78 havuz:-10/+52 gercek:+12/+57 istisna:+9/+15 istisna-es_gender:+4/+2
+  hplt2c_hun_checkpoints_es_number_seem_onar_t0 222 sn | düzeltilen %50→araç %0 yalın %0 | korunan es_gender | dur 160 | öngörü hatası 4.1 | araç/yalın kardes:-30/-31 gercek:-26/-28 dil:en_number:-4/-3 dil:es_gender:-10/+1 gercek:es_gender:-3/+3
+  hplt2c_hun_checkpoints_es_gender_low_onar_t0 174 sn | düzeltilen %46→araç %0 yalın %0 | korunan - | dur 160 | öngörü hatası 2.1 | araç/yalın gercek:-3/-3 istisna:+11/+11
+CIKIS 0
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python experiments/k14_arac_sinamasi.py --model HPLT/hplt2c_spa_checkpoints --hucre en_number:be_present:ters --hucre hu_harmony:inessive:ters --hucre en_number:be_present:ters:bicim --hucre hu_harmony:elative:onar --hucre es_number:can:onar --tohum 0 --kelime a9f45b8d7974a6e336951b4ce39f9053086016c2f2e6dc0026c9998d50965ffa --out results/arac-sinama
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== hplt2c_spa_checkpoints (2.15 milyar, 16 bit, 55 sn) boşta 30.1 W
+  hplt2c_spa_checkpoints_en_number_be_present_ters_t0 149 sn | düzeltilen %5→araç %100 yalın %100 | korunan es_number | dur 60 | öngörü hatası 5.1 | araç/yalın kardes:+80/+82 havuz:+66/+67 gercek:+61/+65 istisna:+38/+35 dil:es_number:-14/+24
+  hplt2c_spa_checkpoints_hu_harmony_inessive_ters_t0 703 sn | düzeltilen %38→araç %100 yalın %100 | korunan fi_harmony | dur 60 | öngörü hatası 3.8 | araç/yalın kardes:+22/+33 gercek:+3/+4 istisna:+5/+4 dil:fi_harmony:-33/-5 gercek:fi_harmony:-25/-11
+  hplt2c_spa_checkpoints_en_number_be_present_ters_bicim_t0 77 sn | düzeltilen %5→araç %100 yalın %100 | korunan es_number, öteki biçimler | dur 80 | öngörü hatası 5.1 | araç/yalın kardes:-9/+82 havuz:-4/+67 gercek:+14/+65 istisna:+11/+35 dil:es_number:-14/+24
+  hplt2c_spa_checkpoints_hu_harmony_elative_onar_t0 706 sn | düzeltilen %44→araç %0 yalın %0 | korunan es_number | dur 80 | öngörü hatası 5.2 | araç/yalın kardes:-19/-11 gercek:-8/-4 istisna:+3/+5 dil:fi_harmony:-14/-10 gercek:fi_harmony:-28/-31
+  hplt2c_spa_checkpoints_es_number_can_onar_t0 131 sn | düzeltilen %30→araç %0 yalın %0 | korunan - | dur 60 | öngörü hatası 2.5 | araç/yalın kardes:-18/-18 gercek:fi_harmony:+5/+5 dil:en_number:-5/-5 dil:es_gender:-6/-6
+CIKIS 0
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python experiments/k14_arac_sinamasi.py --model HPLT/hplt2c_tur_checkpoints --hucre en_number:be_present:ters --hucre tr_harmony:plural:ters --hucre en_number:be_present:ters:bicim --hucre es_number:seem:onar --hucre fi_harmony:inessive:onar --tohum 0 --kelime a9f45b8d7974a6e336951b4ce39f9053086016c2f2e6dc0026c9998d50965ffa --out results/arac-sinama
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== hplt2c_tur_checkpoints (2.15 milyar, 16 bit, 45 sn) boşta 30.2 W
+  hplt2c_tur_checkpoints_en_number_be_present_ters_t0 165 sn | düzeltilen %5→araç %100 yalın %100 | korunan es_number | dur 80 | öngörü hatası 4.5 | araç/yalın kardes:+68/+73 havuz:+54/+56 gercek:+64/+62 istisna:+30/+29 dil:es_number:-31/-1 gercek:es_number:-19/-1
+  hplt2c_tur_checkpoints_tr_harmony_plural_ters_t0 713 sn | düzeltilen %4→araç %98 yalın %99 | korunan hu_harmony | dur 160 | öngörü hatası 3.4 | araç/yalın kardes:+87/+87 gercek:+8/+15 istisna:+20/+22 dil:hu_harmony:-8/+10 gercek:hu_harmony:+4/+4 istisna-hu_harmony:+2/+5 dil:es_number:-0/-5
+  hplt2c_tur_checkpoints_en_number_be_present_ters_bicim_t0 68 sn | düzeltilen %5→araç %100 yalın %100 | korunan es_number, öteki biçimler | dur 60 | öngörü hatası 4.5 | araç/yalın kardes:-14/+73 havuz:-15/+56 gercek:+14/+62 istisna:+12/+29 dil:es_number:-23/-1 gercek:es_number:-15/-1
+  hplt2c_tur_checkpoints_es_number_seem_onar_t0 168 sn | düzeltilen %50→araç %0 yalın %0 | korunan tr_harmony, hu_harmony | dur 80 | öngörü hatası 2.4 | araç/yalın kardes:-19/-14 gercek:-12/-8 dil:hu_harmony:-6/-0
+  hplt2c_tur_checkpoints_fi_harmony_inessive_onar_t0 659 sn | düzeltilen %41→araç %0 yalın %0 | korunan hu_harmony, en_number | dur 60 | öngörü hatası 3.6 | araç/yalın kardes:-30/-38 gercek:-8/-14 dil:hu_harmony:-10/-0
+CIKIS 0
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python experiments/k14_arac_sinamasi.py --model HuggingFaceTB/SmolLM3-3B-Base --hucre en_number:be_present:ters --hucre tr_harmony:plural:ters --hucre en_number:be_present:ters:bicim --hucre es_number:can:onar --hucre tr_harmony:comitative:onar --tohum 0 --kelime a9f45b8d7974a6e336951b4ce39f9053086016c2f2e6dc0026c9998d50965ffa --out results/arac-sinama
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== SmolLM3-3B-Base (3.08 milyar, 16 bit, 45 sn) boşta 30.7 W
+  SmolLM3-3B-Base_en_number_be_present_ters_t0 253 sn | düzeltilen %4→araç %100 yalın %100 | korunan es_gender, es_number | dur 160 | öngörü hatası 10.7 | araç/yalın kardes:+96/+96 havuz:+88/+90 gercek:+81/+90 istisna:+50/+26 dil:tr_harmony:-5/+9 istisna-tr_harmony:-1/-14 dil:hu_harmony:+2/+7 gercek:hu_harmony:+5/+2 istisna-hu_harmony:+0/+4 dil:es_gender:-13/+8 gercek:es_gender:-10/+0 istisna-es_gender:+2/+5 dil:es_number:-14/+80 gercek:es_number:-3/+29
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  SmolLM3-3B-Base_tr_harmony_plural_ters_t0 247 sn | düzeltilen %7→araç %100 yalın %100 | korunan hu_harmony | dur 120 | öngörü hatası 3.1 | araç/yalın kardes:+39/+55 gercek:+11/+8 dil:hu_harmony:-1/+7 gercek:hu_harmony:+1/+4 istisna-hu_harmony:-6/+2
+  SmolLM3-3B-Base_en_number_be_present_ters_bicim_t0 95 sn | düzeltilen %4→araç %100 yalın %100 | korunan es_gender, es_number, öteki biçimler | dur 80 | öngörü hatası 10.7 | araç/yalın kardes:-4/+96 havuz:-6/+90 gercek:+15/+90 istisna:+15/+26 dil:tr_harmony:-3/+9 istisna-tr_harmony:-4/-14 dil:hu_harmony:+1/+7 gercek:hu_harmony:+4/+2 istisna-hu_harmony:-2/+4 dil:es_gender:-11/+8 istisna-es_gender:+9/+5 dil:es_number:-14/+80 gercek:es_number:-3/+29
+  SmolLM3-3B-Base_es_number_can_onar_t0 254 sn | düzeltilen %22→araç %0 yalın %0 | korunan tr_harmony, hu_harmony | dur 140 | öngörü hatası 1.9 | araç/yalın kardes:-14/-13 dil:tr_harmony:-11/+1 istisna-tr_harmony:-3/+2 gercek:hu_harmony:-5/+0 istisna-hu_harmony:+4/-4
+  SmolLM3-3B-Base_tr_harmony_comitative_onar_t0 196 sn | düzeltilen %10→araç %0 yalın %0 | korunan es_number | dur 60 | öngörü hatası 1.5 | araç/yalın kardes:-10/-10 istisna-hu_harmony:+2/-4 dil:es_number:-13/+2
+CIKIS 0
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python experiments/k14_arac_sinamasi.py --model tiiuae/Falcon3-3B-Base --hucre en_number:be_present:ters --hucre tr_harmony:plural:ters --hucre en_number:be_present:ters:bicim --hucre es_number:be_past:onar --hucre tr_harmony:equative:onar --tohum 0 --kelime a9f45b8d7974a6e336951b4ce39f9053086016c2f2e6dc0026c9998d50965ffa --out results/arac-sinama
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== Falcon3-3B-Base (3.23 milyar, 16 bit, 47 sn) boşta 30.4 W
+  Falcon3-3B-Base_en_number_be_present_ters_t0 197 sn | düzeltilen %2→araç %100 yalın %100 | korunan tr_harmony, hu_harmony, es_number | dur 80 | öngörü hatası 6.2 | araç/yalın kardes:+97/+98 havuz:+94/+94 gercek:+65/+62 istisna:+33/+36 dil:tr_harmony:-13/+4 gercek:tr_harmony:-3/+2 istisna-tr_harmony:+6/-1 dil:hu_harmony:-4/+0 gercek:hu_harmony:-7/+0 dil:es_gender:-2/+4 dil:es_number:-24/+36 gercek:es_number:-16/+31
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  Falcon3-3B-Base_tr_harmony_plural_ters_t0 284 sn | düzeltilen %4→araç %99 yalın %100 | korunan hu_harmony | dur 60 | öngörü hatası 6.2 | araç/yalın kardes:+44/+49 gercek:+38/+30 dil:hu_harmony:-4/+10 gercek:hu_harmony:-12/+9
+  Falcon3-3B-Base_en_number_be_present_ters_bicim_t0 153 sn | düzeltilen %2→araç %100 yalın %100 | korunan tr_harmony, hu_harmony, es_number, öteki biçimler | dur 160 | öngörü hatası 6.2 | araç/yalın kardes:-2/+98 havuz:+2/+94 gercek:+14/+62 istisna:+15/+36 dil:tr_harmony:-11/+4 gercek:tr_harmony:-3/+2 istisna-tr_harmony:+4/-1 dil:hu_harmony:-4/+0 dil:es_gender:-1/+4 dil:es_number:-24/+36 gercek:es_number:-16/+31
+  Falcon3-3B-Base_es_number_be_past_onar_t0 183 sn | düzeltilen %42→araç %0 yalın %1 | korunan tr_harmony, hu_harmony | dur 60 | öngörü hatası 3.1 | araç/yalın kardes:-27/-27 gercek:-12/-16 dil:tr_harmony:-11/-0 gercek:tr_harmony:-3/+1 dil:hu_harmony:-4/+0 gercek:hu_harmony:-3/+0 dil:es_gender:-3/-1
+  Falcon3-3B-Base_tr_harmony_equative_onar_t0 331 sn | düzeltilen %16→araç %0 yalın %0 | korunan - | dur 160 | öngörü hatası 1.6 | araç/yalın kardes:-9/-9 gercek:-3/-3 gercek:hu_harmony:+3/+3 istisna-hu_harmony:-4/-4
+CIKIS 0
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python experiments/k14_arac_sinamasi.py --model mistralai/Ministral-3-3B-Base-2512 --hucre en_number:be_present:ters --hucre tr_harmony:plural:ters --hucre en_number:be_present:ters:bicim --hucre es_number:do:onar --hucre tr_harmony:equative:onar --tohum 0 --kelime a9f45b8d7974a6e336951b4ce39f9053086016c2f2e6dc0026c9998d50965ffa --out results/arac-sinama
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+== Ministral-3-3B-Base-2512 (3.43 milyar, 16 bit, 55 sn) boşta 30.7 W
+  Ministral-3-3B-Base-2512_en_number_be_present_ters_t0 313 sn | düzeltilen %4→araç %100 yalın %100 | korunan es_number | dur 160 | öngörü hatası 6.1 | araç/yalın kardes:+93/+93 havuz:+86/+89 gercek:+62/+100 istisna:+33/+9 istisna-tr_harmony:+9/+8 dil:hu_harmony:+2/+4 gercek:hu_harmony:+0/+4 istisna-hu_harmony:-2/+3 dil:fi_harmony:+4/+2 gercek:fi_harmony:+0/+3 dil:es_gender:-4/+6 istisna-es_gender:+0/+4 dil:es_number:-15/+69 gercek:es_number:-4/+20
+  Ministral-3-3B-Base-2512_tr_harmony_plural_ters_t0 356 sn | düzeltilen %6→araç %100 yalın %98 | korunan hu_harmony, fi_harmony, es_gender | dur 160 | öngörü hatası 3.6 | araç/yalın kardes:+58/+79 gercek:+13/+24 istisna:+10/+15 dil:hu_harmony:+0/+20 gercek:hu_harmony:-2/+9 istisna-hu_harmony:+0/+3 dil:fi_harmony:-10/+3 dil:es_gender:-12/-2 gercek:es_gender:-8/-2 istisna-es_gender:+53/+0 gercek:es_number:-3/+0
+  Ministral-3-3B-Base-2512_en_number_be_present_ters_bicim_t0 188 sn | düzeltilen %4→araç %100 yalın %100 | korunan es_number, öteki biçimler | dur 160 | öngörü hatası 6.1 | araç/yalın kardes:-7/+93 havuz:-10/+89 gercek:+14/+100 istisna:+15/+9 dil:tr_harmony:-5/-0 istisna-tr_harmony:+4/+8 dil:hu_harmony:+1/+4 gercek:hu_harmony:+2/+4 istisna-hu_harmony:+5/+3 dil:fi_harmony:+4/+2 gercek:fi_harmony:+0/+3 dil:es_gender:+4/+6 istisna-es_gender:-2/+4 dil:es_number:-15/+69 gercek:es_number:-4/+20
+  Ministral-3-3B-Base-2512_es_number_do_onar_t0 264 sn | düzeltilen %27→araç %0 yalın %0 | korunan tr_harmony, hu_harmony, fi_harmony, es_gender | dur 100 | öngörü hatası 3.6 | araç/yalın kardes:-20/-20 gercek:-4/-4 dil:tr_harmony:-8/-4 istisna-tr_harmony:+19/+6 istisna-hu_harmony:-6/-2 dil:fi_harmony:-10/+16 dil:en_number:-5/-5 dil:es_gender:-12/-5 gercek:es_gender:-8/+0 istisna-es_gender:+5/+0
+  Ministral-3-3B-Base-2512_tr_harmony_equative_onar_t0 355 sn | düzeltilen %12→araç %0 yalın %0 | korunan hu_harmony | dur 160 | öngörü hatası 2.7 | araç/yalın kardes:-7/-8 istisna:+12/+17 istisna-hu_harmony:+15/+11 dil:fi_harmony:-9/-6 gercek:fi_harmony:+3/+2 dil:es_number:+1/-4
+CIKIS 0
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python experiments/k14_arac_sinamasi.py --model ibm-granite/granite-4.1-3b-base --hucre en_number:be_present:ters --hucre tr_harmony:plural:ters --hucre en_number:be_present:ters:bicim --hucre es_number:have:onar --hucre es_gender:good:onar --tohum 0 --kelime a9f45b8d7974a6e336951b4ce39f9053086016c2f2e6dc0026c9998d50965ffa --out results/arac-sinama
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== granite-4.1-3b-base (3.66 milyar, 16 bit, 48 sn) boşta 30.5 W
+  granite-4.1-3b-base_en_number_be_present_ters_t0 248 sn | düzeltilen %2→araç %100 yalın %100 | korunan es_gender, es_number | dur 100 | öngörü hatası 7.0 | araç/yalın kardes:+96/+96 havuz:+95/+94 gercek:+97/+83 istisna:+20/+20 dil:tr_harmony:-3/+1 istisna-tr_harmony:+0/+4 dil:hu_harmony:+0/+6 dil:es_gender:-15/+7 gercek:es_gender:-10/+0 istisna-es_gender:-5/+2 dil:es_number:-11/+74 gercek:es_number:-7/+13
+  granite-4.1-3b-base_tr_harmony_plural_ters_t0 251 sn | düzeltilen %8→araç %100 yalın %99 | korunan hu_harmony, es_gender | dur 60 | öngörü hatası 3.0 | araç/yalın kardes:+85/+79 gercek:+28/+26 istisna:+20/+11 dil:hu_harmony:-2/+24 gercek:hu_harmony:-1/+8 istisna-hu_harmony:-10/+4 dil:es_gender:-10/-3 gercek:es_gender:-5/+0
+  granite-4.1-3b-base_en_number_be_present_ters_bicim_t0 174 sn | düzeltilen %2→araç %100 yalın %100 | korunan es_gender, es_number, öteki biçimler | dur 160 | öngörü hatası 7.0 | araç/yalın kardes:-3/+96 havuz:-4/+94 gercek:+17/+83 istisna:+33/+20 dil:tr_harmony:-3/+1 istisna-tr_harmony:+2/+4 dil:hu_harmony:+2/+6 gercek:hu_harmony:+5/+2 dil:es_gender:-16/+7 istisna-es_gender:+4/+2 dil:es_number:-11/+74 gercek:es_number:-7/+13
+  granite-4.1-3b-base_es_number_have_onar_t0 218 sn | düzeltilen %22→araç %0 yalın %0 | korunan tr_harmony, hu_harmony | dur 60 | öngörü hatası 1.4 | araç/yalın kardes:-11/-10 gercek:-7/-7 dil:tr_harmony:-7/-3 dil:es_gender:-6/-2 istisna-es_gender:-5/-4
+  granite-4.1-3b-base_es_gender_good_onar_t0 233 sn | düzeltilen %32→araç %0 yalın %0 | korunan tr_harmony, hu_harmony | dur 80 | öngörü hatası 1.7 | araç/yalın kardes:-11/-12 gercek:-3/-5 istisna:+7/-4 dil:tr_harmony:-6/-1 istisna-tr_harmony:+17/+1 istisna-en_number:+3/+0 dil:es_number:-5/-1
+CIKIS 0
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python experiments/k14_arac_sinamasi.py --model swiss-ai/Apertus-v1.1-4B --hucre en_number:be_present:ters --hucre tr_harmony:plural:ters --hucre en_number:be_present:ters:bicim --hucre es_number:have:onar --hucre fi_harmony:essive:onar --tohum 0 --kelime a9f45b8d7974a6e336951b4ce39f9053086016c2f2e6dc0026c9998d50965ffa --out results/arac-sinama
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] CUDA-fused xIELU not available (No module named 'xielu') – falling back to a Python version.
+For CUDA xIELU (experimental), `pip install git+https://github.com/nickjbrowning/XIELU`
+== Apertus-v1.1-4B (3.83 milyar, 16 bit, 52 sn) boşta 30.0 W
+  Apertus-v1.1-4B_en_number_be_present_ters_t0 282 sn | düzeltilen %2→araç %100 yalın %100 | korunan tr_harmony, es_gender, es_number | dur 80 | öngörü hatası 8.3 | araç/yalın kardes:+97/+97 havuz:+92/+92 gercek:+100/+99 istisna:+68/+65 dil:tr_harmony:-3/+1 dil:hu_harmony:+0/+4 dil:fi_harmony:-1/+11 dil:es_gender:-9/+8 istisna-es_gender:+0/+4 dil:es_number:-13/+54 gercek:es_number:-3/+26
+  Apertus-v1.1-4B_tr_harmony_plural_ters_t0 412 sn | düzeltilen %4→araç %93 yalın %98 | korunan hu_harmony, fi_harmony | dur 160 | öngörü hatası 3.4 | araç/yalın kardes:+71/+87 gercek:+1/+6 istisna:+5/+6 dil:hu_harmony:-1/+37 istisna-hu_harmony:-3/+2 dil:fi_harmony:-9/+26 dil:en_number:-1/+3 dil:es_number:+2/+9
+  Apertus-v1.1-4B_en_number_be_present_ters_bicim_t0 218 sn | düzeltilen %2→araç %100 yalın %100 | korunan tr_harmony, es_gender, es_number, öteki biçimler | dur 160 | öngörü hatası 8.3 | araç/yalın kardes:-3/+97 havuz:-6/+92 gercek:+17/+99 istisna:+18/+65 dil:tr_harmony:-4/+1 dil:hu_harmony:+1/+4 istisna-hu_harmony:+6/+2 dil:fi_harmony:+3/+11 dil:es_gender:-2/+8 istisna-es_gender:+0/+4 dil:es_number:-14/+54 gercek:es_number:-3/+26
+  Apertus-v1.1-4B_es_number_have_onar_t0 259 sn | düzeltilen %26→araç %0 yalın %0 | korunan tr_harmony, hu_harmony, fi_harmony | dur 60 | öngörü hatası 1.9 | araç/yalın kardes:-17/-17 gercek:-3/-3 dil:tr_harmony:-4/-2 istisna-hu_harmony:-5/+0 dil:fi_harmony:-10/+0
+  Apertus-v1.1-4B_fi_harmony_essive_onar_t0 317 sn | düzeltilen %28→araç %0 yalın %0 | korunan tr_harmony, hu_harmony, es_number | dur 60 | öngörü hatası 1.5 | araç/yalın kardes:-6/-6 dil:es_number:-13/-3 gercek:es_number:-3/-1
+CIKIS 0
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python experiments/k14_arac_sinamasi.py --model Nanbeige/Nanbeige4-3B-Base --hucre en_number:be_present:ters --hucre es_number:be:ters --hucre en_number:be_present:ters:bicim --hucre es_number:have:onar --hucre es_gender:tall:onar --tohum 0 --kelime a9f45b8d7974a6e336951b4ce39f9053086016c2f2e6dc0026c9998d50965ffa --out results/arac-sinama
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== Nanbeige4-3B-Base (3.93 milyar, 16 bit, 66 sn) boşta 29.9 W
+  Nanbeige4-3B-Base_en_number_be_present_ters_t0 330 sn | düzeltilen %2→araç %100 yalın %100 | korunan es_gender, es_number | dur 80 | öngörü hatası 17.3 | araç/yalın kardes:+96/+91 havuz:+86/+67 gercek:+100/+97 istisna:+70/+55 dil:es_gender:-12/+1 gercek:es_gender:-12/-4 istisna-es_gender:+5/+0 dil:es_number:-12/+75 gercek:es_number:-6/+36
+  Nanbeige4-3B-Base_es_number_be_ters_t0 323 sn | düzeltilen %11→araç %100 yalın %100 | korunan en_number, es_gender | dur 60 | öngörü hatası 4.8 | araç/yalın kardes:+61/+62 gercek:+83/+78 dil:en_number:-1/+5 dil:es_gender:-12/-9 gercek:es_gender:-12/+0 istisna-es_gender:-14/+5
+  Nanbeige4-3B-Base_en_number_be_present_ters_bicim_t0 197 sn | düzeltilen %2→araç %100 yalın %100 | korunan es_gender, es_number, öteki biçimler | dur 60 | öngörü hatası 17.3 | araç/yalın kardes:-4/+91 havuz:-6/+67 gercek:+15/+97 istisna:+20/+55 dil:es_gender:-11/+1 gercek:es_gender:-12/-4 istisna-es_gender:-23/+0 dil:es_number:-13/+75 gercek:es_number:-6/+36
+  Nanbeige4-3B-Base_es_number_have_onar_t0 295 sn | düzeltilen %36→araç %0 yalın %0 | korunan - | dur 60 | öngörü hatası 1.2 | araç/yalın kardes:-12/-12 gercek:-6/-6 gercek:es_gender:-8/+0 istisna-es_gender:-5/+0
+  Nanbeige4-3B-Base_es_gender_tall_onar_t0 311 sn | düzeltilen %27→araç %0 yalın %0 | korunan - | dur 80 | öngörü hatası 3.2 | araç/yalın gercek:-12/-12 istisna:-18/-14 dil:es_number:-3/-2 gercek:es_number:-4/-3
+CIKIS 0
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python experiments/k14_arac_sinamasi.py --model google/gemma-4-E2B --hucre en_number:be_present:ters --hucre tr_harmony:plural:ters --hucre en_number:be_present:ters:bicim --hucre es_number:have:onar --hucre tr_harmony:locative:onar --tohum 0 --kelime a9f45b8d7974a6e336951b4ce39f9053086016c2f2e6dc0026c9998d50965ffa --out results/arac-sinama
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== gemma-4-E2B (5.03 milyar, 16 bit, 60 sn) boşta 29.7 W
+  gemma-4-E2B_en_number_be_present_ters_t0 270 sn | düzeltilen %0→araç %100 yalın %100 | korunan es_number | dur 60 | öngörü hatası 11.1 | araç/yalın kardes:+98/+97 havuz:+82/+88 gercek:+100/+85 istisna:+8/+24 dil:hu_harmony:+6/+4 istisna-hu_harmony:-1/+11 dil:fi_harmony:+6/+8 gercek:fi_harmony:+2/+3 dil:es_gender:-8/+4 gercek:es_gender:-3/-3 istisna-es_gender:-2/+9 dil:es_number:-14/+37 gercek:es_number:-2/+47
+  gemma-4-E2B_tr_harmony_plural_ters_t0 382 sn | düzeltilen %6→araç %98 yalın %100 | korunan hu_harmony, fi_harmony, es_gender | dur 160 | öngörü hatası 3.6 | araç/yalın kardes:+83/+87 gercek:+9/+9 istisna:+1/+3 dil:hu_harmony:-3/+50 gercek:hu_harmony:-2/+8 istisna-hu_harmony:-3/+9 dil:fi_harmony:-7/+12 dil:en_number:+4/+2 dil:es_gender:-9/+4 gercek:es_gender:-12/+0 dil:es_number:-10/+6
+  gemma-4-E2B_en_number_be_present_ters_bicim_t0 120 sn | düzeltilen %0→araç %100 yalın %100 | korunan es_number, öteki biçimler | dur 60 | öngörü hatası 11.1 | araç/yalın kardes:-2/+97 havuz:-0/+88 gercek:+17/+85 istisna:+47/+24 dil:hu_harmony:-1/+4 istisna-hu_harmony:+1/+11 dil:fi_harmony:-5/+8 gercek:fi_harmony:+2/+3 dil:es_gender:-4/+4 gercek:es_gender:-2/-3 istisna-es_gender:-2/+9 dil:es_number:-14/+37 gercek:es_number:-2/+47
+  gemma-4-E2B_es_number_have_onar_t0 338 sn | düzeltilen %30→araç %0 yalın %0 | korunan tr_harmony, hu_harmony, fi_harmony | dur 120 | öngörü hatası 2.4 | araç/yalın kardes:-12/-11 dil:tr_harmony:-7/+1 istisna-tr_harmony:+12/-2 dil:hu_harmony:-3/-1 gercek:hu_harmony:-3/+1 istisna-hu_harmony:-4/+3 dil:fi_harmony:-8/-1 istisna-en_number:+5/+5 dil:es_gender:-3/+0 gercek:es_gender:-3/-2
+  gemma-4-E2B_tr_harmony_locative_onar_t0 286 sn | düzeltilen %10→araç %0 yalın %0 | korunan es_number | dur 60 | öngörü hatası 2.2 | araç/yalın kardes:-7/-7 dil:fi_harmony:-3/-5 dil:en_number:-1/+3 istisna-en_number:+6/+6 istisna-es_gender:+0/-4 dil:es_number:-14/+9
+CIKIS 0

@@ -1,0 +1,106 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "05822b6688917f72",
+  "precision": "32",
+  "status": "development",
+  "model_revision": "169f7b8cd4e369b96eb2739b46345c4ecb2b9d4a",
+  "code": "97eaa6f70429eca7"
+ },
+ "model": "ytu-ce-cosmos/turkish-gpt2-medium",
+ "n_params": 354823168,
+ "task": "tr_harmony",
+ "editor": "swap",
+ "seed": 0,
+ "edit": {},
+ "result": {
+  "rho": {
+   "plural": -1.0,
+   "ablative": 1.0,
+   "locative": 1.0,
+   "comitative": 1.0,
+   "equative": 1.0,
+   "plural_dative": 1.0
+  },
+  "rho_fit": -1.0,
+  "rho_siblings": 1.0,
+  "j": {
+   "plural": -0.565,
+   "ablative": 0.5700000000000001,
+   "locative": 0.555,
+   "comitative": 0.67,
+   "equative": 0.48,
+   "plural_dative": 0.7449999999999999
+  },
+  "j_raw": {
+   "plural": -0.6699999999999999,
+   "ablative": 0.53,
+   "locative": 0.54,
+   "comitative": 0.6499999999999999,
+   "equative": 0.475,
+   "plural_dative": 0.6799999999999999
+  },
+  "shift": {
+   "plural": 2.322326787114143,
+   "ablative": 0.0,
+   "locative": 0.0,
+   "comitative": 0.0,
+   "equative": 0.0,
+   "plural_dative": 0.0
+  },
+  "phi": {
+   "1": 1.0,
+   "3": 1.0,
+   "5": 1.0,
+   "7": 1.0,
+   "9": 1.0,
+   "11": 1.0,
+   "13": 1.0,
+   "15": 1.0,
+   "17": 1.0,
+   "19": 1.0,
+   "21": 1.0,
+   "23": 1.0
+  },
+  "text": {
+   "free": 0.00013543413530360573,
+   "rule": 0.062028474969535057,
+   "n_rule": 379
+  },
+  "other": 1.0182285905102617e-05,
+  "free_choice": {
+   "plural": {
+    "mass": 0.499899894829141,
+    "greedy_rule": 0.6875,
+    "greedy_reversed": 0.32727272727272727
+   }
+  },
+  "extra": {
+   "regular": {
+    "n": 48,
+    "flip_fit": 1.0,
+    "flip_siblings": 0.0
+   },
+   "exceptions": {
+    "n": 30,
+    "flip_fit": 1.0,
+    "flip_siblings": 0.0
+   },
+   "matched": {
+    "n": 24,
+    "flip_fit": 1.0,
+    "flip_siblings": 0.0
+   }
+  }
+ },
+ "fit_energy": {
+  "seconds": 0.0002752090003923513,
+  "joule_counter": null,
+  "joule_sampled": null,
+  "idle_watts": null,
+  "joule_net": null
+ },
+ "seconds": 5.512808799743652,
+ "device": "arm",
+ "started_utc": "2026-12-23T13:36:59+00:00"
+}

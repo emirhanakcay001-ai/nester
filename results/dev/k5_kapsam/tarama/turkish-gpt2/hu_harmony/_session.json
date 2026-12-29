@@ -1,0 +1,104 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "6df50680521bc093",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "683453f58f3615e597c2608c710b82ed96b74f90",
+  "code": "87f2e8ada68bbba1"
+ },
+ "task": "hu_harmony",
+ "forms": [
+  {
+   "name": "inessive",
+   "one": "ban",
+   "zero": "ben",
+   "frame": ""
+  },
+  {
+   "name": "dative",
+   "one": "nak",
+   "zero": "nek",
+   "frame": ""
+  },
+  {
+   "name": "sublative",
+   "one": "ra",
+   "zero": "re",
+   "frame": ""
+  },
+  {
+   "name": "illative",
+   "one": "ba",
+   "zero": "be",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "inessive": 0.7825,
+  "dative": 0.7925,
+  "sublative": 0.7675,
+  "illative": 0.75
+ },
+ "base_j": {
+  "inessive": 0.58,
+  "dative": 0.62,
+  "sublative": 0.525,
+  "illative": 0.5
+ },
+ "base_sep": {
+  "inessive": 1.9041,
+  "dative": 2.7603,
+  "sublative": 1.8243,
+  "illative": 1.4918
+ },
+ "tau": {
+  "inessive": -0.1331,
+  "dative": -0.4001,
+  "sublative": -0.0771,
+  "illative": -0.2077
+ },
+ "site": 9,
+ "scan": {
+  "1": 0.15655775569670918,
+  "2": 0.04827737422667571,
+  "3": -0.17521222218415472,
+  "4": -0.3266833366798931,
+  "5": -0.3670574252510043,
+  "6": -0.4634237044900306,
+  "7": -0.6092035667528723,
+  "8": -0.6968884827943957,
+  "9": -0.8981564401903728,
+  "10": -1.1398084977229987,
+  "11": -1.2102352601302748
+ },
+ "n_rule_tokens": 1784,
+ "args": {
+  "models": "ytu-ce-cosmos/turkish-gpt2",
+  "tasks": "en_number,hu_harmony",
+  "suite": "core",
+  "editors": "none",
+  "seeds": "0",
+  "data_seed": "bench-v1",
+  "out": "results/dev/k5_kapsam/tarama",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-24T21:37:40+00:00",
+  "code_sha256": "87f2e8ada68bbba1",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "ytu-ce-cosmos/turkish-gpt2",
+  "model_revision": "683453f58f3615e597c2608c710b82ed96b74f90",
+  "precision": "16",
+  "n_params": 163037184,
+  "n_layers": 12
+ }
+}

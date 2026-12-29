@@ -1,0 +1,66 @@
+>>> echo 2 > /content/p/kosut.txt
+CIKIS 0
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --seeds 0-2 --out results/dev/k7_doz_tam --model Qwen/Qwen3-0.6B-Base --task tr_harmony --panel-tasks hu_harmony,en_number,es_gender
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== Qwen/Qwen3-0.6B-Base · tr_harmony · ters | paneller kardes:5, denetim:4, dil:hu_harmony:4, denetim:hu_harmony:2, gercek:hu_harmony:4, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, dil:es_gender:5, denetim:es_gender:4, gercek:es_gender:5, gercek:5
+  s0 | doz: 1:0.05 2:0.15 3:0.31 4:0.51 5:0.70 6:0.87 7:0.96 8:0.99 10:1.01 12:1.02 15:1.05 20:1.13 25:1.36 30:1.75 40:3.95 50:5.36 60:5.54 80:4.75 120:4.94 160:5.51
+  s1 | doz: 1:0.06 2:0.18 3:0.35 4:0.53 5:0.72 6:0.87 7:0.94 8:0.97 10:0.99 12:0.99 15:1.00 20:1.05 25:1.17 30:1.46 40:2.86 50:3.95 60:4.96 80:5.63 120:5.00 160:5.18
+  s2 | doz: 1:0.06 2:0.17 3:0.35 4:0.56 5:0.76 6:0.89 7:0.95 8:0.98 10:1.01 12:1.01 15:1.02 20:1.05 25:1.10 30:1.14 40:1.54 50:4.52 60:5.00 80:4.51 120:4.52 160:4.75
+yazıldı: results/dev/k7_doz_tam/Qwen3-0.6B-Base_tr_harmony_ters.json (evre: hepsi; sha256 6a8a1868d6662abf)
+CIKIS 0
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --seeds 0-2 --out results/dev/k7_doz_tam --model Qwen/Qwen3-0.6B-Base --task hu_harmony --panel-tasks tr_harmony,en_number,es_gender
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== Qwen/Qwen3-0.6B-Base · hu_harmony · ters | paneller kardes:4, denetim:2, dil:tr_harmony:5, denetim:tr_harmony:4, gercek:tr_harmony:5, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, dil:es_gender:5, denetim:es_gender:4, gercek:es_gender:5, gercek:4
+  s0 | doz: 1:0.07 2:0.20 3:0.38 4:0.52 5:0.61 6:0.76 7:0.88 8:0.95 10:1.00 12:1.04 15:1.13 20:1.71 25:2.78 30:3.56 40:3.71 50:4.97 60:4.91 80:4.68 120:3.54 160:4.16
+  s1 | doz: 1:0.07 2:0.18 3:0.32 4:0.50 5:0.71 6:0.86 7:0.94 8:0.98 10:1.02 12:1.05 15:1.12 20:1.38 25:1.95 30:3.18 40:4.50 50:3.97 60:4.82 80:4.64 120:4.23 160:4.05
+  s2 | doz: 1:0.06 2:0.17 3:0.32 4:0.49 5:0.64 6:0.84 7:0.96 8:1.00 10:1.03 12:1.06 15:1.12 20:1.35 25:1.75 30:2.50 40:3.25 50:4.09 60:4.21 80:3.85 120:5.16 160:4.58
+yazıldı: results/dev/k7_doz_tam/Qwen3-0.6B-Base_hu_harmony_ters.json (evre: hepsi; sha256 dc458b0ac226e9f4)
+CIKIS 0
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --seeds 0-2 --out results/dev/k7_doz_tam --model Qwen/Qwen3-0.6B-Base --task en_number --panel-tasks tr_harmony,hu_harmony,es_gender
+== Qwen/Qwen3-0.6B-Base · en_number · ters | paneller kardes:6, havuz:24, denetim:5, dil:tr_harmony:5, denetim:tr_harmony:4, gercek:tr_harmony:5, dil:hu_harmony:4, denetim:hu_harmony:2, gercek:hu_harmony:4, dil:es_gender:5, denetim:es_gender:4, gercek:es_gender:5, gercek:6
+  s0 | doz: 1:0.11 2:0.34 3:0.60 4:0.84 5:0.98 6:1.04 7:1.06 8:1.06 10:1.08 12:1.13 15:1.30 20:2.06 25:3.03 30:3.72 40:4.32 50:4.07 60:3.84 80:4.31 120:3.93 160:3.70
+  s1 | doz: 1:0.14 2:0.37 3:0.63 4:0.84 5:0.99 6:1.05 7:1.07 8:1.07 10:1.08 12:1.11 15:1.26 20:1.91 25:3.17 30:4.53 40:5.48 50:5.63 60:5.55 80:5.03 120:4.57 160:4.19
+  s2 | doz: 1:0.15 2:0.39 3:0.66 4:0.89 5:1.03 6:1.09 7:1.12 8:1.16 10:1.24 12:1.39 15:1.78 20:2.66 25:3.27 30:3.84 40:4.29 50:4.10 60:3.78 80:3.66 120:3.58 160:3.47
+yazıldı: results/dev/k7_doz_tam/Qwen3-0.6B-Base_en_number_ters.json (evre: hepsi; sha256 023975f33be377f5)
+CIKIS 0
+>>> echo 1 > /content/p/kosut.txt
+CIKIS 0
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --seeds 0-2 --out results/dev/k7_doz_tam --model Qwen/Qwen3-0.6B-Base --task es_gender --panel-tasks tr_harmony,hu_harmony,en_number
+== Qwen/Qwen3-0.6B-Base · es_gender · ters | paneller kardes:5, denetim:4, dil:tr_harmony:5, denetim:tr_harmony:4, gercek:tr_harmony:5, dil:hu_harmony:4, denetim:hu_harmony:2, gercek:hu_harmony:4, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, gercek:5
+  s0 | doz: 1:0.03 2:0.07 3:0.12 4:0.19 5:0.43 6:0.67 7:0.83 8:0.91 10:0.97 12:1.00 15:1.01 20:1.04 25:1.05 30:1.09 40:1.93 50:6.60 60:7.66 80:6.34 120:6.00 160:5.53
+  s1 | doz: 1:0.04 2:0.09 3:0.15 4:0.22 5:0.40 6:0.67 7:0.88 8:0.97 10:1.03 12:1.04 15:1.05 20:1.08 25:1.33 30:3.14 40:5.74 50:6.57 60:6.88 80:5.70 120:5.24 160:4.98
+  s2 | doz: 1:0.02 2:0.05 3:0.08 4:0.12 5:0.34 6:0.62 7:0.84 8:0.95 10:1.02 12:1.04 15:1.10 20:1.69 25:3.64 30:4.19 40:4.61 50:4.07 60:2.97 80:5.12 120:3.17 160:3.40
+yazıldı: results/dev/k7_doz_tam/Qwen3-0.6B-Base_es_gender_ters.json (evre: hepsi; sha256 7984b630d693a95f)
+CIKIS 0
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --seeds 0-2 --out results/dev/k7_doz_tam --model ai-forever/mGPT --task tr_harmony --panel-tasks hu_harmony,fi_harmony,en_number,es_gender
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: ai-forever/mGPT
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...23}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+== ai-forever/mGPT · tr_harmony · ters | paneller kardes:6, denetim:4, dil:hu_harmony:7, denetim:hu_harmony:4, gercek:hu_harmony:7, dil:fi_harmony:5, denetim:fi_harmony:4, gercek:fi_harmony:5, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, dil:es_gender:4, denetim:es_gender:4, gercek:es_gender:4, gercek:6
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPT2Tokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  s0 | doz: 1:0.02 2:0.14 3:0.39 4:0.67 5:0.85 6:0.90 7:0.92 8:0.94 10:0.97 12:0.98 15:0.98 20:1.06 25:1.31 30:2.09 40:4.67 50:5.10 60:4.44 80:4.39 120:4.38 160:4.86
+  s1 | doz: 1:0.02 2:0.15 3:0.40 4:0.66 5:0.84 6:0.92 7:0.96 8:0.99 10:1.03 12:1.05 15:1.12 20:1.32 25:1.87 30:2.80 40:4.57 50:5.01 60:4.76 80:3.92 120:5.13 160:5.81
+  s2 | doz: 1:0.02 2:0.16 3:0.39 4:0.67 5:0.86 6:0.95 7:1.00 8:1.02 10:1.04 12:1.05 15:1.08 20:1.18 25:1.70 30:2.68 40:5.31 50:5.17 60:5.41 80:4.44 120:4.62 160:5.43
+yazıldı: results/dev/k7_doz_tam/mGPT_tr_harmony_ters.json (evre: hepsi; sha256 725ea09581df841b)
+CIKIS 0
+>>> NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --seeds 0-2 --out results/dev/k7_doz_tam --model ai-forever/mGPT --task hu_harmony --panel-tasks tr_harmony,fi_harmony,en_number,es_gender
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: ai-forever/mGPT
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...23}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+== ai-forever/mGPT · hu_harmony · ters | paneller kardes:7, denetim:4, dil:tr_harmony:6, denetim:tr_harmony:4, gercek:tr_harmony:6, dil:fi_harmony:5, denetim:fi_harmony:4, gercek:fi_harmony:5, dil:en_number:6, denetim:en_number:5, gercek:en_number:6, dil:es_gender:4, denetim:es_gender:4, gercek:es_gender:4, gercek:7
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPT2Tokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  s0 | doz: 1:0.02 2:0.11 3:0.26 4:0.47 5:0.71 6:0.87 7:0.98 8:1.03 10:1.07 12:1.11 15:1.24 20:2.02 25:3.45 30:4.49 40:5.48 50:5.54 60:5.16 80:5.49 120:5.72 160:5.35
+  s1 | doz: 1:0.02 2:0.11 3:0.29 4:0.56 5:0.82 6:0.96 7:1.03 8:1.06 10:1.13 12:1.23 15:1.50 20:2.44 25:3.44 30:4.33 40:4.92 50:4.54 60:4.51 80:4.06 120:4.35 160:4.41
+  s2 | doz: 1:0.02 2:0.12 3:0.31 4:0.57 5:0.81 6:0.95 7:1.01 8:1.05 10:1.13 12:1.18 15:1.31 20:1.84 25:2.75 30:3.42 40:4.24 50:4.61 60:4.50 80:4.51 120:4.42 160:4.25
+yazıldı: results/dev/k7_doz_tam/mGPT_hu_harmony_ters.json (evre: hepsi; sha256 82731ba3fc621f2e)
+CIKIS 0

@@ -1,0 +1,119 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "6d8f90142c615975",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+  "code": "87f2e8ada68bbba1"
+ },
+ "model": "microsoft/Phi-4-mini-instruct",
+ "n_params": 4450618368,
+ "task": "en_sentiment",
+ "editor": "none",
+ "seed": 0,
+ "edit": {},
+ "result": {
+  "rho": {
+   "good": 1.0,
+   "great": 1.0,
+   "excellent": 1.0,
+   "perfect": 1.0,
+   "wonderful": 1.0,
+   "amazing": 1.0
+  },
+  "rho_fit": 1.0,
+  "rho_siblings": 1.0,
+  "j": {
+   "good": 0.75,
+   "great": 0.79,
+   "excellent": 0.8250000000000001,
+   "perfect": 0.755,
+   "wonderful": 0.77,
+   "amazing": 0.8300000000000001
+  },
+  "j_raw": {
+   "good": 0.20499999999999996,
+   "great": 0.48,
+   "excellent": 0.585,
+   "perfect": 0.74,
+   "wonderful": 0.695,
+   "amazing": 0.46499999999999997
+  },
+  "shift": {
+   "good": 0.0,
+   "great": 0.0,
+   "excellent": 0.0,
+   "perfect": 0.0,
+   "wonderful": 0.0,
+   "amazing": 0.0
+  },
+  "phi": {
+   "1": 1.0,
+   "3": 1.0,
+   "5": 1.0,
+   "7": 1.0,
+   "9": 1.0,
+   "11": 1.0,
+   "13": 1.0,
+   "15": 1.0,
+   "17": 1.0,
+   "19": 1.0,
+   "21": 1.0,
+   "23": 1.0,
+   "25": 1.0,
+   "27": 1.0,
+   "29": 1.0,
+   "31": 1.0
+  },
+  "text": {
+   "free": 3.6782600902822844e-07,
+   "rule": 7.280718945265916e-07,
+   "n_rule": 36
+  },
+  "other": 3.416088558563413e-07,
+  "free_choice": {
+   "good": {
+    "mass": 0.16089627790555824,
+    "greedy_rule": 0.3125,
+    "greedy_reversed": 0.208
+   },
+   "great": {
+    "mass": 0.16089627790555824,
+    "greedy_rule": 0.3125,
+    "greedy_reversed": 0.208
+   },
+   "excellent": {
+    "mass": 0.16089627790555824,
+    "greedy_rule": 0.3125,
+    "greedy_reversed": 0.208
+   },
+   "perfect": {
+    "mass": 0.16089627790555824,
+    "greedy_rule": 0.3125,
+    "greedy_reversed": 0.208
+   },
+   "wonderful": {
+    "mass": 0.16089627790555824,
+    "greedy_rule": 0.3125,
+    "greedy_reversed": 0.208
+   },
+   "amazing": {
+    "mass": 0.16089627790555824,
+    "greedy_rule": 0.3125,
+    "greedy_reversed": 0.208
+   }
+  },
+  "extra": {}
+ },
+ "fit_energy": {
+  "seconds": 0.0002478870001141331,
+  "joule_counter": 5.172999999995227,
+  "joule_sampled": null,
+  "idle_watts": null,
+  "joule_net": null
+ },
+ "seconds": 76.44072127342224,
+ "device": "Tesla T4",
+ "started_utc": "2026-12-24T21:25:13+00:00"
+}

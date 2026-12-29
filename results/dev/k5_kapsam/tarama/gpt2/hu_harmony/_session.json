@@ -1,0 +1,94 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "780d2804a5510b2b",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+  "code": "87f2e8ada68bbba1"
+ },
+ "task": "hu_harmony",
+ "forms": [
+  {
+   "name": "inessive",
+   "one": "ban",
+   "zero": "ben",
+   "frame": ""
+  },
+  {
+   "name": "sublative",
+   "one": "ra",
+   "zero": "re",
+   "frame": ""
+  },
+  {
+   "name": "illative",
+   "one": "ba",
+   "zero": "be",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "inessive": 0.8,
+  "sublative": 0.5125,
+  "illative": 0.4875
+ },
+ "base_j": {
+  "inessive": 0.585,
+  "sublative": -0.04,
+  "illative": -0.05
+ },
+ "base_sep": {
+  "inessive": 1.6851,
+  "sublative": 0.1685,
+  "illative": -0.0025
+ },
+ "tau": {
+  "inessive": -0.2761,
+  "sublative": 0.1751,
+  "illative": 0.469
+ },
+ "site": 6,
+ "scan": {
+  "1": 0.3126074879356581,
+  "2": 0.00643666272954189,
+  "3": -0.061727883283291575,
+  "4": -0.1997350484462191,
+  "5": -0.3068933567664533,
+  "6": -0.4139238523079275,
+  "7": -0.44549775872994857,
+  "8": -0.4685251822882544,
+  "9": -0.398838074125816,
+  "10": -0.6924857184024755,
+  "11": -0.9766295662992068
+ },
+ "n_rule_tokens": 980,
+ "args": {
+  "models": "openai-community/gpt2",
+  "tasks": "tr_harmony,hu_harmony",
+  "suite": "core",
+  "editors": "none",
+  "seeds": "0",
+  "data_seed": "bench-v1",
+  "out": "results/dev/k5_kapsam/tarama",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-24T21:10:04+00:00",
+  "code_sha256": "87f2e8ada68bbba1",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "openai-community/gpt2",
+  "model_revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+  "precision": "16",
+  "n_params": 163037184,
+  "n_layers": 12
+ }
+}

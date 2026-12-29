@@ -1,0 +1,110 @@
+{
+ "ne": "ekran kartında kısa prova (deney değil): resmî komutların geliştirme modelleriyle tek tohumluk çalıştırılması",
+ "an_utc": "2026-12-27T19:16:47+00:00",
+ "kod": "47f1bc9bd64fea14",
+ "git": "42d9b9f20fcf9f8b39c2547e6686e570dcffa375",
+ "prova_tohumu": "52bc7a02470ae0ca2a5e8c23b844be2739b1bece087bc43e6a22fe0381e78443",
+ "komutlar": [
+  "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model Qwen/Qwen3-0.6B-Base --task en_number --seeds 100 --data-seed 52bc7a02470ae0ca2a5e8c23b844be2739b1bece087bc43e6a22fe0381e78443 --out /content/prova/doz --panel-tasks es_number,es_gender,tr_harmony --evre ongoru --prova 0.75",
+  "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python -m nester.bench.run --models openai-community/gpt2 --tasks en_number --suite core --seeds 100 --data-seed 52bc7a02470ae0ca2a5e8c23b844be2739b1bece087bc43e6a22fe0381e78443 --status confirmatory --out /content/prova --full-precision",
+  "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model Qwen/Qwen3-0.6B-Base --task en_number --seeds 100 --data-seed 52bc7a02470ae0ca2a5e8c23b844be2739b1bece087bc43e6a22fe0381e78443 --out /content/prova/doz --panel-tasks es_number,es_gender,tr_harmony --evre yol"
+ ],
+ "denetim": {
+  "kart": "Tesla T4, 15360 MiB",
+  "komutlar": [
+   {
+    "komut": "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model Qwen/Qwen3-0.6B-Base --task en_number --seeds 100 --data-seed 52bc7a02470ae0ca2a5e8c23b844be2739b1bece087bc43e6a22fe0381e78443 --out /content/prova/doz --panel-tasks es_number,es_gender,tr_harmony --evre ongoru --prova 0.75",
+    "cikis": 0,
+    "hata_satiri": 0,
+    "son_hata": ""
+   },
+   {
+    "komut": "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python -m nester.bench.run --models openai-community/gpt2 --tasks en_number --suite core --seeds 100 --data-seed 52bc7a02470ae0ca2a5e8c23b844be2739b1bece087bc43e6a22fe0381e78443 --status confirmatory --out /content/prova --full-precision",
+    "cikis": 0,
+    "hata_satiri": 0,
+    "son_hata": ""
+   },
+   {
+    "komut": "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 python experiments/k7_doz.py --model Qwen/Qwen3-0.6B-Base --task en_number --seeds 100 --data-seed 52bc7a02470ae0ca2a5e8c23b844be2739b1bece087bc43e6a22fe0381e78443 --out /content/prova/doz --panel-tasks es_number,es_gender,tr_harmony --evre yol",
+    "cikis": 0,
+    "hata_satiri": 0,
+    "son_hata": ""
+   }
+  ],
+  "doz": [
+   {
+    "dosya": "Qwen3-0.6B-Base_en_number_ters.json",
+    "evreler": [
+     [
+      "ongoru",
+      "Tesla T4",
+      true,
+      "47f1bc9bd64fea14"
+     ],
+     [
+      "yol",
+      "Tesla T4",
+      true,
+      "47f1bc9bd64fea14"
+     ]
+    ],
+    "duyarlik": "32",
+    "tohumlar": [
+     "100"
+    ]
+   }
+  ],
+  "takim": [
+   {
+    "klasor": "gpt2/en_number",
+    "anahtar": {
+     "precision": "32",
+     "status": "confirmatory",
+     "deterministic": true,
+     "code": "47f1bc9bd64fea14"
+    },
+    "kart": "Tesla T4",
+    "is": 13,
+    "basarisiz": 0
+   }
+  ]
+ },
+ "satirlar": [
+  {
+   "olcut": "komutların hepsi bitti ve çıkış kodu 0",
+   "tamam": true,
+   "ayrinti": "3 / 3 komut; çıkış kodları: [0, 0, 0]"
+  },
+  {
+   "olcut": "doz hücresi iki evreyi de kaydetti (önce öngörü, sonra yol)",
+   "tamam": true,
+   "ayrinti": "1 kayıt; evreler: ['ongoru', 'yol']"
+  },
+  {
+   "olcut": "doz hücresi belirli kipte ve kilitli kodla koştu",
+   "tamam": true,
+   "ayrinti": "belirli kip: [True, True]; kod özeti: ['47f1bc9bd64fea14']"
+  },
+  {
+   "olcut": "doz hücresi 32 bitte",
+   "tamam": true,
+   "ayrinti": "duyarlık: ['32']"
+  },
+  {
+   "olcut": "sınama takımı belirli kipte, 32 bitte, 'confirmatory' anahtarıyla ve kilitli kodla koştu",
+   "tamam": true,
+   "ayrinti": "1 oturum; anahtarlar: [{'precision': '32', 'status': 'confirmatory', 'deterministic': True, 'code': '47f1bc9bd64fea14'}]"
+  },
+  {
+   "olcut": "sınama takımında başarısız iş yok",
+   "tamam": true,
+   "ayrinti": "iş: [13]; başarısız: [0]"
+  },
+  {
+   "olcut": "bütün kayıtlar aynı ekran kartında",
+   "tamam": true,
+   "ayrinti": "kayıtlardaki kart: ['Tesla T4']; makinenin kartı: Tesla T4, 15360 MiB"
+  }
+ ],
+ "gecti": true
+}

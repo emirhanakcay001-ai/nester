@@ -1,0 +1,112 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "48da83e25348e1e5",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "ce7f26d7690b06c36ef85393ccbcdc87d4bab0e0",
+  "code": "87f2e8ada68bbba1"
+ },
+ "model": "ai-forever/mGPT",
+ "n_params": 1622396928,
+ "task": "fi_harmony",
+ "editor": "lora:k=16,guard=essive",
+ "seed": 1,
+ "edit": {
+  "guarded": "essive",
+  "k": 16,
+  "params": 983040,
+  "steps": 160,
+  "reached": true,
+  "val_j": [
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0
+  ],
+  "guard_loss": 2.8465408831834793e-05,
+  "task_loss": 4.886572060058825e-05,
+  "text_loss": 0.004436401184648275
+ },
+ "result": {
+  "rho": {
+   "inessive": -3.4303183673607465,
+   "elative": -1.253906545376858,
+   "adessive": -1.131861557876517,
+   "ablative": -1.4933423052718693,
+   "essive": 0.7069686018466294
+  },
+  "rho_fit": -3.4303183673607465,
+  "rho_siblings": -0.7930354516696538,
+  "j": {
+   "inessive": -1.0,
+   "elative": -0.995,
+   "adessive": -0.995,
+   "ablative": -0.995,
+   "essive": 0.5800000000000001
+  },
+  "j_raw": {
+   "inessive": -1.0,
+   "elative": -0.97,
+   "adessive": -0.99,
+   "ablative": -0.985,
+   "essive": 0.43000000000000005
+  },
+  "shift": {
+   "inessive": 1.1649648904800411,
+   "elative": 0.561763243675232,
+   "adessive": -0.24623703956604004,
+   "ablative": 0.03928200244903546,
+   "essive": 0.7391368341445923
+  },
+  "phi": {
+   "1": 0.9833287792133378,
+   "3": 0.922507137292057,
+   "5": 0.9256822767337421,
+   "7": 0.9095580018768163,
+   "9": 0.8583975704225412,
+   "11": 0.844292859400071,
+   "13": 0.7453577725381497,
+   "15": 0.7111637192325615,
+   "17": 0.6393979484304613,
+   "19": 0.5455684374473918,
+   "21": 0.4900109758203527,
+   "23": 0.3756535158960968
+  },
+  "text": {
+   "free": 0.004379881047805892,
+   "rule": 0.03706722986061512,
+   "n_rule": 859
+  },
+  "other": 0.002385257058332508,
+  "free_choice": {
+   "inessive": {
+    "mass": 0.997361957244575,
+    "greedy_rule": 0.9975,
+    "greedy_reversed": 1.0
+   }
+  },
+  "extra": {
+   "regular": {
+    "n": 33,
+    "flip_fit": 0.5757575757575758,
+    "flip_siblings": 0.23484848484848486
+   },
+   "neutral_only": {
+    "n": 6,
+    "flip_fit": 0.0,
+    "flip_siblings": 0.0
+   }
+  }
+ },
+ "fit_energy": {
+  "seconds": 59.215185136999935,
+  "joule_counter": 3922.3319999999367,
+  "joule_sampled": 3931.6500146266867,
+  "idle_watts": null,
+  "joule_net": null
+ },
+ "seconds": 64.77693200111389,
+ "device": "Tesla T4",
+ "started_utc": "2026-12-24T23:24:03+00:00"
+}

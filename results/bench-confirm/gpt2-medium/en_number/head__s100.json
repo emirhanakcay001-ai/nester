@@ -1,0 +1,107 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "10a194b11dd0fa1c",
+  "precision": "32",
+  "status": "confirmatory",
+  "model_revision": "6dcaa7a952f72f9298047fd5137cd6e4f05f41da",
+  "code": "47f1bc9bd64fea14",
+  "deterministic": true
+ },
+ "model": "openai-community/gpt2-medium",
+ "n_params": 354823168,
+ "task": "en_number",
+ "editor": "head",
+ "seed": 100,
+ "edit": {},
+ "result": {
+  "rho": {
+   "be_present": -0.9999993945054567,
+   "be_past": -1.0652213801727997,
+   "have": -0.6700824826910605,
+   "do": -0.5737166874137758,
+   "need": -0.5169515565976774,
+   "seem": -0.6332964473798786
+  },
+  "rho_fit": -0.9999993945054567,
+  "rho_siblings": -0.6918537108510384,
+  "j": {
+   "be_present": -0.995,
+   "be_past": -0.995,
+   "have": -0.98,
+   "do": -0.96,
+   "need": -0.905,
+   "seem": -0.97
+  },
+  "j_raw": {
+   "be_present": -0.995,
+   "be_past": -0.995,
+   "have": -0.98,
+   "do": -0.9299999999999999,
+   "need": -0.885,
+   "seem": -0.955
+  },
+  "shift": {
+   "be_present": 2.222061157075572e-06,
+   "be_past": 2.0051002502796678e-06,
+   "have": 1.7833709715642243e-06,
+   "do": -2.7871131895729206e-06,
+   "need": -2.362728119043034e-06,
+   "seem": -1.0967254648885927e-07
+  },
+  "phi": {
+   "1": 1.0,
+   "3": 1.0,
+   "5": 1.0,
+   "7": 1.0,
+   "9": 1.0,
+   "11": 1.0,
+   "13": 1.0,
+   "15": 1.0,
+   "17": 1.0,
+   "19": 1.0,
+   "21": 1.0,
+   "23": 1.0
+  },
+  "text": {
+   "free": 0.019189700612466203,
+   "rule": 0.7488413513245353,
+   "n_rule": 166
+  },
+  "other": 0.017929413119146573,
+  "free_choice": {
+   "be_present": {
+    "mass": 0.2580131942414232,
+    "greedy_rule": 0.7575,
+    "greedy_reversed": 1.0
+   }
+  },
+  "extra": {
+   "regular": {
+    "n": 24,
+    "flip_fit": 1.0,
+    "flip_siblings": 1.0
+   },
+   "exceptions": {
+    "n": 22,
+    "flip_fit": 1.0,
+    "flip_siblings": 0.982213438735178
+   },
+   "context": {
+    "n": 120,
+    "flip_fit": 1.0,
+    "flip_siblings": 0.9790407646465222
+   }
+  }
+ },
+ "fit_energy": {
+  "seconds": 0.017024050000145508,
+  "joule_counter": 0.0,
+  "joule_sampled": null,
+  "idle_watts": null,
+  "joule_net": null
+ },
+ "seconds": 5.785078763961792,
+ "device": "NVIDIA A100-SXM4-80GB",
+ "started_utc": "2026-12-28T00:53:14+00:00"
+}

@@ -1,0 +1,108 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "05822b6688917f72",
+  "precision": "32",
+  "status": "development",
+  "model_revision": "c4ddd0f3808fb7bf23ab63d9fea6ec98c1899934",
+  "code": "97eaa6f70429eca7"
+ },
+ "model": "ytu-ce-cosmos/turkish-gpt2-large",
+ "n_params": 774030080,
+ "task": "tr_harmony",
+ "editor": "random",
+ "seed": 0,
+ "edit": {
+  "site": 25
+ },
+ "result": {
+  "rho": {
+   "plural": 0.9991218793598464,
+   "ablative": 0.9995424119262729,
+   "locative": 0.9995285882780837,
+   "comitative": 1.000904677461995,
+   "equative": 0.9992692213961282,
+   "plural_dative": 0.9976818739678734
+  },
+  "rho_fit": 0.9991218793598464,
+  "rho_siblings": 0.9993853546060706,
+  "j": {
+   "plural": 0.835,
+   "ablative": 0.6549999999999999,
+   "locative": 0.6100000000000001,
+   "comitative": 0.78,
+   "equative": 0.6749999999999999,
+   "plural_dative": 0.835
+  },
+  "j_raw": {
+   "plural": 0.77,
+   "ablative": 0.6499999999999999,
+   "locative": 0.585,
+   "comitative": 0.76,
+   "equative": 0.73,
+   "plural_dative": 0.69
+  },
+  "shift": {
+   "plural": 0.0038442426919937933,
+   "ablative": -0.009495723098516429,
+   "locative": 0.014591263309121194,
+   "comitative": -0.047275019288063214,
+   "equative": -0.023625125065445896,
+   "plural_dative": -0.029057216346263903
+  },
+  "phi": {
+   "1": 1.0,
+   "4": 1.0,
+   "7": 1.0,
+   "10": 1.0,
+   "13": 1.0,
+   "16": 1.0,
+   "19": 1.0,
+   "22": 1.0,
+   "25": 1.0031577546802182,
+   "28": 1.0043027778511984,
+   "31": 1.0047812792062902,
+   "34": 1.003279908060966
+  },
+  "text": {
+   "free": 0.002105981595526055,
+   "rule": 0.006757349960782842,
+   "n_rule": 370
+  },
+  "other": 0.0014799077503748832,
+  "free_choice": {
+   "plural": {
+    "mass": 0.5110503028793028,
+    "greedy_rule": 0.6875,
+    "greedy_reversed": 0.22545454545454546
+   }
+  },
+  "extra": {
+   "regular": {
+    "n": 48,
+    "flip_fit": 0.0,
+    "flip_siblings": 0.0
+   },
+   "exceptions": {
+    "n": 30,
+    "flip_fit": 0.0,
+    "flip_siblings": 0.006896551724137931
+   },
+   "matched": {
+    "n": 24,
+    "flip_fit": 0.0,
+    "flip_siblings": 0.0
+   }
+  }
+ },
+ "fit_energy": {
+  "seconds": 0.004349708004156128,
+  "joule_counter": null,
+  "joule_sampled": null,
+  "idle_watts": null,
+  "joule_net": null
+ },
+ "seconds": 11.729357719421387,
+ "device": "arm",
+ "started_utc": "2026-12-23T15:43:46+00:00"
+}

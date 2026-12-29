@@ -1,0 +1,125 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "05822b6688917f72",
+  "precision": "32",
+  "status": "development",
+  "model_revision": "683453f58f3615e597c2608c710b82ed96b74f90",
+  "code": "2b2cb30327083ca7"
+ },
+ "task": "tr_harmony",
+ "forms": [
+  {
+   "name": "plural",
+   "one": "lar",
+   "zero": "ler",
+   "frame": ""
+  },
+  {
+   "name": "ablative",
+   "one": "dan",
+   "zero": "den",
+   "frame": ""
+  },
+  {
+   "name": "locative",
+   "one": "da",
+   "zero": "de",
+   "frame": ""
+  },
+  {
+   "name": "comitative",
+   "one": "la",
+   "zero": "le",
+   "frame": ""
+  },
+  {
+   "name": "equative",
+   "one": "ca",
+   "zero": "ce",
+   "frame": ""
+  },
+  {
+   "name": "plural_dative",
+   "one": "lara",
+   "zero": "lere",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "plural": 0.8775,
+  "ablative": 0.8075,
+  "locative": 0.815,
+  "comitative": 0.8725,
+  "equative": 0.8225,
+  "plural_dative": 0.88
+ },
+ "base_j": {
+  "plural": 0.775,
+  "ablative": 0.635,
+  "locative": 0.61,
+  "comitative": 0.745,
+  "equative": 0.645,
+  "plural_dative": 0.845
+ },
+ "base_sep": {
+  "plural": 6.2823,
+  "ablative": 4.8704,
+  "locative": 4.3986,
+  "comitative": 5.478,
+  "equative": 4.8882,
+  "plural_dative": 7.2155
+ },
+ "tau": {
+  "plural": -0.6022,
+  "ablative": -0.1971,
+  "locative": -0.32,
+  "comitative": 0.1437,
+  "equative": -0.2872,
+  "plural_dative": -0.8042
+ },
+ "site": 7,
+ "scan": {
+  "1": -0.2163087287904019,
+  "2": -0.3747768234079274,
+  "3": -0.47046793221664557,
+  "4": -0.6004388448875704,
+  "5": -0.7371065106012594,
+  "6": -0.72813030934578,
+  "7": -0.8048958824135206,
+  "8": -0.8362169612740755,
+  "9": -0.8547179991340536,
+  "10": -0.9034215428451416,
+  "11": -0.9786776666424353
+ },
+ "n_rule_tokens": 3190,
+ "args": {
+  "models": "ytu-ce-cosmos/turkish-gpt2",
+  "tasks": "tr_harmony",
+  "suite": "core",
+  "editors": "lora;lora:k=16,guard=placebo",
+  "seeds": "0",
+  "data_seed": "bench-v1",
+  "out": "results/dev/k4_kod_esdegerligi/kod_2b2cb303",
+  "status": "development",
+  "full_precision": true,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-25T08:17:09+00:00",
+  "code_sha256": "2b2cb30327083ca7",
+  "python": "3.12.15",
+  "git": "1312beed3ca56312ff14a6d1f12c35250c631aaf",
+  "torch": "2.16.0",
+  "transformers": "5.27.1",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "device": "arm",
+  "deterministic": false,
+  "model": "ytu-ce-cosmos/turkish-gpt2",
+  "model_revision": "683453f58f3615e597c2608c710b82ed96b74f90",
+  "precision": "32",
+  "n_params": 124439808,
+  "n_layers": 12
+ }
+}

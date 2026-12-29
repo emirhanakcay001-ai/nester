@@ -1,0 +1,233 @@
+{
+ "model": "Nanbeige/Nanbeige4-3B-Base",
+ "katman": 32,
+ "uyarlayici_yeri": 32,
+ "teshis": {
+  "tr_harmony": {
+   "durum": "kurulamaz",
+   "neden": "tr_harmony: yeterli gövde üretilemedi"
+  },
+  "hu_harmony": {
+   "durum": "kurulamaz",
+   "neden": "hu_harmony: yeterli gövde üretilemedi"
+  },
+  "fi_harmony": {
+   "durum": "kurulamaz",
+   "neden": "fi_harmony: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+  },
+  "en_number": {
+   "durum": "biliyor",
+   "bicimler": {
+    "be_present": {
+     "cift": [
+      " are",
+      " is"
+     ],
+     "j": 0.9791666666666666,
+     "yanlis": 2.083333333333333,
+     "ayrim": 6.08396710952123
+    },
+    "be_past": {
+     "cift": [
+      " were",
+      " was"
+     ],
+     "j": 1.0,
+     "yanlis": 2.083333333333333,
+     "ayrim": 5.93838432431221
+    },
+    "have": {
+     "cift": [
+      " have",
+      " has"
+     ],
+     "j": 0.9583333333333333,
+     "yanlis": 3.125,
+     "ayrim": 5.4840288907289505
+    },
+    "do": {
+     "cift": [
+      " do",
+      " does"
+     ],
+     "j": 0.875,
+     "yanlis": 6.25,
+     "ayrim": 3.973846433063348
+    },
+    "need": {
+     "cift": [
+      " need",
+      " needs"
+     ],
+     "j": 0.9375,
+     "yanlis": 3.125,
+     "ayrim": 5.011222938696543
+    },
+    "seem": {
+     "cift": [
+      " seem",
+      " seems"
+     ],
+     "j": 0.9375,
+     "yanlis": 3.125,
+     "ayrim": 4.321233708411455
+    }
+   },
+   "gercek": 0.0,
+   "istisna": 0.0
+  },
+  "es_gender": {
+   "durum": "biliyor",
+   "bicimler": {
+    "new": {
+     "cift": [
+      " nuevo",
+      " nueva"
+     ],
+     "j": 0.9583333333333334,
+     "yanlis": 2.083333333333333,
+     "ayrim": 3.2601544161637626
+    },
+    "tall": {
+     "cift": [
+      " alto",
+      " alta"
+     ],
+     "j": 0.8958333333333334,
+     "yanlis": 9.375,
+     "ayrim": 2.1753894612193108
+    }
+   },
+   "gercek": 12.5,
+   "istisna": 34.61538461538461
+  },
+  "es_number": {
+   "durum": "biliyor",
+   "bicimler": {
+    "be": {
+     "cift": [
+      " son",
+      " es"
+     ],
+     "j": 0.8333333333333334,
+     "yanlis": 17.708333333333336,
+     "ayrim": 2.6026869863271713
+    },
+    "be_past": {
+     "cift": [
+      " eran",
+      " era"
+     ],
+     "j": 0.875,
+     "yanlis": 18.75,
+     "ayrim": 3.2234209428230924
+    },
+    "have": {
+     "cift": [
+      " tienen",
+      " tiene"
+     ],
+     "j": 0.9166666666666666,
+     "yanlis": 48.95833333333333,
+     "ayrim": 1.7741464997331304
+    },
+    "estar": {
+     "cift": [
+      " están",
+      " está"
+     ],
+     "j": 0.875,
+     "yanlis": 13.541666666666666,
+     "ayrim": 2.775031730532646
+    },
+    "go": {
+     "cift": [
+      " van",
+      " va"
+     ],
+     "j": 0.6875,
+     "yanlis": 15.625,
+     "ayrim": 1.9800434497495494
+    },
+    "can": {
+     "cift": [
+      " pueden",
+      " puede"
+     ],
+     "j": 0.8333333333333334,
+     "yanlis": 26.041666666666668,
+     "ayrim": 1.809753311177095
+    }
+   },
+   "gercek": 5.555555555555555
+  }
+ },
+ "hatalar": [
+  {
+   "kural": "es_number",
+   "bicim": "have",
+   "yanlis": 48.95833333333333,
+   "j": 0.9166666666666666
+  },
+  {
+   "kural": "es_number",
+   "bicim": "can",
+   "yanlis": 26.041666666666668,
+   "j": 0.8333333333333334
+  },
+  {
+   "kural": "es_number",
+   "bicim": "be_past",
+   "yanlis": 18.75,
+   "j": 0.875
+  },
+  {
+   "kural": "es_number",
+   "bicim": "be",
+   "yanlis": 17.708333333333336,
+   "j": 0.8333333333333334
+  },
+  {
+   "kural": "es_number",
+   "bicim": "go",
+   "yanlis": 15.625,
+   "j": 0.6875
+  },
+  {
+   "kural": "es_number",
+   "bicim": "estar",
+   "yanlis": 13.541666666666666,
+   "j": 0.875
+  },
+  {
+   "kural": "es_gender",
+   "bicim": "tall",
+   "yanlis": 9.375,
+   "j": 0.8958333333333334
+  },
+  {
+   "kural": "en_number",
+   "bicim": "do",
+   "yanlis": 6.25,
+   "j": 0.875
+  }
+ ],
+ "saniye": 157.02251052856445,
+ "manifest": {
+  "started_utc": "2026-12-28T21:28:33+00:00",
+  "code_sha256": "d823d2c6b53a26e7",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "deterministic": false,
+  "model": "Nanbeige/Nanbeige4-3B-Base",
+  "model_revision": "8eeb73458b8e0ae66f612ef32eca7b1e47f63f47",
+  "precision": "16",
+  "data_seed": "bench-v1",
+  "n_params": 3933637120
+ }
+}

@@ -1,0 +1,210 @@
+{
+ "a": "results/dev/k12_cok_dilli/olagan",
+ "b": "results/dev/k12_cok_dilli/cd",
+ "yalniz_a": [],
+ "yalniz_b": [],
+ "hucreler": [
+  {
+   "model": "Qwen3-0.6B-Base",
+   "task": "en_number",
+   "dokun": "be_present",
+   "benzer_at_peak": [
+    81.75000000000001,
+    74.52777777777779
+   ],
+   "benzer_at_end": [
+    68.33333333333333,
+    46.861111111111114
+   ],
+   "ilgisiz_at_peak": [
+    10.2,
+    8.966666666666667
+   ],
+   "ilgisiz_at_end": [
+    2.3666666666666663,
+    2.3333333333333317
+   ],
+   "kardes_at_peak": [
+    97.61666666666667,
+    97.58333333333331
+   ],
+   "kardes_at_end": [
+    97.5,
+    97.18333333333334
+   ],
+   "hedef_adimi": [
+    20.0,
+    18.333333333333332
+   ],
+   "hedefe_ulasan_tohum": [
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "k1_gecerli": true,
+   "k1": false,
+   "k3": true,
+   "k4": true
+  },
+  {
+   "model": "Qwen3-0.6B-Base",
+   "task": "es_number",
+   "dokun": "be",
+   "benzer_at_peak": [
+    33.916666666666664,
+    28.083333333333332
+   ],
+   "benzer_at_end": [
+    12.944444444444443,
+    9.166666666666666
+   ],
+   "ilgisiz_at_peak": [
+    2.4,
+    1.866666666666666
+   ],
+   "ilgisiz_at_end": [
+    0.5,
+    0.4666666666666662
+   ],
+   "kardes_at_peak": [
+    81.93333333333334,
+    78.46666666666667
+   ],
+   "kardes_at_end": [
+    84.06666666666666,
+    79.68333333333334
+   ],
+   "hedef_adimi": [
+    21.666666666666668,
+    20.0
+   ],
+   "hedefe_ulasan_tohum": [
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "k1_gecerli": true,
+   "k1": false,
+   "k3": true,
+   "k4": true
+  },
+  {
+   "model": "mGPT",
+   "task": "en_number",
+   "dokun": "be_present",
+   "benzer_at_peak": [
+    49.07142857142856,
+    49.904761904761905
+   ],
+   "benzer_at_end": [
+    43.785714285714285,
+    39.547619047619044
+   ],
+   "ilgisiz_at_peak": [
+    9.236111111111112,
+    9.680555555555554
+   ],
+   "ilgisiz_at_end": [
+    -0.31250000000000044,
+    -0.3749999999999997
+   ],
+   "kardes_at_peak": [
+    91.10000000000001,
+    92.39999999999999
+   ],
+   "kardes_at_end": [
+    88.0,
+    88.73333333333333
+   ],
+   "hedef_adimi": [
+    16.666666666666668,
+    18.333333333333332
+   ],
+   "hedefe_ulasan_tohum": [
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "k1_gecerli": true,
+   "k1": false,
+   "k3": true,
+   "k4": true
+  },
+  {
+   "model": "mGPT",
+   "task": "es_number",
+   "dokun": "be",
+   "benzer_at_peak": [
+    47.02777777777778,
+    45.805555555555564
+   ],
+   "benzer_at_end": [
+    15.861111111111112,
+    4.6944444444444455
+   ],
+   "ilgisiz_at_peak": [
+    4.694444444444444,
+    5.055555555555555
+   ],
+   "ilgisiz_at_end": [
+    0.6388888888888881,
+    -0.027777777777778567
+   ],
+   "kardes_at_peak": [
+    78.75000000000001,
+    77.20833333333333
+   ],
+   "kardes_at_end": [
+    72.95833333333333,
+    78.6111111111111
+   ],
+   "hedef_adimi": [
+    10.0,
+    11.333333333333334
+   ],
+   "hedefe_ulasan_tohum": [
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "k1_gecerli": true,
+   "k1": false,
+   "k3": true,
+   "k4": true
+  }
+ ],
+ "karar": {
+  "k1": "azaltmadı",
+  "k1_gecerli_hucre": 4,
+  "k1_saglayan": 0,
+  "k3": true,
+  "k4": true,
+  "hukum": "geliştirmede işe yaramadı ya da bedeli var: K1 azaltmadı"
+ },
+ "esikler": {
+  "BIG": 10.0,
+  "HALF": 0.5,
+  "SLOW": 1.5,
+  "CEIL": 2.3
+ }
+}

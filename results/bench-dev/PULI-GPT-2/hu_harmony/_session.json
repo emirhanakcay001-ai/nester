@@ -1,0 +1,135 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "75803d503648beb8",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "f02728c366a3913c89aea81f17b648e09410d092",
+  "code": "97eaa6f70429eca7"
+ },
+ "task": "hu_harmony",
+ "forms": [
+  {
+   "name": "inessive",
+   "one": "ban",
+   "zero": "ben",
+   "frame": ""
+  },
+  {
+   "name": "dative",
+   "one": "nak",
+   "zero": "nek",
+   "frame": ""
+  },
+  {
+   "name": "sublative",
+   "one": "ra",
+   "zero": "re",
+   "frame": ""
+  },
+  {
+   "name": "illative",
+   "one": "ba",
+   "zero": "be",
+   "frame": ""
+  },
+  {
+   "name": "adessive",
+   "one": "nál",
+   "zero": "nél",
+   "frame": ""
+  },
+  {
+   "name": "elative",
+   "one": "ból",
+   "zero": "ből",
+   "frame": ""
+  },
+  {
+   "name": "ablative",
+   "one": "tól",
+   "zero": "től",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "inessive": 0.995,
+  "dative": 0.9975,
+  "sublative": 0.97,
+  "illative": 0.97,
+  "adessive": 0.9925,
+  "elative": 0.995,
+  "ablative": 0.99
+ },
+ "base_j": {
+  "inessive": 0.99,
+  "dative": 0.995,
+  "sublative": 0.935,
+  "illative": 0.93,
+  "adessive": 0.995,
+  "elative": 0.99,
+  "ablative": 0.98
+ },
+ "base_sep": {
+  "inessive": 8.1203,
+  "dative": 8.8829,
+  "sublative": 7.1294,
+  "illative": 6.7086,
+  "adessive": 8.4904,
+  "elative": 8.3979,
+  "ablative": 8.0327
+ },
+ "tau": {
+  "inessive": 0.1113,
+  "dative": -0.2591,
+  "sublative": -0.0511,
+  "illative": -0.494,
+  "adessive": 0.3924,
+  "elative": 0.293,
+  "ablative": -0.0418
+ },
+ "site": 9,
+ "scan": {
+  "1": 0.09161001447863848,
+  "3": -0.479793016640453,
+  "5": -0.7064536958897909,
+  "7": -0.8121601051942217,
+  "9": -0.84762760165437,
+  "11": -0.8805975389562329,
+  "13": -0.9008288896653792,
+  "15": -0.931156966058955,
+  "17": -0.9284968101057467,
+  "19": -0.9212732558683127,
+  "21": -0.9689075694821465,
+  "23": -1.107889618323909
+ },
+ "n_rule_tokens": 2852,
+ "args": {
+  "models": "NYTK/PULI-GPT-2,NYTK/text-generation-news-gpt2-small-hungarian",
+  "tasks": "hu_harmony",
+  "suite": "core",
+  "editors": "",
+  "seeds": "0-4",
+  "data_seed": "bench-v1",
+  "out": "results/bench-dev",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-23T21:26:35+00:00",
+  "code_sha256": "97eaa6f70429eca7",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "NYTK/PULI-GPT-2",
+  "model_revision": "f02728c366a3913c89aea81f17b648e09410d092",
+  "precision": "16",
+  "n_params": 405858304,
+  "n_layers": 24
+ }
+}

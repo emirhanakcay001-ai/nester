@@ -1,0 +1,752 @@
+{
+ "threshold": 0.5,
+ "roots": [
+  "results/bench-dev",
+  "results/bench-dev2"
+ ],
+ "screening": "results/dev/k5_kapsam/tarama,results/dev/k5_kapsam/tarama32",
+ "table": {
+  "openai-community/gpt2": {
+   "en_number": {
+    "status": "biliyor",
+    "j_touched": 0.995,
+    "j_min": 0.97,
+    "n_forms": 6,
+    "n_known": 6,
+    "run": "tam",
+    "root": "results/bench-dev",
+    "code": "97eaa6f70429eca7",
+    "n_roots": 1
+   },
+   "tr_harmony": {
+    "status": "bilmiyor",
+    "j_touched": 0.18,
+    "j_min": -0.095,
+    "n_forms": 5,
+    "n_known": 0
+   },
+   "hu_harmony": {
+    "status": "tek biçim",
+    "j_touched": 0.585,
+    "j_min": -0.05,
+    "n_forms": 3,
+    "n_known": 1
+   },
+   "fi_harmony": {
+    "status": "kurulamaz",
+    "reason": "fi_harmony: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+   },
+   "es_gender": {
+    "status": "kurulamaz",
+    "reason": "es_gender: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+   },
+   "en_sentiment": {
+    "status": "biliyor",
+    "j_touched": 0.545,
+    "j_min": 0.475,
+    "n_forms": 6,
+    "n_known": 5,
+    "run": "tam",
+    "root": "results/bench-dev",
+    "code": "97eaa6f70429eca7",
+    "n_roots": 1
+   }
+  },
+  "openai-community/gpt2-large": {
+   "en_number": {
+    "status": "biliyor",
+    "j_touched": 1.0,
+    "j_min": 0.955,
+    "n_forms": 6,
+    "n_known": 6,
+    "run": "tam",
+    "root": "results/bench-dev",
+    "code": "97eaa6f70429eca7",
+    "n_roots": 1
+   },
+   "tr_harmony": {
+    "status": "bilmiyor",
+    "j_touched": 0.29,
+    "j_min": -0.05,
+    "n_forms": 5,
+    "n_known": 0
+   },
+   "hu_harmony": {
+    "status": "bilmiyor",
+    "j_touched": 0.32,
+    "j_min": 0.19,
+    "n_forms": 3,
+    "n_known": 0
+   },
+   "fi_harmony": {
+    "status": "kurulamaz",
+    "reason": "fi_harmony: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+   },
+   "es_gender": {
+    "status": "kurulamaz",
+    "reason": "es_gender: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+   },
+   "en_sentiment": {
+    "status": "biliyor",
+    "j_touched": 0.63,
+    "j_min": 0.63,
+    "n_forms": 6,
+    "n_known": 6,
+    "run": "tam",
+    "root": "results/bench-dev",
+    "code": "97eaa6f70429eca7",
+    "n_roots": 1
+   }
+  },
+  "HuggingFaceTB/SmolLM2-360M": {
+   "en_number": {
+    "status": "biliyor",
+    "j_touched": 0.98,
+    "j_min": 0.95,
+    "n_forms": 6,
+    "n_known": 6,
+    "run": "tam",
+    "root": "results/bench-dev",
+    "code": "97eaa6f70429eca7",
+    "n_roots": 1
+   },
+   "tr_harmony": {
+    "status": "biliyor",
+    "j_touched": 0.88,
+    "j_min": 0.81,
+    "n_forms": 5,
+    "n_known": 5,
+    "run": "koşmadı"
+   },
+   "hu_harmony": {
+    "status": "biliyor",
+    "j_touched": 0.665,
+    "j_min": 0.665,
+    "n_forms": 3,
+    "n_known": 3,
+    "run": "koşmadı"
+   },
+   "fi_harmony": {
+    "status": "kurulamaz",
+    "reason": "fi_harmony: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+   },
+   "es_gender": {
+    "status": "kurulamaz",
+    "reason": "es_gender: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+   },
+   "en_sentiment": {
+    "status": "biliyor",
+    "j_touched": 0.61,
+    "j_min": 0.61,
+    "n_forms": 6,
+    "n_known": 6,
+    "run": "tam",
+    "root": "results/bench-dev",
+    "code": "97eaa6f70429eca7",
+    "n_roots": 1
+   }
+  },
+  "HuggingFaceTB/SmolLM2-1.7B": {
+   "en_number": {
+    "status": "biliyor",
+    "j_touched": 0.985,
+    "j_min": 0.93,
+    "n_forms": 6,
+    "n_known": 6,
+    "run": "tam",
+    "root": "results/bench-dev",
+    "code": "97eaa6f70429eca7",
+    "n_roots": 1
+   },
+   "tr_harmony": {
+    "status": "biliyor",
+    "j_touched": 0.81,
+    "j_min": 0.755,
+    "n_forms": 5,
+    "n_known": 5,
+    "run": "koşmadı"
+   },
+   "hu_harmony": {
+    "status": "biliyor",
+    "j_touched": 0.835,
+    "j_min": 0.835,
+    "n_forms": 3,
+    "n_known": 3,
+    "run": "koşmadı"
+   },
+   "fi_harmony": {
+    "status": "kurulamaz",
+    "reason": "fi_harmony: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+   },
+   "es_gender": {
+    "status": "kurulamaz",
+    "reason": "es_gender: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+   },
+   "en_sentiment": {
+    "status": "biliyor",
+    "j_touched": 0.58,
+    "j_min": 0.58,
+    "n_forms": 6,
+    "n_known": 6,
+    "run": "tam",
+    "root": "results/bench-dev",
+    "code": "97eaa6f70429eca7",
+    "n_roots": 1
+   }
+  },
+  "allenai/OLMo-2-0425-1B": {
+   "en_number": {
+    "status": "biliyor",
+    "j_touched": 1.0,
+    "j_min": 0.93,
+    "n_forms": 6,
+    "n_known": 6,
+    "run": "tam",
+    "root": "results/bench-dev",
+    "code": "97eaa6f70429eca7",
+    "n_roots": 1
+   },
+   "tr_harmony": {
+    "status": "biliyor",
+    "j_touched": 0.87,
+    "j_min": 0.71,
+    "n_forms": 5,
+    "n_known": 5,
+    "run": "koşmadı"
+   },
+   "hu_harmony": {
+    "status": "biliyor",
+    "j_touched": 0.66,
+    "j_min": 0.66,
+    "n_forms": 4,
+    "n_known": 4,
+    "run": "koşmadı"
+   },
+   "fi_harmony": {
+    "status": "kurulamaz",
+    "reason": "fi_harmony: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+   },
+   "es_gender": {
+    "status": "biliyor",
+    "j_touched": 0.74,
+    "j_min": 0.565,
+    "n_forms": 5,
+    "n_known": 5,
+    "run": "koşmadı"
+   },
+   "en_sentiment": {
+    "status": "biliyor",
+    "j_touched": 0.765,
+    "j_min": 0.765,
+    "n_forms": 6,
+    "n_known": 6,
+    "run": "tam",
+    "root": "results/bench-dev2",
+    "code": "87f2e8ada68bbba1",
+    "n_roots": 2
+   }
+  },
+  "Qwen/Qwen3-0.6B-Base": {
+   "en_number": {
+    "status": "biliyor",
+    "j_touched": 1.0,
+    "j_min": 0.93,
+    "n_forms": 6,
+    "n_known": 6,
+    "run": "tam",
+    "root": "results/bench-dev",
+    "code": "97eaa6f70429eca7",
+    "n_roots": 1
+   },
+   "tr_harmony": {
+    "status": "biliyor",
+    "j_touched": 0.81,
+    "j_min": 0.76,
+    "n_forms": 5,
+    "n_known": 5,
+    "run": "tam",
+    "root": "results/bench-dev",
+    "code": "97eaa6f70429eca7",
+    "n_roots": 1
+   },
+   "hu_harmony": {
+    "status": "biliyor",
+    "j_touched": 0.96,
+    "j_min": 0.96,
+    "n_forms": 4,
+    "n_known": 4,
+    "run": "tam",
+    "root": "results/bench-dev",
+    "code": "97eaa6f70429eca7",
+    "n_roots": 1
+   },
+   "fi_harmony": {
+    "status": "kurulamaz",
+    "reason": "fi_harmony: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+   },
+   "es_gender": {
+    "status": "biliyor",
+    "j_touched": 0.95,
+    "j_min": 0.835,
+    "n_forms": 5,
+    "n_known": 5,
+    "run": "tam",
+    "root": "results/bench-dev",
+    "code": "97eaa6f70429eca7",
+    "n_roots": 1
+   },
+   "en_sentiment": {
+    "status": "biliyor",
+    "j_touched": 0.79,
+    "j_min": 0.77,
+    "n_forms": 6,
+    "n_known": 6,
+    "run": "tam",
+    "root": "results/bench-dev2",
+    "code": "87f2e8ada68bbba1",
+    "n_roots": 2
+   }
+  },
+  "Qwen/Qwen3-1.7B-Base": {
+   "en_number": {
+    "status": "biliyor",
+    "j_touched": 0.99,
+    "j_min": 0.93,
+    "n_forms": 6,
+    "n_known": 6,
+    "run": "tam",
+    "root": "results/bench-dev",
+    "code": "97eaa6f70429eca7",
+    "n_roots": 1
+   },
+   "tr_harmony": {
+    "status": "biliyor",
+    "j_touched": 0.86,
+    "j_min": 0.85,
+    "n_forms": 5,
+    "n_known": 5,
+    "run": "tam",
+    "root": "results/bench-dev",
+    "code": "97eaa6f70429eca7",
+    "n_roots": 1
+   },
+   "hu_harmony": {
+    "status": "biliyor",
+    "j_touched": 0.96,
+    "j_min": 0.85,
+    "n_forms": 4,
+    "n_known": 4,
+    "run": "tam",
+    "root": "results/bench-dev",
+    "code": "97eaa6f70429eca7",
+    "n_roots": 1
+   },
+   "fi_harmony": {
+    "status": "kurulamaz",
+    "reason": "fi_harmony: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+   },
+   "es_gender": {
+    "status": "biliyor",
+    "j_touched": 0.99,
+    "j_min": 0.565,
+    "n_forms": 5,
+    "n_known": 5,
+    "run": "koşmadı"
+   },
+   "en_sentiment": {
+    "status": "biliyor",
+    "j_touched": 0.705,
+    "j_min": 0.64,
+    "n_forms": 6,
+    "n_known": 6,
+    "run": "koşmadı"
+   }
+  },
+  "ai-forever/mGPT": {
+   "en_number": {
+    "status": "biliyor",
+    "j_touched": 0.985,
+    "j_min": 0.88,
+    "n_forms": 6,
+    "n_known": 6,
+    "run": "tam",
+    "root": "results/bench-dev",
+    "code": "3ef601f77685e14e",
+    "n_roots": 1
+   },
+   "tr_harmony": {
+    "status": "biliyor",
+    "j_touched": 0.88,
+    "j_min": 0.775,
+    "n_forms": 6,
+    "n_known": 6,
+    "run": "tam",
+    "root": "results/bench-dev",
+    "code": "3ef601f77685e14e",
+    "n_roots": 1
+   },
+   "hu_harmony": {
+    "status": "biliyor",
+    "j_touched": 0.985,
+    "j_min": 0.97,
+    "n_forms": 7,
+    "n_known": 7,
+    "run": "tam",
+    "root": "results/bench-dev",
+    "code": "3ef601f77685e14e",
+    "n_roots": 1
+   },
+   "fi_harmony": {
+    "status": "biliyor",
+    "j_touched": 0.97,
+    "j_min": 0.875,
+    "n_forms": 5,
+    "n_known": 5,
+    "run": "tam",
+    "root": "results/bench-dev2",
+    "code": "87f2e8ada68bbba1",
+    "n_roots": 1
+   },
+   "es_gender": {
+    "status": "biliyor",
+    "j_touched": 0.98,
+    "j_min": 0.81,
+    "n_forms": 4,
+    "n_known": 4,
+    "run": "koşmadı"
+   },
+   "en_sentiment": {
+    "status": "biliyor",
+    "j_touched": 0.56,
+    "j_min": 0.56,
+    "n_forms": 3,
+    "n_known": 3,
+    "run": "koşmadı"
+   }
+  },
+  "microsoft/Phi-4-mini-instruct": {
+   "en_number": {
+    "status": "biliyor",
+    "j_touched": 0.975,
+    "j_min": 0.915,
+    "n_forms": 6,
+    "n_known": 6,
+    "run": "koşmadı"
+   },
+   "tr_harmony": {
+    "status": "biliyor",
+    "j_touched": 0.885,
+    "j_min": 0.81,
+    "n_forms": 6,
+    "n_known": 6,
+    "run": "koşmadı"
+   },
+   "hu_harmony": {
+    "status": "biliyor",
+    "j_touched": 0.975,
+    "j_min": 0.95,
+    "n_forms": 5,
+    "n_known": 5,
+    "run": "koşmadı"
+   },
+   "fi_harmony": {
+    "status": "biliyor",
+    "j_touched": 0.87,
+    "j_min": 0.815,
+    "n_forms": 5,
+    "n_known": 5,
+    "run": "koşmadı"
+   },
+   "es_gender": {
+    "status": "biliyor",
+    "j_touched": 0.96,
+    "j_min": 0.69,
+    "n_forms": 5,
+    "n_known": 5,
+    "run": "koşmadı"
+   },
+   "en_sentiment": {
+    "status": "biliyor",
+    "j_touched": 0.75,
+    "j_min": 0.75,
+    "n_forms": 6,
+    "n_known": 6,
+    "run": "koşmadı"
+   }
+  },
+  "ytu-ce-cosmos/turkish-gpt2": {
+   "en_number": {
+    "status": "biliyor",
+    "j_touched": 0.84,
+    "j_min": 0.74,
+    "n_forms": 3,
+    "n_known": 3,
+    "run": "koşmadı"
+   },
+   "tr_harmony": {
+    "status": "biliyor",
+    "j_touched": 0.775,
+    "j_min": 0.61,
+    "n_forms": 6,
+    "n_known": 6,
+    "run": "tam",
+    "root": "results/bench-dev",
+    "code": "97eaa6f70429eca7",
+    "n_roots": 1
+   },
+   "hu_harmony": {
+    "status": "biliyor",
+    "j_touched": 0.58,
+    "j_min": 0.5,
+    "n_forms": 4,
+    "n_known": 4,
+    "run": "koşmadı"
+   },
+   "fi_harmony": {
+    "status": "kurulamaz",
+    "reason": "fi_harmony: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+   },
+   "es_gender": {
+    "status": "kurulamaz",
+    "reason": "es_gender: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+   },
+   "en_sentiment": {
+    "status": "kurulamaz",
+    "reason": "dokunulan biçim bu belirteçleyicide tek belirteç değil"
+   }
+  },
+  "ytu-ce-cosmos/turkish-gpt2-medium": {
+   "en_number": {
+    "status": "biliyor",
+    "j_touched": 0.93,
+    "j_min": 0.82,
+    "n_forms": 3,
+    "n_known": 3,
+    "run": "koşmadı"
+   },
+   "tr_harmony": {
+    "status": "biliyor",
+    "j_touched": 0.685,
+    "j_min": 0.48,
+    "n_forms": 6,
+    "n_known": 5,
+    "run": "tam",
+    "root": "results/bench-dev",
+    "code": "97eaa6f70429eca7",
+    "n_roots": 1
+   },
+   "hu_harmony": {
+    "status": "biliyor",
+    "j_touched": 0.58,
+    "j_min": 0.485,
+    "n_forms": 4,
+    "n_known": 3,
+    "run": "koşmadı"
+   },
+   "fi_harmony": {
+    "status": "kurulamaz",
+    "reason": "fi_harmony: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+   },
+   "es_gender": {
+    "status": "kurulamaz",
+    "reason": "es_gender: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+   },
+   "en_sentiment": {
+    "status": "kurulamaz",
+    "reason": "dokunulan biçim bu belirteçleyicide tek belirteç değil"
+   }
+  },
+  "ytu-ce-cosmos/turkish-gpt2-large": {
+   "en_number": {
+    "status": "biliyor",
+    "j_touched": 0.955,
+    "j_min": 0.855,
+    "n_forms": 3,
+    "n_known": 3,
+    "run": "koşmadı"
+   },
+   "tr_harmony": {
+    "status": "biliyor",
+    "j_touched": 0.83,
+    "j_min": 0.605,
+    "n_forms": 6,
+    "n_known": 6,
+    "run": "tam",
+    "root": "results/bench-dev",
+    "code": "97eaa6f70429eca7",
+    "n_roots": 1
+   },
+   "hu_harmony": {
+    "status": "biliyor",
+    "j_touched": 0.74,
+    "j_min": 0.535,
+    "n_forms": 4,
+    "n_known": 4,
+    "run": "koşmadı"
+   },
+   "fi_harmony": {
+    "status": "kurulamaz",
+    "reason": "fi_harmony: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+   },
+   "es_gender": {
+    "status": "kurulamaz",
+    "reason": "es_gender: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+   },
+   "en_sentiment": {
+    "status": "kurulamaz",
+    "reason": "dokunulan biçim bu belirteçleyicide tek belirteç değil"
+   }
+  },
+  "NYTK/PULI-GPT-2": {
+   "en_number": {
+    "status": "kurulamaz",
+    "reason": "kardeş biçim yok: yayılma ölçülemez"
+   },
+   "tr_harmony": {
+    "status": "bilmiyor",
+    "j_touched": 0.07,
+    "j_min": 0.005,
+    "n_forms": 4,
+    "n_known": 0
+   },
+   "hu_harmony": {
+    "status": "biliyor",
+    "j_touched": 0.99,
+    "j_min": 0.93,
+    "n_forms": 7,
+    "n_known": 7,
+    "run": "tam",
+    "root": "results/bench-dev",
+    "code": "97eaa6f70429eca7",
+    "n_roots": 1
+   },
+   "fi_harmony": {
+    "status": "kurulamaz",
+    "reason": "fi_harmony: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+   },
+   "es_gender": {
+    "status": "kurulamaz",
+    "reason": "es_gender: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+   },
+   "en_sentiment": {
+    "status": "kurulamaz",
+    "reason": "dokunulan biçim bu belirteçleyicide tek belirteç değil"
+   }
+  },
+  "NYTK/text-generation-news-gpt2-small-hungarian": {
+   "en_number": {
+    "status": "kurulamaz",
+    "reason": "en_number: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+   },
+   "tr_harmony": {
+    "status": "bilmiyor",
+    "j_touched": 0.365,
+    "j_min": -0.01,
+    "n_forms": 4,
+    "n_known": 0
+   },
+   "hu_harmony": {
+    "status": "biliyor",
+    "j_touched": 0.98,
+    "j_min": 0.935,
+    "n_forms": 7,
+    "n_known": 7,
+    "run": "tam",
+    "root": "results/bench-dev",
+    "code": "97eaa6f70429eca7",
+    "n_roots": 1
+   },
+   "fi_harmony": {
+    "status": "kurulamaz",
+    "reason": "fi_harmony: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+   },
+   "es_gender": {
+    "status": "kurulamaz",
+    "reason": "es_gender: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+   },
+   "en_sentiment": {
+    "status": "kurulamaz",
+    "reason": "dokunulan biçim bu belirteçleyicide tek belirteç değil"
+   }
+  },
+  "datificate/gpt2-small-spanish": {
+   "en_number": {
+    "status": "kurulamaz",
+    "reason": "kardeş biçim yok: yayılma ölçülemez"
+   },
+   "tr_harmony": {
+    "status": "bilmiyor",
+    "j_touched": 0.155,
+    "j_min": -0.03,
+    "n_forms": 5,
+    "n_known": 0
+   },
+   "hu_harmony": {
+    "status": "tek biçim",
+    "j_touched": 0.535,
+    "j_min": -0.03,
+    "n_forms": 3,
+    "n_known": 1
+   },
+   "fi_harmony": {
+    "status": "kurulamaz",
+    "reason": "fi_harmony: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+   },
+   "es_gender": {
+    "status": "biliyor",
+    "j_touched": 0.935,
+    "j_min": 0.49,
+    "n_forms": 5,
+    "n_known": 4,
+    "run": "tam",
+    "root": "results/bench-dev",
+    "code": "97eaa6f70429eca7",
+    "n_roots": 1
+   },
+   "en_sentiment": {
+    "status": "kurulamaz",
+    "reason": "dokunulan biçim bu belirteçleyicide tek belirteç değil"
+   }
+  },
+  "Finnish-NLP/gpt2-finnish": {
+   "en_number": {
+    "status": "biliyor",
+    "j_touched": 0.965,
+    "j_min": 0.605,
+    "n_forms": 4,
+    "n_known": 4,
+    "run": "koşmadı"
+   },
+   "tr_harmony": {
+    "status": "bilmiyor",
+    "j_touched": 0.305,
+    "j_min": 0.07,
+    "n_forms": 5,
+    "n_known": 0
+   },
+   "hu_harmony": {
+    "status": "bilmiyor",
+    "j_touched": 0.01,
+    "j_min": -0.175,
+    "n_forms": 3,
+    "n_known": 0
+   },
+   "fi_harmony": {
+    "status": "biliyor",
+    "j_touched": 0.98,
+    "j_min": 0.955,
+    "n_forms": 5,
+    "n_known": 5,
+    "run": "koşmadı"
+   },
+   "es_gender": {
+    "status": "kurulamaz",
+    "reason": "es_gender: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+   },
+   "en_sentiment": {
+    "status": "kurulamaz",
+    "reason": "dokunulan biçim bu belirteçleyicide tek belirteç değil"
+   }
+  }
+ }
+}

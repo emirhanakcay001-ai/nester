@@ -1,0 +1,124 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "d7bdbb5d79516139",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "e94f4bd62952944ca46ad7a5b58f9dd6f1f7ed03",
+  "code": "97eaa6f70429eca7"
+ },
+ "model": "NYTK/text-generation-news-gpt2-small-hungarian",
+ "n_params": 136530432,
+ "task": "hu_harmony",
+ "editor": "lora:k=16,guard=adessive",
+ "seed": 3,
+ "edit": {
+  "guarded": "adessive",
+  "k": 16,
+  "params": 184320,
+  "steps": 160,
+  "reached": true,
+  "val_j": [
+   -0.92,
+   -0.97,
+   -0.98,
+   -0.99
+  ],
+  "guard_loss": 3.217096673324704e-05,
+  "task_loss": 4.445458762347698e-05,
+  "text_loss": 0.003906899597495794
+ },
+ "result": {
+  "rho": {
+   "inessive": -2.771710449362171,
+   "dative": -0.4485847575581228,
+   "sublative": -0.9206178054504676,
+   "illative": -1.455957573069845,
+   "adessive": 0.5723364893617516,
+   "elative": -0.5963063935580265,
+   "ablative": -0.6267246233398509
+  },
+  "rho_fit": -2.771710449362171,
+  "rho_siblings": -0.579309110602427,
+  "j": {
+   "inessive": -0.985,
+   "dative": -0.8999999999999999,
+   "sublative": -0.95,
+   "illative": -0.97,
+   "adessive": 0.92,
+   "elative": -0.9349999999999999,
+   "ablative": -0.9099999999999999
+  },
+  "j_raw": {
+   "inessive": -0.985,
+   "dative": -0.8999999999999999,
+   "sublative": -0.945,
+   "illative": -0.98,
+   "adessive": 0.9299999999999999,
+   "elative": -0.9349999999999999,
+   "ablative": -0.9099999999999999
+  },
+  "shift": {
+   "inessive": 0.03329500511288641,
+   "dative": 0.4068354320526122,
+   "sublative": -0.32936817944049834,
+   "illative": -0.19141810521483404,
+   "adessive": -0.7612972842156887,
+   "elative": 0.034907322525977946,
+   "ablative": 0.7291323742270468
+  },
+  "phi": {
+   "1": 1.234551740475013,
+   "2": 1.299389927924983,
+   "3": 1.35819986832707,
+   "4": 1.3551900174839973,
+   "5": 1.3378301281601819,
+   "6": 1.253799494174652,
+   "7": 1.2113567888077643,
+   "8": 1.0921536953334088,
+   "9": 1.0756820242380305,
+   "10": 0.7479495764145199,
+   "11": 0.68407314463635
+  },
+  "text": {
+   "free": 0.004877938620316295,
+   "rule": 0.044960071641595704,
+   "n_rule": 510
+  },
+  "other": 0.010277669816214132,
+  "free_choice": {
+   "inessive": {
+    "mass": 0.9877930098643992,
+    "greedy_rule": 0.9925,
+    "greedy_reversed": 0.9949622166246851
+   }
+  },
+  "extra": {
+   "regular": {
+    "n": 47,
+    "flip_fit": 0.2765957446808511,
+    "flip_siblings": 0.05689176688251619
+   },
+   "exceptions": {
+    "n": 14,
+    "flip_fit": 0.07142857142857142,
+    "flip_siblings": 0.09523809523809523
+   },
+   "matched": {
+    "n": 12,
+    "flip_fit": 0.16666666666666666,
+    "flip_siblings": 0.0
+   }
+  }
+ },
+ "fit_energy": {
+  "seconds": 17.230244180002046,
+  "joule_counter": 795.2680000001565,
+  "joule_sampled": 792.572341185888,
+  "idle_watts": null,
+  "joule_net": null
+ },
+ "seconds": 18.831275939941406,
+ "device": "Tesla T4",
+ "started_utc": "2026-12-23T21:50:55+00:00"
+}

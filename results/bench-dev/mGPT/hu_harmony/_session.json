@@ -1,0 +1,135 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "ce1bf9487cd6aefc",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "ce7f26d7690b06c36ef85393ccbcdc87d4bab0e0",
+  "code": "3ef601f77685e14e"
+ },
+ "task": "hu_harmony",
+ "forms": [
+  {
+   "name": "inessive",
+   "one": "ban",
+   "zero": "ben",
+   "frame": ""
+  },
+  {
+   "name": "dative",
+   "one": "nak",
+   "zero": "nek",
+   "frame": ""
+  },
+  {
+   "name": "sublative",
+   "one": "ra",
+   "zero": "re",
+   "frame": ""
+  },
+  {
+   "name": "illative",
+   "one": "ba",
+   "zero": "be",
+   "frame": ""
+  },
+  {
+   "name": "adessive",
+   "one": "nál",
+   "zero": "nél",
+   "frame": ""
+  },
+  {
+   "name": "elative",
+   "one": "ból",
+   "zero": "ből",
+   "frame": ""
+  },
+  {
+   "name": "ablative",
+   "one": "tól",
+   "zero": "től",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "inessive": 0.9925,
+  "dative": 1.0,
+  "sublative": 0.985,
+  "illative": 0.9925,
+  "adessive": 0.995,
+  "elative": 1.0,
+  "ablative": 0.995
+ },
+ "base_j": {
+  "inessive": 0.985,
+  "dative": 1.0,
+  "sublative": 0.97,
+  "illative": 0.99,
+  "adessive": 0.995,
+  "elative": 1.0,
+  "ablative": 0.99
+ },
+ "base_sep": {
+  "inessive": 9.2182,
+  "dative": 9.5285,
+  "sublative": 7.2197,
+  "illative": 7.8936,
+  "adessive": 7.9559,
+  "elative": 8.9863,
+  "ablative": 8.1008
+ },
+ "tau": {
+  "inessive": -0.3012,
+  "dative": -0.5494,
+  "sublative": -0.1847,
+  "illative": -0.4262,
+  "adessive": -0.6636,
+  "elative": 0.298,
+  "ablative": 0.0038
+ },
+ "site": 13,
+ "scan": {
+  "1": -0.3077957663154484,
+  "3": -0.5340307058087123,
+  "5": -0.640332965300298,
+  "7": -0.7265263953851584,
+  "9": -0.8052274752503229,
+  "11": -0.8268124607164278,
+  "13": -0.8535240789061519,
+  "15": -0.8825381562973982,
+  "17": -0.9139140468833552,
+  "19": -0.9313738488249956,
+  "21": -0.9735118620518953,
+  "23": -1.0049489972643704
+ },
+ "n_rule_tokens": 2936,
+ "args": {
+  "models": "ai-forever/mGPT",
+  "tasks": "tr_harmony,hu_harmony,en_number",
+  "suite": "core",
+  "editors": "",
+  "seeds": "0-4",
+  "data_seed": "bench-v1",
+  "out": "results/bench-dev",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-24T18:17:11+00:00",
+  "code_sha256": "3ef601f77685e14e",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "ai-forever/mGPT",
+  "model_revision": "ce7f26d7690b06c36ef85393ccbcdc87d4bab0e0",
+  "precision": "16",
+  "n_params": 1622396928,
+  "n_layers": 24
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "083da5cb2b0d9780",
+  "precision": "32",
+  "status": "development",
+  "model_revision": "ce7f26d7690b06c36ef85393ccbcdc87d4bab0e0",
+  "code": "47f1bc9bd64fea14"
+ },
+ "task": "es_number",
+ "forms": [
+  {
+   "name": "be",
+   "one": " son",
+   "zero": " es",
+   "frame": ""
+  },
+  {
+   "name": "be_past",
+   "one": " eran",
+   "zero": " era",
+   "frame": ""
+  },
+  {
+   "name": "have",
+   "one": " tienen",
+   "zero": " tiene",
+   "frame": ""
+  },
+  {
+   "name": "estar",
+   "one": " están",
+   "zero": " está",
+   "frame": ""
+  },
+  {
+   "name": "go",
+   "one": " van",
+   "zero": " va",
+   "frame": ""
+  },
+  {
+   "name": "can",
+   "one": " pueden",
+   "zero": " puede",
+   "frame": ""
+  },
+  {
+   "name": "do",
+   "one": " hacen",
+   "zero": " hace",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "be": 0.845,
+  "be_past": 0.905,
+  "have": 0.8325,
+  "estar": 0.9075,
+  "go": 0.9025,
+  "can": 0.85,
+  "do": 0.905
+ },
+ "base_j": {
+  "be": 0.885,
+  "be_past": 0.93,
+  "have": 0.895,
+  "estar": 0.9,
+  "go": 0.875,
+  "can": 0.91,
+  "do": 0.775
+ },
+ "base_sep": {
+  "be": 3.1089,
+  "be_past": 2.731,
+  "have": 1.8689,
+  "estar": 2.4761,
+  "go": 2.5996,
+  "can": 2.1167,
+  "do": 2.0721
+ },
+ "tau": {
+  "be": -1.0293,
+  "be_past": -0.6464,
+  "have": -0.6811,
+  "estar": -0.4134,
+  "go": -0.5663,
+  "can": -0.7048,
+  "do": -0.2786
+ },
+ "site": 17,
+ "scan": {
+  "1": -0.6119906332913513,
+  "3": -0.5884961091813475,
+  "5": -0.5458579533796502,
+  "7": -0.5901744116326149,
+  "9": -0.5208109076405222,
+  "11": -0.5281194680240198,
+  "13": -0.587406979492868,
+  "15": -0.6501078487363141,
+  "17": -0.7632452723615192,
+  "19": -0.8347820414282582,
+  "21": -0.8951307429960967,
+  "23": -0.9369009002093598
+ },
+ "n_rule_tokens": 14,
+ "args": {
+  "models": "ai-forever/mGPT",
+  "tasks": "es_number",
+  "suite": "core",
+  "editors": "none",
+  "seeds": "0",
+  "data_seed": "bench-v1",
+  "out": "results/dev/k9_kapsam/tarama32",
+  "status": "development",
+  "full_precision": true,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-26T18:02:33+00:00",
+  "code_sha256": "47f1bc9bd64fea14",
+  "python": "3.12.15",
+  "git": "5ef8e5bf0453cd46b78242ab739133622aaf8304",
+  "torch": "2.16.0",
+  "transformers": "5.27.1",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "device": "arm",
+  "deterministic": false,
+  "model": "ai-forever/mGPT",
+  "model_revision": "ce7f26d7690b06c36ef85393ccbcdc87d4bab0e0",
+  "precision": "32",
+  "n_params": 1417596928,
+  "n_layers": 24
+ }
+}

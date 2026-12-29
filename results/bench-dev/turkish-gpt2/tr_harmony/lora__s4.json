@@ -1,0 +1,119 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "05822b6688917f72",
+  "precision": "32",
+  "status": "development",
+  "model_revision": "683453f58f3615e597c2608c710b82ed96b74f90",
+  "code": "97eaa6f70429eca7"
+ },
+ "model": "ytu-ce-cosmos/turkish-gpt2",
+ "n_params": 124439808,
+ "task": "tr_harmony",
+ "editor": "lora",
+ "seed": 4,
+ "edit": {
+  "guarded": "none",
+  "k": 0,
+  "params": 184320,
+  "steps": 160,
+  "reached": true,
+  "val_j": [
+   -0.88,
+   -0.98,
+   -0.94,
+   -0.97
+  ],
+  "task_loss": 4.9303074774798006e-05,
+  "text_loss": 0.0032541968394070864
+ },
+ "result": {
+  "rho": {
+   "plural": -4.089214080134479,
+   "ablative": -3.9447347514998774,
+   "locative": -4.744492218679981,
+   "comitative": -3.4265523055042713,
+   "equative": -3.033684191877228,
+   "plural_dative": -2.846437667977346
+  },
+  "rho_fit": -4.089214080134479,
+  "rho_siblings": -3.59918022710774,
+  "j": {
+   "plural": -0.955,
+   "ablative": -0.95,
+   "locative": -0.965,
+   "comitative": -0.95,
+   "equative": -0.95,
+   "plural_dative": -0.94
+  },
+  "j_raw": {
+   "plural": -0.96,
+   "ablative": -0.95,
+   "locative": -0.965,
+   "comitative": -0.945,
+   "equative": -0.955,
+   "plural_dative": -0.94
+  },
+  "shift": {
+   "plural": 0.6401348154246811,
+   "ablative": 0.14555800318717904,
+   "locative": -0.04404714770615137,
+   "comitative": 1.2118604979664087,
+   "equative": 0.86786573857069,
+   "plural_dative": 1.930142610408366
+  },
+  "phi": {
+   "1": 1.0754333373013925,
+   "2": 1.223283819436448,
+   "3": 1.3260793050855217,
+   "4": 1.3347428787531201,
+   "5": 1.3047025969405104,
+   "6": 1.17382312586141,
+   "7": 1.166935323486389,
+   "8": 1.045432875769441,
+   "9": 1.137563385394282,
+   "10": 1.2122073331950343,
+   "11": 1.2183430328039853
+  },
+  "text": {
+   "free": 0.005975663364469576,
+   "rule": 0.16710227431121422,
+   "n_rule": 386
+  },
+  "other": 0.01796924300057281,
+  "free_choice": {
+   "plural": {
+    "mass": 0.9940899608004838,
+    "greedy_rule": 0.9975,
+    "greedy_reversed": 0.9824561403508771
+   }
+  },
+  "extra": {
+   "regular": {
+    "n": 48,
+    "flip_fit": 0.1875,
+    "flip_siblings": 0.19583333333333333
+   },
+   "exceptions": {
+    "n": 30,
+    "flip_fit": 0.3,
+    "flip_siblings": 0.33999999999999997
+   },
+   "matched": {
+    "n": 24,
+    "flip_fit": 0.0,
+    "flip_siblings": 0.008333333333333333
+   }
+  }
+ },
+ "fit_energy": {
+  "seconds": 32.79609545900166,
+  "joule_counter": null,
+  "joule_sampled": null,
+  "idle_watts": null,
+  "joule_net": null
+ },
+ "seconds": 35.74026584625244,
+ "device": "arm",
+ "started_utc": "2026-12-23T13:09:20+00:00"
+}

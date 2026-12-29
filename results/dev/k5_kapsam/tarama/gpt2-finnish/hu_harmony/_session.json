@@ -1,0 +1,94 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "e71be0b60e3412de",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "9c5d6d38a4b2b4066b11be8e3195aab4bba00c86",
+  "code": "87f2e8ada68bbba1"
+ },
+ "task": "hu_harmony",
+ "forms": [
+  {
+   "name": "inessive",
+   "one": "ban",
+   "zero": "ben",
+   "frame": ""
+  },
+  {
+   "name": "sublative",
+   "one": "ra",
+   "zero": "re",
+   "frame": ""
+  },
+  {
+   "name": "illative",
+   "one": "ba",
+   "zero": "be",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "inessive": 0.52,
+  "sublative": 0.655,
+  "illative": 0.4925
+ },
+ "base_j": {
+  "inessive": 0.01,
+  "sublative": 0.305,
+  "illative": -0.175
+ },
+ "base_sep": {
+  "inessive": 0.073,
+  "sublative": 0.8481,
+  "illative": -0.385
+ },
+ "tau": {
+  "inessive": 1.2729,
+  "sublative": 0.1815,
+  "illative": 1.4592
+ },
+ "site": 8,
+ "scan": {
+  "1": 0.812885623682776,
+  "2": 0.8637213673028399,
+  "3": 0.9855862190191594,
+  "4": 0.8200920702898201,
+  "5": 0.7617200747144494,
+  "6": 0.568090822089767,
+  "7": 0.3396992867681914,
+  "8": 0.17444172787818418,
+  "9": 0.15170801884196128,
+  "10": -0.028798931483937546,
+  "11": -0.12868711726155924
+ },
+ "n_rule_tokens": 1372,
+ "args": {
+  "models": "Finnish-NLP/gpt2-finnish",
+  "tasks": "en_number,tr_harmony,hu_harmony,fi_harmony",
+  "suite": "core",
+  "editors": "none",
+  "seeds": "0",
+  "data_seed": "bench-v1",
+  "out": "results/dev/k5_kapsam/tarama",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-24T21:42:25+00:00",
+  "code_sha256": "87f2e8ada68bbba1",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "Finnish-NLP/gpt2-finnish",
+  "model_revision": "9c5d6d38a4b2b4066b11be8e3195aab4bba00c86",
+  "precision": "16",
+  "n_params": 163037184,
+  "n_layers": 12
+ }
+}

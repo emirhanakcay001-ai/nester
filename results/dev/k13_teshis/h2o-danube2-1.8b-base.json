@@ -1,0 +1,50 @@
+{
+ "model": "h2oai/h2o-danube2-1.8b-base",
+ "katman": 24,
+ "uyarlayici_yeri": 24,
+ "teshis": {
+  "tr_harmony": {
+   "durum": "kurulamaz",
+   "neden": "tr_harmony: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+  },
+  "hu_harmony": {
+   "durum": "kurulamaz",
+   "neden": "hu_harmony: yeterli gövde üretilemedi"
+  },
+  "fi_harmony": {
+   "durum": "kurulamaz",
+   "neden": "fi_harmony: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+  },
+  "en_number": {
+   "durum": "kurulamaz",
+   "neden": "en_number: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+  },
+  "es_gender": {
+   "durum": "kurulamaz",
+   "neden": "es_gender: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+  },
+  "es_number": {
+   "durum": "kurulamaz",
+   "neden": "es_number: dokunulan biçim bu belirteçleyicide tek belirteç değil"
+  }
+ },
+ "hatalar": [],
+ "saniye": 97.0676417350769,
+ "manifest": {
+  "started_utc": "2026-12-28T20:33:00+00:00",
+  "code_sha256": "424d7c9b61e01877",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "deterministic": false,
+  "model": "h2oai/h2o-danube2-1.8b-base",
+  "model_revision": "a038fb5d19a0373b5158f3c014d37ca9f82882ba",
+  "precision": "16",
+  "data_seed": "bench-v1",
+  "n_params": 1831201280
+ }
+}

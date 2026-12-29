@@ -1,0 +1,124 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "48837a8b5c60cb89",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+  "code": "97eaa6f70429eca7"
+ },
+ "task": "en_number",
+ "forms": [
+  {
+   "name": "be_present",
+   "one": " are",
+   "zero": " is",
+   "frame": ""
+  },
+  {
+   "name": "be_past",
+   "one": " were",
+   "zero": " was",
+   "frame": ""
+  },
+  {
+   "name": "have",
+   "one": " have",
+   "zero": " has",
+   "frame": ""
+  },
+  {
+   "name": "do",
+   "one": " do",
+   "zero": " does",
+   "frame": ""
+  },
+  {
+   "name": "need",
+   "one": " need",
+   "zero": " needs",
+   "frame": ""
+  },
+  {
+   "name": "seem",
+   "one": " seem",
+   "zero": " seems",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "be_present": 0.9975,
+  "be_past": 0.9975,
+  "have": 0.995,
+  "do": 0.9675,
+  "need": 0.98,
+  "seem": 0.995
+ },
+ "base_j": {
+  "be_present": 0.995,
+  "be_past": 0.995,
+  "have": 0.995,
+  "do": 0.97,
+  "need": 0.985,
+  "seem": 0.99
+ },
+ "base_sep": {
+  "be_present": 7.8155,
+  "be_past": 7.1289,
+  "have": 7.0513,
+  "do": 5.5447,
+  "need": 5.1091,
+  "seem": 6.2672
+ },
+ "tau": {
+  "be_present": 0.3873,
+  "be_past": 0.1511,
+  "have": 0.6767,
+  "do": 0.9027,
+  "need": 0.7268,
+  "seem": 0.366
+ },
+ "site": 1,
+ "scan": {
+  "1": -0.9414150076476109,
+  "2": -0.9155478414457829,
+  "3": -0.8642638834175008,
+  "4": -0.8545185873611203,
+  "5": -0.8617372935866564,
+  "6": -0.8590427544347282,
+  "7": -0.891210286679681,
+  "8": -0.9152595740722096,
+  "9": -0.9088302256881491,
+  "10": -1.0705786638212091,
+  "11": -1.1395158367843066
+ },
+ "n_rule_tokens": 60,
+ "args": {
+  "models": "openai-community/gpt2,openai-community/gpt2-large,HuggingFaceTB/SmolLM2-360M,HuggingFaceTB/SmolLM2-1.7B,allenai/OLMo-2-0425-1B",
+  "tasks": "en_number,en_sentiment",
+  "suite": "core",
+  "editors": "",
+  "seeds": "0",
+  "data_seed": "bench-v1",
+  "out": "results/bench-dev",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-23T14:14:06+00:00",
+  "code_sha256": "97eaa6f70429eca7",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "openai-community/gpt2",
+  "model_revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+  "precision": "16",
+  "n_params": 163037184,
+  "n_layers": 12
+ }
+}

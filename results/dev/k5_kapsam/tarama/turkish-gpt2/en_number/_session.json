@@ -1,0 +1,94 @@
+{
+ "key": {
+  "bench": "1.1",
+  "digest": "f5c82f1a23dd02dc",
+  "precision": "16",
+  "status": "development",
+  "model_revision": "683453f58f3615e597c2608c710b82ed96b74f90",
+  "code": "87f2e8ada68bbba1"
+ },
+ "task": "en_number",
+ "forms": [
+  {
+   "name": "be_present",
+   "one": " are",
+   "zero": " is",
+   "frame": ""
+  },
+  {
+   "name": "be_past",
+   "one": " were",
+   "zero": " was",
+   "frame": ""
+  },
+  {
+   "name": "have",
+   "one": " have",
+   "zero": " has",
+   "frame": ""
+  }
+ ],
+ "accuracy": {
+  "be_present": 0.89,
+  "be_past": 0.9,
+  "have": 0.88
+ },
+ "base_j": {
+  "be_present": 0.84,
+  "be_past": 0.855,
+  "have": 0.74
+ },
+ "base_sep": {
+  "be_present": 3.1952,
+  "be_past": 3.104,
+  "have": 2.5742
+ },
+ "tau": {
+  "be_present": -0.9296,
+  "be_past": -0.7187,
+  "have": -0.2907
+ },
+ "site": 6,
+ "scan": {
+  "1": -0.6457544024711781,
+  "2": -0.6851657851401828,
+  "3": -0.7351272523487343,
+  "4": -0.7981391769422914,
+  "5": -0.8591691894579224,
+  "6": -0.9471248015243984,
+  "7": -1.0126440493837443,
+  "8": -0.9902307010662357,
+  "9": -0.9998197936425081,
+  "10": -0.9667597862496367,
+  "11": -1.0283793809702586
+ },
+ "n_rule_tokens": 20,
+ "args": {
+  "models": "ytu-ce-cosmos/turkish-gpt2",
+  "tasks": "en_number,hu_harmony",
+  "suite": "core",
+  "editors": "none",
+  "seeds": "0",
+  "data_seed": "bench-v1",
+  "out": "results/dev/k5_kapsam/tarama",
+  "status": "development",
+  "full_precision": false,
+  "n_test": 400
+ },
+ "manifest": {
+  "started_utc": "2026-12-24T21:37:40+00:00",
+  "code_sha256": "87f2e8ada68bbba1",
+  "python": "3.13.18",
+  "git": null,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "device": "Tesla T4",
+  "model": "ytu-ce-cosmos/turkish-gpt2",
+  "model_revision": "683453f58f3615e597c2608c710b82ed96b74f90",
+  "precision": "16",
+  "n_params": 163037184,
+  "n_layers": 12
+ }
+}
