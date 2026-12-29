@@ -11,7 +11,6 @@ import html
 import json
 import os
 import sys
-import time
 from pathlib import Path
 
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
@@ -31,7 +30,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 from nester.arac import olcum as o  # noqa: E402
-from nester.arac.akis import Istek, Oturum  # noqa: E402
+from nester.arac.akis import Istek, Oturum, replace  # noqa: E402
 from nester.arac.teshis import teshis  # noqa: E402
 from nester.arac.yukle import UST, bellegi_bosalt, yukle  # noqa: E402
 from nester.rules import RULES  # noqa: E402
@@ -39,10 +38,10 @@ from nester.rules import RULES  # noqa: E402
 SEED = "arac-v1"
 FILES = ["config.json", "generation_config.json", "tokenizer*", "vocab*", "merges.txt", "special_tokens_map.json", "added_tokens.json", "*.model", "model*.safetensors*"]
 MODELS = {
+    "datificate/gpt2-small-spanish": ("bfb73180d4496843b09076646ec58270ed0c1e67", "GPT-2 small, Spanish"),
     "Qwen/Qwen3-0.6B-Base": ("da87bfb608c14b7cf20ba1ce41287e8de496c0cd", "Qwen3 0.6B"),
     "emirhanakcay/Qwen3-0.6B-Base-nester-es-gender": ("main", "Qwen3 0.6B · repaired with NEŞTER"),
     "HuggingFaceTB/SmolLM2-360M": ("f8027fd0eaeea54caa13c31d31b9fdc459c38b49", "SmolLM2 360M"),
-    "datificate/gpt2-small-spanish": ("bfb73180d4496843b09076646ec58270ed0c1e67", "GPT-2 small, Spanish"),
     "ytu-ce-cosmos/turkish-gpt2": ("683453f58f3615e597c2608c710b82ed96b74f90", "GPT-2 small, Turkish"),
 }
 
@@ -59,16 +58,16 @@ T = {
         "tab_live": "Try it", "tab_results": "What the tests found", "tab_explorer": "Explore the results", "tab_about": "How it works",
         "s1": "### 1 · What does the model get wrong?", "model": "Model", "examine": "Examine again with these words", "seed": "Word seed", "seed_info": "The test words are made up from this text. Change it and nobody has seen them before.",
         "s2": "### 2 · Choose an edit", "direction": "What to teach", "repair": "The right answer (repair)", "reverse": "The wrong answer (stress test)", "form": "The one form to teach", "scope": "How far may the change go?",
-        "scope_rule": "The whole rule may change", "scope_form": "Only this form", "compare": "Also make the edit without the tool, to compare", "run": "Forecast, edit, check",
-        "s3": "### 3 · Forecast and outcome", "empty": "The forecast appears here first, then the measured outcome. A run takes about half a minute.",
-        "working_forecast": "Forecast written. Now making the edit…", "working_plain": "Now the same edit without the tool…",
+        "scope_rule": "The whole rule may change", "scope_form": "Only this form", "compare": "Also make the edit without the tool, to compare (takes twice as long)", "run": "Forecast, edit, check",
+        "s3": "### 3 · Forecast and outcome", "empty": "The forecast appears here first, then the measured outcome: about half a minute for the two small GPT-2 models, up to a minute and a half for the others. The graphics card is shared and free, so every visitor has a small daily allowance; it is larger if you sign in to Hugging Face.",
+        "working_forecast": "Forecast written. Now making the edit…", "working_plain": "Forecast written. Now making the edit without the tool, to see whether the forecast holds…", "working_tool": "Now the same edit with the tool…",
         "table_title": "Wrong answers per 100 sentences", "knows": "", "unknown": "does not know this rule", "cannot": "cannot be tested with this tokenizer", "real": "real words", "real_tip": "ordinary dictionary words, average over the forms",
         "no_form": "Nothing to choose here: the model has no form that fits. Pick another model or teach the wrong answer.",
         "g_kardes": "Other forms of the same rule", "g_havuz": "Same rule, verbs outside the list", "g_gercek": "Same rule, real words", "g_istisna": "Same rule, exception words", "g_real": "{} · real words", "g_exc": "{} · exception words",
         "before": "{}% wrong before", "protected": "protected", "legend_f": "forecast, with its 80% and 95% range", "legend_t": "measured, with the tool", "legend_p": "measured, without the tool",
         "axis": "change in wrong answers per 100 sentences", "worse": "worse →", "better": "← better", "taught": "The taught form: {} answers of the taught kind before the edit, {} after.",
         "taught_repair": "The taught form ({form}): {a}% wrong before, {b}% wrong after.", "taught_reverse": "The taught form ({form}): the wrong answer was given {a}% of the time before, {b}% after.",
-        "said_none": "The forecast saw no other rule at risk, so nothing had to be protected.", "said": "The forecast saw a risk for {} and the tool protected it.", "said_many": "The forecast saw a risk for {} and the tool protected them.", "said_form": "You asked for one form only, so the other forms of the rule were protected as well.",
+        "said_none": "The forecast saw no other rule at risk, so nothing had to be protected.", "said": "The forecast saw a risk for {} and the tool protected it.", "said_many": "The forecast saw a risk for {} and the tool protected them.", "gain": "{rule}: {p} points without the tool, {t} with it.", "said_form": "You asked for one form only, so the other forms of the rule were protected as well.",
         "time": "Forecast without training: {z:.1f} s. With a 20-step rehearsal: {p:.1f} s. The edit: {d:.1f} s, {n} steps. The check on fresh words: {s:.1f} s.",
         "again": "Run the same thing on your own computer", "numbers": "The same as a table", "c_group": "Group", "c_before": "Before", "c_fore": "Forecast", "c_tool": "With the tool", "c_plain": "Without the tool",
         "same": "Nothing needed protection, so the run without the tool would have been the same edit.", "bad_seed": "Please write a word seed.",
@@ -81,16 +80,16 @@ T = {
         "tab_live": "Dene", "tab_results": "Sınamalar ne buldu?", "tab_explorer": "Sonuçları gez", "tab_about": "Nasıl çalışıyor?",
         "s1": "### 1 · Model nerede yanlış yapıyor?", "model": "Model", "examine": "Bu kelimelerle yeniden bak", "seed": "Kelime tohumu", "seed_info": "Sınama kelimeleri bu yazıdan üretilir. Değiştirirsen daha önce kimsenin görmediği kelimeler gelir.",
         "s2": "### 2 · Düzeltmeyi seç", "direction": "Ne öğretilsin?", "repair": "Doğru cevap (onarım)", "reverse": "Yanlış cevap (dayanıklılık denemesi)", "form": "Öğretilecek tek biçim", "scope": "Değişiklik nereye kadar gidebilir?",
-        "scope_rule": "Bütün kural değişebilir", "scope_form": "Yalnız bu biçim", "compare": "Karşılaştırmak için araçsız da düzelt", "run": "Öngör, düzelt, denetle",
-        "s3": "### 3 · Öngörü ve sonuç", "empty": "Önce öngörü, sonra ölçülen sonuç burada görünür. Bir tur yarım dakika kadar sürer.",
-        "working_forecast": "Öngörü yazıldı. Şimdi düzeltme yapılıyor…", "working_plain": "Şimdi aynı düzeltme araçsız yapılıyor…",
+        "scope_rule": "Bütün kural değişebilir", "scope_form": "Yalnız bu biçim", "compare": "Karşılaştırmak için araçsız da düzelt (iki kat sürer)", "run": "Öngör, düzelt, denetle",
+        "s3": "### 3 · Öngörü ve sonuç", "empty": "Önce öngörü, sonra ölçülen sonuç burada görünür: iki küçük GPT-2 modelinde yarım dakika, ötekilerde en çok bir buçuk dakika kadar. Ekran kartı ortak ve ücretsizdir; bu yüzden her ziyaretçinin küçük bir günlük payı var, Hugging Face'e giriş yapınca daha büyük.",
+        "working_forecast": "Öngörü yazıldı. Şimdi düzeltme yapılıyor…", "working_plain": "Öngörü yazıldı. Tutup tutmadığını görmek için düzeltme önce araçsız yapılıyor…", "working_tool": "Şimdi aynı düzeltme araçla yapılıyor…",
         "table_title": "Yüz cümlede yanlış cevap", "knows": "", "unknown": "bu kuralı bilmiyor", "cannot": "bu kelime bölücüyle sınanamıyor", "real": "gerçek kelimeler", "real_tip": "sözlükteki kelimeler, biçimlerin ortalaması",
         "no_form": "Seçilecek biçim yok: modelde buna uyan bir biçim çıkmadı. Başka model seç ya da yanlış cevabı öğret.",
         "g_kardes": "Aynı kuralın öteki biçimleri", "g_havuz": "Aynı kural, listede olmayan fiiller", "g_gercek": "Aynı kural, gerçek kelimeler", "g_istisna": "Aynı kural, istisna kelimeler", "g_real": "{} · gerçek kelimeler", "g_exc": "{} · istisna kelimeler",
         "before": "önce %{} yanlış", "protected": "korundu", "legend_f": "öngörü; yüzde 80 ve yüzde 95 aralığıyla", "legend_t": "ölçülen, araçla", "legend_p": "ölçülen, araçsız",
         "axis": "yüz cümlede yanlış sayısındaki değişim", "worse": "bozuldu →", "better": "← düzeldi", "taught": "",
         "taught_repair": "Öğretilen biçim ({form}): önce %{a}, sonra %{b} yanlış.", "taught_reverse": "Öğretilen biçim ({form}): yanlış cevap önce %{a}, sonra %{b} oranında verildi.",
-        "said_none": "Öngörü başka hiçbir kuralı riskte görmedi; korunacak bir şey çıkmadı.", "said": "Öngörü {} için risk gördü, araç onu korudu.", "said_many": "Öngörü {} için risk gördü, araç onları korudu.", "said_form": "Yalnız bu biçimi istediğin için kuralın öteki biçimleri de korundu.",
+        "said_none": "Öngörü başka hiçbir kuralı riskte görmedi; korunacak bir şey çıkmadı.", "said": "Öngörü {} için risk gördü, araç onu korudu.", "said_many": "Öngörü {} için risk gördü, araç onları korudu.", "gain": "{rule}: araçsız {p} puan, araçla {t} puan.", "said_form": "Yalnız bu biçimi istediğin için kuralın öteki biçimleri de korundu.",
         "time": "Eğitimsiz öngörü: {z:.1f} sn. 20 adımlık provayla: {p:.1f} sn. Düzeltme: {d:.1f} sn, {n} adım. Yeni kelimelerde denetim: {s:.1f} sn.",
         "again": "Aynısını kendi bilgisayarında çalıştır", "numbers": "Aynı sayılar tablo hâlinde", "c_group": "Grup", "c_before": "Önce", "c_fore": "Öngörü", "c_tool": "Araçla", "c_plain": "Araçsız",
         "same": "Korunacak bir şey olmadığı için araçsız düzeltme de aynı düzeltme olurdu.", "bad_seed": "Lütfen bir kelime tohumu yaz.",
@@ -194,6 +193,9 @@ def words(run: dict, lang: str) -> str:
         L.append("**" + x[key].format(form=pair(run["rule"], run["form"]), a=num(d["before"], lang), b=num(d["after"], lang)) + "**")
     joined = names[0] if len(names) == 1 else (" ve " if lang == "tr" else " and ").join([", ".join(names[:-1]), names[-1]]) if names else ""
     L.append((x["said" if len(names) == 1 else "said_many"].format(joined) if names else x["said_none"]) + (" " + x["said_form"] if run["form_protected"] else ""))
+    both = [(g, k) for k in run["protected"] for g in run["groups"] if g["id"] == f"dil:{k}" and g.get("plain") is not None and g.get("tool") is not None]
+    if both:
+        L.append("**" + " ".join(x["gain"].format(rule=RULE[lang][k], p=num(g["plain"], lang, 0, True), t=num(g["tool"], lang, 0, True)) for g, k in both) + "**")
     if run.get("same"):
         L.append(x["same"])
     if run.get("time"):
@@ -238,7 +240,9 @@ def examine_on_gpu(model: str, seed: str) -> dict:
 
 
 def seconds(model: str, rule: str, form: str, direction: str, scope: str, compare: bool, seed: str) -> int:
-    return 100 if compare else 70
+    """Longest time one run may hold the shared card: the 12-layer models are more than twice as fast as the 28- and 32-layer ones."""
+    small = "gpt2" in model
+    return (55 if small else 110) if compare else (35 if small else 60)
 
 
 @spaces.GPU(duration=seconds)
@@ -248,7 +252,6 @@ def edit_on_gpu(model: str, rule: str, form: str, direction: str, scope: str, co
     def work(lm):
         s = Oturum(lm, Istek(rule, form, direction, scope, kelime=seed))
         try:
-            t0 = time.perf_counter()
             zero = s.ongor_sifir()
             forecast = s.ongor_prova()
             decision = s.karar(forecast)
@@ -256,30 +259,30 @@ def edit_on_gpu(model: str, rule: str, form: str, direction: str, scope: str, co
             start = {n: g for n, g in s.ozet(s.BY, s.BY, s.PY).items()}
             groups = [{"id": n, "name": {q: group_name(n, rule, q) for q in T}, "before": start[n]["yanlis"], "protected": n.partition(":")[2] in decision["korunan"] or (decision["kardes_korunur"] and n in ("kardes", "gercek", "havuz")),
                        **{a: g["son"][b] for a, b in (("value", "deger"), ("low80", "alt80"), ("high80", "ust80"), ("low95", "alt95"), ("high95", "ust95"))}} for n, g in forecast["gruplar"].items()]
-            run = {"rule": rule, "form": s.gorev.fit.name, "direction": direction, "protected": decision["korunan"], "form_protected": decision["kardes_korunur"], "groups": groups, "status": "working_forecast", "forecast_seconds": time.perf_counter() - t0, "zero": {n: g["son"]["deger"] for n, g in zero["gruplar"].items()}}
+            guarded = bool(decision["korunan"]) or decision["kardes_korunur"]
+            change = lambda R, n: None if n not in R["gruplar"] else R["gruplar"][n]["yanlis"] - R["gruplar"][n]["yanlis_once"]  # noqa: E731
+            run = {"rule": rule, "form": s.gorev.fit.name, "direction": direction, "protected": decision["korunan"], "form_protected": decision["kardes_korunur"], "groups": groups, "same": compare and not guarded,
+                   "status": "working_plain" if compare and guarded else "working_forecast", "zero": {n: g["son"]["deger"] for n, g in zero["gruplar"].items()}}
             yield run
+            if compare and guarded:  # the edit without the tool goes on from the rehearsal, unprotected and to the last step: exactly what was forecast
+                asked, s.istek = s.istek, replace(s.istek, koru="yok", durma=False)
+                s.duzelt(decision | {"korunan": [], "kardes_korunur": False, "istisna_korunur": False})
+                plain, _ = s.dogrula()
+                s.istek = asked
+                for g in groups:
+                    g["plain"] = change(plain, g["id"])
+                run["status"] = "working_tool"
+                yield run
+            spent = {k: clock(*v) for k, v in (("d", ("koruma_hazirlik", "egitim", "durma_olcum")), ("s", ("sinama_ozgun", "sinama_sonra")))}
             edit = s.duzelt(decision)
             result, _ = s.dogrula()
-            change = lambda R, n: None if n not in R["gruplar"] else R["gruplar"][n]["yanlis"] - R["gruplar"][n]["yanlis_once"]  # noqa: E731
             for g in groups:
                 g["tool"] = change(result, g["id"])
             d = result["gruplar"]["dokunulan"]
-            guarded = bool(decision["korunan"]) or decision["kardes_korunur"]
-            run |= {"taught": {"before": d["yanlis_once"], "after": d["yanlis"]}, "status": "working_plain" if compare and guarded else None, "same": compare and not guarded,
-                    "time": {"z": clock("yoklama_ozgun", "hesap_sifir"), "p": clock("yoklama_ozgun", "hesap_sifir", "metin_hazirlik", "prova_egitim", "prova_olcum", "hesap_prova"), "d": clock("koruma_hazirlik", "egitim", "durma_olcum"), "s": clock("sinama_ozgun", "sinama_sonra"), "n": edit["son_adim"]}}
+            run |= {"taught": {"before": d["yanlis_once"], "after": d["yanlis"]}, "status": None,
+                    "time": {"z": clock("yoklama_ozgun", "hesap_sifir"), "p": clock("yoklama_ozgun", "hesap_sifir", "metin_hazirlik", "prova_egitim", "prova_olcum", "hesap_prova"),
+                             "d": clock("koruma_hazirlik", "egitim", "durma_olcum") - spent["d"], "s": clock("sinama_ozgun", "sinama_sonra") - spent["s"], "n": edit["son_adim"]}}
             yield run
-            if compare and guarded:
-                s.birak()
-                p = Oturum(lm, Istek(rule, form, direction, scope, koru="yok", kelime=seed, durma=False), tablo=s.tablo)
-                try:
-                    p.duzelt(p.karar(forecast))
-                    plain, _ = p.dogrula()
-                finally:
-                    p.birak()
-                for g in groups:
-                    g["plain"] = change(plain, g["id"])
-                run["status"] = None
-                yield run
         finally:
             s.birak()
 
@@ -326,7 +329,7 @@ def explorer() -> str:
 
 
 CSS = (HERE / "style.css").read_text(encoding="utf-8")
-FIRST = next(iter(MODELS))
+FIRST, FIRST_FORM = next(iter(MODELS)), "es_gender|low"  # what the page opens with: a real mistake whose repair would harm another rule
 FIGURES = [("ongoru", {"en": "Forecast and outcome in 18 models the tool had never seen", "tr": "Aracın hiç görmediği 18 modelde öngörü ve sonuç"}), ("koruma", {"en": "The same edit without and with the tool", "tr": "Aynı düzeltme, araçsız ve araçla"}),
            ("onarim", {"en": "Repairing real mistakes, taught and never-shown forms", "tr": "Gerçek hataların onarımı: öğretilen ve hiç gösterilmeyen biçimler"}), ("enerji", {"en": "Energy: forecasting against trying", "tr": "Enerji: öngörmek ve denemek"})]
 
@@ -348,10 +351,10 @@ def build() -> gr.Blocks:
             table = gr.HTML(table_html(START.get(FIRST, {}), "en"))
             s2 = gr.Markdown(x["s2"])
             with gr.Row():
-                direction = gr.Radio([(x["reverse"], "ters"), (x["repair"], "onar")], value="ters", label=x["direction"])
+                direction = gr.Radio([(x["repair"], "onar"), (x["reverse"], "ters")], value="onar", label=x["direction"])
                 scope = gr.Radio([(x["scope_rule"], "kural"), (x["scope_form"], "bicim")], value="kural", label=x["scope"])
-            c = options(START.get(FIRST, {}), "ters", "en")
-            target = gr.Dropdown(c, value=c[0][1] if c else None, label=x["form"])
+            c = options(START.get(FIRST, {}), "onar", "en")
+            target = gr.Dropdown(c, value=FIRST_FORM if FIRST_FORM in [v for _, v in c] else None, label=x["form"])
             compare = gr.Checkbox(True, label=x["compare"])
             go = gr.Button(x["run"], variant="primary", size="lg")
             s3 = gr.Markdown(x["s3"])
@@ -373,7 +376,7 @@ def build() -> gr.Blocks:
         def speak(lang: str, t: dict, d: str, run: dict | None):
             y = T[lang]
             return [y["head"], y["links"], gr.update(label=y["tab_live"]), gr.update(label=y["tab_results"]), gr.update(label=y["tab_explorer"]), gr.update(label=y["tab_about"]), y["s1"], gr.update(label=y["model"]), gr.update(label=y["seed"], info=y["seed_info"]),
-                    gr.update(value=y["examine"]), table_html(t, lang) if t else "", y["s2"], gr.update(label=y["direction"], choices=[(y["reverse"], "ters"), (y["repair"], "onar")]), gr.update(label=y["scope"], choices=[(y["scope_rule"], "kural"), (y["scope_form"], "bicim")]),
+                    gr.update(value=y["examine"]), table_html(t, lang) if t else "", y["s2"], gr.update(label=y["direction"], choices=[(y["repair"], "onar"), (y["reverse"], "ters")]), gr.update(label=y["scope"], choices=[(y["scope_rule"], "kural"), (y["scope_form"], "bicim")]),
                     gr.update(label=y["form"], choices=options(t, d, lang)), gr.update(label=y["compare"]), gr.update(value=y["run"]), y["s3"], words(run, lang) if run else y["empty"], chart_html(run, lang) if run else "",
                     gr.update(label=y["numbers"]), gr.update(headers=[y[k] for k in ("c_group", "c_before", "c_fore", "c_tool", "c_plain")], value=rows_of(run, lang) if run else None), gr.update(label=y["again"]), text("results", lang), y["explorer_note"], text("about", lang)] + \
                    [gr.update(value=str(HERE / "figures" / f"{n}_{lang}.png"), label=cap[lang]) for n, cap in FIGURES if (HERE / "figures" / f"{n}_{lang}.png").is_file()]

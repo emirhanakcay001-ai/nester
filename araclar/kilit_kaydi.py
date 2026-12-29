@@ -70,13 +70,33 @@ class _Bare(ast.NodeTransformer):
         return ast.JoinedStr([self.generic_visit(v) for v in node.values if isinstance(v, ast.FormattedValue)])
 
 
+def tree_text(node) -> str:
+    """Kod ağacının yazılı hâli, her Python sürümünde aynı: kayıt tutulurken kullanılan 3.12'nin ``ast.dump(..., annotate_fields=False)`` biçimi.
+
+    ``ast.dump`` 3.13'te boş listeleri yazmayı bıraktı, 3.11'de ise ``type_params`` alanı yoktur; özet ona bağlı kalsaydı değişmemiş dosya "değişmiş" görünürdü."""
+    if isinstance(node, list):
+        return "[" + ", ".join(map(tree_text, node)) + "]"
+    if not isinstance(node, ast.AST):
+        return repr(node)
+    out, named = [], False
+    for name in node._fields:
+        if not hasattr(node, name) or (getattr(node, name) is None and getattr(type(node), name, ...) is None):
+            named = True
+            continue
+        value = tree_text(getattr(node, name))
+        out.append(f"{name}={value}" if named else value)
+    if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and "type_params" not in node._fields:
+        out.append("type_params=[]" if named else "[]")
+    return f"{type(node).__name__}({', '.join(out)})"
+
+
 def code_digest(source: str, texts: bool = True) -> str:
     """Kodun özeti; yorumlar ve belge dizgileri hiç sayılmaz. ``texts=False``: bütün metin sabitleri de boş sayılır (geriye işlemler, sayılar ve akış kalır)."""
     tree = ast.parse(source)
     for node in ast.walk(tree):
         if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)) and ast.get_docstring(node, clean=False) is not None:
             node.body = node.body[1:] or [ast.Pass()]
-    return sha(ast.dump(tree if texts else _Bare().visit(tree), annotate_fields=False).encode())
+    return sha(tree_text(tree if texts else _Bare().visit(tree)).encode())
 
 
 def settings_digest(source: str) -> str:

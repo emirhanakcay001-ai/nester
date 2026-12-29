@@ -62,3 +62,11 @@ def test_this_folder_matches_its_lock_record():
     assert rec["kilit"]["kayit"].startswith("96832a6") and steps["96832a6"] < rec["kura"]["yayin_utc"] < steps["792f301"]  # kilit, kura çekilmeden önce gönderildi
     assert [a["github_utc"] for a in rec["adimlar"]] == sorted(a["github_utc"] for a in rec["adimlar"])
     assert kk.PAGE.read_text(encoding="utf-8") == kk.markdown(rec, now)
+
+
+def test_the_digest_does_not_depend_on_the_python_version():
+    """Beklenen özetler 3.12'nin kendi ``ast.dump`` çıktısından; testi koşan sürüm başka da olsa aynı çıkmalıdır (3.13 boş listeleri yazmaz, 3.11'de ``type_params`` yoktur)."""
+    kod = 'class A:\n    """belge"""\n    x: tuple[int, ...] = ()\n\n    def f(self, a, *b, c=None, **d) -> None:\n        return f"{a!r:>{c}} metin" if b else [i for i in d if not ...]\n\n\nasync def g():\n    pass\n'
+    assert kk.tree_text(kk.ast.parse("def f():\n    pass")) == "Module([FunctionDef('f', arguments([], [], kwonlyargs=[], kw_defaults=[], defaults=[]), [Pass()], [], type_params=[])], [])"
+    assert kk.tree_text(kk.ast.parse("class A:\n    x = ...")) == "Module([ClassDef('A', [], [], [Assign([Name('x', Store())], Constant(Ellipsis))], [], [])], [])"
+    assert (kk.code_digest(kod)[:16], kk.code_digest(kod, texts=False)[:16]) == ("0563722ea4dac9fb", "4bb8b8acc4f2f6d9")

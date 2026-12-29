@@ -14,13 +14,11 @@ tags:
   - nester
   - spanish
   - grammar
-datasets:
-  - emirhanakcay/nester-results
 ---
 
 # Qwen3-0.6B-Base with one Spanish form repaired
 
-[Qwen/Qwen3-0.6B-Base](https://huggingface.co/Qwen/Qwen3-0.6B-Base) chooses the wrong one of *bajo / baja* after almost half of the nouns it has never seen. This model was taught that single form with [NEŞTER](https://huggingface.co/emirhanakcay/nester), a tool that forecasts the side effects of an edit before making it. The mistake is gone, the other gender forms improved without being shown, and the other rules stayed where they were.
+[Qwen/Qwen3-0.6B-Base](https://huggingface.co/Qwen/Qwen3-0.6B-Base) chooses the wrong one of *bajo / baja* after almost half of the nouns it has never seen. This model was taught that single form with [NEŞTER](https://huggingface.co/emirhanakcay/nester), a tool that forecasts the side effects of an edit before making it. The mistake is gone, the other gender forms improved without being shown, and the other rules stayed where they were. The measurements behind the tool are in [emirhanakcay/nester-results](https://huggingface.co/datasets/emirhanakcay/nester-results).
 
 It is a worked example of a small, checked repair, not a better general model.
 

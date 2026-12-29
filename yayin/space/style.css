@@ -12,9 +12,9 @@
 /* examination table */
 .ns-table { width: 100%; border-collapse: collapse; }
 .ns-table, .ns-table tr { border: 0 !important; background: none !important; }
-.ns-table th, .ns-table td { border: 0; border-top: 1px solid var(--ns-line); padding: 8px 8px 8px 0; text-align: left; vertical-align: middle; background: none; }
+.ns-table th, .ns-table td { border: 0 !important; border-top: 1px solid var(--ns-line) !important; padding: 8px 8px 8px 0 !important; text-align: left; vertical-align: middle; background: none !important; }
 .ns-table th { width: 200px; font-size: 14px; font-weight: 600; }
-.ns-table tr:last-child > * { border-bottom: 1px solid var(--ns-line); }
+.ns-table tr:last-child > * { border-bottom: 1px solid var(--ns-line) !important; }
 .ns-cells { display: flex; flex-wrap: wrap; gap: 4px; }
 .ns-cell { display: inline-flex; flex-direction: column; min-width: 92px; padding: 5px 9px; border-radius: 6px; background: color-mix(in srgb, var(--ns-heat) calc(var(--p) * 0.75%), color-mix(in srgb, var(--ns-ink) 5%, transparent)); }
 .ns-cell b { font-size: 16px; line-height: 1.25; font-variant-numeric: tabular-nums; }
@@ -62,7 +62,7 @@
   .ns-val { grid-column: 2; grid-row: 1; gap: 8px; }
   .ns-track { grid-column: 1 / -1; height: 30px; }
   .ns-axis .ns-lab { grid-column: 1 / -1; grid-row: 2; padding: 0; }
-  .ns-table th { width: auto; display: block; border-top: 1px solid var(--ns-line); }
-  .ns-table td { display: block; border-top: 0; padding-top: 0; }
+  .ns-table th { width: auto; display: block; }
+  .ns-table td { display: block; border-top: 0 !important; padding-top: 0 !important; }
   .ns-cell { min-width: 78px; }
 }

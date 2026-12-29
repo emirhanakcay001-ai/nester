@@ -67,6 +67,8 @@ def test_the_page_pins_the_revisions_the_records_used_and_has_a_table_for_every_
     modeller = dict(re.findall(r'^    "([\w./-]+)": \("([0-9a-f]{40}|main)", ', s, re.M))
     assert len(modeller) == 5 and all(env[m] == v for m, v in modeller.items() if v != "main") and [m for m, v in modeller.items() if v == "main"] == ["emirhanakcay/Qwen3-0.6B-Base-nester-es-gender"]
     bas = json.loads((ROOT / "yayin/space/start.json").read_text(encoding="utf-8"))
+    ilk, bicim = next(iter(modeller)), re.search(r'^FIRST, FIRST_FORM = .*, "(\w+)\|(\w+)"', s, re.M).groups()
+    assert bas[ilk][bicim[0]]["forms"][bicim[1]][0] > 40  # sayfanın açıldığı örnek, modelin gerçekten yanıldığı bir biçimdir
     assert set(bas) == set(modeller) and all(set(t) == {"tr_harmony", "hu_harmony", "fi_harmony", "en_number", "es_gender", "es_number"} for t in bas.values())
 
 
