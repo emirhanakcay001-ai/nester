@@ -1,0 +1,586 @@
+1
+00:00:01,950 --> 00:00:05,407
+An AI model makes a small mistake.
+
+2
+00:00:05,780 --> 00:00:09,645
+You correct it. One word.
+One single touch.
+
+3
+00:00:11,870 --> 00:00:15,735
+But is that word really all that changed?
+
+4
+00:00:18,150 --> 00:00:24,301
+NEŞTER, Turkish for scalpel: a study that
+measures how far one edit travels in a
+
+5
+00:00:24,321 --> 00:00:28,330
+language model, sees it
+coming, and can stop it.
+
+6
+00:00:28,350 --> 00:00:31,757
+There is no rule book
+inside a language model.
+
+7
+00:00:31,777 --> 00:00:36,705
+There are numbers: hundreds of
+millions of them, even billions.
+
+8
+00:00:38,010 --> 00:00:42,980
+Grammar, facts, habits…
+all of it lives in the same numbers,
+
+9
+00:00:43,000 --> 00:00:45,549
+one on top of the other.
+
+10
+00:00:45,970 --> 00:00:52,284
+Think of a stretched net. Pull one knot,
+and knots far away move too.
+
+11
+00:00:52,610 --> 00:00:56,098
+To correct one answer,
+you nudge those numbers.
+
+12
+00:00:56,118 --> 00:01:00,965
+But the same numbers are working
+for other answers as well.
+
+13
+00:01:01,270 --> 00:01:04,055
+So: teach a model one single form.
+
+14
+00:01:04,075 --> 00:01:05,543
+What changes?
+
+15
+00:01:05,610 --> 00:01:08,515
+Only that answer? The rule behind it?
+
+16
+00:01:08,535 --> 00:01:11,924
+Or a different rule you never touched?
+
+17
+00:01:12,600 --> 00:01:17,919
+Measuring this called for a test tube
+where the right answer is certain.
+
+18
+00:01:17,939 --> 00:01:20,139
+Grammar is exactly that.
+
+19
+00:01:20,740 --> 00:01:24,197
+A little experiment. This is a çabem.
+
+20
+00:01:24,600 --> 00:01:28,580
+You have never heard it.
+The word does not exist.
+
+21
+00:01:28,600 --> 00:01:32,201
+Now there are two.
+A Turkish speaker says çabemler.
+
+22
+00:01:32,221 --> 00:01:33,690
+Never çabemlar.
+
+23
+00:01:34,440 --> 00:01:38,392
+They don't know the word,
+but they know the rule:
+
+24
+00:01:38,412 --> 00:01:39,938
+vowel harmony.
+
+25
+00:01:40,210 --> 00:01:46,116
+Models were tested the same way, with
+invented words they cannot have memorised.
+
+26
+00:01:46,770 --> 00:01:50,256
+Six rules in five languages.
+Vowel harmony in Turkish,
+
+27
+00:01:50,276 --> 00:01:54,256
+Hungarian and Finnish;
+number agreement in English and Spanish;
+
+28
+00:01:54,276 --> 00:01:56,758
+and gender agreement in Spanish.
+
+29
+00:01:58,170 --> 00:02:03,310
+The yardstick is simple: how many
+of a hundred sentences are wrong?
+
+30
+00:02:03,330 --> 00:02:06,117
+One point is one more mistake.
+
+31
+00:02:06,630 --> 00:02:11,018
+A researcher can change what they
+expected after seeing the result.
+
+32
+00:02:11,038 --> 00:02:12,910
+Often without noticing.
+
+33
+00:02:12,930 --> 00:02:17,125
+So the expectations were written
+first, with their thresholds.
+
+34
+00:02:17,145 --> 00:02:19,652
+Then all the code was sealed.
+
+35
+00:02:19,830 --> 00:02:23,880
+The test words were chosen
+by a public random number,
+
+36
+00:02:23,900 --> 00:02:26,144
+released after the seal.
+
+37
+00:02:26,230 --> 00:02:29,915
+So nobody, including the
+person doing the research,
+
+38
+00:02:29,935 --> 00:02:33,361
+could pick the words to suit the result.
+
+39
+00:02:34,060 --> 00:02:37,383
+Then the model was taught one single form.
+
+40
+00:02:37,403 --> 00:02:39,966
+In English, just this pair.
+
+41
+00:02:40,270 --> 00:02:43,709
+Backwards, on purpose,
+to see the effect clearly.
+
+42
+00:02:43,729 --> 00:02:46,930
+The rule's other forms were never shown.
+
+43
+00:02:46,950 --> 00:02:49,183
+But they fell too.
+
+44
+00:02:51,480 --> 00:02:57,247
+Fifteen edits in five models: in all
+fifteen, the rest of the rule changed too.
+
+45
+00:02:57,267 --> 00:03:00,620
+At worst, seventy-eight points on average.
+
+46
+00:03:00,640 --> 00:03:04,873
+Left to itself, the model
+does not change one answer.
+
+47
+00:03:04,893 --> 00:03:06,954
+It changes the rule.
+
+48
+00:03:08,380 --> 00:03:15,102
+So far, no surprise. The interesting part
+happened at the far end of the table.
+
+49
+00:03:15,700 --> 00:03:19,507
+The model had not seen a
+single Spanish example.
+
+50
+00:03:19,527 --> 00:03:22,831
+Yet the number rule of Spanish fell.
+
+51
+00:03:23,330 --> 00:03:28,496
+In four models, at the worst moment,
+fifty-four to seventy-eight new mistakes in
+
+52
+00:03:28,516 --> 00:03:30,461
+every hundred sentences.
+
+53
+00:03:31,290 --> 00:03:35,972
+As if the two languages were
+connected under the table.
+
+54
+00:03:36,450 --> 00:03:39,206
+The same between Turkish and Hungarian:
+
+55
+00:03:39,226 --> 00:03:43,670
+touch the vowel harmony of one,
+and the other breaks too.
+
+56
+00:03:43,690 --> 00:03:48,303
+What decides this? The kind of rule,
+or the language itself?
+
+57
+00:03:48,323 --> 00:03:53,678
+Both play a part. Which one matters
+more could not be separated.
+
+58
+00:03:53,890 --> 00:03:58,866
+The same kind of rule lost forty-three
+points even in another language.
+
+59
+00:03:58,886 --> 00:04:03,210
+A different kind of rule,
+in the same language: eighteen.
+
+60
+00:04:03,230 --> 00:04:05,423
+Are unrelated rules safe, then?
+
+61
+00:04:05,443 --> 00:04:08,414
+No. They moved by nine points on average.
+
+62
+00:04:08,434 --> 00:04:11,585
+The verdict on that expectation: mixed.
+
+63
+00:04:12,570 --> 00:04:18,705
+The leak has a direction: from English to
+Spanish it was always stronger than the
+
+64
+00:04:18,725 --> 00:04:19,830
+other way.
+
+65
+00:04:19,850 --> 00:04:24,505
+A surgeon looks at the scan
+before picking up the scalpel.
+
+66
+00:04:24,525 --> 00:04:27,797
+Could a model be scanned like that?
+
+67
+00:04:28,560 --> 00:04:31,503
+So the tool looks before it touches:
+
+68
+00:04:31,523 --> 00:04:36,099
+which rule is solid,
+and which is close to falling?
+
+69
+00:04:36,500 --> 00:04:41,182
+It compares that with a hundred
+and twenty-three earlier edits.
+
+70
+00:04:42,320 --> 00:04:45,372
+Then it speaks like a weather forecast:
+
+71
+00:04:45,392 --> 00:04:47,818
+calm here, a storm there.
+
+72
+00:04:48,340 --> 00:04:52,613
+And it says how sure it is, every time.
+
+73
+00:04:52,660 --> 00:04:56,624
+Next it rehearses the first
+twenty steps of the edit,
+
+74
+00:04:56,644 --> 00:04:58,974
+and sharpens the forecast.
+
+75
+00:05:00,110 --> 00:05:04,792
+When a rule is at risk,
+it raises a shield.
+
+76
+00:05:04,870 --> 00:05:11,815
+While the edit runs it watches that rule
+too, and pulls it back when it drifts the
+
+77
+00:05:11,835 --> 00:05:13,020
+wrong way.
+
+78
+00:05:13,040 --> 00:05:19,060
+A real example. Gemma 4 was about to be
+taught Turkish vowel harmony backwards.
+
+79
+00:05:19,080 --> 00:05:21,679
+The tool said Hungarian would break too:
+
+80
+00:05:21,699 --> 00:05:23,353
+thirty-three points.
+
+81
+00:05:23,460 --> 00:05:26,377
+Without the tool it lost almost fifty.
+
+82
+00:05:26,397 --> 00:05:30,060
+The direction was right,
+the size too small.
+
+83
+00:05:30,080 --> 00:05:33,914
+With the tool Hungarian held,
+and gained three points.
+
+84
+00:05:33,934 --> 00:05:36,720
+The Turkish change was still made.
+
+85
+00:05:36,740 --> 00:05:43,462
+When done, it stops and measures the
+outcome on words it has never looked at.
+
+86
+00:05:43,860 --> 00:05:48,396
+You cannot prove a tool on
+the models it was built on.
+
+87
+00:05:48,416 --> 00:05:53,848
+So it was sealed too, this time
+with an independent timestamp.
+
+88
+00:05:54,000 --> 00:05:58,304
+Then it was tested on eighteen
+models it had never seen,
+
+89
+00:05:58,324 --> 00:06:00,314
+in eighty-nine edits.
+
+90
+00:06:00,500 --> 00:06:05,051
+Its forecast was off by six
+point two points on average.
+
+91
+00:06:05,071 --> 00:06:07,605
+A guess that ignores the model:
+
+92
+00:06:07,625 --> 00:06:12,529
+eleven and a half. The tool
+was closer in all eighteen.
+
+93
+00:06:12,700 --> 00:06:16,032
+Real mistakes were repaired.
+In the taught form,
+
+94
+00:06:16,052 --> 00:06:19,442
+thirty-two wrong in a
+hundred became almost zero.
+
+95
+00:06:19,462 --> 00:06:23,096
+Even in forms never shown,
+twenty became five.
+
+96
+00:06:24,580 --> 00:06:28,153
+Protected rules lost sixteen
+points without the tool.
+
+97
+00:06:28,173 --> 00:06:30,486
+With it, they gained eight.
+
+98
+00:06:31,660 --> 00:06:37,115
+On request only one form changed,
+and the rest of the rule stayed.
+
+99
+00:06:37,135 --> 00:06:40,741
+The model does not have
+to change the rule.
+
+100
+00:06:40,761 --> 00:06:42,872
+Left alone, it does.
+
+101
+00:06:42,900 --> 00:06:45,636
+Seven of eight expectations
+were confirmed.
+
+102
+00:06:45,656 --> 00:06:48,612
+One was not: the error
+bars were too narrow.
+
+103
+00:06:48,632 --> 00:06:52,359
+The ninety-five percent range
+held in eighty-seven percent;
+
+104
+00:06:52,379 --> 00:06:54,929
+at least eighty-eight was needed.
+
+105
+00:06:55,380 --> 00:07:00,852
+The hundred and twenty numbers behind
+the verdicts were recomputed from the raw
+
+106
+00:07:00,872 --> 00:07:04,400
+records by a second program.
+Not one differed.
+
+107
+00:07:04,420 --> 00:07:11,820
+There is a price, too. The usual way to
+learn where an edit leads is to try it.
+
+108
+00:07:11,840 --> 00:07:14,812
+Forecasting takes one
+fortieth of that energy.
+
+109
+00:07:14,832 --> 00:07:17,338
+With the rehearsal, one quarter.
+
+110
+00:07:18,400 --> 00:07:22,990
+The whole tool costs only
+slightly more than a single try.
+
+111
+00:07:23,010 --> 00:07:27,163
+The real gain is never
+making the harmful edit.
+
+112
+00:07:28,720 --> 00:07:32,510
+The limits matter as much as the results.
+
+113
+00:07:32,530 --> 00:07:36,744
+Six grammar rules, models of
+up to five billion parameters,
+
+114
+00:07:36,764 --> 00:07:40,736
+one method of editing.
+Nothing can be said about facts,
+
+115
+00:07:40,756 --> 00:07:43,334
+opinions or far larger models.
+
+116
+00:07:43,410 --> 00:07:47,243
+It got the direction of
+the heaviest damage right,
+
+117
+00:07:47,263 --> 00:07:53,152
+but understated its size. On small
+repairs it was not shown to beat a simple
+
+118
+00:07:53,172 --> 00:07:54,214
+average.
+
+119
+00:07:54,450 --> 00:07:56,802
+Why it leaks is not known yet.
+
+120
+00:07:56,822 --> 00:07:59,922
+This is a measurement, not an explanation.
+
+121
+00:07:59,942 --> 00:08:03,213
+And nobody independent has repeated it.
+
+122
+00:08:03,570 --> 00:08:05,860
+That is why everything is open:
+
+123
+00:08:05,880 --> 00:08:09,872
+the code, the records,
+and the expectations that failed.
+
+124
+00:08:09,892 --> 00:08:13,150
+Anyone can recompute it from the start.
+
+125
+00:08:16,050 --> 00:08:21,548
+As AI models enter our lives,
+correcting them will become everyday work.
+
+126
+00:08:22,610 --> 00:08:26,803
+This study says: a small
+touch may not stay small.
+
+127
+00:08:26,823 --> 00:08:30,325
+But where it goes can be seen in advance…
+
+128
+00:08:30,345 --> 00:08:31,781
+and stopped.
+
+129
+00:08:32,570 --> 00:08:35,619
+NEŞTER. See it before you cut.

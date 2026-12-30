@@ -258,3 +258,7 @@ Denediğim en büyük model 5 milyar parametreli Gemma 4 E2B. 2025 ve 2026 model
 **56. Araç neyi yapamıyor?**
 
 Yalnız kurulu altı kuralı ölçüyor; başka bir davranışı (bir bilgi, bir üslup) düzeltirken ne olacağını söyleyemez. Tek bir düzeltme tarifinden öğrendi. İstisna kelimeleri (*saat-ler*) kural güçlenince bozulabiliyor ve bunun genel bir çözümünü bulamadım. Sınamada üç zayıflık daha göründü: yüzde 95'lik aralık dar kaldı (A3 doğrulanmadı); en ağır bozulmalar olduğundan küçük öngörüldü (60 puan ve üstü bozulan 6 grupta öngörü ortalama 35,6, gerçekleşen 72,3 puan); onarımda öngörünün basit ortalamadan iyi olduğu gösterilemedi. (`docs/arastirma_notlari/K14_arac_sinamasi.md`)
+
+**57. Öngörü için Gauss süreci gerekli miydi, daha basiti olmaz mıydı?**
+
+Olurmuş. Geliştirmede süreç, doğrusal modelden belirgin iyiydi (her aile sırayla dışarıdayken 6,1'e karşı 9,0 puan), bu yüzden onu seçtim. 18 yeni modelde bu üstünlük görülmedi: aynı 20 adımlık provaya bakan sade bir doğrusal modelin hatası 5,2, aracınki 6,2 puan; fark ayırt edilemiyor. Hiç eğitim yapmadan verilen öngörü (8,4) de aynı kural çiftinin geçmiş ortalamasından (8,8) ayırt edilemedi. Ön kayıttaki hükümler değişmez, çünkü orada rakip benzer grupların ortalamasıydı (11,5) ve araç onu 18 modelin 18'inde geçti. Ama doğru cümle şudur: sonucu haber veren şey kısa provadır. Bu karşılaştırmayı hükümlerden sonra yaptım; betimleyicidir. (`results/arac-sinama/taban.md`)

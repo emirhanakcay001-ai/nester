@@ -101,7 +101,7 @@ Betik: `araclar/sonuc_dizini.py`; sayfa elle düzenlenmez. Açıklamalar betikte
 
 | Yol | Ne | Yazan betik | Dosya | Bildirimli kayıt | Zaman aralığı (UTC) | Kart | Kod özeti | Belge |
 |---|---|---|---|---|---|---|---|---|
-| `results/arac-sinama/` | Ön kayıtlı sınama: kilitli araç, kuradan üretilen kelimeler, hiç eğitilmemiş model aileleri; hükümler `karar.md`, bağımsız yeniden hesap `capraz_denetim.md`, model model döküm `ek.md` içinde (`yarim/`: 16 bitte taşıp yarıda kalan tek kayıt) | `experiments/k14_arac_sinamasi.py` · `analysis/arac_karar.py` · `analysis/arac_capraz.py` · `analysis/arac_ek.py` | 194 (21,1 MB) |  |  |  |  | `docs/arastirma_notlari/K14_arac_sinamasi.md` |
+| `results/arac-sinama/` | Ön kayıtlı sınama: kilitli araç, kuradan üretilen kelimeler, hiç eğitilmemiş model aileleri; hükümler `karar.md`, bağımsız yeniden hesap `capraz_denetim.md`, model model döküm `ek.md`, daha güçlü basit tahminlerle karşılaştırma `taban.md` içinde (`yarim/`: 16 bitte taşıp yarıda kalan tek kayıt) | `experiments/k14_arac_sinamasi.py` · `analysis/arac_karar.py` · `analysis/arac_capraz.py` · `analysis/arac_ek.py` · `analysis/arac_taban.py` | 196 (21,1 MB) |  |  |  |  | `docs/arastirma_notlari/K14_arac_sinamasi.md` |
 
 ## 11. Aracın örnek raporları
 

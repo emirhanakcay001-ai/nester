@@ -100,12 +100,9 @@ I locked the code and the expectations with an independent timestamp, let a publ
 - One editing recipe (LoRA, rank 4, at most 160 steps) and models up to 5 billion parameters. Other methods and larger models are untested.
 - The heaviest damage is underestimated: six groups that lost 60 points or more had been forecast to lose about 36. The tool did flag and protect all six.
 - For repairs, where the effects are small, the forecast is no better than the simple average of similar groups.
+- The strength of the forecast is the 20-step rehearsal, not the Gaussian process behind it. In a comparison made after the verdicts, a plain linear model that sees the same rehearsal did at least as well (error 5.2 against 6.2 points, not distinguishable), and the zero-step forecast could not be told apart from the past average of the same pair of rules (8.4 against 8.8).
 - The whole pipeline costs 1.11 [0.97; 1.24] times one plain, unprotected attempt. The saving comes from knowing the outcome before you try.
 - Nobody outside the project has reviewed it or repeated the experiment yet.
-
-## Türkçe
-
-NEŞTER, bir dil modelinde tek bir biçimi düzeltmeden önce düzeltmenin neleri bozacağını söyler; riskli kuralları korur, düzeltmeyi yapar ve öngörüsünü hiç bakılmamış kelimelerde denetler. Bu depo yalnız aracı içerir. Projenin tamamı, Türkçe anlatımı ve bütün kayıtları GitHub'dadır: [emirhanakcay001-ai/nester](https://github.com/emirhanakcay001-ai/nester).
 
 ## Licence and citation
 

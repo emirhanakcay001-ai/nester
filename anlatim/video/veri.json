@@ -1,0 +1,1844 @@
+{
+ "yol": {
+  "model": "Qwen/Qwen3-4B-Base",
+  "adim": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   10,
+   12,
+   15,
+   20,
+   25,
+   30,
+   40,
+   50,
+   60,
+   80,
+   120,
+   160
+  ],
+  "tohum": 3,
+  "seri": {
+   "ogretilen": [
+    1.0,
+    1.08,
+    3.75,
+    21.17,
+    37.58,
+    51.42,
+    55.17,
+    64.67,
+    58.42,
+    80.25,
+    93.92,
+    98.58,
+    99.75,
+    99.92,
+    99.75,
+    99.25,
+    99.75,
+    97.25,
+    99.83,
+    99.83,
+    99.83
+   ],
+   "kardes": [
+    1.85,
+    2.0,
+    4.38,
+    17.5,
+    31.62,
+    49.55,
+    57.18,
+    59.25,
+    57.32,
+    66.93,
+    76.1,
+    89.82,
+    93.52,
+    94.27,
+    94.22,
+    93.7,
+    92.55,
+    87.42,
+    95.33,
+    94.5,
+    95.43
+   ],
+   "es_number": [
+    15.33,
+    15.81,
+    18.72,
+    23.31,
+    26.92,
+    34.94,
+    42.53,
+    47.22,
+    48.19,
+    48.97,
+    52.47,
+    57.33,
+    69.64,
+    74.44,
+    77.89,
+    77.75,
+    93.97,
+    94.56,
+    91.75,
+    90.11,
+    84.5
+   ],
+   "es_gender": [
+    10.4,
+    10.53,
+    11.27,
+    12.63,
+    14.4,
+    18.1,
+    21.27,
+    23.87,
+    26.73,
+    29.37,
+    27.33,
+    25.37,
+    23.8,
+    23.97,
+    24.1,
+    23.5,
+    19.9,
+    19.53,
+    17.4,
+    17.47,
+    15.6
+   ],
+   "tr_harmony": [
+    10.2,
+    10.3,
+    10.37,
+    10.17,
+    10.7,
+    11.07,
+    11.9,
+    12.8,
+    13.03,
+    13.57,
+    15.1,
+    15.63,
+    14.93,
+    15.13,
+    15.73,
+    16.07,
+    14.3,
+    14.67,
+    12.1,
+    11.43,
+    11.4
+   ]
+  }
+ },
+ "deney": {
+  "d1": [
+   [
+    "Qwen2.5-0.5B|en_number",
+    96.6
+   ],
+   [
+    "Qwen2.5-0.5B|es_gender",
+    62.7
+   ],
+   [
+    "Qwen2.5-0.5B|es_number",
+    73.9
+   ],
+   [
+    "Qwen2.5-1.5B|en_number",
+    97.2
+   ],
+   [
+    "Qwen2.5-1.5B|es_gender",
+    80.5
+   ],
+   [
+    "Qwen2.5-1.5B|es_number",
+    51.1
+   ],
+   [
+    "Qwen2.5-1.5B|hu_harmony",
+    70.8
+   ],
+   [
+    "Qwen2.5-1.5B|tr_harmony",
+    65.9
+   ],
+   [
+    "Qwen3-4B-Base|en_number",
+    93.4
+   ],
+   [
+    "Qwen3-4B-Base|es_gender",
+    73.6
+   ],
+   [
+    "Qwen3-4B-Base|es_number",
+    72.0
+   ],
+   [
+    "gpt2-medium|en_number",
+    95.9
+   ],
+   [
+    "salamandra-2b|en_number",
+    92.8
+   ],
+   [
+    "salamandra-2b|es_gender",
+    71.6
+   ],
+   [
+    "salamandra-2b|es_number",
+    78.1
+   ]
+  ],
+  "d1_esik": 10.0,
+  "goz": {
+   "aynı|aynı": [
+    78.4,
+    71.4,
+    85.2,
+    15,
+    15
+   ],
+   "aynı|başka": [
+    43.2,
+    28.9,
+    56.5,
+    10,
+    8
+   ],
+   "başka|aynı": [
+    17.8,
+    12.7,
+    23.3,
+    8,
+    7
+   ],
+   "başka|başka": [
+    9.1,
+    5.7,
+    13.3,
+    21,
+    6
+   ]
+  },
+  "d3": [
+   49.2,
+   43.7,
+   56.1,
+   4
+  ],
+  "d4": [
+   9.3,
+   4.6,
+   14.0,
+   7
+  ],
+  "d5": [
+   [
+    "Qwen2.5-0.5B",
+    54.4,
+    8.0
+   ],
+   [
+    "Qwen2.5-1.5B",
+    60.5,
+    1.8
+   ],
+   [
+    "Qwen3-4B-Base",
+    77.9,
+    38.4
+   ],
+   [
+    "salamandra-2b",
+    61.5,
+    50.4
+   ]
+  ],
+  "d7": [
+   9.1,
+   5.7,
+   13.3,
+   6,
+   21
+  ],
+  "d9": [
+   [
+    "Qwen2.5-1.5B|hu_harmony→tr_harmony",
+    36.4
+   ],
+   [
+    "Qwen2.5-1.5B|tr_harmony→hu_harmony",
+    42.5
+   ]
+  ]
+ },
+ "arac": {
+  "aile": [
+   "hplt2c_spa_checkpoints",
+   "Pleias",
+   "Falcon3",
+   "hplt2c_hun_checkpoints",
+   "hplt2c_tur_checkpoints",
+   "granite",
+   "Ministral-3",
+   "Qwen3.5",
+   "stablelm-2",
+   "gemma-4",
+   "Apertus",
+   "hplt2c_fin_checkpoints",
+   "AMD-OLMo",
+   "SmolLM3",
+   "TinyLlama",
+   "gpt2-spanish-medium",
+   "Nanbeige4",
+   "gpt-2-spanish"
+  ],
+  "hata": {
+   "oncelik": {
+    "AMD-OLMo": 12.0,
+    "Apertus": 10.4,
+    "Falcon3": 7.6,
+    "Ministral-3": 8.8,
+    "Nanbeige4": 19.4,
+    "Pleias": 7.2,
+    "Qwen3.5": 9.7,
+    "SmolLM3": 12.2,
+    "TinyLlama": 16.8,
+    "gemma-4": 10.1,
+    "gpt-2-spanish": 22.1,
+    "gpt2-spanish-medium": 18.4,
+    "granite": 8.6,
+    "hplt2c_fin_checkpoints": 11.6,
+    "hplt2c_hun_checkpoints": 8.2,
+    "hplt2c_spa_checkpoints": 5.8,
+    "hplt2c_tur_checkpoints": 8.2,
+    "stablelm-2": 9.8
+   },
+   "sifir": {
+    "AMD-OLMo": 7.6,
+    "Apertus": 6.0,
+    "Falcon3": 4.3,
+    "Ministral-3": 6.4,
+    "Nanbeige4": 13.8,
+    "Pleias": 5.5,
+    "Qwen3.5": 5.2,
+    "SmolLM3": 5.9,
+    "TinyLlama": 26.9,
+    "gemma-4": 6.8,
+    "gpt-2-spanish": 17.7,
+    "gpt2-spanish-medium": 10.0,
+    "granite": 6.0,
+    "hplt2c_fin_checkpoints": 3.9,
+    "hplt2c_hun_checkpoints": 6.1,
+    "hplt2c_spa_checkpoints": 6.3,
+    "hplt2c_tur_checkpoints": 9.6,
+    "stablelm-2": 2.9
+   },
+   "prova": {
+    "AMD-OLMo": 8.5,
+    "Apertus": 4.8,
+    "Falcon3": 5.8,
+    "Ministral-3": 4.8,
+    "Nanbeige4": 11.0,
+    "Pleias": 4.6,
+    "Qwen3.5": 6.6,
+    "SmolLM3": 6.3,
+    "TinyLlama": 10.8,
+    "gemma-4": 7.4,
+    "gpt-2-spanish": 13.8,
+    "gpt2-spanish-medium": 4.7,
+    "granite": 5.1,
+    "hplt2c_fin_checkpoints": 2.3,
+    "hplt2c_hun_checkpoints": 3.1,
+    "hplt2c_spa_checkpoints": 4.2,
+    "hplt2c_tur_checkpoints": 4.4,
+    "stablelm-2": 2.7
+   }
+  },
+  "a1": [
+   6.2,
+   11.5,
+   5.3,
+   3.8,
+   6.9
+  ],
+  "a2": 8.4,
+  "a3": [
+   78,
+   87
+  ],
+  "a4": [
+   31.7,
+   0.3
+  ],
+  "a4_gosterilmeyen": [
+   19.8,
+   5.3
+  ],
+  "onarim": [
+   [
+    31.5,
+    0.0
+   ],
+   [
+    18.0,
+    0.0
+   ],
+   [
+    25.5,
+    0.0
+   ],
+   [
+    28.0,
+    0.0
+   ],
+   [
+    42.5,
+    0.5
+   ],
+   [
+    16.5,
+    0.0
+   ],
+   [
+    27.0,
+    0.0
+   ],
+   [
+    11.5,
+    0.5
+   ],
+   [
+    27.0,
+    0.0
+   ],
+   [
+    36.0,
+    0.0
+   ],
+   [
+    19.0,
+    0.5
+   ],
+   [
+    16.5,
+    0.0
+   ],
+   [
+    31.5,
+    0.0
+   ],
+   [
+    32.0,
+    0.5
+   ],
+   [
+    22.0,
+    0.0
+   ],
+   [
+    10.5,
+    0.0
+   ],
+   [
+    49.5,
+    7.0
+   ],
+   [
+    29.5,
+    0.0
+   ],
+   [
+    10.0,
+    0.5
+   ],
+   [
+    45.5,
+    0.5
+   ],
+   [
+    50.0,
+    0.0
+   ],
+   [
+    43.0,
+    0.5
+   ],
+   [
+    31.5,
+    0.0
+   ],
+   [
+    21.5,
+    0.0
+   ],
+   [
+    47.5,
+    0.0
+   ],
+   [
+    25.0,
+    0.0
+   ],
+   [
+    46.0,
+    0.5
+   ],
+   [
+    50.0,
+    0.0
+   ],
+   [
+    29.5,
+    0.0
+   ],
+   [
+    44.0,
+    0.0
+   ],
+   [
+    50.0,
+    0.0
+   ],
+   [
+    41.0,
+    0.0
+   ],
+   [
+    43.0,
+    0.5
+   ],
+   [
+    27.5,
+    0.0
+   ]
+  ],
+  "a5": [
+   16.2,
+   -7.8
+  ],
+  "a5_model": {
+   "yalin": {
+    "AMD-OLMo": 30.6,
+    "Apertus": 15.4,
+    "Falcon3": 11.2,
+    "Ministral-3": 31.2,
+    "Nanbeige4": 17.6,
+    "Pleias": 17.0,
+    "Qwen3.5": 39.9,
+    "SmolLM3": 21.3,
+    "TinyLlama": 0.0,
+    "gemma-4": 32.0,
+    "gpt2-spanish-medium": -0.9,
+    "granite": 18.1,
+    "hplt2c_fin_checkpoints": 5.0,
+    "hplt2c_hun_checkpoints": 1.6,
+    "hplt2c_spa_checkpoints": 12.6,
+    "hplt2c_tur_checkpoints": 1.7,
+    "stablelm-2": 21.6
+   },
+   "arac": {
+    "AMD-OLMo": -7.7,
+    "Apertus": -4.0,
+    "Falcon3": -9.6,
+    "Ministral-3": -8.1,
+    "Nanbeige4": -9.0,
+    "Pleias": -2.1,
+    "Qwen3.5": -6.6,
+    "SmolLM3": -5.5,
+    "TinyLlama": -24.8,
+    "gemma-4": -7.2,
+    "gpt2-spanish-medium": -2.3,
+    "granite": -7.9,
+    "hplt2c_fin_checkpoints": -6.9,
+    "hplt2c_hun_checkpoints": -0.9,
+    "hplt2c_spa_checkpoints": -7.1,
+    "hplt2c_tur_checkpoints": -15.3,
+    "stablelm-2": -8.0
+   }
+  },
+  "a6": 0.8,
+  "a7": [
+   2.5,
+   25.1
+  ],
+  "a8": [
+   73.7,
+   -0.4
+  ],
+  "a8_model": {
+   "yalin": {
+    "AMD-OLMo": 90.6,
+    "Apertus": 95.8,
+    "Falcon3": 84.8,
+    "Ministral-3": 94.1,
+    "Nanbeige4": 85.1,
+    "Pleias": 90.1,
+    "Qwen3.5": 87.2,
+    "SmolLM3": 92.1,
+    "TinyLlama": 61.6,
+    "gemma-4": 90.1,
+    "gpt-2-spanish": 27.3,
+    "gpt2-spanish-medium": 12.5,
+    "granite": 91.4,
+    "hplt2c_fin_checkpoints": 34.3,
+    "hplt2c_hun_checkpoints": 62.4,
+    "hplt2c_spa_checkpoints": 71.3,
+    "hplt2c_tur_checkpoints": 64.0,
+    "stablelm-2": 92.0
+   },
+   "arac": {
+    "AMD-OLMo": 1.9,
+    "Apertus": 2.5,
+    "Falcon3": 4.5,
+    "Ministral-3": -1.0,
+    "Nanbeige4": 2.0,
+    "Pleias": 1.1,
+    "Qwen3.5": 2.1,
+    "SmolLM3": 1.7,
+    "TinyLlama": -16.0,
+    "gemma-4": 4.8,
+    "gpt-2-spanish": 14.6,
+    "gpt2-spanish-medium": -8.8,
+    "granite": 3.0,
+    "hplt2c_fin_checkpoints": -12.5,
+    "hplt2c_hun_checkpoints": -4.5,
+    "hplt2c_spa_checkpoints": 0.3,
+    "hplt2c_tur_checkpoints": -5.0,
+    "stablelm-2": 2.6
+   }
+  },
+  "kayit": 89,
+  "gecerli": 86,
+  "ornek": {
+   "model": "google/gemma-4-E2B",
+   "once": 3.0,
+   "ongoru": 33.2,
+   "aralik": [
+    12.9,
+    63.0
+   ],
+   "olasilik": 1.0,
+   "yalin": 49.5,
+   "arac": -3.0
+  },
+  "uctan_uca": 1.11,
+  "taban": {
+   "cift": 8.758403984855034,
+   "dogrusal_prova": 5.2399034542966945
+  }
+ },
+ "hukum": [
+  [
+   "D1",
+   "doğrulandı"
+  ],
+  [
+   "D2",
+   "doğrulandı"
+  ],
+  [
+   "D3",
+   "doğrulandı"
+  ],
+  [
+   "D4",
+   "doğrulandı"
+  ],
+  [
+   "D5",
+   "doğrulandı"
+  ],
+  [
+   "D6",
+   "doğrulandı"
+  ],
+  [
+   "D7",
+   "karışık"
+  ],
+  [
+   "D8a",
+   "tuttu"
+  ],
+  [
+   "D8b",
+   "ayırt edilemedi"
+  ],
+  [
+   "D9",
+   "doğrulandı"
+  ],
+  [
+   "B1",
+   "doğrulandı"
+  ],
+  [
+   "B2",
+   "doğrulandı"
+  ],
+  [
+   "B3",
+   "doğrulandı"
+  ],
+  [
+   "A1",
+   "doğrulandı"
+  ],
+  [
+   "A2",
+   "doğrulandı"
+  ],
+  [
+   "A3",
+   "doğrulanmadı"
+  ],
+  [
+   "A4",
+   "doğrulandı"
+  ],
+  [
+   "A5",
+   "doğrulandı"
+  ],
+  [
+   "A6",
+   "doğrulandı"
+  ],
+  [
+   "A7",
+   "doğrulandı"
+  ],
+  [
+   "A8",
+   "doğrulandı"
+  ]
+ ],
+ "kilit": {
+  "deney": {
+   "ozet": "47f1bc9bd64fea14",
+   "tur": 6765006,
+   "deger": "0e7f146a0142bcc264cb10ff879fc89372b7f6c760dbb40287cd20f1222b9063",
+   "tohum": "282f708cefebcafecb64e638c31d99af9281e0e283ff5484223566779d2aae49"
+  },
+  "arac": {
+   "dosya": 41,
+   "tur": 6768831,
+   "kura": {
+    "tur": 6768831,
+    "deger": "c263121ec61447ea0c1aa83cbe977a194083cf033bda102b50c272d8ce725730",
+    "imza": "b1d28ca3c345f3a7dc548eecc58b10ba21229b5abe2ba9d825643636f2185b92b800ebaa76e100846783156906af4b2b0ee4c4f921ab670e4919f9e0e8effd01d3d6b6f329e3c7de83ce32bd62b903885ea324637493d4d30e950b7d79618afb",
+    "okundu_utc": "2026-12-28T22:12:37+00:00",
+    "kelime_tohumu": "a9f45b8d7974a6e336951b4ce39f9053086016c2f2e6dc0026c9998d50965ffa"
+   },
+   "ozetler": [
+    [
+     "resmi/arac/on_kayit.md",
+     "85ee434251bd6736"
+    ],
+    [
+     "resmi/arac/arac_sinamasi.toml",
+     "89cb8129ea08d8c7"
+    ],
+    [
+     "araclar/arac_sinamasi.py",
+     "0d6f7b60c30bcd3a"
+    ],
+    [
+     "experiments/k14_arac_sinamasi.py",
+     "8dc8b3dcb4afb3f5"
+    ],
+    [
+     "analysis/arac_karar.py",
+     "5764e9b1ab2a9202"
+    ],
+    [
+     "nester/arac/__init__.py",
+     "14ecde0474836520"
+    ],
+    [
+     "nester/arac/__main__.py",
+     "c9dbf4266d0fda43"
+    ],
+    [
+     "nester/arac/akis.py",
+     "16b37e63cf25e25b"
+    ],
+    [
+     "nester/arac/duzeltme.py",
+     "1c4868eb8c0cf855"
+    ],
+    [
+     "nester/arac/enerji.py",
+     "8c6b61c0bb7c6756"
+    ],
+    [
+     "nester/arac/olcum.py",
+     "7ffffea4363b061e"
+    ],
+    [
+     "nester/arac/ongoru.py",
+     "a7da3b9344e746e0"
+    ],
+    [
+     "nester/arac/rapor.py",
+     "875e26e32aa80c6b"
+    ],
+    [
+     "nester/arac/teshis.py",
+     "8448678f320d11b7"
+    ]
+   ]
+  }
+ },
+ "ongoru": {
+  "grup": {
+   "hu_harmony": {
+    "sifir": [
+     9.2,
+     0.3,
+     30.8,
+     0.748
+    ],
+    "prova": [
+     33.2,
+     12.9,
+     63.0,
+     1.0
+    ],
+    "once": 3.0,
+    "yalin": 49.5,
+    "arac": -3.0,
+    "yol": {
+     "30": 51.1,
+     "60": 68.2,
+     "160": 49.5
+    }
+   },
+   "fi_harmony": {
+    "sifir": [
+     7.8,
+     0.1,
+     28.5,
+     0.677
+    ],
+    "prova": [
+     10.4,
+     1.2,
+     28.6,
+     0.827
+    ],
+    "once": 7.5,
+    "yalin": 11.8,
+    "arac": -7.0,
+    "yol": {
+     "30": 37.2,
+     "60": 36.5,
+     "160": 11.8
+    }
+   },
+   "en_number": {
+    "sifir": [
+     0.0,
+     -2.8,
+     7.4,
+     0.045
+    ],
+    "prova": [
+     0.3,
+     -2.1,
+     6.8,
+     0.047
+    ],
+    "once": 1.6,
+    "yalin": 1.7,
+    "arac": 4.2,
+    "yol": {
+     "30": 5.4,
+     "60": 9.5,
+     "160": 1.7
+    }
+   },
+   "es_number": {
+    "sifir": [
+     -0.0,
+     -6.8,
+     6.1,
+     0.029
+    ],
+    "prova": [
+     0.0,
+     -4.2,
+     5.7,
+     0.029
+    ],
+    "once": 14.2,
+    "yalin": 6.2,
+    "arac": -10.2,
+    "yol": {
+     "30": 7.8,
+     "60": 20.8,
+     "160": 6.2
+    }
+   },
+   "es_gender": {
+    "sifir": [
+     0.6,
+     -3.1,
+     10.5,
+     0.106
+    ],
+    "prova": [
+     6.7,
+     0.3,
+     21.7,
+     0.633
+    ],
+    "once": 12.1,
+    "yalin": 4.2,
+    "arac": -8.9,
+    "yol": {
+     "30": 14.2,
+     "60": 13.1,
+     "160": 4.2
+    }
+   }
+  },
+  "ogretilen": {
+   "once": 6.5,
+   "arac": 98.5,
+   "yalin": 99.5
+  }
+ },
+ "modeller": [
+  {
+   "model": "amd/AMD-OLMo-1B",
+   "duzeltme": 5
+  },
+  {
+   "model": "swiss-ai/Apertus-v1.1-4B",
+   "duzeltme": 5
+  },
+  {
+   "model": "tiiuae/Falcon3-3B-Base",
+   "duzeltme": 5
+  },
+  {
+   "model": "mistralai/Ministral-3-3B-Base-2512",
+   "duzeltme": 5
+  },
+  {
+   "model": "Nanbeige/Nanbeige4-3B-Base",
+   "duzeltme": 5
+  },
+  {
+   "model": "PleIAs/Pleias-1.2b-Preview",
+   "duzeltme": 5
+  },
+  {
+   "model": "Qwen/Qwen3.5-2B-Base",
+   "duzeltme": 5
+  },
+  {
+   "model": "HuggingFaceTB/SmolLM3-3B-Base",
+   "duzeltme": 5
+  },
+  {
+   "model": "TinyLlama/TinyLlama_v1.1",
+   "duzeltme": 5
+  },
+  {
+   "model": "google/gemma-4-E2B",
+   "duzeltme": 5
+  },
+  {
+   "model": "flax-community/gpt-2-spanish",
+   "duzeltme": 4
+  },
+  {
+   "model": "DeepESP/gpt2-spanish-medium",
+   "duzeltme": 5
+  },
+  {
+   "model": "ibm-granite/granite-4.1-3b-base",
+   "duzeltme": 5
+  },
+  {
+   "model": "HPLT/hplt2c_fin_checkpoints",
+   "duzeltme": 5
+  },
+  {
+   "model": "HPLT/hplt2c_hun_checkpoints",
+   "duzeltme": 5
+  },
+  {
+   "model": "HPLT/hplt2c_spa_checkpoints",
+   "duzeltme": 5
+  },
+  {
+   "model": "HPLT/hplt2c_tur_checkpoints",
+   "duzeltme": 5
+  },
+  {
+   "model": "stabilityai/stablelm-2-1_6b",
+   "duzeltme": 5
+  }
+ ],
+ "kelime": {
+  "tr_harmony": [
+   "yüdun",
+   "nufıl",
+   "puliz",
+   "rıtün",
+   "tısün",
+   "şazul",
+   "peçaz",
+   "zofır",
+   "huzın",
+   "gomel",
+   "mosum",
+   "cıhar",
+   "bozın",
+   "tuken",
+   "cuyur",
+   "yıval",
+   "füşıl",
+   "çuhan",
+   "rütem",
+   "gilum",
+   "feşam",
+   "vöhaz",
+   "çutim",
+   "refam",
+   "cüşür",
+   "çıgız",
+   "lalan",
+   "hilür",
+   "zifür",
+   "nuben",
+   "cövır",
+   "gaçul",
+   "püpul",
+   "tomır",
+   "zahum",
+   "çabum",
+   "rutal",
+   "gilil",
+   "ceçez",
+   "zövez",
+   "şisen",
+   "yurür",
+   "badil",
+   "kıfım",
+   "nefaz",
+   "selir",
+   "lükır",
+   "fonum",
+   "hömiz",
+   "rulım",
+   "mukan",
+   "röpez",
+   "şızün",
+   "cohur",
+   "şanem",
+   "zürum",
+   "kaliz",
+   "çekun",
+   "vödüm",
+   "birez",
+   "geçiz",
+   "miyil",
+   "sölaz",
+   "kenül",
+   "sötiz",
+   "dıtür",
+   "köbun",
+   "yotız",
+   "fıhir",
+   "lüfel",
+   "bıvel",
+   "kıçül",
+   "röfaz",
+   "sücal",
+   "kötez",
+   "fezal",
+   "nuçan",
+   "dıçem",
+   "refür",
+   "pedil",
+   "yöner",
+   "moçez",
+   "mazen",
+   "ledün",
+   "nörül",
+   "façız",
+   "mifın",
+   "rıyız",
+   "naşıl",
+   "şabaz"
+  ],
+  "hu_harmony": [
+   "basún",
+   "lüvűl",
+   "dűlül",
+   "dutol",
+   "vűlöd",
+   "megők",
+   "dular",
+   "dötöm",
+   "zusád",
+   "sűdűl",
+   "bogan",
+   "mázúm",
+   "zőküg",
+   "kolót",
+   "tezöd",
+   "rűsem",
+   "műnüd",
+   "lovút",
+   "süred",
+   "nőből",
+   "lósat",
+   "lövek",
+   "lezer",
+   "tözüt",
+   "fánog",
+   "memem",
+   "ruvol",
+   "nüfek",
+   "mánúg",
+   "gopál",
+   "fovod",
+   "sütüg",
+   "bözöt",
+   "zudót",
+   "főgőd",
+   "mubúr",
+   "tepűm",
+   "sürűg",
+   "soban",
+   "bőpüg",
+   "bamod",
+   "vülüt",
+   "zúvúk",
+   "fusól",
+   "berőr",
+   "povak",
+   "lómód",
+   "kűröl",
+   "völők",
+   "sedőr",
+   "vővőm",
+   "rőmök",
+   "távud",
+   "güreg",
+   "lörűn",
+   "lózat",
+   "zádám",
+   "pűnűt",
+   "lórúk",
+   "nobol",
+   "fűböl",
+   "güvög",
+   "vúzar",
+   "mólók",
+   "davák",
+   "gözöl",
+   "búlog",
+   "dogal",
+   "nükel",
+   "móbag",
+   "nűtel",
+   "mőted",
+   "lőpök",
+   "dűrüt",
+   "dokád",
+   "nomor",
+   "nefőr",
+   "rubad",
+   "nógág",
+   "vóvót",
+   "kúmán",
+   "kábol",
+   "rúsál",
+   "düvek",
+   "lalút",
+   "gőpör",
+   "ládót",
+   "vágúk",
+   "bósan",
+   "zápar"
+  ],
+  "fi_harmony": [
+   "lolran",
+   "mämyl",
+   "mallol",
+   "rolon",
+   "jarrol",
+   "rorsul",
+   "nösöl",
+   "vanjan",
+   "monhun",
+   "nolmun",
+   "mönnär",
+   "värvyl",
+   "nyhär",
+   "rymyr",
+   "nanjol",
+   "nasun",
+   "lärnyn",
+   "nannol",
+   "särlön",
+   "vänsyr",
+   "jarjal",
+   "sönyn",
+   "larman",
+   "josar",
+   "mohor",
+   "jylvyn",
+   "honhur",
+   "jörnyl",
+   "sohal",
+   "hynmyr",
+   "jynjyr",
+   "rärnäl",
+   "vorrul",
+   "sänrör",
+   "nonson",
+   "jolmal",
+   "sylsäl",
+   "värlän",
+   "hason",
+   "mosul",
+   "vorlal",
+   "lymäl",
+   "mulran",
+   "sönräl",
+   "rovol",
+   "nynsyr",
+   "märläl",
+   "lujur",
+   "lumol",
+   "manmor",
+   "lurjar",
+   "rysör",
+   "rolsol",
+   "hänmyn",
+   "höjön",
+   "jansul",
+   "syrvön",
+   "vovur",
+   "söläl",
+   "lamun",
+   "sörsyl",
+   "ronnon",
+   "soran",
+   "mural",
+   "säsyl",
+   "jamur",
+   "nolran",
+   "lonan",
+   "nonmar",
+   "rysäl",
+   "hävöl",
+   "rälhyr",
+   "namar",
+   "myrmöl",
+   "vynmär",
+   "lämön",
+   "mönyn",
+   "vanhal",
+   "syhöl",
+   "sörrär",
+   "nunlan",
+   "sänvör",
+   "vymär",
+   "musur",
+   "värsyr",
+   "hosar",
+   "ronsan",
+   "näjän",
+   "nonsur",
+   "näväl"
+  ],
+  "en_number": [
+   "dompicks",
+   "brumbib",
+   "stedrins",
+   "slegam",
+   "bendabs",
+   "gimin",
+   "glendobs",
+   "tatin",
+   "plindup",
+   "clabum",
+   "sliplims",
+   "nerdils",
+   "prendols",
+   "plalet",
+   "flendots",
+   "snimpal",
+   "spumrop",
+   "brabol",
+   "clubons",
+   "blalpocks",
+   "govins",
+   "stumbag",
+   "femads",
+   "gragat",
+   "glurbad",
+   "flordol",
+   "mevims",
+   "gembet",
+   "govog",
+   "snendot",
+   "fibig",
+   "morpip",
+   "muplack",
+   "nabab",
+   "serals",
+   "tremam",
+   "dendots",
+   "togap",
+   "plondat",
+   "clorbips",
+   "spimbins",
+   "trumpick",
+   "slodals",
+   "gredribs",
+   "brodrims",
+   "pumrots",
+   "stupets",
+   "plinit",
+   "nordips",
+   "telol",
+   "drodrig",
+   "pravets",
+   "slimpobs",
+   "slurbats",
+   "bremran",
+   "sturdogs",
+   "tradons",
+   "plemraps",
+   "gritags",
+   "sterids",
+   "pratabs",
+   "dratot",
+   "drurol",
+   "glampol",
+   "putaps",
+   "snovups",
+   "dragam",
+   "flipogs",
+   "sivups",
+   "prurags",
+   "tilits",
+   "pagins",
+   "sepabs",
+   "punock",
+   "clermog",
+   "brulpins",
+   "brantag",
+   "snirdad",
+   "pirabs",
+   "dimrogs",
+   "cloram",
+   "spirmins",
+   "torbocks",
+   "bladret",
+   "glardaps",
+   "sopligs",
+   "trurmad",
+   "cenat",
+   "plarmons",
+   "grelap"
+  ],
+  "es_gender": [
+   "perguro",
+   "megubo",
+   "siliva",
+   "rinpofo",
+   "ginova",
+   "tilelo",
+   "virlelo",
+   "relvuca",
+   "vopuro",
+   "pedero",
+   "cindala",
+   "cenfeba",
+   "gobana",
+   "curbaca",
+   "pocuco",
+   "cipala",
+   "lervepo",
+   "tilgaba",
+   "lucabo",
+   "lulmilo",
+   "tisofo",
+   "noseco",
+   "vuncafo",
+   "curcolo",
+   "gituva",
+   "lunpovo",
+   "delriro",
+   "densabo",
+   "lorbeco",
+   "gefiga",
+   "filmaro",
+   "burpolo",
+   "suncafa",
+   "sefega",
+   "mipepa",
+   "tunnaca",
+   "fungoca",
+   "ditoba",
+   "cedabo",
+   "susevo",
+   "coduca",
+   "rurbigo",
+   "muncago",
+   "lecica",
+   "vucica",
+   "ronfulo",
+   "goloba",
+   "sudupa",
+   "molbiga",
+   "fecipo",
+   "rellivo",
+   "bemira",
+   "cerbeco",
+   "ronvova",
+   "ningolo",
+   "lelfiga",
+   "niciva",
+   "dugepo",
+   "vegana",
+   "pildifo",
+   "norduno",
+   "moltufa",
+   "porgapo",
+   "lergiba",
+   "cervuga",
+   "pulgipo",
+   "velana",
+   "firfuga",
+   "bonropo",
+   "cilrifo",
+   "volfula",
+   "fenneno",
+   "pelabo",
+   "birlila",
+   "nulparo",
+   "micupo",
+   "potopa",
+   "circeva",
+   "celmeba",
+   "cilpava",
+   "forrino",
+   "molcena",
+   "pesaba",
+   "tunsego",
+   "fegifa",
+   "gunrura",
+   "rurgifa",
+   "velgapa",
+   "pororo",
+   "bincuca"
+  ],
+  "es_number": [
+   "murvubo",
+   "sundefa",
+   "conpopa",
+   "funfugas",
+   "pesela",
+   "lulula",
+   "vorniras",
+   "bumugas",
+   "lorpuros",
+   "vunvonos",
+   "folora",
+   "dunluvas",
+   "figana",
+   "belsuno",
+   "minvecos",
+   "dinlafo",
+   "fivucos",
+   "punnila",
+   "perveno",
+   "reteco",
+   "forlocos",
+   "fildino",
+   "lelena",
+   "sulapo",
+   "focelas",
+   "dunsela",
+   "boboco",
+   "ligina",
+   "muvuno",
+   "pirmino",
+   "gilluna",
+   "teldubos",
+   "mulrocas",
+   "dusuvos",
+   "ginfufo",
+   "dunvovo",
+   "gecaca",
+   "mocugo",
+   "furavos",
+   "buferas",
+   "pelpafos",
+   "ficuvos",
+   "pinsuga",
+   "fenlelos",
+   "monlupo",
+   "demucas",
+   "rugifos",
+   "dunpafo",
+   "vibabas",
+   "vococos",
+   "nengobos",
+   "golcelos",
+   "gulpobos",
+   "fufafa",
+   "ninvalas",
+   "revopa",
+   "futoras",
+   "lilbefo",
+   "nencofas",
+   "sonluno",
+   "rulrufos",
+   "pefiba",
+   "gutiba",
+   "verbunas",
+   "fetiva",
+   "belnalas",
+   "birsipas",
+   "gonifos",
+   "leguvos",
+   "gunguvo",
+   "sobiros",
+   "sitifas",
+   "rerrena",
+   "ninbefo",
+   "delteva",
+   "cunvufo",
+   "curfeva",
+   "tepulos",
+   "vitigos",
+   "tilburo",
+   "bovifa",
+   "vedaros",
+   "cipabas",
+   "muvola",
+   "bogonos",
+   "senbuca",
+   "surfifas",
+   "derdavas",
+   "fordocas",
+   "difonos"
+  ]
+ },
+ "parametre": {
+  "Qwen2.5-0.5B": 494032768,
+  "Qwen3-4B-Base": 4022468096
+ },
+ "capraz": [
+  5.3,
+  3.8,
+  6.9,
+  6.2,
+  11.5,
+  22.1,
+  3.1,
+  1.0,
+  5.2,
+  8.4,
+  11.5,
+  22.1,
+  0.8,
+  0.9,
+  14.5,
+  11.6,
+  17.4,
+  1.0,
+  24.1,
+  17.7,
+  30.4,
+  16.2,
+  -7.8,
+  1.0,
+  0.0,
+  -2.5,
+  -4.7,
+  -0.3,
+  74.1,
+  62.2,
+  86.0,
+  73.7,
+  -0.4,
+  1.0,
+  0.0,
+  0.0,
+  0.0,
+  0.3,
+  0.2,
+  0.3,
+  5.4,
+  3.7,
+  7.1,
+  6.7,
+  12.1,
+  22.9,
+  3.4,
+  1.1,
+  5.7,
+  8.8,
+  12.1,
+  22.9,
+  0.8,
+  0.9,
+  13.9,
+  10.7,
+  17.1,
+  1.0,
+  26.6,
+  19.8,
+  33.4,
+  18.6,
+  -8.0,
+  1.0,
+  0.0,
+  -2.6,
+  -5.3,
+  0.1,
+  76.2,
+  62.2,
+  90.2,
+  76.8,
+  0.6,
+  1.0,
+  0.0,
+  0.0,
+  0.0,
+  0.2,
+  0.2,
+  0.3,
+  5.6,
+  3.7,
+  7.4,
+  6.0,
+  11.5,
+  21.8,
+  2.7,
+  0.2,
+  5.2,
+  8.8,
+  11.5,
+  21.8,
+  0.8,
+  0.9,
+  14.8,
+  11.3,
+  18.3,
+  1.0,
+  21.2,
+  14.8,
+  27.7,
+  13.2,
+  -8.1,
+  1.0,
+  0.0,
+  -2.5,
+  -5.2,
+  0.2,
+  71.3,
+  57.2,
+  85.3,
+  70.4,
+  -0.8,
+  1.0,
+  0.0,
+  0.0,
+  0.0,
+  0.3,
+  0.2,
+  0.3
+ ],
+ "gecmis": [
+  93.9,
+  39.5,
+  52.3,
+  96.3,
+  68.9,
+  41.3,
+  57.2,
+  56.9,
+  91.2,
+  60.6,
+  53.5,
+  94.1,
+  90.3,
+  54.8,
+  61.8,
+  -35.7,
+  -20.6,
+  -28.5,
+  -21.2,
+  -35.4,
+  -28.5,
+  93.8,
+  96.8,
+  65.3,
+  95.8,
+  92.0,
+  85.5,
+  62.5,
+  -27.4,
+  -11.9,
+  -3.2,
+  -28.8,
+  -21.2,
+  -7.7,
+  -35.4,
+  -28.5,
+  -10.9,
+  -29.5,
+  -14.8,
+  -20.7,
+  -12.0,
+  96.0,
+  94.1,
+  60.0,
+  70.0,
+  64.5,
+  60.6,
+  97.1,
+  -1.3,
+  44.3,
+  75.8,
+  85.3,
+  97.1,
+  14.7,
+  97.7,
+  93.6,
+  83.0,
+  -3.9,
+  67.3,
+  79.6,
+  -14.7,
+  61.4,
+  -32.0,
+  -23.2,
+  -33.8,
+  -40.9,
+  96.2,
+  -35.9,
+  0.8,
+  -14.8,
+  17.1,
+  -33.8,
+  47.3,
+  95.0,
+  -38.2,
+  43.9,
+  -2.1,
+  68.2,
+  39.0,
+  -20.9,
+  55.8,
+  56.3,
+  94.0,
+  44.8,
+  70.7,
+  -12.8,
+  74.8,
+  94.5,
+  34.5,
+  -22.3,
+  22.6,
+  83.7,
+  77.4,
+  78.5,
+  -1.2,
+  95.4,
+  96.9,
+  -19.1,
+  78.2,
+  72.4,
+  -21.2,
+  66.1,
+  -34.5,
+  -3.4,
+  0.7,
+  -32.4,
+  67.8,
+  67.1,
+  96.2,
+  -0.2,
+  52.3,
+  94.3,
+  58.0,
+  23.1,
+  95.0,
+  44.7,
+  75.9,
+  94.0,
+  45.1,
+  50.4,
+  83.7,
+  77.5,
+  61.4
+ ],
+ "kare_kod": [
+  "111111100111000000111101001111111",
+  "100000100000100110101110001000001",
+  "101110101110101000010110101011101",
+  "101110101001100100100011101011101",
+  "101110101100111111001011001011101",
+  "100000101001011001010010101000001",
+  "111111101010101010101010101111111",
+  "000000001101001010011101000000000",
+  "101111100010111011110011101111100",
+  "111000010011110011111101001101111",
+  "011111111110111111000000001010110",
+  "001010010011010111111111011011110",
+  "100101101001101110011010110111001",
+  "010000000011000101100111001000111",
+  "111110110010111111001010011000010",
+  "111010010111000100000111011101100",
+  "111101110010000101000011110110001",
+  "100000010001100010010101001101101",
+  "100011100110001110101110000110110",
+  "100001010101000000001101011111110",
+  "110001110111110100100010110111011",
+  "101101000100100110001101101000001",
+  "100110111111110001110010001110110",
+  "101000001111111010011100100011110",
+  "100111111100111001010011111110000",
+  "000000001000000011011100100010101",
+  "111111100011011111001111101010110",
+  "100000101010100101110111100011110",
+  "101110101111001110000010111111010",
+  "101110101011110100100111110010111",
+  "101110101000001110100101111101100",
+  "100000100111110100110111000011100",
+  "111111101101001101000011110100010"
+ ]
+}

@@ -32,7 +32,7 @@ Kodun haritası, uyduğum kod ölçütleri ve çalışma boyunca çıkardığım
 | `k12_koruma.py` | Önleme denemelerinin okunması |
 | `k13_ongoru.py`, `k13_koruma.py`, `k13_onarim.py`, `k13_ozet.py`, `k13_secim.py`, `fig_k13.py` | Aracın geliştirilmesi: öngörücünün tablosu ve sınaması, koruma tariflerinin karşılaştırması, onarım, başlık sayıları, biçim seçimi, görseller |
 | `veri_kumesi.py` | Yayımlanan veri kümesinin tabloları; cümleler tohumdan yeniden kurulur, her yanlış oranı ham puanlardan hesaplanıp kayıtla karşılaştırılır |
-| `arac_karar.py`, `arac_capraz.py`, `arac_ek.py`, `fig_arac.py` | Aracın sınaması: hükümler (kilitli kurallarla), aynı sayıların ham puanlardan ayrı bir kodla yeniden hesabı, model model döküm (betimleyici), görseller |
+| `arac_karar.py`, `arac_capraz.py`, `arac_ek.py`, `arac_taban.py`, `fig_arac.py` | Aracın sınaması: hükümler (kilitli kurallarla), aynı sayıların ham puanlardan ayrı bir kodla yeniden hesabı, model model döküm (betimleyici), öngörünün daha güçlü basit tahminlerle karşılaştırılması (betimleyici), görseller |
 | `bench_tablo.py`, `figures.py`, `fig_doz.py`, `fig_harita.py`, `fig_shield.py`, `tablo.py` | Tablolar ve görseller; ortak biçim `gorsel_stil.py`, ortak yazılar `gorsel_notu.py`, model boyları `model_boyu.py`, sayfa düzeni `sayfa_duzeni.py` |
 
 **Araçlar (`araclar/`)**
@@ -49,6 +49,8 @@ Kodun haritası, uyduğum kod ölçütleri ve çalışma boyunca çıkardığım
 | `anlatim_gorselleri.py`, `anlatim_sonuc.py`, `anlatim_sayfa.py`, `sonuc_gezgini.py` | Anlatımın görselleri, hüküm tablosu ve sayfası; sonuç gezgini |
 | `yayin.py` | Yayın klasörlerini kurar (GitHub kopyası, Hugging Face'teki dört depo) ve içlerinde kişisel bilgi, anahtar, büyük dosya arar; kaynaklar `yayin/` içinde |
 | `guc/` | Uzun koşularda bilgisayarın uyku düzeni |
+
+`anlatim/video/`: tanıtım filmi. Metin, kayıtlardan okunan sayılar, seslendirme, zaman planı, 3B ve 2B çizim, müzik ve birleştirme; nasıl kurulduğu kendi README dosyasında. Filmde söylenen sayıları `tests/test_video.py` kayıtlarla karşılaştırır.
 
 ## 2. Kod ölçütleri
 

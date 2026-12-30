@@ -40,4 +40,10 @@ Teach a language model one word form and it rarely stays there: the rest of the 
 - The tool on its own: https://huggingface.co/emirhanakcay/nester
 - Every measurement: https://huggingface.co/datasets/emirhanakcay/nester-results
 
+## Türkçe
+
+Bir dil modeline tek bir biçim öğretince değişiklik orada kalmıyor: kuralın geri kalanı da, başka bir dildeki benzer kural da oynuyor. Bu sayfa gerçek aracı gerçek bir modelde çalıştırır. Yan etkileri öngörür, düzeltmeyi yapar, riskli olanı korur ve öngörüsünü modelin hiç görmediği uydurma kelimelerde sınar. Sayfanın üstündeki dil seçiminden Türkçeye geçebilirsin.
+
+## Licences · Lisanslar
+
 The page code is MIT. The Wikipedia sentences in `data/neutral/` belong to Wikipedia contributors (CC BY-SA 3.0 and GFDL). The models are downloaded from their own repositories and keep their own licences.

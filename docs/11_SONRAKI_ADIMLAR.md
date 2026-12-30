@@ -26,7 +26,8 @@ Doğrulayıcı deneyden sonra "sıradaki deney" diye riskli kuralın örnekleriy
 1. **Dilbilgisi dışı bir davranış.** Cevabı kesin, sayılabilir bir alan gerekir: ölçü birimi çevirme, tarih biçimi, küçük bir hesap kuralı. Araç aynı kalır, yalnız yeni görevler yazılır (`../nester/bench/tasks.py`). Öngörücünün tablosu dilbilgisinden öğrendiği için önce tutup tutmadığı ölçülmeli, sonra gerekirse tablo genişletilmelidir.
 2. **Başka biri tarafından yineleme.** Kod, ham kayıtlar, kilit ve komutlar klasörde. Tek ekran kartıyla bir gece yeter.
 3. **Daha büyük modeller ve başka düzeltme yöntemleri.** 5 milyar parametrenin üstü ve LoRA dışı yöntemler (tam ince ayar, tek katman düzenleme) sınanmadı.
-4. **İstisnalar.** Kural güçlenince ona uymayan gerçek kelimeler zorlanıyor; listeyi korumak her kuralda işe yaramadı (`arastirma_notlari/K13_arac.md`, bölüm 6).
+4. **Daha sade bir öngörücü.** Hükümlerden sonra baktığım karşılaştırmada, aynı provaya bakan doğrusal model aracın Gauss sürecinden geri kalmadı (`../results/arac-sinama/taban.md`). Aracı sadeleştirmeden önce bunun yeni modellerde ve yeni bir ön kayıtla sınanması gerekir; bu sayılar seçim yapmak için kullanılamaz, çünkü sonuçlar görüldükten sonra hesaplandı.
+5. **İstisnalar.** Kural güçlenince ona uymayan gerçek kelimeler zorlanıyor; listeyi korumak her kuralda işe yaramadı (`arastirma_notlari/K13_arac.md`, bölüm 6).
 
 ## 4. Açık kalan sorular
 

@@ -8,7 +8,7 @@
   veri    Hugging Face: ölçümler; düz tablolar (analysis/veri_kumesi.py) ve iki sınamanın ham kayıtları
   sayfa   Hugging Face: canlı deneme sayfası
 
-Kartların ve sayfanın kaynağı ``yayin/`` klasöründedir. Hazırlanan her klasörde kişisel bilgi, anahtar, yer tutucu ve büyük dosya aranır; bulunursa betik durur.
+Kartların ve sayfanın kaynağı ``yayin/`` klasöründedir; ``kart.en.md`` ile ``kart.tr.md`` tek sayfada, dil bağlantılarıyla birleşir. Hazırlanan her klasörde kişisel bilgi, anahtar, yer tutucu ve büyük dosya aranır; bulunursa betik durur.
 """
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ATLA = {".venv", ".git", ".hypothesis", ".pytest_cache", "__pycache__", ".DS_Store", "nester.egg-info", "CLAUDE.md"}  # CLAUDE.md: çalışma notları, projenin parçası değil
+ATLA = {"2204", ".venv", ".git", ".hypothesis", ".pytest_cache", "__pycache__", ".DS_Store", "nester.egg-info", "CLAUDE.md"}  # CLAUDE.md: çalışma notları; 2204: başkasının belgeleri. İkisi de projenin parçası değil
 ORNEK, UYARLAYICI = "modeller/duzeltilmis/Qwen3-0.6B-Base_es_gender_low", "results/arac/Qwen3-0.6B-Base_es_gender_low_onar_uyarlayici"
 SEKIL = ("ongoru", "koruma", "onarim", "enerji")
 YASAK = {"e-posta": r"[A-Za-z0-9._%+-]{3,}@(?!ornek\.org|users\.noreply\.)[A-Za-z0-9-]+\.(?:com|net|org|edu|io|tr)\b", "anahtar": r"\b(?:hf_[A-Za-z0-9]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{30,})", "yer tutucu": r"\{\{[A-ZÇĞİÖŞÜ_]+\}\}|\[SINAMA"}
@@ -43,23 +43,38 @@ def kitaplik(hedef: Path) -> None:
         kopyala(ROOT / ad, hedef / ad)
 
 
+def kart(ad: str) -> str:
+    """İki dilli sayfa: künye, dil bağlantıları, İngilizcesi, ardından tam Türkçesi."""
+    en, tr = ((ROOT / f"yayin/{ad}/kart.{d}.md").read_text(encoding="utf-8") for d in ("en", "tr"))
+    m = re.match(r"(---\n.*?\n---\n\n# [^\n]+\n)(.*)", en, re.S)
+    return f"{m[1]}\n**English** · [Türkçe](#türkçe)\n{m[2].rstrip()}\n\n---\n\n## Türkçe\n\n{tr.strip()}\n"
+
+
+def film(p: Path) -> bool:
+    """Filmin karelerini, ara dosyalarını, okunuş kayıtlarını, yükleme notlarını ve büyük videolarını depoya koymayız."""
+    v = ROOT / "anlatim/video"
+    ses = p.suffix == ".wav" and p.parent.parent == v and p.name != "referans.wav"  # süreler ve kelime anları rapor.json ile kelimeler.json içindedir
+    return p in (v / "ara", v / "youtube") or ses or (p.parent == v and p.suffix == ".mp4")
+
+
 def proje(hedef: Path) -> None:
-    kopyala(ROOT, hedef, lambda p: p.parent == ROOT / "modeller" and p.is_dir())
+    kopyala(ROOT, hedef, lambda p: film(p) or (p.parent == ROOT / "modeller" and p.is_dir()))
 
 
 def arac(hedef: Path) -> None:
     kitaplik(hedef)
     kopyala(ROOT / "yayin/arac/pyproject.toml", hedef / "pyproject.toml")
-    kopyala(ROOT / "yayin/arac/kart.en.md", hedef / "README.md")
-    kopyala(ROOT / "results/arac-sinama/figures/ongoru.png", hedef / "figures/forecast.png")
-    kopyala(ROOT / "results/arac-sinama/figures/koruma.png", hedef / "figures/protection.png")
+    (hedef / "README.md").write_text(kart("arac"), encoding="utf-8")
+    for ad, en in (("ongoru", "forecast"), ("koruma", "protection")):
+        kopyala(ROOT / f"results/arac-sinama/figures/{ad}.png", hedef / f"figures/{en}.png")
+        kopyala(ROOT / f"results/arac-sinama/figures/{ad}_tr.png", hedef / f"figures/{en}_tr.png")
 
 
 def model(hedef: Path) -> None:
     kopyala(ROOT / ORNEK, hedef)
     kopyala(ROOT / UYARLAYICI, hedef / "adapter")
     kopyala(ROOT / "modeller/Qwen/Qwen3-0.6B-Base/LICENSE", hedef / "LICENSE")
-    kopyala(ROOT / "yayin/model/kart.en.md", hedef / "README.md")
+    (hedef / "README.md").write_text(kart("model"), encoding="utf-8")
 
 
 def veri(hedef: Path) -> None:
@@ -69,7 +84,7 @@ def veri(hedef: Path) -> None:
     veri_kumesi.main([str(hedef / "tables")])
     kopyala(ROOT / "results/arac-sinama", hedef / "raw/tool_test", lambda p: p.name == "figures")
     kopyala(ROOT / "results/bench-confirm", hedef / "raw/first_experiment", lambda p: p.name == "figures")
-    kopyala(ROOT / "yayin/veri/kart.en.md", hedef / "README.md")
+    (hedef / "README.md").write_text(kart("veri"), encoding="utf-8")
     kopyala(ROOT / "LICENSE-CC-BY-4.0.md", hedef / "LICENSE.md")
 
 

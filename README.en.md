@@ -6,7 +6,7 @@ When we correct a language model on a single example, does the model change the 
 
 I used grammar as a test tube. The right answer is always certain, the related cases can be counted, and made-up words never run out, so the model cannot have memorised them. There are five languages (English, Hungarian and Turkish as the main study; Finnish and Spanish as replication and control) and six rules: vowel harmony in three languages, number agreement in two, gender agreement in Spanish.
 
-The documents, code comments and reports are in Turkish; this page is the English summary. The [live page](https://huggingface.co/spaces/emirhanakcay/nester) and the cards on Hugging Face are in English.
+The documents, code comments and reports are in Turkish; this page is the English summary. The [live page](https://huggingface.co/spaces/emirhanakcay/nester) and the cards on Hugging Face are in English and Turkish.
 
 ## What I found
 
@@ -34,7 +34,7 @@ The documents, code comments and reports are in Turkish; this page is the Englis
 | Forecasting costs far less energy than trying | confirmed: 2.5% with zero steps, 25.1% with the rehearsal |
 | On request, only the one form changes | confirmed: the rest of the rule lost 73.7 points without the tool, stayed put with it (−0.4) |
 
-The verdicts came from a locked script, and a second program recomputed all 120 numbers behind them from the raw scores with no difference. The limits are as real as the results. The heaviest damage is underestimated: six groups that lost 60 points or more had been forecast to lose about 36 (the tool did flag and protect all six). For repairs, where the effects are small, the forecast is no better than the simple average. And protection is not free: the whole pipeline costs 1.11 [0.97; 1.24] times one plain, unprotected attempt.
+The verdicts came from a locked script, and a second program recomputed all 120 numbers behind them from the raw scores with no difference. The limits are as real as the results. The heaviest damage is underestimated: six groups that lost 60 points or more had been forecast to lose about 36 (the tool did flag and protect all six). For repairs, where the effects are small, the forecast is no better than the simple average. The strength of the forecast comes from the 20-step rehearsal, not from the machinery behind it: against stronger rivals that I set up after the verdicts, a plain linear model that sees the same rehearsal does at least as well (5.2 against 6.2 points, not distinguishable), and the zero-step forecast cannot be told apart from the past average of the same pair of rules (8.4 against 8.8; [results/arac-sinama/taban.md](results/arac-sinama/taban.md)). And protection is not free: the whole pipeline costs 1.11 [0.97; 1.24] times one plain, unprotected attempt.
 
 ![Forecast and outcome in models the tool had never seen](results/arac-sinama/figures/ongoru.png)
 
@@ -104,7 +104,7 @@ openssl ts -verify -data resmi/arac/kilit.json -in resmi/arac/kilit.tsr -CAfile 
 | `experiments/`, `analysis/`, `araclar/` | Experiment scripts; analysis and figures; running and checking tools |
 | `results/` | Everything the scripts wrote, including runs that failed. Never edited by hand; index in `results/DIZIN.md` |
 | `resmi/` | The two pre-registrations with their locks, draws and deviations |
-| `docs/`, `anlatim/` | Design, maths, sources, notes; a narrative for readers new to the project |
+| `docs/`, `anlatim/` | Design, maths, sources, notes; a narrative for readers new to the project; the script, subtitles and source code of the film in Turkish and English ([anlatim/video/](anlatim/video/README.md#english)) |
 | `modeller/` | The list of the models used, with their revisions, licences and file digests; `make modeller` downloads the weights |
 | `yayin/` | The sources of the pages on Hugging Face |
 

@@ -408,6 +408,7 @@ Bu sayılar yalnız ekran kartınındır; işlemci, bellek ve soğutma içinde d
 - Bir kuralın hangi biçimini öğretmek gerektiğini öngörüyle seçemiyor (denedim; rastgele seçmekten iyi çıkmadı).
 - En ağır bozulmaları olduğundan küçük görüyor: 60 puan ve üstü bozulan 6 grupta öngörü ortalama 35,6, gerçekleşen 72,3 puandı. Altısını da riskli bulup korudu; yönü bildi, boyu eksik söyledi.
 - Onarımda öngörüsü basit ortalamadan ayırt edilemedi; orada etkiler küçük ve birbirine benziyor.
+- Öngörünün gücü yirmi adımlık provadan geliyor, arkasındaki hesabın inceliğinden değil. Aynı provaya bakan çok daha sade bir hesap da en az onun kadar iyi çıktı (5,2'ye karşı 6,2 puan). Hiç adım atmadan verilen öngörü de "bu iki kural arasında eskiden ne olmuştu?" diye bakan bir tablodan ayırt edilemedi (8,4'e karşı 8,8 puan). (`results/arac-sinama/taban.md`)
 - Bazı zararları kaçırdı: korumaya gerek görmediği 228 grubun 7'si korumasız düzeltmede en az 10 puan bozuldu. Qwen3.5'in bir düzeltmesinde Fince kuralı araçla daha çok bozuldu (+17,5; araçsız +10,5).
 
 ### 10.9. Öteki parçalar

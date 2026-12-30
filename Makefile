@@ -47,6 +47,7 @@ arac-sonuc:       ## aracın ön kayıtlı sınaması: kilit denetimi, hükümle
 	$(PY) analysis/arac_karar.py results/arac-sinama --yaz
 	$(PY) analysis/arac_capraz.py results/arac-sinama --yaz
 	$(PY) analysis/arac_ek.py results/arac-sinama --yaz
+	$(PY) analysis/arac_taban.py results/arac-sinama --yaz
 	$(PY) analysis/fig_arac.py results/arac-sinama
 	$(PY) analysis/fig_arac.py results/arac-sinama --dil tr
 

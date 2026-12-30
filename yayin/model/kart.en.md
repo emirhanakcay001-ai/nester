@@ -85,10 +85,6 @@ python -m nester.arac duzelt --model Qwen/Qwen3-0.6B-Base --kural es_gender --bi
 
 This is a base model of 0.6 billion parameters, with the limits of [the original](https://huggingface.co/Qwen/Qwen3-0.6B-Base). Only the six rules above were checked. Knowledge, reasoning, long texts and safety were not measured, so expect them to be what they were, not better.
 
-## Türkçe
-
-Özgün model, hiç görmediği isimlerin yaklaşık yarısında *bajo / baja* seçimini yanlış yapıyordu. Yalnız bu biçimi öğrettim: yanlış yüzde 49'dan 1'e indi, hiç göstermediğim öteki biçimler de düzeldi (9,4 → 1,1), öteki kurallar yerinde kaldı. Aracın kendisi ve bütün kayıtlar: [emirhanakcay001-ai/nester](https://github.com/emirhanakcay001-ai/nester).
-
 ## Licence
 
 Apache 2.0, like the original model by the Qwen team (© Alibaba Cloud); the licence text is in `LICENSE`. Changes: the output matrices of the MLP blocks, by the adapter in `adapter/`. The edit is © 2026 Emirhan Akçay.

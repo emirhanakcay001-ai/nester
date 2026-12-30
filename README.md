@@ -29,7 +29,7 @@ Bu projede dilbilgisini deney tüpü olarak kullandım: doğru cevap kesin, kard
 
 ## Buradan başla
 
-1. [anlatim/NESTER_nedir.md](anlatim/NESTER_nedir.md): projeyi hiç bilmeyen biri için baştan sona anlatım. Tarayıcıda okumak için `anlatim/NESTER_nedir.html`; sonuçları etkileşimli olarak incelemek için `anlatim/NESTER_gezgin.html`.
+1. [anlatim/NESTER_nedir.md](anlatim/NESTER_nedir.md): projeyi hiç bilmeyen biri için baştan sona anlatım. Tarayıcıda okumak için `anlatim/NESTER_nedir.html`; sonuçları etkileşimli olarak incelemek için `anlatim/NESTER_gezgin.html`. Türkçe ve İngilizce tanıtım filminin metni, altyazıları ve onu kuran betikler: [anlatim/video/](anlatim/video/README.md).
 2. [docs/00_REHBER.md](docs/00_REHBER.md): projenin parçaları, sade dille ve örneklerle.
 3. [docs/01_FIKIR.md](docs/01_FIKIR.md): soru, tasarım, özgünlük, itirazlar ve denetimleri.
 4. [resmi/README.md](resmi/README.md): doğrulayıcı deney. Ön kayıt, ayarlar, kilit kaydı, sapmalar, nasıl koştuğu.
@@ -138,7 +138,7 @@ Deneylerin kendisi ekran kartı ister; Colab makinesini açma, sıraya koyma, in
 | `results/` | Betiklerin yazdığı sonuçlar; elle düzenlenmez. `results/dev/` ve `results/bench-dev*/` geliştirme, `results/bench-confirm/` doğrulayıcı deney, `results/arac-sinama/` aracın sınaması, `results/arac/` örnek raporlar. Döküm: `results/DIZIN.md` |
 | `resmi/` | Doğrulayıcı deney: ön kayıt, ayarlar, kilit kaydı, sapmalar. `resmi/arac/`: aracın sınamasının ön kaydı, kilidi, zaman damgası ve kurası |
 | `modeller/` | Deneylerde kullanılan modellerin dosyaları, kayıtlarda yazılı sürümleriyle (44 model sürümü, 174 GB). Yayımlanacak kopyaya yalnız iki dökümü konur (`modeller/ENVANTER.md`, `modeller/envanter.json`); ağırlıklar `make modeller` ile açık kayıttan yeniden iner |
-| `anlatim/` | Baştan sona anlatım, görselleri ve sonuç gezgini |
+| `anlatim/` | Baştan sona anlatım, görselleri, sonuç gezgini ve tanıtım filmi (`anlatim/video/`) |
 | `yayin/` | Hugging Face'teki sayfaların ve kartların kaynağı; yayın klasörlerini `araclar/yayin.py` kurar |
 | `docs/` | Tasarım, plan, ilkeler, matematik, kaynaklar, teknik notlar; `docs/arastirma_notlari/` her çalışmanın ayrıntılı notu |
 
@@ -146,6 +146,7 @@ Deneylerin kendisi ekran kartı ister; Colab makinesini açma, sıraya koyma, in
 
 - İddialar yalnız iki ön kayıtlı sınamaya dayanır; diğer bütün sayılar keşif niteliğindedir. İkisi de küçük modellerle (en büyüğü 5 milyar parametre), tek bir düzeltme tarifiyle ve uydurma kelimelerle yapıldı.
 - Tasarım, yürütme ve çözümleme projenin içinde yapıldı; deneyi dışarıdan kimse yinelemedi, çalışmayı bir hakem incelemedi.
+- Öngörünün gücü 20 adımlık provadan gelir, arkasındaki hesabın inceliğinden değil. Ön kayıttaki rakibi açık farkla geçti (6,2'ye karşı 11,5 puan); ama sonradan kurduğum daha güçlü rakiplerden aynı provaya bakan sade bir doğrusal model en az onun kadar iyi (5,2), sıfır adım öngörüsü de aynı kural çiftinin geçmiş ortalamasından ayırt edilemiyor (8,4'e karşı 8,8): `results/arac-sinama/taban.md`.
 - Tutmayanları da raporladım: aracın ilk sürümü kendi sınavını geçemedi (`results/dev/k5_harita/beceri.md`), ikinci çalışmada sondaki yan etki öngörülemedi (`results/dev/k7_ozet.md`, D tablosu); ikinci sürümde de işe yaramayan denemeler var (`docs/arastirma_notlari/K13_arac.md`, bölüm 7). Aracın sınamasında bir beklenti tutmadı: öngörünün yüzde 95'lik aralığı dar kaldı (A3). En ağır bozulmaları olduğundan küçük öngördü; onarımda, etkiler küçük olduğu için, basit ortalamadan iyi olduğu gösterilemedi (`docs/arastirma_notlari/K14_arac_sinamasi.md`).
 - Ayna formülü yayımlanmış bir formüldür (LEACE-Switch, arXiv:2605.05220). İlk adımdan öngörü, "önce bozulup sonra toparlanma" (kararlılık boşluğu, arXiv:2205.13452) ve sayı uyumunun diller arasında ortak kodlanması (arXiv:2410.06496) da bilinen fikirlerdir. Geçmiş koşulardan öngörü ve davranışı sabitleyen koruma terimi de öyle (`docs/07_KAYNAKLAR.md`, bölüm 0d). Projede yaptığım, bunları cevap anahtarı kesin bir düzenekte ölçmek, birleştirmek ve ön kayıtla sınamaktır. Ayrıntı: `docs/01_FIKIR.md`, bölüm 7.
 

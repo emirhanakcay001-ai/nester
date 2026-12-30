@@ -87,10 +87,6 @@ The untouched records are in `raw/`: one JSON file per edit with settings, times
 
 Eighteen models in the second test and five in the first, up to 5 billion parameters; one way of editing; six rules of grammar, mostly on made-up words. The numbers say nothing about facts, opinions or safety. The design, the runs and the analysis were made within the project; nobody outside it has repeated them yet.
 
-## Türkçe
-
-Bir dil modeline tek bir biçim öğretince başka neler oynuyor? Bu veri kümesi, NEŞTER'in iki ön kayıtlı sınamasının bütün ölçümlerini içerir: her düzeltmenin öngörüsü ve sonucu, cümle cümle ham puanlar, enerji kayıtları, tutan ve tutmayan bütün beklentiler. Türkçe anlatım ve kodun tamamı [GitHub deposundadır](https://github.com/emirhanakcay001-ai/nester).
-
 ## Licence and citation
 
 CC BY 4.0, © 2026 Emirhan Akçay. The sentences come from a generator written for the project; no text written by a language model and no personal data is included. The models that were measured belong to their owners and are not part of this dataset.

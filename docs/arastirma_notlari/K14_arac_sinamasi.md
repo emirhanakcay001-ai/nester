@@ -1,7 +1,7 @@
 # K14: Aracın ön kayıtlı sınaması
 
 **Tarih:** 29 Aralık 2026 (kilit 01:02, koşu 01:23–08:24). **Tür:** doğrulayıcı; kurallar sonuçlardan önce yazıldı (`resmi/arac/on_kayit.md`). Bölüm 5 ve sonrasındaki dökümler betimleyicidir: sonuçlar görüldükten sonra eklendi, hüküm değiştirmez.
-**Kod:** `experiments/k14_arac_sinamasi.py`, `analysis/arac_karar.py` (hükümler, kilitli), `analysis/arac_capraz.py` (bağımsız yeniden hesap), `analysis/arac_ek.py` (döküm), `analysis/fig_arac.py`. **Sonuçlar:** `results/arac-sinama/`.
+**Kod:** `experiments/k14_arac_sinamasi.py`, `analysis/arac_karar.py` (hükümler, kilitli), `analysis/arac_capraz.py` (bağımsız yeniden hesap), `analysis/arac_ek.py` (döküm), `analysis/arac_taban.py` (daha güçlü rakipler), `analysis/fig_arac.py`. **Sonuçlar:** `results/arac-sinama/`.
 
 ## 1. Ne sınandı
 
@@ -46,6 +46,7 @@ Pratik sonucu: yüzde 95'lik aralığın dışına çıkma, yirmide bir yerine y
 
 - **En ağır bozulmaları küçük görüyor.** Başka bir kuralın 60 puan ve üstü bozulduğu 6 grupta öngörü ortalama 35,6, gerçekleşen 72,3 puandı. Araç bu grupların hepsini riskli bulup korudu; yönü bildi, boyu eksik söyledi.
 - **Onarımda öngörü bir şey katmıyor.** Doğrusu öğretilirken etkiler küçük ve birbirine benzer: öngörünün hatası 2,5, ortalamanınki 2,8 puan; fark ayırt edilemiyor (+0,3 [−0,1; +0,7]).
+- **Öngörücünün biçimi üstünlük sağlamıyor; işi prova yapıyor.** Ön kayıttaki rakip, benzer grupların ortalamasıydı (hata 11,5). 30 Aralık'ta aynı geliştirme tablosundan daha güçlü rakipler kurdum ve aynı satırlarda sınadım (`results/arac-sinama/taban.md`). Aynı provaya bakan sade bir doğrusal model en az aracın kendisi kadar iyi çıktı: 5,2'ye karşı 6,2 puan, fark ayırt edilemiyor (−0,9 [−2,1; +0,2]). Aynı kural çiftinin geçmiş ortalaması da modele bakmadan 8,8 puana iniyor; provalı araç ondan 2,6 [0,2; 5,0] puan isabetli, sıfır adımlı araç ise ayırt edilemiyor (8,4'e karşı 8,8). Geliştirmede durum başkaydı: her aile sırayla dışarıdayken provada araç 6,1, doğrusal model 9,0 puan yanılıyordu; Gauss sürecini o gün bu yüzden seçmiştim. Yeni modellerde bu üstünlük görülmedi. Hükümler değişmez, ama doğru okuma şudur: sonucu haber veren şey yirmi adımlık provadır, arkasındaki hesabın inceliği değil.
 - **Sıfır adım her modelde iyi değil.** 18 modelin 15'inde ortalamayı geçti; TinyLlama'da belirgin kötüydü (26,9'a karşı 16,8 puan). Prova 18'inin 18'inde geçti.
 - **Kaçan zararlar var.** Aracın korumaya gerek görmediği 228 grubun 7'si korumasız düzeltmede en az 10 puan bozuldu. Qwen3.5'te Fince ünlü uyumu bunlardan biriydi ve dar kapsamlı düzeltmede araçla daha da kötüleşti (+17,5; araçsız +10,5). GPT-2 İspanyolca'da İngilizce kuralının bozulacağı hiç görülmedi (+13,8).
 - **İstisnalar.** Kurala uymayan gerçek kelimelerde onarımdan sonra yanlış araçla +3,4 [−2,1; +8,9] puan; sıfırdan ayrılmıyor, ama iyi haber de değil.

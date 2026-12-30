@@ -82,3 +82,22 @@ def test_the_page_says_everything_in_both_languages():
     for ad_ in ("results", "about"):
         en, tr = ((ROOT / f"yayin/space/{ad_}.{d}.md").read_text(encoding="utf-8") for d in ("en", "tr"))
         assert en.count("\n| ") == tr.count("\n| ") and en.count("\n### ") == tr.count("\n### ")
+
+
+@pytest.mark.parametrize("ad", ["arac", "model", "veri"])
+def test_cards_say_the_same_in_both_languages(ad):
+    en, tr = ((ROOT / f"yayin/{ad}/kart.{d}.md").read_text(encoding="utf-8") for d in ("en", "tr"))
+    sayi = lambda s: [m.replace(",", ".") if d == "tr" else m for m in re.findall(r"(?<![\w.,/-])\d+(?:[.,]\d+)?(?![\w/-])", re.sub(r"```.*?```|https?://\S+|`[^`]*`", "", s, flags=re.S))]  # noqa: E731
+    tablo = {}
+    for d, s in (("en", en), ("tr", tr)):  # tablolardaki sayılar satır satır aynı
+        L = [x for x in s.splitlines() if x.startswith("|") and "---" not in x]
+        if d == "en":
+            L = [re.sub(r"(\d),(\d{3})\b", r"\1\2", x) for x in L]
+        else:
+            L = [re.sub(r"(\d)\.(\d{3})\b", r"\1\2", x) for x in L]
+        tablo[d] = [sorted(sayi(re.sub(r"%\s?(\d)", r"\1", x.replace("%", " ")))) for x in L]
+    assert len(tablo["en"]) == len(tablo["tr"]) and not re.search(r"\bTODO\b", tr)
+    fark = [(a, b) for a, b in zip(tablo["en"], tablo["tr"]) if a != b]
+    assert not fark, fark
+    s = Y.kart(ad)
+    assert s.startswith("---\n") and s.count("\n## Türkçe\n") == 1 and "[Türkçe](#türkçe)" in s and s.index("## Türkçe") > s.index("## Licence")
