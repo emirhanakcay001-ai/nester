@@ -40,7 +40,7 @@ configs:
 
 Teach a language model a single word form and measure what else moves: the other forms of the rule, the similar rule of another language, rules that have nothing to do with it. These are the measurements behind [NEŞTER](https://github.com/emirhanakcay001-ai/nester), a tool that forecasts such side effects before the training and prevents them.
 
-[Try the tool](https://huggingface.co/spaces/emirhanakcay/nester) · [Film](https://youtu.be/ecLSwi_jhgU) · [The tool](https://huggingface.co/emirhanakcay/nester) · [Code, notes and the whole study](https://github.com/emirhanakcay001-ai/nester)
+[Try the tool](https://huggingface.co/spaces/emirhanakcay/nester) · [Film](https://youtu.be/CjfL27LStYc) · [The tool](https://huggingface.co/emirhanakcay/nester) · [Code, notes and the whole study](https://github.com/emirhanakcay001-ai/nester)
 
 Both tests were locked before their first run: the expectations and the code were frozen, the second lock carries an independent timestamp, and the test words were drawn from a public random source afterwards. Every expectation is listed with its verdict, including those that failed.
 

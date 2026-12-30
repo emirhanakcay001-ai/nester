@@ -1,6 +1,6 @@
 # NEŞTER ("scalpel")
 
-[Türkçe](README.md) · **English** · [Film](https://youtu.be/ecLSwi_jhgU) · [Try it live](https://huggingface.co/spaces/emirhanakcay/nester) · [The tool](https://huggingface.co/emirhanakcay/nester) · [Measurements](https://huggingface.co/datasets/emirhanakcay/nester-results) · [A repaired model](https://huggingface.co/emirhanakcay/Qwen3-0.6B-Base-nester-es-gender)
+[Türkçe](README.md) · **English** · [Film](https://youtu.be/CjfL27LStYc) · [Try it live](https://huggingface.co/spaces/emirhanakcay/nester) · [The tool](https://huggingface.co/emirhanakcay/nester) · [Measurements](https://huggingface.co/datasets/emirhanakcay/nester-results) · [A repaired model](https://huggingface.co/emirhanakcay/Qwen3-0.6B-Base-nester-es-gender)
 
 When we correct a language model on a single example, does the model change the **rule**, or only **that one answer**? What decides how far the change travels? And can we know, and steer, the outcome before paying for the training?
 
@@ -104,7 +104,7 @@ openssl ts -verify -data resmi/arac/kilit.json -in resmi/arac/kilit.tsr -CAfile 
 | `experiments/`, `analysis/`, `araclar/` | Experiment scripts; analysis and figures; running and checking tools |
 | `results/` | Everything the scripts wrote, including runs that failed. Never edited by hand; index in `results/DIZIN.md` |
 | `resmi/` | The two pre-registrations with their locks, draws and deviations |
-| `docs/`, `anlatim/` | Design, maths, sources, notes; a narrative for readers new to the project; a nine-minute film in [English](https://youtu.be/ecLSwi_jhgU) and [Turkish](https://youtu.be/IPmkkJhEIlk), with its script, subtitles and source code ([anlatim/video/](anlatim/video/README.md#english)) |
+| `docs/`, `anlatim/` | Design, maths, sources, notes; a narrative for readers new to the project; a two-minute film in [English](https://youtu.be/CjfL27LStYc) and [Turkish](https://youtu.be/55f4mleSAms); the script, subtitles and source code of an earlier, longer cut ([anlatim/video/](anlatim/video/README.md#english)) |
 | `modeller/` | The list of the models used, with their revisions, licences and file digests; `make modeller` downloads the weights |
 | `yayin/` | The sources of the pages on Hugging Face |
 

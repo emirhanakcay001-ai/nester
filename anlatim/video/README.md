@@ -2,12 +2,14 @@
 
 **Türkçe** · [English](#english)
 
-Projeyi baştan sona anlatan animasyon filmi. İki sürümü var; görüntüler aynı, ses, yazılar ve altyazı ayrı:
+Projenin iki dakikalık filmi: [Türkçe](https://youtu.be/55f4mleSAms) (1 dakika 54 saniye) ve [İngilizce](https://youtu.be/CjfL27LStYc) (2 dakika 11 saniye), 3840×2160, 60 kare/sn. Sayıları aşağıdaki filmle aynı kayıtlardan gelir.
+
+Bu klasör, ondan önceki uzun sürümün kaynaklarıdır: projeyi baştan sona anlatan animasyon filmi. İki dili var; görüntüler aynı, ses, yazılar ve altyazı ayrı:
 
 | Sürüm | Film | Altyazı | Kapak |
 |---|---|---|---|
-| Türkçe | [YouTube](https://youtu.be/IPmkkJhEIlk) · `nester_film.mp4` | `nester_film.srt` | `nester_kapak.jpg` |
-| İngilizce | [YouTube](https://youtu.be/ecLSwi_jhgU) · `nester_film_en.mp4` | `nester_film_en.srt` | `nester_kapak_en.jpg` |
+| Türkçe | `nester_film.mp4` | `nester_film.srt` | `nester_kapak.jpg` |
+| İngilizce | `nester_film_en.mp4` | `nester_film_en.srt` | `nester_kapak_en.jpg` |
 
 1920×1080, 30 kare/sn, 8 dakika 45 saniye. Video dosyaları ve okunuş kayıtları büyük olduğu için depoda durmaz; bu klasördeki betikler onları baştan kurar.
 
@@ -67,7 +69,9 @@ Film ve metni CC BY 4.0, kod MIT (projenin geri kalanı gibi). Yazı tipleri Man
 
 ## English
 
-An animated film that tells the project from beginning to end. Watch it in [English](https://youtu.be/ecLSwi_jhgU) or in [Turkish](https://youtu.be/IPmkkJhEIlk). There are two versions with the same pictures; voice, on-screen text and subtitles are separate: `nester_film.mp4` in Turkish and `nester_film_en.mp4` in English (1920×1080, 30 frames per second, 8 minutes 45 seconds). The video files and the voice recordings are too large for the repository; the scripts in this folder rebuild them.
+The project as a two-minute film: [English](https://youtu.be/CjfL27LStYc) (2 minutes 11 seconds) and [Turkish](https://youtu.be/55f4mleSAms) (1 minute 54 seconds), 3840×2160, 60 frames per second. Its numbers come from the same records as the film below.
+
+This folder holds the source of an earlier, longer cut: an animated film that tells the project from beginning to end. There are two versions with the same pictures; voice, on-screen text and subtitles are separate: `nester_film.mp4` in Turkish and `nester_film_en.mp4` in English (1920×1080, 30 frames per second, 8 minutes 45 seconds). The video files and the voice recordings are too large for the repository; the scripts in this folder rebuild them.
 
 Every chapter opens with an example for readers who are new to the subject (a stretched net, an invented creature, dominoes, a weather forecast) and then gives the measurement of the same thing, with its 95% interval and its source. The expectations that failed are in the film as well: D7 "mixed", A3 "not confirmed".
 
