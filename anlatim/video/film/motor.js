@@ -216,19 +216,21 @@ function bolumler(c, t) {
   const son = Z.kesit.at(-1).bas;
   if (i < 0 || t > son + 0.4) return;
   const [, ad, a, soz] = L[i], cikis = (L[i + 1]?.[2] ?? son) - 0.45, al = 1 - yum(ar(t, cikis, cikis + 0.4));
-  // büyük başlık bölümün başında ortada-solda durur, söz başlarken köşeye çekilir
-  const g = cik(ar(t, a + 0.15, a + 0.9)), k = yum(ar(t, soz - 0.15, soz + 0.65));
-  const b = kar(112, 25, k), x = kar(140, 64, k), y = kar(BOY * ALTIN - 40, 76, k), no = String(i + 1).padStart(2, '0');
-  if (k < 1) { const q = c.createLinearGradient(0, 0, EN * 0.75, 0); q.addColorStop(0, `rgba(4,8,22,${0.72 * g * (1 - k) * al})`); q.addColorStop(1, 'rgba(4,8,22,0)'); c.fillStyle = q; c.fillRect(0, 0, EN, BOY); }
-  c.save(); c.globalAlpha *= al;
-  const nb = kar(34, 20, k), nw = yaz(c, no, x, y - kar(118, 0, k), { b: nb, a: 500, mono: true, r: R.mercan, al: g });
-  const bx = kar(x, x + nw + 16, k);
-  // başlık, bir kesik çizgisinin üstünden ve altından açılır
-  c.save(); c.beginPath(); c.rect(0, y - b * 1.1, EN, b * 0.72 * g + b * 0.02); c.clip(); yaz(c, ad, bx + (1 - g) * 60, y, { b, a: 800, r: k > 0.6 ? R.gri : R.kemik, ar: -b * 0.015, al: g }); c.restore();
-  c.save(); c.beginPath(); c.rect(0, y - b * 0.38, EN, b * 0.95); c.clip(); yaz(c, ad, bx - (1 - g) * 60, y, { b, a: 800, r: k > 0.6 ? R.gri : R.kemik, ar: -b * 0.015, al: g }); c.restore();
-  const w = olc(c, ad, { b, a: 800, ar: -b * 0.015 }), p = ar(t, a + 0.05, a + 0.75);
-  if (p < 1) cizgi(c, [[bx - 40, y - b * 0.37], [bx - 40 + (w + 80) * cik(p), y - b * 0.37]], { r: '#FFFFFF', kal: 3, isik: 22, al: 1 - gir(p) });
-  c.restore();
+  // büyük başlık bölümün başında, sessizlikte, sol altta açılır; söz başlarken kaybolur ve köşede küçüğü kalır
+  const g = cik(ar(t, a + 0.15, a + 0.9)), sol = 1 - yum(ar(t, soz - 0.2, soz + 0.2)), k = yum(ar(t, soz + 0.05, soz + 0.6)), no = String(i + 1).padStart(2, '0');
+  if (sol > 0) {
+    const b = 112, x = 118 - 40 * (1 - sol), y = 948, q = c.createRadialGradient(0, BOY * 1.04, 0, 0, BOY * 1.04, EN * 0.6);
+    c.save(); c.globalAlpha *= al * sol;
+    q.addColorStop(0, `rgba(3,6,18,${0.86 * g})`); q.addColorStop(0.45, `rgba(3,6,18,${0.55 * g})`); q.addColorStop(1, 'rgba(3,6,18,0)'); c.fillStyle = q; c.fillRect(0, 0, EN, BOY);
+    yaz(c, no, x + 4, y - 122, { b: 34, a: 500, mono: true, r: R.mercan, al: g });
+    // başlık, bir kesik çizgisinin üstünden ve altından açılır
+    c.save(); c.beginPath(); c.rect(0, y - b * 1.1, EN, b * 0.72 * g + b * 0.02); c.clip(); yaz(c, ad, x + (1 - g) * 60, y, { b, a: 800, r: R.kemik, ar: -b * 0.015, al: g }); c.restore();
+    c.save(); c.beginPath(); c.rect(0, y - b * 0.38, EN, b * 0.95); c.clip(); yaz(c, ad, x - (1 - g) * 60, y, { b, a: 800, r: R.kemik, ar: -b * 0.015, al: g }); c.restore();
+    const w = olc(c, ad, { b, a: 800, ar: -b * 0.015 }), p = ar(t, a + 0.05, a + 0.75);
+    if (p < 1) cizgi(c, [[x - 40, y - b * 0.37], [x - 40 + (w + 80) * cik(p), y - b * 0.37]], { r: '#FFFFFF', kal: 3, isik: 22, al: 1 - gir(p) });
+    c.restore();
+  }
+  if (k > 0) { c.save(); c.globalAlpha *= al * k; const nw = yaz(c, no, 64, 76, { b: 20, a: 500, mono: true, r: R.mercan }); yaz(c, ad, 64 + nw + 16, 76, { b: 25, a: 800, r: R.gri, ar: -0.375 }); c.restore(); }
   // bütün filmin ilerleyişi: her bölüm bir çentik
   const top = 230, px = EN - 64 - top, da = 0.75 * k * al, adim = top / L.length;
   L.forEach((_, j) => { const pay = j < i ? 1 : j > i ? 0 : ar(t, a, cikis); kutu(c, px + j * adim, 66, adim - 6, 4, 2, { d: 'rgba(160,185,240,.28)', al: da }); if (pay > 0) kutu(c, px + j * adim, 66, (adim - 6) * pay, 4, 2, { d: R.mercan, al: da }); });

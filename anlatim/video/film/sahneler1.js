@@ -90,7 +90,7 @@ sahne('ucus', (c, t) => {
 /* ---- a3–a4: gergin ağ */
 sahne('gergin', (c, t) => {
   const p = iz('gergin', 'cekilen', t), u1 = iz('gergin', 'uzak1', t), u2 = iz('gergin', 'uzak2', t), a4 = B('a4'), z = W('a4', 'aynı');
-  isaret(c, p, 'düzelttiğin cevap', t, a4 + 0.2, 1e9, { dx: 250, dy: -30, r: R.buz });
+  isaret(c, p, 'düzelttiğin cevap', t, a4 + 0.2, 1e9, { dx: -250, dy: -30, r: R.buz });
   isaret(c, u1, 'başka bir cevap', t, z, 1e9, { dy: -90, r: R.kayisi });
   isaret(c, u2, 'başka bir cevap', t, z + 0.5, 1e9, { dy: -90, r: R.kayisi });
   kayit(c, t, W('a4', 'düzeltmek'), 1e9, { b: 'Düzeltme nasıl yapıldı?', w: 640, L: [['Yöntem', 'LoRA, rütbe 4, MLP çıkışı'], ['Eniyileme', 'Adam, öğrenme hızı 0,001'], ['Uzunluk', '160 adım']], k: 'resmi/on_kayit.md' });
@@ -204,7 +204,7 @@ function yuzlu(c, x, y, a, n, o = {}) {  // 10 × 10 cümle; yanlış olanlar me
 }
 sahne('olcu', (c, t) => {
   fon(c, t, R.mercan, 0.32, 0.5, 0.12);
-  const a = W('c7', 'yüz') - 0.2, k = W('c7', 'yanlış'), d = W('c7', 'değişimi') - 0.5, n = kar(4 * yum(ar(t, k - 0.1, k + 0.5)), 46, yum(ar(t, d - 0.9, d + 0.3))), x = 330, y = 272;
+  const a = B('c7') - 0.1, k = W('c7', 'yanlış'), d = W('c7', 'değişimi') - 0.5, n = kar(4 * yum(ar(t, k - 0.1, k + 0.5)), 46, yum(ar(t, d - 0.9, d + 0.3))), x = 330, y = 272;
   yuzlu(c, x, y, 62, n, { g: Math.max(0.0001, t - a) });
   yaz(c, '100 cümle', x + 279, y + 662, { b: 34, a: 600, h: 'center', r: R.gri, al: gor(t, a) });
   const X = 1120;

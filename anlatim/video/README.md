@@ -48,11 +48,14 @@ python anlatim/video/birlestir.py
 ```bash
 python anlatim/video/seslendir.py oku --metin metin_en --ham ham_en --referans anlatim/video/ses_en/referans.wav   # ekran kartı ister
 python anlatim/video/seslendir.py sec --metin metin_en --ham ham_en --cikti ses_en --dil en --yer anlatim/video/zaman.json
+python anlatim/video/seslendir.py sik --satir p4 --sure 8.25 --cikti ses_en --dil en   # açılış cümlesi, sahne değişmeden bitsin
 python anlatim/video/plan.py --dil en
 node anlatim/video/film/cizim.mjs --dil en --hedef anlatim/video/ara/2b_en --yan 4
 python anlatim/video/muzik.py --dil en
 python anlatim/video/birlestir.py --dil en
 ```
+
+İngilizce `c3` satırındaki "çabemler" ve "çabemlar" kelimeleri, aynı anlatıcının Türkçe kaydından alındı.
 
 Gerekenler: Blender 5.3, Node ve `playwright-core`, `ffmpeg`; `seslendir.py` için `voxcpm` ile `faster-whisper`. Ara kareler `ara/` klasörüne yazılır (yaklaşık 40 GB) ve film bitince silinebilir. Metindeki bir satır değişirse yalnız o satırı okutmak (`--satir e4`) yeter; plan, görüntü ve müzik yeni süreye göre kayar.
 

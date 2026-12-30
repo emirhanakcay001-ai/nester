@@ -17,4 +17,4 @@ Ne beklediğimi yazdım, kodu kilitledim, sınama kelimelerini herkese açık bi
 
 **Arkasındaki deney, başka beş modelde** (28 Aralık 2026): on üç beklentiden onu doğrulandı, biri tuttu, biri karışık çıktı, biri ayırt edilemedi. Tek biçim öğretmek, 15 düzeltmenin 15'inde kuralın geri kalanını da değiştirdi; başka dildeki aynı tür kural da bozuldu.
 
-**Öngörünün zayıf olduğu yer.** En ağır bozulmaları olduğundan küçük görüyor: 60 puan ve üstü bozulan altı grupta 36 puan kadar öngördü (altısını da riskli bulup korudu). Etkilerin küçük olduğu onarımda ise basit ortalamadan iyi değil.
+**Öngörünün zayıf olduğu yer.** En ağır bozulmaları olduğundan küçük görüyor: 60 puan ve üstü bozulan altı grupta 36 puan kadar öngördü (altısını da riskli bulup korudu). Etkilerin küçük olduğu onarımda basit ortalamadan iyi değil. Gücü de 20 adımlık provadan geliyor, arkasındaki hesaptan değil: hükümlerden sonra yaptığım karşılaştırmada, aynı provaya bakan sade bir doğrusal model en az onun kadar iyi çıktı (hata 5,2'ye karşı 6,2 puan; fark ayırt edilemiyor).

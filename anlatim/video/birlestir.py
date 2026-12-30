@@ -85,8 +85,8 @@ def main() -> None:
          "-vf", "scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709:flags=lanczos,format=yuv420p", "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-profile:v", "high", "-tune", "animation", *renk,
          "-c:a", "aac", "-b:a", "320k", "-c:s", "mov_text", "-metadata:s:s:0", f"language={ISO}", "-metadata:s:a:0", f"language={ISO}", "-metadata", f"title={BASLIK}", "-metadata", "artist=Emirhan Akçay", "-frames:v", str(n), "-movflags", "+faststart", str(B / f"{AD}.mp4")]
     subprocess.run(k, check=True)
-    a = Z["satir"]["p4"]
-    shutil.copy(K / f"{round((a['bit'] + 0.6) * Z['kare']):05d}.jpg", B / f"nester_kapak{EK}.jpg")
+    acilis = next(k for k in Z["kesit"] if k["ad"] == "acilis")
+    shutil.copy(K / f"{round((acilis['bit'] - 0.5) * Z['kare']):05d}.jpg", B / f"nester_kapak{EK}.jpg")  # başlık ve üç etiket yerinde, geçiş henüz başlamadı
     print(f"yazıldı: {AD}.mp4 ({(B / f'{AD}.mp4').stat().st_size / 1e6:.0f} MB), {srt.name}, nester_kapak{EK}.jpg")
 
 

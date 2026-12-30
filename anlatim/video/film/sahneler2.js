@@ -133,7 +133,8 @@ function kemik(c, x0, y0, x1, y1, w, al) {  // iki ucu dolgun, beli ince kemik
 }
 sahne('rontgen', (c, t, s) => {
   fon(c, t, R.mavi, 0.66, 0.4, 0.14);
-  const x = 1010, y = 128, w = 760, h = 846, ac = t < s.bas + 0.7 ? 0 : t < s.bas + 1.15 ? (rast(Math.floor(t * 22)) > 0.5 ? 1 : 0.25) : 1, mod = W('g1', 'modelin') - 0.3, m = yum(ar(t, mod, mod + 1.2));
+  const x = 1010, y = 128, w = 760, h = 846, soz = B('g1'), gel = yum(ar(t, soz - 0.35, soz + 0.4)), ISIK = [[0, 0], [0.07, 0.6], [0.16, 0.2], [0.27, 0.85], [0.37, 0.45], [0.52, 1]], us = t - soz - 0.42, ui = ISIK.findIndex(q => q[0] > us), ac = us <= 0 ? 0 : ui < 0 ? 1 : kar(ISIK[ui - 1][1], ISIK[ui][1], ar(us, ISIK[ui - 1][0], ISIK[ui][0])), mod = W('g1', 'modelin') - 0.3, m = yum(ar(t, mod, mod + 1.2));
+  c.save(); c.globalAlpha *= gel; c.translate((1 - gel) * 900, 0);  // film, bölüm adı köşeye çekilince yerine kayar ve ışığı iki kez kırpışıp yanar (daha çoğu ışığa duyarlı izleyiciye zararlı olabilir)
   kutu(c, x - 34, y - 34, w + 68, h + 68, 26, { d: '#0A1024', k: 'rgba(170,195,255,.3)', golge: 50 });
   c.save(); yol(c, x, y, w, h, 10); c.clip(); const g = c.createRadialGradient(x + w / 2, y + h * 0.45, 60, x + w / 2, y + h / 2, h * 0.75); g.addColorStop(0, karis('#0B1226', '#2E5C9E', ac)); g.addColorStop(1, karis('#080D1C', '#0E2148', ac)); c.fillStyle = g; c.fillRect(x, y, w, h);
   const A = ac * (1 - m), cx = x + w / 2, by = y + h;
@@ -151,9 +152,9 @@ sahne('rontgen', (c, t, s) => {
     for (const p of N) daire(c, p[0], p[1], 15 + 5 * rast(p[1]), { d: 'rgba(196,221,255,.62)', k: 'rgba(235,245,255,.95)', kal: 3, isik: 16, al: m });
     c.restore();
   }
-  const ts = ar(t, s.bas + 1.2, s.bas + 3.4); if (ts > 0 && ts < 1) { const yy = y + h * ts, q = c.createLinearGradient(0, yy - 90, 0, yy); q.addColorStop(0, 'rgba(190,220,255,0)'); q.addColorStop(1, 'rgba(210,232,255,.35)'); c.fillStyle = q; c.fillRect(x, yy - 90, w, 90); }
+  const ts = ar(t, soz + 0.95, soz + 3.1); if (ts > 0 && ts < 1) { const yy = y + h * ts, q = c.createLinearGradient(0, yy - 90, 0, yy); q.addColorStop(0, 'rgba(190,220,255,0)'); q.addColorStop(1, 'rgba(210,232,255,.35)'); c.fillStyle = q; c.fillRect(x, yy - 90, w, 90); }
   yaz(c, m > 0.5 ? 'MODEL' : 'EL', x + 28, y + 46, { b: 24, a: 500, mono: true, r: 'rgba(225,238,255,.8)', al: ac }); c.restore();
-  kutu(c, x - 34, y - 34, w + 68, 40, 12, { d: '#1A2440' });
+  kutu(c, x - 34, y - 34, w + 68, 40, 12, { d: '#1A2440' }); c.restore();
   acilan(c, 'Önce filme bakılır,', 120, 470, { b: 70, a: 800 }, t, W('g1', 'neşteri') - 0.1); acilan(c, 'sonra kesilir.', 120, 556, { b: 70, a: 800 }, t, W('g1', 'filme'));
   acilan(c, 'Bir modelin de', 120, 676, { b: 44, a: 400, r: R.buz }, t, W('g1', 'modelin') - 0.1); acilan(c, 'filmi çekilebilir mi?', 120, 732, { b: 44, a: 400, r: R.buz }, t, W('g1', 'filmi'));
 });
@@ -173,9 +174,9 @@ sahne('tara', (c, t) => {
 
 /* ---- g4–g5: hava tahmini; sayılar Gemma 4 kaydından */
 sahne('hava', (c, t) => {
-  const G = V.ongoru.grup, a = W('g4', 'şurası'), f = W('g4', 'fırtına'), g5 = B('g5') - 0.1;
+  const G = V.ongoru.grup, g5 = B('g5') - 0.1;
   const kart = (g, ad, durum, r, t0) => {
-    const u = iz('hava', g, t), al = gor(t, t0, 1e9, 0.5); if (al <= 0) return; const D = G[g === 'en' ? 'en_number' : 'hu_harmony'].sifir, w = 500, x = kis(u.x - w / 2, 48, EN - 48 - w), y = 786, p = gor(t, g5, 1e9, 0.5), q = gor(t, W('g5', 'emin') - 0.2, 1e9, 0.5), X = v => x + 60 + (v + 10) / 50 * (w - 110);
+    const u = iz('hava', g, t), al = gor(t, t0, 1e9, 0.5); if (al <= 0) return; const D = G[g === 'en' ? 'en_number' : 'hu_harmony'].sifir, w = 500, x = kis(u.x - w / 2, 48, EN - 48 - w), y = 786, p = gor(t, t0 + 0.3, 1e9, 0.5), q = gor(t, W('g5', 'emin') - 0.2, 1e9, 0.5), X = v => x + 60 + (v + 10) / 50 * (w - 110);
     cam(c, x, y, w, 236, 20, al, r); yaz(c, durum, x + 34, y + 58, { b: 42, a: 800, r: karis(r, '#FFFFFF', 0.25), al }); yaz(c, ad, x + w - 26, y + 54, { b: 23, a: 400, h: 'right', r: R.gri, al });
     if (p > 0) {
       cizgi(c, [[X(-10), y + 172], [X(40), y + 172]], { r: '#6F86BE', kal: 3, al: p * 0.6 }); for (const v of [0, 20, 40]) { cizgi(c, [[X(v), y + 166], [X(v), y + 178]], { r: R.gri, kal: 2, al: p }); yaz(c, say(v), X(v), y + 210, { b: 20, a: 500, mono: true, h: 'center', r: R.gri, al: p }); }
@@ -183,7 +184,7 @@ sahne('hava', (c, t) => {
       daire(c, X(D[0]), y + 172, 13, { d: r, isik: 20, al: p }); yaz(c, `${say(Math.round(D[0]), 0, true)} puan`, x + 34, y + 122, { b: 34, a: 800, al: p }); yaz(c, `%95: ${say(Math.round(D[1]), 0, true)} … ${say(Math.round(D[2]), 0, true)}`, x + w - 26, y + 120, { b: 26, a: 500, mono: true, h: 'right', r: R.buz, al: q });
     }
   };
-  kart('en', 'İngilizce sayı uyumu', 'sakin', R.nane, a + 0.35); kart('hu', 'Macarca ünlü uyumu', 'fırtına', R.mercan, f + 0.15);
+  kart('en', 'İngilizce sayı uyumu', 'sakin', R.nane, an('hava', 'gun') + 1.35); kart('hu', 'Macarca ünlü uyumu', 'fırtına', R.mercan, an('hava', 'firt') + 0.45);  // kart, kamera geri çekilince gelir
   yaz(c, 'gerçek tahmin · Gemma 4 E2B, Türkçe ünlü uyumu ters öğretilirken · hiç eğitim adımı atılmadan', EN / 2, 1056, { b: 20, a: 500, mono: true, h: 'center', r: R.gri, al: gor(t, g5 + 0.4) });
 });
 

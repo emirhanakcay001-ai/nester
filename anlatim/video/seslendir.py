@@ -161,6 +161,39 @@ def yerler(p: str) -> dict[str, float]:
     return {k: round((S[i + 1][1]["bas"] if i + 1 < len(S) else v["bit"] + 3) - v["bas"] - 0.28, 3) for i, (k, v) in enumerate(S)}
 
 
+def sik(a) -> None:
+    """Seçilmiş bir satırı kısaltır: önce cümle içindeki duraklar yarıya iner, kalan fark hızla kapanır. Kelimelerin anları da birlikte kayar."""
+    import numpy as np
+    import soundfile as sf
+    K, R = (json.loads((B / a.cikti / f"{f}.json").read_text(encoding="utf-8")) for f in ("kelimeler", "rapor"))
+    if "sik" in R[a.satir]:
+        raise SystemExit(f"{a.satir} zaten kısaltılmış; önce sec ile yeniden seçilmeli")
+    y = sf.read(B / a.cikti / f"{a.satir}.wav", dtype="float32")[0]
+    n = SR // 100
+    sessiz = np.array([np.sqrt(np.mean(y[i : i + n] ** 2)) < 10 ** (-44 / 20) for i in range(0, len(y) - n, n)])
+    sinir = np.flatnonzero(np.diff(np.r_[False, sessiz, False].astype(int))).reshape(-1, 2) / 100
+    son = K[a.satir][-1][2]
+    kes = [((b + c) / 2 - q / 2, (b + c) / 2 + q / 2) for b, c in sinir if b > 0 and c < son and (q := c - b - max(0.14, (c - b) / 2)) > 0.03]  # durağın ortasından atılan bölüm
+    parca, t, m = [], 0.0, int(0.006 * SR)
+    for b, c in [*kes, (len(y) / SR, 0)]:
+        x = y[round(t * SR) : round(b * SR)].copy()
+        if t:
+            x[:m] *= np.linspace(0, 1, m)
+        if c:
+            x[-m:] *= np.linspace(1, 0, m)
+        parca.append(x)
+        t = c
+    kay = lambda z: z - sum(min(z, c) - b for b, c in kes if z > b)  # noqa: E731
+    hiz = max(1.0, kay(son) / a.sure)
+    z = hizlandir(np.concatenate(parca), hiz) if hiz > 1 else np.concatenate(parca)
+    sf.write(B / a.cikti / f"{a.satir}.wav", z, SR, subtype="PCM_16")
+    K[a.satir] = [[w, round(kay(b) / hiz, 3), round(kay(c) / hiz, 3)] for w, b, c in K[a.satir]]
+    R[a.satir] |= {"sure": round(len(z) / SR, 2), "hiz": round(R[a.satir]["hiz"] * hiz, 3), "sik": round(sum(c - b for b, c in kes), 2)}
+    (B / a.cikti / "kelimeler.json").write_text(json.dumps(K, ensure_ascii=False), encoding="utf-8")
+    (B / a.cikti / "rapor.json").write_text(json.dumps(R, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{a.satir}: {len(y) / SR:.2f} → {len(z) / SR:.2f} sn; duraklardan {R[a.satir]['sik']} sn, hız {hiz:.3f}; son kelime {K[a.satir][-1][2]:.2f} saniyede bitiyor")
+
+
 def sec(a) -> None:
     import librosa
     import numpy as np
@@ -240,7 +273,10 @@ if __name__ == "__main__":
     o.add_argument("--cfg", type=float, default=2.0)
     o.add_argument("--adim", type=int, default=16)
     s = alt.add_parser("sec")
-    for x in (o, s):
+    q = alt.add_parser("sik")
+    q.add_argument("--satir", required=True)
+    q.add_argument("--sure", type=float, required=True, help="son kelimenin bitmesi gereken an (saniye, satırın başından)")
+    for x in (o, s, q):
         x.add_argument("--metin", default="metin", help="metin dosyası: metin, metin_en")
         x.add_argument("--ham", default="ham", help="ham okumaların klasörü")
         x.add_argument("--cikti", default="ses", help="seçilen satırların klasörü")
@@ -248,4 +284,4 @@ if __name__ == "__main__":
     s.add_argument("--yer", default="", help="zaman.json: satırlar Türkçe filmdeki yerlerine sığdırılır")
     a = p.parse_args()
     METIN[:] = __import__(a.metin).METIN
-    {"oku": oku, "sec": sec}[a.is_](a)
+    {"oku": oku, "sec": sec, "sik": sik}[a.is_](a)

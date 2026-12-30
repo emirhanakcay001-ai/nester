@@ -47,7 +47,9 @@ def kur(sure: float = 14.0, sayi: float = 3.0) -> Cekim:
         o = yazi(c, s, 0.16 + 0.1 * rs.random(), m, kalin=0.0, pahli=0.0, konum=(1.1 * math.sin(y * 0.10) + r * math.cos(a) * 1.3, y, 0.8 * math.cos(y * 0.083) + r * math.sin(a)))
         o.rotation_euler = (math.pi / 2, 0, 0)
     c.kamera(24, 3.2)
-    hiz = lambda t: -4.0 + 2.6 * t + 0.10 * t * t  # noqa: E731
+    son = boy - 21.0  # kamera çekimin sonunda da ağın içindedir; önünde hep görünecek düğüm kalır
+    ivme = max(0.0, (son + 4.0 - 2.45 * sure) / sure**2)
+    hiz = lambda t: -4.0 + min(2.45, (son + 4.0) / sure) * t + ivme * t * t  # noqa: E731
     yer = lambda y: (1.1 * math.sin(y * 0.10), y, 0.8 * math.cos(y * 0.083))  # noqa: E731
     c.cek(lambda t: yer(hiz(t)), lambda t: tuple(a + b for a, b in zip(yer(hiz(t) + 7), (0, 0, 0))), egim=lambda t: 0.10 * math.sin(t * 0.45))
     c.k.data.dof.focus_distance = 6.5
