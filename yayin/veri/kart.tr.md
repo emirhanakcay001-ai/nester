@@ -1,6 +1,6 @@
 Bir dil modeline tek bir biçim öğret ve başka neyin oynadığını ölç: kuralın öteki biçimleri, başka bir dildeki benzer kural, konuyla ilgisi olmayan kurallar. Bu veri kümesi, böyle yan etkileri eğitimden önce öngören ve önleyen [NEŞTER](https://github.com/emirhanakcay001-ai/nester) aracının arkasındaki ölçümlerdir.
 
-[Aracı dene](https://huggingface.co/spaces/emirhanakcay/nester) · [Araç](https://huggingface.co/emirhanakcay/nester) · [Kod, notlar ve çalışmanın tamamı](https://github.com/emirhanakcay001-ai/nester)
+[Aracı dene](https://huggingface.co/spaces/emirhanakcay/nester) · [Film](https://youtu.be/IPmkkJhEIlk) · [Araç](https://huggingface.co/emirhanakcay/nester) · [Kod, notlar ve çalışmanın tamamı](https://github.com/emirhanakcay001-ai/nester)
 
 İki sınama da ilk koşularından önce kilitlendi: beklentiler ve kod donduruldu, ikinci kilide bağımsız bir zaman damgası vuruldu, sınama kelimeleri ancak ondan sonra herkese açık bir rastgele kaynaktan çekildi. Her beklenti hükmüyle birlikte yazılıdır; tutmayanlar da.
 

@@ -6,8 +6,8 @@ Projeyi baştan sona anlatan animasyon filmi. İki sürümü var; görüntüler 
 
 | Sürüm | Film | Altyazı | Kapak |
 |---|---|---|---|
-| Türkçe | `nester_film.mp4` | `nester_film.srt` | `nester_kapak.jpg` |
-| İngilizce | `nester_film_en.mp4` | `nester_film_en.srt` | `nester_kapak_en.jpg` |
+| Türkçe | [YouTube](https://youtu.be/IPmkkJhEIlk) · `nester_film.mp4` | `nester_film.srt` | `nester_kapak.jpg` |
+| İngilizce | [YouTube](https://youtu.be/ecLSwi_jhgU) · `nester_film_en.mp4` | `nester_film_en.srt` | `nester_kapak_en.jpg` |
 
 1920×1080, 30 kare/sn, 8 dakika 45 saniye. Video dosyaları ve okunuş kayıtları büyük olduğu için depoda durmaz; bu klasördeki betikler onları baştan kurar.
 
@@ -67,7 +67,7 @@ Film ve metni CC BY 4.0, kod MIT (projenin geri kalanı gibi). Yazı tipleri Man
 
 ## English
 
-An animated film that tells the project from beginning to end. There are two versions with the same pictures; voice, on-screen text and subtitles are separate: `nester_film.mp4` in Turkish and `nester_film_en.mp4` in English (1920×1080, 30 frames per second, 8 minutes 45 seconds). The video files and the voice recordings are too large for the repository; the scripts in this folder rebuild them.
+An animated film that tells the project from beginning to end. Watch it in [English](https://youtu.be/ecLSwi_jhgU) or in [Turkish](https://youtu.be/IPmkkJhEIlk). There are two versions with the same pictures; voice, on-screen text and subtitles are separate: `nester_film.mp4` in Turkish and `nester_film_en.mp4` in English (1920×1080, 30 frames per second, 8 minutes 45 seconds). The video files and the voice recordings are too large for the repository; the scripts in this folder rebuild them.
 
 Every chapter opens with an example for readers who are new to the subject (a stretched net, an invented creature, dominoes, a weather forecast) and then gives the measurement of the same thing, with its 95% interval and its source. The expectations that failed are in the film as well: D7 "mixed", A3 "not confirmed".
 

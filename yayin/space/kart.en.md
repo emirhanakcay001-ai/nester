@@ -37,6 +37,7 @@ preload_from_hub:
 Teach a language model one word form and it rarely stays there: the rest of the rule moves, and so does the similar rule of another language. This page runs the real tool on a real model. It forecasts the side effects, makes the edit, protects what is at risk, and checks the forecast on made-up words the model has never seen.
 
 - Code and the whole study: https://github.com/emirhanakcay001-ai/nester
+- The study as a nine-minute film: [English](https://youtu.be/ecLSwi_jhgU), [Türkçe](https://youtu.be/IPmkkJhEIlk)
 - The tool on its own: https://huggingface.co/emirhanakcay/nester
 - Every measurement: https://huggingface.co/datasets/emirhanakcay/nester-results
 

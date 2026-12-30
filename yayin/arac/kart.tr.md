@@ -1,6 +1,6 @@
 **Bir düzeltmenin neyi bozacağını, düzeltmeden önce gör.** Bir dil modeline tek bir biçim öğretince değişiklik çoğu zaman orada kalmaz: kuralın geri kalanı da, başka bir dildeki benzer kural da oynar. NEŞTER bu yan etkileri eğitimden önce öngörür, riskli bulduğu kuralları korur, düzeltmeyi yapar ve öngörüsünü kimsenin bakmadığı kelimelerde sınar.
 
-[**Tarayıcıda dene**](https://huggingface.co/spaces/emirhanakcay/nester) · [Kod ve çalışmanın tamamı](https://github.com/emirhanakcay001-ai/nester) · [Ölçümler](https://huggingface.co/datasets/emirhanakcay/nester-results) · [Bununla onarılmış bir model](https://huggingface.co/emirhanakcay/Qwen3-0.6B-Base-nester-es-gender)
+[**Tarayıcıda dene**](https://huggingface.co/spaces/emirhanakcay/nester) · [Film](https://youtu.be/IPmkkJhEIlk) · [Kod ve çalışmanın tamamı](https://github.com/emirhanakcay001-ai/nester) · [Ölçümler](https://huggingface.co/datasets/emirhanakcay/nester-results) · [Bununla onarılmış bir model](https://huggingface.co/emirhanakcay/Qwen3-0.6B-Base-nester-es-gender)
 
 Bu depoda yalnız araç var: `nester` paketi, donmuş öngörücüsü (`nester/arac/ongoru_tablosu.npz`) ve gerek duyduğu sıradan cümleler. İçinde model ağırlığı yoktur; adını verdiğin nedensel dil modeliyle çalışır.
 

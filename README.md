@@ -1,6 +1,6 @@
 # NEŞTER
 
-**Türkçe** · [English](README.en.md) · [Canlı dene](https://huggingface.co/spaces/emirhanakcay/nester) · [Araç](https://huggingface.co/emirhanakcay/nester) · [Ölçümler](https://huggingface.co/datasets/emirhanakcay/nester-results) · [Onarılmış model](https://huggingface.co/emirhanakcay/Qwen3-0.6B-Base-nester-es-gender)
+**Türkçe** · [English](README.en.md) · [Film](https://youtu.be/IPmkkJhEIlk) · [Canlı dene](https://huggingface.co/spaces/emirhanakcay/nester) · [Araç](https://huggingface.co/emirhanakcay/nester) · [Ölçümler](https://huggingface.co/datasets/emirhanakcay/nester-results) · [Onarılmış model](https://huggingface.co/emirhanakcay/Qwen3-0.6B-Base-nester-es-gender)
 
 > **In English.** Teach a language model one word form and it rarely stays there: the rest of the rule moves, and so does the similar rule of another language. NEŞTER forecasts what an edit will break, protects it, makes the edit and checks its own forecast. It was tested under lock on 18 models it had never seen. [Read on in English](README.en.md) or [try it in your browser](https://huggingface.co/spaces/emirhanakcay/nester).
 
@@ -29,7 +29,7 @@ Bu projede dilbilgisini deney tüpü olarak kullandım: doğru cevap kesin, kard
 
 ## Buradan başla
 
-1. [anlatim/NESTER_nedir.md](anlatim/NESTER_nedir.md): projeyi hiç bilmeyen biri için baştan sona anlatım. Tarayıcıda okumak için `anlatim/NESTER_nedir.html`; sonuçları etkileşimli olarak incelemek için `anlatim/NESTER_gezgin.html`. Türkçe ve İngilizce tanıtım filminin metni, altyazıları ve onu kuran betikler: [anlatim/video/](anlatim/video/README.md).
+1. [anlatim/NESTER_nedir.md](anlatim/NESTER_nedir.md): projeyi hiç bilmeyen biri için baştan sona anlatım. Tarayıcıda okumak için `anlatim/NESTER_nedir.html`; sonuçları etkileşimli olarak incelemek için `anlatim/NESTER_gezgin.html`. Dokuz dakikalık tanıtım filmi: [Türkçe](https://youtu.be/IPmkkJhEIlk), [İngilizce](https://youtu.be/ecLSwi_jhgU); metni, altyazıları ve onu kuran betikler [anlatim/video/](anlatim/video/README.md) klasöründe.
 2. [docs/00_REHBER.md](docs/00_REHBER.md): projenin parçaları, sade dille ve örneklerle.
 3. [docs/01_FIKIR.md](docs/01_FIKIR.md): soru, tasarım, özgünlük, itirazlar ve denetimleri.
 4. [resmi/README.md](resmi/README.md): doğrulayıcı deney. Ön kayıt, ayarlar, kilit kaydı, sapmalar, nasıl koştuğu.

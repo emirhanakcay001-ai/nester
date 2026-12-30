@@ -24,7 +24,7 @@ datasets:
 
 **See what an edit will break before you make it.** Teach a language model one word form and it rarely stays there: the rest of the rule moves, and so does the similar rule of another language. NEŞTER forecasts those side effects before the training, protects the rules it finds at risk, makes the edit, and checks its own forecast on words nobody has looked at.
 
-[**Try it in the browser**](https://huggingface.co/spaces/emirhanakcay/nester) · [Code and the whole study](https://github.com/emirhanakcay001-ai/nester) · [Measurements](https://huggingface.co/datasets/emirhanakcay/nester-results) · [A model repaired with it](https://huggingface.co/emirhanakcay/Qwen3-0.6B-Base-nester-es-gender)
+[**Try it in the browser**](https://huggingface.co/spaces/emirhanakcay/nester) · [Film](https://youtu.be/ecLSwi_jhgU) · [Code and the whole study](https://github.com/emirhanakcay001-ai/nester) · [Measurements](https://huggingface.co/datasets/emirhanakcay/nester-results) · [A model repaired with it](https://huggingface.co/emirhanakcay/Qwen3-0.6B-Base-nester-es-gender)
 
 This repository is the tool on its own: the `nester` package, its frozen forecaster (`nester/arac/ongoru_tablosu.npz`) and the plain sentences it needs. No model weights are inside; it works on the causal language model you name.
 
