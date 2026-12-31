@@ -98,6 +98,16 @@ T = {
 
 
 # ------------------------------------------------------------------ helpers
+def model_options(lang: str) -> list[tuple[str, str]]:
+    """Localise the labels, keeping the Hub model IDs stable when switching languages."""
+    labels = {
+        "GPT-2 small, Spanish": "GPT-2 küçük, İspanyolca",
+        "GPT-2 small, Turkish": "GPT-2 küçük, Türkçe",
+        "Qwen3 0.6B · repaired with NEŞTER": "Qwen3 0.6B · NEŞTER ile onarılmış",
+    } if lang == "tr" else {}
+    return [(labels.get(label, label), key) for key, (_, label) in MODELS.items()]
+
+
 def num(v: float, lang: str, d: int = 0, plus: bool = False) -> str:
     """One number as a reader of that language writes it."""
     s = f"{abs(v) + 1e-9:.{d}f}"
@@ -344,7 +354,7 @@ def build() -> gr.Blocks:
         with gr.Tab(x["tab_live"]) as tab1:
             s1 = gr.Markdown(x["s1"])
             with gr.Row(equal_height=True):
-                model = gr.Dropdown([(v[1], k) for k, v in MODELS.items()], value=FIRST, label=x["model"], scale=2)
+                model = gr.Dropdown(model_options("en"), value=FIRST, label=x["model"], scale=2)
                 seed = gr.Textbox(SEED, label=x["seed"], info=x["seed_info"], max_length=60, scale=2)
                 examine = gr.Button(x["examine"], scale=1, size="md", elem_classes="ns-small")
             table = gr.HTML(table_html(START.get(FIRST, {}), "en"))
@@ -374,7 +384,7 @@ def build() -> gr.Blocks:
 
         def speak(lang: str, t: dict, d: str, run: dict | None):
             y = T[lang]
-            return [y["head"], y["links"], gr.update(label=y["tab_live"]), gr.update(label=y["tab_results"]), gr.update(label=y["tab_explorer"]), gr.update(label=y["tab_about"]), y["s1"], gr.update(label=y["model"]), gr.update(label=y["seed"], info=y["seed_info"]),
+            return [y["head"], y["links"], gr.update(label=y["tab_live"]), gr.update(label=y["tab_results"]), gr.update(label=y["tab_explorer"]), gr.update(label=y["tab_about"]), y["s1"], gr.update(label=y["model"], choices=model_options(lang)), gr.update(label=y["seed"], info=y["seed_info"]),
                     gr.update(value=y["examine"]), table_html(t, lang) if t else "", y["s2"], gr.update(label=y["direction"], choices=[(y["repair"], "onar"), (y["reverse"], "ters")]), gr.update(label=y["scope"], choices=[(y["scope_rule"], "kural"), (y["scope_form"], "bicim")]),
                     gr.update(label=y["form"], choices=options(t, d, lang)), gr.update(label=y["compare"]), gr.update(value=y["run"]), y["s3"], words(run, lang) if run else y["empty"], chart_html(run, lang) if run else "",
                     gr.update(label=y["numbers"]), gr.update(headers=[y[k] for k in ("c_group", "c_before", "c_fore", "c_tool", "c_plain")], value=rows_of(run, lang) if run else None), gr.update(label=y["again"]), text("results", lang), y["explorer_note"], text("about", lang)] + \
@@ -392,7 +402,8 @@ def build() -> gr.Blocks:
         direction.input(on_direction, [kept, direction, lang], target, api_visibility="private", show_progress="hidden")
         examine.click(on_examine, [model, seed, direction, lang], [kept, table, target], api_name="examine", show_progress_on=table)
         go.click(on_run, [model, target, direction, scope, compare, seed, lang], [said, chart, numbers, cmd, last], api_name="run", show_progress_on=chart)
-        def reset_output(language):
+
+        def reset_output(language: str):
             return T[language]["empty"], "", None, "", None
 
         # Keep a previous model's numbers from appearing under a new experiment.

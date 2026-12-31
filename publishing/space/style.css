@@ -2,9 +2,11 @@
 .dark .ns { --ns-ink: #f1f1f1; --ns-ink2: #b4b4b4; --ns-grid: #3a3a3a; --ns-zero: #8a8a8a; --ns-fore: #3f8ff0; --ns-tool: #e8702f; --ns-heat: #f07a3c; --ns-line: #3a3a3a; --ns-card: #18181b; }
 .gradio-container { max-width: 1080px !important; margin: 0 auto !important; }
 .ns-top { align-items: flex-start; }
+/* The standalone HF site floats its Space badge over the top right corner. */
+.ns-top .ns-lang { margin-top: 52px !important; }
 .ns-lang .wrap { flex-wrap: nowrap; justify-content: flex-end; }
-.ns-lang label { padding: 4px 10px !important; }
-.ns-links { margin-top: -6px; }
+.ns-lang label { min-height: 38px; padding: 6px 10px !important; }
+.ns-links { margin-top: -6px; line-height: 1.9; padding-bottom: 6px; }
 .ns-small { align-self: center; }
 .ns-cap { margin: 0 0 6px; font-size: 13px; color: var(--ns-ink2); }
 .ns small { display: block; font-size: 12px; font-weight: 400; color: var(--ns-ink2); }
@@ -20,7 +22,7 @@
 .ns-cell b { font-size: 16px; line-height: 1.25; font-variant-numeric: tabular-nums; }
 .ns-cell i { font-size: 12px; font-style: normal; opacity: .85; white-space: nowrap; }
 .ns-real { outline: 1px dashed var(--ns-zero); outline-offset: -1px; }
-.ns-off .ns-cells { opacity: .5; }
+.ns-off .ns-cells { opacity: .82; }
 .ns-note { color: var(--ns-ink2); font-size: 13px; }
 
 /* forecast and outcome */
@@ -55,8 +57,9 @@
 .ns-frame { width: 100%; height: 1500px; border: 1px solid #ddd; border-radius: 8px; background: #fff; }
 
 @media (max-width: 720px) {
-  .ns-top { flex-direction: column-reverse; gap: 4px; }
-  .ns-top > * { width: 100%; }
+  .ns-top { flex-direction: column-reverse !important; gap: 8px !important; }
+  .ns-top > * { min-width: 0 !important; width: 100%; flex-basis: auto !important; }
+  .ns-lang .wrap { justify-content: flex-start; }
   .ns-row { grid-template-columns: 1fr auto; row-gap: 0; }
   .ns-lab { grid-column: 1; }
   .ns-val { grid-column: 2; grid-row: 1; gap: 8px; }
@@ -70,10 +73,4 @@
 .ns-intro h1 { letter-spacing: .02em; font-size: clamp(30px, 5vw, 46px) !important; line-height: 1.1; }
 .ns-intro h3 { margin: 8px 0 !important; line-height: 1.3; }
 .ns-intro p { max-width: 72ch; line-height: 1.55; }
-.ns-links { line-height: 1.9; padding-bottom: 6px; }
 .ns-links a { text-underline-offset: 3px; }
-@media (max-width: 680px) {
-  .ns-top { flex-direction: column-reverse !important; gap: 8px !important; }
-  .ns-top > * { min-width: 0 !important; width: 100%; }
-  .ns-lang .wrap { justify-content: flex-start; }
-}
