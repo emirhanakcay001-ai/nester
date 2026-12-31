@@ -29,6 +29,7 @@ def test_worker_runs_queue_in_order_with_exit_codes(tmp_path):
         log = _wait(tmp_path / "kosu.log", 3)
     finally:
         w.kill()
+        w.wait(timeout=10)
     lines = [l for l in log.splitlines() if l.startswith((">>> ", "CIKIS")) or l in ("bir", "uc")]
     assert lines == [">>> echo bir", "bir", "CIKIS 0", ">>> exit 3", "CIKIS 3", ">>> echo uc", "uc", "CIKIS 0"]  # koşut 1: sıra bozulmaz
     assert (tmp_path / "baslayan.txt").read_text() == "3"
@@ -42,6 +43,7 @@ def test_worker_runs_several_commands_at_once_when_asked(tmp_path):
         log = _wait(tmp_path / "kosu.log", 3)
     finally:
         w.kill()
+        w.wait(timeout=10)
     start = [float((tmp_path / f"t{i}a").read_text()) for i in range(3)]
     end = [float((tmp_path / f"t{i}b").read_text()) for i in range(3)]
     assert max(start) < min(end)  # üçü de, biri bitmeden başlamış: yan yana koştular
@@ -58,6 +60,7 @@ def test_new_lines_are_picked_up_and_started_count_is_kept(tmp_path):
         log = _wait(tmp_path / "kosu.log", 2)
     finally:
         w.kill()
+        w.wait(timeout=10)
     assert "sonradan" in log and (tmp_path / "baslayan.txt").read_text() == "2"
 
 

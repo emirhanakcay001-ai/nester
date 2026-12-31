@@ -55,6 +55,8 @@ Testten önce kodu, seçim ölçütlerini ve beklentilerimi zaman damgasıyla ka
 
 ![Aynı düzeltme, araçsız ve araçla](https://huggingface.co/emirhanakcay/nester/resolve/main/figures/protection_tr.png)
 
+6,2 puanlık hata, modelin bildiği bir kuralı ters öğrettiğim denemelere ait. Gerçek hataları onarırken provanın hatası 2,5 puan, grup ortalamasınınki 2,8 puandı. Aradaki farkın aralığı sıfırı içeriyor. [Denetim ve örnek hesap](https://github.com/emirhanakcay001-ai/nester/blob/main/docs/verification.md).
+
 ### Sınırlar
 
 - Beş dilde altı dilbilgisi kuralını, uydurma kelimelerle izler. Bilgiler, görüşler ya da güvenlik için bir şey söylemez.

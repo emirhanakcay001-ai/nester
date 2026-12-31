@@ -84,14 +84,29 @@ def fit_slope(train: list[dict]):
     return lambda r: k.get(r["group"], 1.0) * r["pred"]
 
 
+def _varies(values) -> bool:
+    """Sabit ondalık dizilerde bile kayan nokta yuvarlaması standart sapmayı pozitif gösterebilir."""
+    x = np.asarray(values)
+    return len(x) >= 2 and bool(np.isfinite(x).all() and np.any(x != x[0]))
+
+
+def _spearman(x, y) -> float | None:
+    """Sıralanabilir iki dizi yoksa uyum tanımsızdır. JSON'da null olarak saklanır."""
+    if not (_varies(x) and _varies(y)):
+        return None
+    from scipy.stats import spearmanr
+
+    return float(spearmanr(x, y).statistic)
+
+
 def scores(pred: np.ndarray, act: np.ndarray, cells: np.ndarray) -> dict:
     """Bir tahminin hata ve sıra uyumu ölçüleri (bütün çiftlerde ve hücre içinde)."""
     from scipy.stats import spearmanr
 
     inner = [float(spearmanr(np.abs(pred[cells == c]), np.abs(act[cells == c])).statistic) for c in np.unique(cells)
              if (cells == c).sum() >= 6 and len(set(np.round(np.abs(pred[cells == c]), 9))) > 1 and len(set(np.round(np.abs(act[cells == c]), 9))) > 1]
-    return {"mae": float(np.abs(pred - act).mean()), "rmse": float(np.sqrt(((pred - act) ** 2).mean())), "spearman": float(spearmanr(pred, act).statistic) if np.std(pred) > 0 else None,
-            "r2": float(1 - ((pred - act) ** 2).sum() / ((act - act.mean()) ** 2).sum()), "within_cell_rank_median": float(np.median(inner)) if inner else None,
+    return {"mae": float(np.abs(pred - act).mean()), "rmse": float(np.sqrt(((pred - act) ** 2).mean())), "spearman": _spearman(pred, act),
+            "r2": float(1 - ((pred - act) ** 2).sum() / ((act - act.mean()) ** 2).sum()) if _varies(act) else None, "within_cell_rank_median": float(np.median(inner)) if inner else None,
             "within_cell_rank_min": float(np.min(inner)) if inner else None, "n_cells_ranked": len(inner)}
 
 
@@ -101,11 +116,14 @@ def share_skill(rows: list[dict]) -> dict:
     preds = {"ham yoklama": np.array([r["pred"] for r in rows]), "grup önceliği (modele bakmadan)": leave_family_out(rows, fit_prior), "grup eğimi × yoklama": leave_family_out(rows, fit_slope),
              "sabit (genel ortalama)": leave_family_out(rows, lambda tr: (lambda r, m=float(np.mean([x["act"] for x in tr])): m))}
     out = {"n_pairs": len(rows), "n_cells": int(len(np.unique(cells))), "n_families": len({r["family"] for r in rows}), "predictors": {k: scores(v, act, cells) for k, v in preds.items()}}
-    from scipy.stats import spearmanr
-
-    out["within_group"] = {g: {"n": int(sum(r["group"] == g for r in rows)), "spearman": float(spearmanr([r["pred"] for r in rows if r["group"] == g], [r["act"] for r in rows if r["group"] == g]).statistic),
-                               "mean_abs_pred": float(np.mean([abs(r["pred"]) for r in rows if r["group"] == g])), "mean_abs_act": float(np.mean([abs(r["act"]) for r in rows if r["group"] == g]))}
-                           for g in sorted({r["group"] for r in rows}) if sum(r["group"] == g for r in rows) >= 8}
+    out["within_group"] = {}
+    for g in sorted({r["group"] for r in rows}):
+        group = [r for r in rows if r["group"] == g]
+        if len(group) < 8:
+            continue
+        x, y = [r["pred"] for r in group], [r["act"] for r in group]
+        out["within_group"][g] = {"n": len(group), "spearman": _spearman(x, y),
+                                  "mean_abs_pred": float(np.mean(np.abs(x))), "mean_abs_act": float(np.mean(np.abs(y)))}
     return out
 
 
@@ -147,12 +165,10 @@ def dose_spread(cells: list[dict], yon: str = "ters") -> dict:
         sib = [r["raw_actual"] for r in c["rows"] if r["panel"] == "kardes" and r["kind"] == "uye"]
         rows.append({"model": c["model"], "task": c["task"], "dokun": c.get("dokun"), "dose_end": 1 - t["rho"], "sibling_share": float(np.mean(sib)) if sib else None})
     d = np.array([r["dose_end"] for r in rows])
-    out = {"n_cells": len(rows), "min": float(d.min()), "median": float(np.median(d)), "max": float(d.max()), "ratio_max_min": float(d.max() / d.min()), "cells": sorted(rows, key=lambda r: r["dose_end"])}
+    out = {"n_cells": len(rows), "min": float(d.min()), "median": float(np.median(d)), "max": float(d.max()), "ratio_max_min": float(d.max() / d.min()) if d.min() != 0 else None, "cells": sorted(rows, key=lambda r: r["dose_end"])}
     both = [(r["dose_end"], r["sibling_share"]) for r in rows if r["sibling_share"] is not None]
     if len(both) >= 4:
-        from scipy.stats import spearmanr
-
-        out["spearman_dose_vs_sibling_share"] = float(spearmanr(*zip(*both)).statistic)
+        out["spearman_dose_vs_sibling_share"] = _spearman(*zip(*both))
     return out
 
 
@@ -173,7 +189,8 @@ def markdown(S: dict, W: dict, D: dict | None = None) -> str:
         L += ["", f"## 3. Doz denetimsizdi ({D['n_cells']} hücre; hepsi aynı adım sayısıyla eğitildi)", "",
               f"Eğitimin sonunda dokunulan biçimin dozu (1 = kural silindi, 2 = tam ters): en az {f(D['min'], 1)} ({lo['model']} · {lo['task']}), ortanca {f(D['median'], 1)}, "
               f"en çok {f(D['max'], 1)} ({hi['model']} · {hi['task']}); en çok / en az = {f(D['ratio_max_min'], 1)} kat.",
-              f"Kardeş biçimlerin payı ile doz arasındaki sıra ilişkisi: {f(D.get('spearman_dose_vs_sibling_share'))} (doz büyüdükçe pay küçülüyor: pay, dozdan bağımsız bir ölçü değil)."]
+              f"Kardeş biçimlerin payı ile doz arasındaki sıra ilişkisi: {f(D.get('spearman_dose_vs_sibling_share'))}"
+              + (" (doz büyüdükçe pay küçülüyor: pay, dozdan bağımsız bir ölçü değil)." if (D.get("spearman_dose_vs_sibling_share") or 0) < 0 else ".")]
     return "\n".join(L) + "\n"
 
 

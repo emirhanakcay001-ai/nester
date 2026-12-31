@@ -94,6 +94,8 @@ I timestamped the code, selection criteria and predictions before the evaluation
 
 ![The same edit without and with the tool](https://huggingface.co/emirhanakcay/nester/resolve/main/figures/protection.png)
 
+The 6.2 point error refers to deliberately reversing a learned rule. For ordinary repairs, the corresponding errors were 2.5 points with the rehearsal and 2.8 with the group average. The interval for that difference includes zero. [Reproduce the comparison](https://github.com/emirhanakcay001-ai/nester/blob/main/docs/verification.md#reproducing-the-comparison).
+
 ## Limits
 
 - It watches six rules of grammar in five languages, measured on made-up words. It says nothing about facts, opinions or safety.

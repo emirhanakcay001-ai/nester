@@ -81,6 +81,8 @@ python -m nester.tool duzelt --model Qwen/Qwen3-0.6B-Base --kural es_gender --bi
 - Energy on the graphics card: 64 joules for the forecast without training, 3.4 kilojoules for the edit.
 - Base revision `da87bfb608c14b7cf20ba1ce41287e8de496c0cd`. The adapter is merged into the weights and stored in 32-bit precision, exactly as it was measured.
 
+The demo and this checkpoint can open on different models. To inspect this edit in the demo, select Qwen3 0.6B, Spanish gender and *bajo / baja*. The figures above come from the held-out evaluation. The analysis update left both the weights and the adapter unchanged. [Reproduce the comparison](https://github.com/emirhanakcay001-ai/nester/blob/main/docs/verification.md#reproducing-the-comparison).
+
 ## Limits
 
 I tested six grammatical rules on this 0.6 billion parameter base model. I did not evaluate factual recall, reasoning, long-form generation or safety. See the [original model card](https://huggingface.co/Qwen/Qwen3-0.6B-Base) for its intended use and limitations.

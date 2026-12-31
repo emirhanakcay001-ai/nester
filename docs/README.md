@@ -12,6 +12,7 @@
 | Kendi modelimde nasıl denerim? | [Kurulum](03_setup.md) ve [NEŞTER komutları](10_tool.md) |
 | Hangi sonucu hangi veriye dayandırıyorum? | [Araştırma ilkeleri](04_research_practices.md) ve [sonuç dizini](../results/INDEX.md) |
 | Puanları ve belirsizliği nasıl hesapladım? | [Matematik](05_math.md) ve [SpreadBench](09_spreadbench.md) |
+| Tahmin hatasını kendim nasıl hesaplayabilirim? | [Hesap örneği ve sürüm denetimi](verification.md) |
 | Yöntemin hangi tarafı yeni? | [Sorular](06_faq.md), [kaynaklar](07_references.md) ve [ilk fikirler](design-history/05_other_ideas.md) |
 | Kodu nereden okumaya başlayayım? | [Teknik notlar](08_technical_notes.md) ve [klasör değişiklikleri](layout.md) |
 | Bundan sonra neyi sınamak istiyorum? | [Açık sorular](11_next_steps.md) |

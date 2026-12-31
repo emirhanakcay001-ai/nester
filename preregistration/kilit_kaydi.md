@@ -36,13 +36,13 @@ Betik: `tools/kilit_kaydi.py`; sayfa elle düzenlenmez. Ön kaydı, ayarları ve
 
 ## Kilitli dosyaların bugünkü durumu
 
-Kilitlenen 36 dosyanın 6 tanesi bayt bayt aynıdır. Deney bittikten sonra belgeleri ve kodun açıklamalarını gözden geçirdim; 20 dosyada yalnız yorum ve belge dizgisi, 10 dosyada yalnız metin değişti. Bu dosyaların işlemleri, sayıları ve akışı kilit anındakiyle aynıdır; betik bunu sözdizimi ağacını karşılaştırarak gösterir.
+Kilitlenen 36 dosyanın 6 tanesi bayt bayt aynıdır. Deney bittikten sonra belgeleri ve kodun açıklamalarını gözden geçirdim; 20 dosyada yalnız yorum ve belge dizgisi, 8 dosyada yalnız metin değişti. Bu dosyaların işlemleri, sayıları ve akışı kilit anındakiyle aynıdır; betik bunu sözdizimi ağacını karşılaştırarak gösterir.
 
 | Dosya | Durum | Kilit anındaki SHA-256 özetinin başı |
 |---|---|---|
-| `analysis/doz.py` | yalnız metin | `355a77d4283d1c09` |
+| `analysis/doz.py` | deney sonrası düzeltme (kilitli sürüm arşivde) | `355a77d4283d1c09` |
 | `analysis/k9_tablo.py` | yalnız metin | `07c03cd26a3f065c` |
-| `analysis/on_kayit_karar.py` | yalnız metin | `0bb4dc171c53d2d0` |
+| `analysis/on_kayit_karar.py` | deney sonrası düzeltme (kilitli sürüm arşivde) | `0bb4dc171c53d2d0` |
 | `analysis/radar.py` | yalnız yorum ve belge dizgisi | `75dd76e211875e95` |
 | `tools/resmi_deney.py` | yalnız metin | `856d805b20ce197f` |
 | `data/bench/sentiment_en.json` | aynı | `56165337aa50b3c5` |
@@ -76,6 +76,18 @@ Kilitlenen 36 dosyanın 6 tanesi bayt bayt aynıdır. Deney bittikten sonra belg
 | `pyproject.toml` | yalnız metin | `25ecb44ea78a74cd` |
 | `preregistration/on_kayit.md` | yalnız metin | `970e4c969ffd0cff` |
 | `preregistration/resmi_deney.toml` | yalnız metin | `cf9e7005d534f88d` |
+
+### Deney sonrası düzeltmeler
+
+`preregistration/locked-analysis.zip` içinde kilit anındaki iki betiği sakladım. Denetim, özgün dosyaları ön kayıttaki özetlerle, çalışan dosyaları da aşağıdaki özetlerle karşılaştırıyor.
+
+- `analysis/doz.py` sabit dizilerde tanımsız kalan sıra uyumunu ve belirleme katsayısını hesaplamıyor. Aynı ondalık sayının tekrarında bile standart sapma yuvarlama nedeniyle sıfırdan büyük çıkabiliyordu.
+- `analysis/on_kayit_karar.py` karşılaştırma tablosunu okuduktan sonra CSV dosyasını kapatıyor. Karar kuralları aynı.
+
+| Çalışan sürüm | SHA-256 |
+|---|---|
+| `analysis/doz.py` | `318d6637852ee3b198e10b0312accfc3b837011cb4d7506567cef5a167d8c817` |
+| `analysis/on_kayit_karar.py` | `8bc00d59a2f2ee209559d21476c0ef3db8516226a9eed9af0c4ff2f0f80292d5` |
 
 Ön kayıtta yalnız 3. ve 124. satır düzenlendi (belgenin nasıl hazırlandığını anlatan satır ve sınırlılıklar maddesinin son cümlesi); hipotezler, eşikler, kurallar ve ayarlar dahil diğer bütün satırlar aynıdır. Ayar dosyasında kura değeri dolduruldu. Klasörler taşındıktan sonra yalnız ön kayıt yolu eski konumuna eşlenerek karşılaştırılıyor. Diğer alanlarda açıklama satırları ve paketin tek cümlelik tanımı (`pyproject.toml`) bu karşılaştırmada sayılmaz.
 

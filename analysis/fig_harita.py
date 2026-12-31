@@ -166,7 +166,12 @@ def repair(cells: list[dict], out: Path) -> bool:
     col = {"touched": INK, "same": BLUE, "related": ORANGE, "unrelated": GRAY, "real": AQUA}
     slots = sum(len(r) + 1.5 for _, r in blocks) + 0.6
     fig, ax = plt.subplots(figsize=(7.4, 0.27 * slots + 1.75), dpi=180)
-    _stack(ax, blocks, col, 0.8, 25, int(np.ceil(slots)))
+    # Küçük hata oranlarında eski ölçek korunur. Yüksek oranlarda etiketlere de yer bırak.
+    peak = max(max(r["before"], r["after"]) for _, rows in blocks for r in rows)
+    xmax = max(25, 5 * np.ceil(1.35 * peak / 5))
+    _stack(ax, blocks, col, 0.032 * xmax, xmax, int(np.ceil(slots)))
+    if xmax > 100:
+        ax.set_xticks(np.arange(0, 101, 20))
     ax.set_xlabel("Wrong answers (%)")
     top = header(fig, "Does a repair made on one form repair the whole rule?")
     h = [Line2D([], [], color=SURFACE, marker="o", ms=6.6, mec=INK2, mew=1.5, ls="", label="before"), Line2D([], [], color=INK2, marker="o", ms=7, ls="", label="after the repair")]

@@ -17,6 +17,8 @@
 
 Yukarıdaki on satırlık Python örneği baş sonucu yeniden hesaplar ve 6,2, 8,4, 11,5 yazar: aracın hiç görmediği 18 modelde, 20 adımlık provadan sonraki öngörünün, eğitimsiz öngörünün ve modele bakmayan tahminin ortalama hatası (puan: yüz cümledeki yanlış sayısı).
 
+Süzdüğümde 18 ailedeki 34 düzenlemeden 327 grup kalıyor. Bütün satırları doğrudan ortalarsan daha çok grubu olan düzenlemelere daha çok ağırlık vermiş olursun. [Hesap örneğinde](https://github.com/emirhanakcay001-ai/nester/blob/main/docs/verification.md) bu üç sayıyı da kontrol edebilirsin. Analiz güncellemesinde ham kayıtlar ve tablolar aynı kaldı.
+
 ### Nasıl okunur?
 
 - **Kurallar**: `en_number` (*are / is*), `es_number` (*son / es*), `es_gender` (*nuevo / nueva*), `tr_harmony` (*-lar / -ler*), `hu_harmony` (*-ban / -ben*), `fi_harmony` (*-issa / -issä*).

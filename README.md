@@ -74,6 +74,8 @@ python3 -m venv .venv
 
 ## Projeyi nasıl okuyabilirsin?
 
+[6,2 puanı kendin hesapla](docs/verification.md). Hangi satırları seçtiğimi ve 18 model ailesine nasıl eşit ağırlık verdiğimi adım adım gösterdim. Aynı sayfada ilk deneyin özgün kodu ile güncel sürümü ayrı ayrı denetleyebilirsin.
+
 - **İlk kez bakıyorsan** [örnekli anlatımdan](guide/overview.md) başla. [Sonuç gezginini](guide/explorer.html) indirip tarayıcıda açarak ölçümleri çevrimdışı inceleyebilirsin.
 - **Deneyi inceleyeceksen** [tasarımı](docs/01_design.md), [SpreadBench’i](docs/09_spreadbench.md), [doz–yanıt çalışmasını](docs/research/K7_dose_response.md) ve [kural ile dili nasıl ayırdığımı](docs/research/K9_rule_or_language.md) oku.
 - **Koda gireceksen** [deney listesini](experiments/README.md), [araç kodunu](nester/tool/), [analizleri](analysis/) ve [sonuç dizinini](results/INDEX.md) birlikte kullan. [Belgelerin tamamını burada topladım](docs/README.md).

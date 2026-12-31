@@ -59,3 +59,26 @@ def test_grid_has_one_row_per_corrected_rule_and_marks_missing_cells(tmp_path):
     assert d["m"]["tr_harmony"]["tr_harmony"] == pytest.approx((20, 90)) and d["m"]["tr_harmony"]["hu_harmony"] == pytest.approx((0, 30)) and "es_gender" not in d["m"]["tr_harmony"]
     assert fh.grid(cells, tmp_path / "g.png") and (tmp_path / "g.png").stat().st_size > 5000
     assert not fh.grid(cells[:1], tmp_path / "tek.png")  # tek kuralı düzeltilmiş model için ızgara çizilmez
+
+
+@pytest.mark.parametrize("rate", [0.05, 0.90, 1.0])
+def test_repair_chart_fits_all_markers_and_labels(monkeypatch, tmp_path, rate):
+    rec = _rec(yon="onar")
+    for panel in rec["panels"].values():
+        panel["base"]["wrong"] = [rate] * len(panel["pairs"])
+    for panel in rec["seeds"]["0"]["after"].values():
+        panel["wrong"] = [rate] * len(panel["wrong"])
+
+    def check(fig, path):
+        fig.canvas.draw()
+        ax, renderer = fig.axes[0], fig.canvas.get_renderer()
+        assert ax.get_xlim()[1] == 25 if rate == 0.05 else ax.get_xlim()[1] > 100 * rate
+        assert max(ax.get_xticks()) <= 100
+        assert any("→" in txt.get_text() for txt in ax.texts)
+        for txt in ax.texts:
+            box = txt.get_window_extent(renderer)
+            assert box.x0 >= 0 and box.x1 <= fig.bbox.x1 and box.y0 >= 0 and box.y1 <= fig.bbox.y1
+        fh.plt.close(fig)
+
+    monkeypatch.setattr(fh, "save", check)
+    assert fh.repair([fh.summarize(rec)], tmp_path / "test.png")

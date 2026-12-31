@@ -9,6 +9,7 @@ düzeltmelerden önce kaydedilen öngörü dizilerinin özeti. Böylece klasör,
 
 Python dosyaları üç düzeyde karşılaştırılır: bayt bayt aynı; yalnız yorumlar ve belge dizgileri değişmiş; yalnız metinler (sayfa yazıları, iletiler) değişmiş.
 Bunu sözdizimi ağacı gösterir: her düzeyde işlemler, sayılar ve akış kilit anındakiyle aynı olmak zorundadır.
+Deney sonrası düzeltilen iki betik bu üç düzeyden ayrı raporlanır. Kilitli sürüm ve yayımlanan düzeltme tek tek doğrulanır.
 """
 from __future__ import annotations
 
@@ -21,6 +22,8 @@ import re
 import subprocess
 import sys
 import tomllib
+import zipfile
+import zlib
 from pathlib import Path
 
 import numpy as np
@@ -56,6 +59,15 @@ STEPS = (  # (adım, sürüm, GitHub'ın kaydettiği gönderme anı); anlar 28 A
 )
 DRAW = {"kaynak": "drand açık rastgelelik ağı, ana zincir", "tur": 6765006, "yayin_utc": "2026-12-27T14:20:00Z"}
 SAME, DOCS, TEXT, CHANGED, GONE = "aynı", "yalnız yorum ve belge dizgisi", "yalnız metin", "içerik değişmiş", "dosya yok"
+
+
+# Kilidin özeti kayıt dosyasından gelir. Buradaki özetler yalnız deney sonrası sürümler içindir.
+REVISED = "deney sonrası düzeltme (kilitli sürüm arşivde)"
+ARCHIVE = "preregistration/locked-analysis.zip"
+RELEASE_SHA256 = {
+    "analysis/doz.py": "318d6637852ee3b198e10b0312accfc3b837011cb4d7506567cef5a167d8c817",
+    "analysis/on_kayit_karar.py": "8bc00d59a2f2ee209559d21476c0ef3db8516226a9eed9af0c4ff2f0f80292d5"
+}
 
 
 def sha(data: bytes) -> str:
@@ -202,9 +214,27 @@ def build() -> dict:
             "ongoruler": dict(sorted(locks.items()))}
 
 
+def _audit_analysis(name: str, then: dict, root: Path) -> str:
+    """Arşivdeki özgün dosya eksik, bozuk veya kilitten farklıysa düzeltmeye onay verme."""
+    live = root / name
+    if not live.is_file() or not (root / ARCHIVE).is_file():
+        return GONE
+    if sha(live.read_bytes()) != RELEASE_SHA256[name]:
+        return CHANGED
+    try:
+        with zipfile.ZipFile(root / ARCHIVE) as archive:
+            if sorted(archive.namelist()) != sorted(RELEASE_SHA256) or archive.getinfo(name).file_size > 1_000_000:
+                return CHANGED
+            original = archive.read(name)
+    except (OSError, zipfile.BadZipFile, RuntimeError, EOFError, zlib.error):
+        return CHANGED
+    return REVISED if sha(original) == then["sha256"] and digests(name, original) == then else CHANGED
+
+
 def check(rec: dict, root: Path = ROOT) -> dict:
     """Bugünkü klasörün kayıtla karşılaştırması: kilitli dosyaların durumu ve öngörü dizilerinin aynılığı."""
-    files = {n: compare(n, d, root) for n, d in rec.get("dosyalar", {}).items()}
+    files = {n: _audit_analysis(n, d, root) if n in RELEASE_SHA256 and rec.get("kilit", {}).get("etiket") == TAG else compare(n, d, root)
+             for n, d in rec.get("dosyalar", {}).items()}
     forecasts = {}
     for n, d in rec.get("ongoruler", {}).items():
         path = root / current_path(n)
@@ -236,6 +266,13 @@ def markdown(rec: dict, now: dict) -> str:
           + (f" **İçeriği değişen dosya: {', '.join(f'`{n}`' for n in now['sorun'])}.**" if now["sorun"] else ""), "",
           "| Dosya | Durum | Kilit anındaki SHA-256 özetinin başı |", "|---|---|---|"]
     L += [f"| `{current_path(n)}` | {s} | `{rec['dosyalar'][n]['sha256'][:16]}` |" for n, s in now["dosyalar"].items()]
+    if count(REVISED):
+        L += ["", "### Deney sonrası düzeltmeler", "",
+              f"`{ARCHIVE}` içinde kilit anındaki iki betiği sakladım. Denetim, özgün dosyaları ön kayıttaki özetlerle, çalışan dosyaları da aşağıdaki özetlerle karşılaştırıyor.",
+              "", "- `analysis/doz.py` sabit dizilerde tanımsız kalan sıra uyumunu ve belirleme katsayısını hesaplamıyor. Aynı ondalık sayının tekrarında bile standart sapma yuvarlama nedeniyle sıfırdan büyük çıkabiliyordu.",
+              "- `analysis/on_kayit_karar.py` karşılaştırma tablosunu okuduktan sonra CSV dosyasını kapatıyor. Karar kuralları aynı.", "",
+              "| Çalışan sürüm | SHA-256 |", "|---|---|"]
+        L += [f"| `{name}` | `{digest}` |" for name, digest in RELEASE_SHA256.items()]
     L += ["", f"Ön kayıtta yalnız {EDITED_LINES[0]}. ve {EDITED_LINES[1]}. satır düzenlendi (belgenin nasıl hazırlandığını anlatan satır ve sınırlılıklar maddesinin son cümlesi); hipotezler, eşikler, "
           "kurallar ve ayarlar dahil diğer bütün satırlar aynıdır. Ayar dosyasında kura değeri dolduruldu. Klasörler taşındıktan sonra yalnız ön kayıt yolu eski konumuna eşlenerek karşılaştırılıyor. Diğer alanlarda açıklama satırları ve paketin tek cümlelik tanımı (`pyproject.toml`) bu karşılaştırmada sayılmaz.", "",
           "**Sınırlılık.** Bu kayıt, sürüm geçmişinin özetidir ve onun yerine geçen bağımsız bir kanıt değildir: sıranın kendisini yalnız bu klasördeki kayıtlar anlatır."]
@@ -255,7 +292,7 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit(f"{RECORD.relative_to(ROOT)} yok")
     now = check(rec)
     PAGE.write_text(markdown(rec, now), encoding="utf-8")
-    kinds = {s: sum(v == s for v in now["dosyalar"].values()) for s in (SAME, DOCS, TEXT, CHANGED, GONE)}
+    kinds = {s: sum(v == s for v in now["dosyalar"].values()) for s in (SAME, DOCS, TEXT, REVISED, CHANGED, GONE)}
     print(f"kilitli dosya: {len(now['dosyalar'])} (" + "; ".join(f"{k}: {v}" for k, v in kinds.items() if v) + f") · öngörü dizileri aynı olan hücre: {sum(s == SAME for s in now['ongoruler'].values())} / {len(now['ongoruler'])}")
     for n in now["sorun"]:
         print(f"  SORUN {n}: {(now['dosyalar'] | now['ongoruler'])[n]}")

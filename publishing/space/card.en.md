@@ -44,6 +44,8 @@ What happens to other answers when I fix one mistake? I built this demo so you c
 
 The starting table uses a separate set of words from the final evaluation. The two error rates can differ. The model weights on the Hub stay untouched.
 
+For a fair comparison, keep the model, rule and pair fixed. Compare the protected and unprotected runs on the same held-out words. [Reproduce the comparison](https://github.com/emirhanakcay001-ai/nester/blob/main/docs/verification.md#reproducing-the-comparison).
+
 [Source and study](https://github.com/emirhanakcay001-ai/nester) · [Standalone tool](https://huggingface.co/emirhanakcay/nester) · [Data](https://huggingface.co/datasets/emirhanakcay/nester-results) · [Two-minute film](https://youtu.be/CjfL27LStYc)
 
 ## Türkçe
@@ -55,6 +57,8 @@ Bir hatayı düzelttiğimde hangi cevaplar değişiyor? Burada aynı düzenlemey
 3. Tahmini ve sonucu karşılaştır. Korumanın ne kadar fark yarattığını görmek için korumasız denemeyi de açık bırak.
 
 İlk taramada ve son kontrolde farklı kelimeler kullanıyorum. Bu yüzden hata oranları farklı çıkabilir. Deneme, depodaki model ağırlıklarını değiştirmez.
+
+Korumanın etkisini görmek için modeli, kuralı ve kelime çiftini sabit tut. Korumalı ve korumasız denemeleri aynı sınama kelimelerinde karşılaştır. [Denetim ve örnek hesap](https://github.com/emirhanakcay001-ai/nester/blob/main/docs/verification.md).
 
 [Proje ve kaynak kodu](https://github.com/emirhanakcay001-ai/nester) · [Aracı indir](https://huggingface.co/emirhanakcay/nester) · [Ölçümler](https://huggingface.co/datasets/emirhanakcay/nester-results) · [İki dakikalık film](https://youtu.be/55f4mleSAms)
 

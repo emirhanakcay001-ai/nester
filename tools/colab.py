@@ -48,13 +48,14 @@ def worker_code(base: str = "/content/p") -> str:
     """Makinede çalışan işçinin kodu: sıradaki komutları birer birer (ya da yan yana) koşar."""
     return f"""
 import subprocess, time, os
+from pathlib import Path
 B = {base!r}
 done, running = 0, {{}}
 os.makedirs(B + '/gunluk', exist_ok=True)
 while True:
-    q = open(B + '/sira.txt').read().splitlines() if os.path.exists(B + '/sira.txt') else []
+    q = Path(B + '/sira.txt').read_text().splitlines() if os.path.exists(B + '/sira.txt') else []
     try:
-        k = max(1, int(open(B + '/kosut.txt').read().strip()))
+        k = max(1, int(Path(B + '/kosut.txt').read_text().strip()))
     except Exception:
         k = 1
     for i, (p, f) in list(running.items()):
@@ -64,7 +65,7 @@ while True:
             with open(B + f'/gunluk/{{i}}.log', 'a') as h:
                 h.write(f'CIKIS {{c}}\\n')
             with open(B + '/kosu.log', 'a') as g:
-                g.write(open(B + f'/gunluk/{{i}}.log').read())
+                g.write(Path(B + f'/gunluk/{{i}}.log').read_text())
             del running[i]
     while done < len(q) and len(running) < k:
         f = open(B + f'/gunluk/{{done}}.log', 'w')
@@ -72,7 +73,7 @@ while True:
         f.flush()
         running[done] = (subprocess.Popen(q[done], shell=True, cwd=B, stdout=f, stderr=subprocess.STDOUT), f)
         done += 1
-        open(B + '/baslayan.txt', 'w').write(str(done))
+        Path(B + '/baslayan.txt').write_text(str(done))
     time.sleep(2)
 """
 
@@ -122,7 +123,7 @@ def head_code(commit: str, base: str = "/content/p") -> str:
     if not re.fullmatch(r"[0-9a-f]{40}", commit):
         raise ValueError("sürüm 40 haneli özet olmalı")
     return (f"import os, subprocess\ng = {base!r} + '/.git'\nos.makedirs(g + '/objects', exist_ok=True)\nos.makedirs(g + '/refs', exist_ok=True)\n"
-            f"open(g + '/HEAD.tmp', 'w').write('{commit}\\n')\nos.replace(g + '/HEAD.tmp', g + '/HEAD')\n"
+            f"with open(g + '/HEAD.tmp', 'w') as f: f.write('{commit}\\n')\nos.replace(g + '/HEAD.tmp', g + '/HEAD')\n"
             f"print('KAYIT', subprocess.run(['git', 'rev-parse', 'HEAD'], cwd={base!r}, capture_output=True, text=True).stdout.strip())")
 
 
@@ -197,11 +198,11 @@ def upload_results(dirs: list[str]) -> None:
 def queue_code(lines: list[str], base: str = "/content/p") -> str:
     """Uzakta çalışan kod: kuyruğun BAŞLAMAMIŞ kısmını ``lines`` ile değiştirir; başlamış komutların satırlarına dokunmaz (dosya tek hamlede yer değiştirir)."""
     c = base64.b64encode(("\n".join(lines) + "\n").encode()).decode() if lines else ""
-    return (f"import base64, os\nq = {base!r} + '/'\n"
-            "n = int(open(q + 'baslayan.txt').read().strip() or 0) if os.path.exists(q + 'baslayan.txt') else 0\n"
-            "old = open(q + 'sira.txt').read().splitlines() if os.path.exists(q + 'sira.txt') else []\n"
+    return (f"import base64, os\nfrom pathlib import Path\nq = {base!r} + '/'\n"
+            "n = int(Path(q + 'baslayan.txt').read_text().strip() or 0) if os.path.exists(q + 'baslayan.txt') else 0\n"
+            "old = Path(q + 'sira.txt').read_text().splitlines() if os.path.exists(q + 'sira.txt') else []\n"
             f"new = base64.b64decode('{c}').decode().splitlines()\n"
-            "open(q + 'sira.tmp', 'w').write(''.join(x + '\\n' for x in old[:n] + new))\n"
+            "Path(q + 'sira.tmp').write_text(''.join(x + '\\n' for x in old[:n] + new))\n"
             "os.replace(q + 'sira.tmp', q + 'sira.txt')\n"
             "print('KUYRUK', n, len(new))")
 
@@ -212,7 +213,7 @@ def setup() -> None:
     upload_code()
     w = base64.b64encode(WORKER.encode()).decode()
     print(remote("import subprocess, base64, os\n"
-                 f"open('/content/isci.py', 'wb').write(base64.b64decode('{w}'))\n"
+                 f"with open('/content/isci.py', 'wb') as f: f.write(base64.b64decode('{w}'))\n"
                  "run = subprocess.run(['pgrep', '-f', '/content/isci.py'], capture_output=True).returncode == 0\n"
                  "None if run else subprocess.Popen(['python', '/content/isci.py'], start_new_session=True, env={**os.environ, 'HF_HUB_DISABLE_PROGRESS_BARS': '1', "
                  "'PYTHONUNBUFFERED': '1', 'PYTHONPATH': '/content/p'})\nprint('makine hazır')", 60).strip())
@@ -239,8 +240,11 @@ def fetch() -> list[str]:
 def poll_code(base: str = "/content/p") -> str:
     """Uzakta çalışan sayaç: biten komut sayısı ve kuyruğun boyu. İlk komut bitene dek kosu.log yoktur; o zaman biten 0'dır."""
     return (f"import os\nq = {base!r} + '/'\n"
-            "d = sum(l.startswith('CIKIS') for l in open(q + 'kosu.log', errors='ignore')) if os.path.exists(q + 'kosu.log') else 0\n"
-            "t = sum(1 for l in open(q + 'sira.txt') if l.strip()) if os.path.exists(q + 'sira.txt') else 0\n"
+            "d = t = 0\n"
+            "if os.path.exists(q + 'kosu.log'):\n"
+            "    with open(q + 'kosu.log', errors='ignore') as f: d = sum(l.startswith('CIKIS') for l in f)\n"
+            "if os.path.exists(q + 'sira.txt'):\n"
+            "    with open(q + 'sira.txt') as f: t = sum(1 for l in f if l.strip())\n"
             "print('SAY', d, t)")
 
 
@@ -444,10 +448,10 @@ def run_blocks(cmds: list[str], spec: str, done: int = 0, every: int = 180) -> i
         raise SystemExit(f"bölükler ({spec}) {len(cmds)} komutla uyuşmuyor")
     i = 0
     for n, k in parts:
-        remote(f"open('/content/p/kosut.txt', 'w').write('{k}')\nprint('koşut:', open('/content/p/kosut.txt').read())", 40)
+        remote(f"with open('/content/p/kosut.txt', 'w') as f: f.write('{k}')\nwith open('/content/p/kosut.txt') as f: print('koşut:', f.read())", 40)
         for c in cmds[i:i + n]:
             b = base64.b64encode((c + "\n").encode()).decode()
-            remote(f"import base64\nopen('/content/p/sira.txt', 'ab').write(base64.b64decode('{b}'))\nprint('eklendi')", 60)
+            remote(f"import base64\nwith open('/content/p/sira.txt', 'ab') as f: f.write(base64.b64decode('{b}'))\nprint('eklendi')", 60)
         i, done = i + n, done + n
         print(f"bölük: {n} komut, yan yana {k}; {done}. komut bitene dek bekleniyor ({time.strftime('%H:%M:%S')})", flush=True)
         watch(done, False, every)
@@ -465,7 +469,7 @@ def main() -> None:
         setup()
     elif cmd == "ekle":
         c = base64.b64encode((rest[0] + "\n").encode()).decode()
-        print(remote(f"import base64\nopen('/content/p/sira.txt', 'ab').write(base64.b64decode('{c}'))\nprint(open('/content/p/sira.txt').read())").strip())
+        print(remote(f"import base64\nwith open('/content/p/sira.txt', 'ab') as f: f.write(base64.b64decode('{c}'))\nwith open('/content/p/sira.txt') as f: print(f.read())").strip())
     elif cmd == "yukle":
         upload_code()
     elif cmd == "kayit":
@@ -481,7 +485,7 @@ def main() -> None:
                      f"{n}; echo --- süren; for f in $(ls -t /content/p/gunluk/*.log 2>/dev/null | head -8); do grep -q ^CIKIS $f || (head -1 $f | cut -c1-150; grep -v -i -e warn -e Loading $f | tail -1 | cut -c1-150); done; "
                      "nvidia-smi --query-gpu=memory.used,utilization.gpu,power.draw --format=csv,noheader', shell=True, capture_output=True, text=True).stdout)", 60).rstrip())
     elif cmd == "kosut":  # aynı anda kaç komut koşsun (büyük ekran kartlarında birkaç hücre yan yana sığar)
-        print(remote(f"open('/content/p/kosut.txt', 'w').write('{int(rest[0])}')\nprint('koşut:', open('/content/p/kosut.txt').read())", 40).strip())
+        print(remote(f"with open('/content/p/kosut.txt', 'w') as f: f.write('{int(rest[0])}')\nwith open('/content/p/kosut.txt') as f: print('koşut:', f.read())", 40).strip())
     elif cmd == "al":
         print("\n".join(fetch()))
     elif cmd == "nobet":

@@ -70,6 +70,8 @@ for name in ("forecast_rehearsal", "forecast_zero_step", "guess_without_model"):
 
 It prints 6.2, 8.4 and 11.5: the average error of the forecast after a 20-step rehearsal, of the forecast without any training, and of a guess that ignores the model, in points (wrong answers per hundred sentences), on 18 models the tool had never seen.
 
+After filtering, check that there are 327 groups from 34 edits in 18 families. Averaging all the rows directly gives more weight to edits with more groups. The [verification guide](https://github.com/emirhanakcay001-ai/nester/blob/main/docs/verification.md#reproducing-the-comparison) includes a check for each count. The analysis update did not change the raw records or the tables.
+
 ## How to read it
 
 - **Rules**: `en_number` (*are / is*), `es_number` (*son / es*), `es_gender` (*nuevo / nueva*), `tr_harmony` (*-lar / -ler*), `hu_harmony` (*-ban / -ben*), `fi_harmony` (*-issa / -issä*).

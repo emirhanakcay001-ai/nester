@@ -784,3 +784,17 @@ def test_landmarks_also_carry_the_loss_of_j():
     for sd in biased["final"]:
         biased["final"][sd]["groups"]["kardes"]["wrong_base"] += 20.0
     assert doz.landmarks([biased])[0]["groups"]["kardes"]["jloss_end"] == k["jloss_end"] and doz.landmarks([biased])[0]["groups"]["kardes"]["at_end"] < k["at_end"]
+
+
+def test_recovery_does_not_rank_a_constant_decimal_prediction(monkeypatch):
+    rows = [{"cell": i, "family": i % 3, "kind": "a", "f_wrong": 1.0, "end_wrong": i // 3} for i in range(12)]
+    monkeypatch.setattr(doz, "recovery_rows", lambda *_: rows)
+    monkeypatch.setattr(doz, "monotone_fit", lambda *_: ([0, 1], [0.1, 0.1]))
+    result = doz.recovery_skill([])
+    assert result["spearman_calibrated"] is None and result["spearman_prior"] is None
+    assert np.isfinite(result["r2_calibrated"]) and result["n"] == 12
+    for row in rows:
+        row["end_wrong"] = 0.1
+    flat = doz.recovery_skill([])
+    assert flat["mae_calibrated"] == 0.0 and "r2_calibrated" not in flat
+    assert doz._varies([0.1, np.nextafter(0.1, 1.0)])

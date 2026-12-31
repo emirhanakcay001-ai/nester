@@ -11,7 +11,7 @@ Bu klasör, projenin ilk doğrulayıcı deneyinin kayıtlarını tutar: sonuçla
 Geliştirme koşularında (`results/dev/`) deneyi kurarken sonuçlara baktım; hangi karşılaştırmanın anlamlı olduğunu orada gördüm. Böyle bir veriyle "kanıtlandı" denemez: insan, baktığı veriye uyan kuralı seçmiş olabilir. Doğrulayıcı deneyde sırayı tersine çevirdim:
 
 1. Önce ne beklediğimi, hangi sayıyla "doğrulandı" diyeceğimi ve tutmazsa ne yazacağımı yazdım: [`on_kayit.md`](on_kayit.md).
-2. Bu belgeyi, ayarları ve deney kodunu bir etiketle kilitledim (`on-kayit-1`). Kilitten sonra hiçbir hipotez, eşik, ayar ya da işlem değişmedi ([`kilit_kaydi.md`](kilit_kaydi.md)).
+2. Bu belgeyi, ayarları ve deney kodunu bir etiketle kilitledim (`on-kayit-1`). Deneyde kullandığım hipotezler, eşikler ve karar kuralları aynı. Deneyden sonra iki betiği düzelttim. Özgün sürümleri ayrı ayrı doğrulanabiliyor ([`kilit_kaydi.md`](kilit_kaydi.md)).
 3. Sınama kelimeleri, kilitten **sonra** yayımlanan ve kimsenin seçemeyeceği açık bir rastgele değerden üretildi.
 4. Modeller, projenin hiçbir aşamasında kullanılmamış modellerdi.
 5. Öngörüler düzeltmelerden önce kaydedildi; düzeltmeler ondan sonra koştu.

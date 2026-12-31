@@ -72,6 +72,8 @@ Use `make check` for the integrity checks and `make test` for the test suite. Ne
 
 ## Explore the repository
 
+[Reproduce the 6.2 point result](docs/verification.md#reproducing-the-comparison) from the public tables. The example shows how to select the rows, give all 18 families equal weight and check the original and revised analysis scripts separately.
+
 - [Experiments](experiments/README.md) and [analysis scripts](analysis/) lead to the [results index](results/INDEX.md). Only the two preregistered studies support the claims above.
 - The [tool](nester/tool/) runs the edit. The [data release](https://huggingface.co/datasets/emirhanakcay/nester-results) includes six tables with English column names.
 - The [guide](guide/overview.md), [offline explorer](guide/explorer.html) and [research notes](docs/README.md) are in Turkish. The [layout guide](docs/layout.md) maps the original paths to their current locations.

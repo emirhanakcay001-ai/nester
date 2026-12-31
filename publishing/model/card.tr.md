@@ -35,6 +35,8 @@ python -m nester.tool duzelt --model Qwen/Qwen3-0.6B-Base --kural es_gender --bi
 - Ekran kartı ilk tahmin için 64 joule, düzeltme için 3,4 kilojoule harcadı.
 - Temel modelin `da87bfb608c14b7cf20ba1ce41287e8de496c0cd` sürümünü kullandım. Uyarlayıcıyı ağırlıklarla birleştirip 32 bit duyarlıkla kaydettim.
 
+Canlı sayfada bu düzeltmeyi incelemek için Qwen3 0.6B’yi, İspanyolca cinsiyet uyumunu ve *bajo / baja* çiftini seç. Yukarıdaki sayılar son kontrol için ayırdığım kelimelerden geliyor. Analiz güncellemesinde model ağırlıkları ve uyarlayıcı aynı kaldı. [Denetim ve örnek hesap](https://github.com/emirhanakcay001-ai/nester/blob/main/docs/verification.md).
+
 ### Sınırlar
 
 Bu, 0,6 milyar parametreli bir taban model. Yalnız altı dilbilgisi kuralına baktım. Bilgi, akıl yürütme, uzun metin ve güvenlik üzerinde bir değerlendirme yapmadım. [Özgün modelin özelliklerini burada bulabilirsin](https://huggingface.co/Qwen/Qwen3-0.6B-Base).

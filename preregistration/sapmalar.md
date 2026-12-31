@@ -65,3 +65,12 @@ Deney ve çözümleme bittikten, hükümler yazıldıktan sonra projenin bütün
 3. **Ön kayıt.** `on_kayit.md` dosyasında yalnız iki satır değişti: belgenin nasıl hazırlandığını anlatan 3. satır ve sınırlılıklar maddesinin son cümlesi (124. satır). Diğer bütün satırlar kilit anındaki gibidir.
 4. **Kod özeti.** Özet, dosyaların baytlarından hesaplanır; yorum değişince o da değişir. Bu yüzden bugünkü dosyalar başka bir özet verir. Sonuç kayıtlarındaki özet (`47f1bc9bd64fea14`) kilit anındaki kodundur.
 5. **Çalışma notları.** `docs/research/` altındaki notlarda anlatım düzenlendi; koşudan önce yazılmış okuma kurallarının ölçütleri aynıdır.
+
+## 31 Aralık 2026 · Sonuçlar yayımlandıktan sonra
+
+Ön kaydı, ölçümleri, öngörüleri ve karar eşiklerini değiştirmedim. İki analiz betiğinin kilit günündeki sürümlerini [arşivde](locked-analysis.zip) sakladım. Özetleri [kilit kaydındaki](kilit_kaydi.json) değerlerle birebir eşleşiyor.
+
+- `analysis/doz.py` içinde, sıra korelasyonu ve R² için bir dizinin sabit olup olmadığını değerlerini doğrudan karşılaştırarak denetliyorum. Yuvarlama yüzünden bazen sıfırdan büyük çıkan standart sapma, sabit diziyi değişken gösteriyordu.
+- `analysis/on_kayit_karar.py` içinde CSV dosyasını satırlar okunduğunda kapatıyorum.
+
+[Denetim](kilit_kaydi.md) özgün betikleri ve çalışan sürümleri ayrı ayrı kontrol ediyor. Bu iki dosya, yalnızca metni değişenler arasında sayılmıyor.

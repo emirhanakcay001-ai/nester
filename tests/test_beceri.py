@@ -1,6 +1,10 @@
 """Öz sınama betiği: aile dışarıda bırakma, grup önceliği, ayarlı yoklama ve uyarı kurallarının sayımı (model gerekmez)."""
 import importlib.util
+import json
 from pathlib import Path
+
+import numpy as np
+import pytest
 
 spec = importlib.util.spec_from_file_location("beceri", Path(__file__).parents[1] / "analysis" / "beceri.py")
 bc = importlib.util.module_from_spec(spec)
@@ -69,3 +73,33 @@ def test_dose_at_end_differs_between_cells():
     assert D["cells"][0]["model"] == "Qwen3-0.6B-Base" and D["cells"][-1]["model"] == "mGPT"
     assert D["spearman_dose_vs_sibling_share"] < -0.9  # bu kurguda doz büyüdükçe kardeş payı küçülür
     assert "Doz denetimsizdi" in bc.markdown(bc.share_skill(bc.pair_rows(CELLS)), bc.warning_skill(bc.pair_rows(CELLS)), D)
+
+
+def test_constant_inputs_have_no_rank_and_never_emit_nan():
+    x = np.full(12, 0.1)
+    y = np.arange(12)
+    cells = np.zeros(12)
+    assert bc.scores(x, y, cells)["spearman"] is None
+    s = bc.scores(y, x, cells)
+    assert s["spearman"] is None and s["r2"] is None and s["n_cells_ranked"] == 0
+    rows = bc.pair_rows(CELLS)
+    for r in rows:
+        r["pred"] = 0.1
+    share = bc.share_skill(rows)
+    assert share["within_group"] and all(m["spearman"] is None for m in share["within_group"].values())
+    json.dumps([share, s], allow_nan=False)
+    assert "nan" not in bc.markdown(share, bc.warning_skill(rows)).lower()
+
+
+def test_tied_values_are_ranked_and_close_values_are_not_constants():
+    assert bc._spearman([3, 1, 1, 2], [1, 3, 3, 2]) == pytest.approx(-1)
+    assert bc._spearman([1.0, np.nextafter(1.0, 2.0)], [1, 2]) == pytest.approx(1)
+    assert bc._spearman([], []) is None and bc._spearman([1], [2]) is None
+
+
+def test_constant_dose_is_not_interpreted_as_a_negative_relation():
+    cells = [cell(str(i), "tr_harmony", 1, False) for i in range(4)]
+    d = bc.dose_spread(cells)
+    assert d["spearman_dose_vs_sibling_share"] is None
+    rows = bc.pair_rows(CELLS)
+    assert "doz büyüdükçe" not in bc.markdown(bc.share_skill(rows), bc.warning_skill(rows), d)

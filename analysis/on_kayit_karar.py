@@ -150,7 +150,8 @@ def bench(path: Path) -> dict:
     """Ana sınama takımı (model × görev başına): B1 korumasız düzeltme kardeşlere yayılıyor mu; B2 koruma, koruduğu biçimi tutuyor mu; B3 koruma yerel mi (taşma, kendi etkisinin altında mı)?"""
     if not path.is_file():
         return {"cells": []}
-    rows = list(csv.DictReader(path.open(encoding="utf-8")))
+    with path.open(encoding="utf-8") as stream:
+        rows = list(csv.DictReader(stream))
     out = []
     for key in sorted({(r["model"], r["task"]) for r in rows}):
         c = {r["contrast"]: {k: float(r[k]) if r[k] not in ("", None) else None for k in ("estimate", "lo", "hi")} | {"seeds": int(r["seeds"])} for r in rows if (r["model"], r["task"]) == key}

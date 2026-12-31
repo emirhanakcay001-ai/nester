@@ -3,6 +3,7 @@ import importlib.util
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 ROOT = Path(__file__).parents[1]
 spec = importlib.util.spec_from_file_location("kilit_kaydi", ROOT / "tools" / "kilit_kaydi.py")
@@ -70,3 +71,32 @@ def test_the_digest_does_not_depend_on_the_python_version():
     assert kk.tree_text(kk.ast.parse("def f():\n    pass")) == "Module([FunctionDef('f', arguments([], [], kwonlyargs=[], kw_defaults=[], defaults=[]), [Pass()], [], type_params=[])], [])"
     assert kk.tree_text(kk.ast.parse("class A:\n    x = ...")) == "Module([ClassDef('A', [], [], [Assign([Name('x', Store())], Constant(Ellipsis))], [], [])], [])"
     assert (kk.code_digest(kod)[:16], kk.code_digest(kod, texts=False)[:16]) == ("0563722ea4dac9fb", "4bb8b8acc4f2f6d9")
+
+
+@pytest.mark.parametrize("name", list(kk.RELEASE_SHA256))
+def test_analysis_release_requires_both_the_original_and_the_current_source(tmp_path, name):
+    import zipfile
+
+    rec = kk.read()
+    then = rec["dosyalar"][name]
+    working, archive = tmp_path / name, tmp_path / kk.ARCHIVE
+    for dest in [working, archive]:
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes((ROOT / dest.relative_to(tmp_path)).read_bytes())
+    with zipfile.ZipFile(archive) as z:
+        assert kk.digests(name, z.read(name)) == then
+    assert kk.compare(name, then, tmp_path) == kk.CHANGED  # eski karşılaştırma aynı kalır
+    assert kk._audit_analysis(name, then, tmp_path) == kk.REVISED
+    assert kk.check(rec)["dosyalar"][name] == kk.REVISED
+    working.write_bytes(working.read_bytes() + b"# x")
+    assert kk._audit_analysis(name, then, tmp_path) == kk.CHANGED
+    assert name in kk.check(rec, tmp_path)["sorun"]
+    working.write_bytes((ROOT / name).read_bytes())
+    with zipfile.ZipFile(archive, "w") as z:
+        for entry in kk.RELEASE_SHA256:
+            z.writestr(entry, (ROOT / entry).read_bytes())
+    assert kk._audit_analysis(name, then, tmp_path) == kk.CHANGED
+    archive.write_bytes(b"broken")
+    assert kk._audit_analysis(name, then, tmp_path) == kk.CHANGED
+    archive.unlink()
+    assert kk._audit_analysis(name, then, tmp_path) == kk.GONE

@@ -124,16 +124,16 @@ def test_guard_loss_is_zero_for_the_unchanged_model_and_positive_after_an_edit(s
 
     lora = LoRA(sess.lm, rank=1)
     p = sess.task.guard.prompts(sess.task.siblings[0])[:8]
-    assert float(editors.guard_loss(sess.lm, lora, p, sess.task.siblings[0])) == pytest.approx(0, abs=1e-6)
+    assert editors.guard_loss(sess.lm, lora, p, sess.task.siblings[0]).detach().item() == pytest.approx(0, abs=1e-6)
     assert any(r["free"].any() for r in sess.text["fit"][:3])
-    assert float(editors.text_loss(sess.lm, lora, sess.text["fit"][:3])) == pytest.approx(0, abs=1e-6)
+    assert editors.text_loss(sess.lm, lora, sess.text["fit"][:3]).detach().item() == pytest.approx(0, abs=1e-6)
     with torch.no_grad():
         for B in lora.params[1::2]:
             B.add_(torch.randn_like(B))
-    assert float(editors.guard_loss(sess.lm, lora, p, sess.task.siblings[0])) > 1e-5
+    assert editors.guard_loss(sess.lm, lora, p, sess.task.siblings[0]).detach().item() > 1e-5
     rows = sess.text["fit"][:3]  # dolgulu toplu hesap = cümle cümle dolgusuz hesap
-    one = [(float(editors.text_loss(sess.lm, lora, [r])), int(r["free"].sum())) for r in rows]
-    assert float(editors.text_loss(sess.lm, lora, rows)) == pytest.approx(sum(v * n for v, n in one) / sum(n for _, n in one), rel=1e-3)
+    one = [(editors.text_loss(sess.lm, lora, [r]).detach().item(), int(r["free"].sum())) for r in rows]
+    assert editors.text_loss(sess.lm, lora, rows).detach().item() == pytest.approx(sum(v * n for v, n in one) / sum(n for _, n in one), rel=1e-3)
     lora.remove()
 
 

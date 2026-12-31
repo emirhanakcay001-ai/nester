@@ -396,6 +396,12 @@ def fkey(source: str) -> str:
     return source if "@" in source else f"{source}@-" if source.startswith("adim") else f"{source}@{DEFAULT_MODE}"
 
 
+def _varies(values) -> bool:
+    """Sabit ondalık dizilerde bile kayan nokta yuvarlaması standart sapmayı pozitif gösterebilir."""
+    x = np.asarray(values)
+    return len(x) >= 2 and bool(np.isfinite(x).all() and np.any(x != x[0]))
+
+
 def _mae(a, b) -> float | None:
     a, b = np.asarray(a, float), np.asarray(b, float)
     return float(np.abs(a - b).mean()) if len(a) else None
@@ -430,11 +436,11 @@ def skill(tables: list[dict], D: float, key: str = "wrong", source: str = "ray",
     out = {"dose": D, "key": key, "source": source, "n": len(rows), "n_cells": len({r["cell"] for r in rows}), "n_families": len({r["family"] for r in rows}),
            "mae_forecast": _mae([r["forecast"] for r in rows], act), "mae_nochange": _mae(np.zeros(len(rows)), act), "mae_prior": _mae(prior, act),
            "mae_seed_ceiling": float(np.mean(ceil)) if ceil else None, "mean_abs_actual": float(np.abs(act).mean())}
-    if len(rows) >= 4 and np.std(act) > 0 and np.std([r["forecast"] for r in rows]) > 0:
+    if len(rows) >= 4 and _varies(act) and _varies([r["forecast"] for r in rows]):
         from scipy.stats import spearmanr
 
         out["spearman_forecast"] = float(spearmanr([r["forecast"] for r in rows], act).statistic)
-        out["spearman_prior"] = float(spearmanr(prior, act).statistic) if np.std(prior) > 0 else None
+        out["spearman_prior"] = float(spearmanr(prior, act).statistic) if _varies(prior) else None
     out["skill_vs_prior"] = 1 - out["mae_forecast"] / out["mae_prior"] if out["mae_prior"] else None
     by = {}
     for k in sorted({r["kind"] for r in rows}):
@@ -780,10 +786,10 @@ def forecast_skill(tables: list[dict], source: str = "lora1", unit: str = "wrong
            "mae_forecast": _mae(fc, act), "mae_prior": _mae(prior, act), "mae_nochange": _mae(np.zeros(len(rows)), act), "mae_seed_ceiling": float(np.mean(ceil)) if ceil else None,
            "mae_blend": _mae((fc + prior) / 2, act),  # karma: öngörü ile önceliğin eşit ağırlıklı ortalaması (ayarlanan sayı yok): modele bakmak, türün ortalamasına bir şey katıyor mu?
            "bias_forecast": float((fc - act).mean()), "mean_actual": float(act.mean())}
-    if len(rows) >= 4 and np.std(act) > 0 and np.std(fc) > 0:
+    if len(rows) >= 4 and _varies(act) and _varies(fc):
         from scipy.stats import spearmanr
 
-        out |= {"spearman_forecast": float(spearmanr(fc, act).statistic), "spearman_prior": float(spearmanr(prior, act).statistic) if np.std(prior) > 0 else None,
+        out |= {"spearman_forecast": float(spearmanr(fc, act).statistic), "spearman_prior": float(spearmanr(prior, act).statistic) if _varies(prior) else None,
                 "r2_forecast": float(1 - ((fc - act) ** 2).sum() / ((act - act.mean()) ** 2).sum()), "r2_prior": float(1 - ((prior - act) ** 2).sum() / ((act - act.mean()) ** 2).sum())}
     out["skill_vs_prior"] = 1 - out["mae_forecast"] / out["mae_prior"] if out["mae_prior"] else None
     if boot:
@@ -867,7 +873,7 @@ def calibrated_skill(tables: list[dict], source: str = "lora1", yon: str = "ters
             pri_r[i], pri_w[i] = act_r[same].mean(), act_w[same].mean()
     raw_w = np.array([curve_wrong(r, v) for r, v in zip(rows, x)])
     cal_w = np.array([curve_wrong(r, v) for r, v in zip(rows, cal_r)])
-    r2 = lambda p, a: float(1 - ((p - a) ** 2).sum() / ((a - a.mean()) ** 2).sum()) if np.std(a) > 0 else None
+    r2 = lambda p, a: float(1 - ((p - a) ** 2).sum() / ((a - a.mean()) ** 2).sum()) if _varies(a) else None
     return {"source": fkey(source), "yon": yon, "n": len(rows), "n_cells": len({r["cell"] for r in rows}), "n_families": len({r["family"] for r in rows}),
             "received": {"mae_raw": _mae(x, act_r), "mae_calibrated": _mae(cal_r, act_r), "mae_prior": _mae(pri_r, act_r), "r2_raw": r2(x, act_r), "r2_calibrated": r2(cal_r, act_r), "r2_prior": r2(pri_r, act_r)},
             "wrong": {"mae_raw": _mae(raw_w, act_w), "mae_raw_pairwise": _mae([r["f_wrong"] for r in rows], act_w), "mae_calibrated": _mae(cal_w, act_w), "mae_prior": _mae(pri_w, act_w),
@@ -912,10 +918,10 @@ def recovery_skill(tables: list[dict], source: str = "lora1", target: str = "end
     out = {"source": source, "target": target, "yon": yon, "n": len(rows), "n_cells": len({r["cell"] for r in rows}), "n_families": len({r["family"] for r in rows}),
            "mae_raw": _mae(x, act), "mae_calibrated": _mae(cal, act), "mae_prior": _mae(prior, act), "mae_nochange": _mae(np.zeros(len(rows)), act),
            "abs_error_q80": float(np.quantile(res, 0.8)), "abs_error_q90": float(np.quantile(res, 0.9))}
-    if np.std(act) > 0:
+    if _varies(act):
         from scipy.stats import spearmanr
 
-        out |= {"spearman_calibrated": float(spearmanr(cal, act).statistic) if np.std(cal) > 0 else None, "spearman_prior": float(spearmanr(prior, act).statistic) if np.std(prior) > 0 else None,
+        out |= {"spearman_calibrated": float(spearmanr(cal, act).statistic) if _varies(cal) else None, "spearman_prior": float(spearmanr(prior, act).statistic) if _varies(prior) else None,
                 "r2_calibrated": float(1 - ((cal - act) ** 2).sum() / ((act - act.mean()) ** 2).sum()), "r2_prior": float(1 - ((prior - act) ** 2).sum() / ((act - act.mean()) ** 2).sum())}
     return out
 
@@ -964,7 +970,7 @@ def locked_test(dev: list[dict], test: list[dict], cal: dict, source: str = "lor
         ceil = [abs(v - np.mean([x for j, x in enumerate(r[f"erase_{unit}_seeds"]) if j != i])) for r in T if len(r[f"erase_{unit}_seeds"]) > 1 for i, v in enumerate(r[f"erase_{unit}_seeds"])]
         out["erase"][unit] = {"mae_forecast": _mae(fc, act), "mae_prior": _mae(prior, act), "mae_blend": _mae((fc + prior) / 2, act), "mae_nochange": _mae(np.zeros(len(T)), act), "mae_seed_ceiling": float(np.mean(ceil)) if ceil else None,
                               "bias_forecast": float((fc - act).mean()), "forecast_beats_prior_in": int((np.abs(fc - act) < np.abs(prior - act)).sum()), "vs_prior": versus_prior(prior, fc, act, T)}
-        if len(T) >= 4 and np.std(act) > 0 and np.std(fc) > 0:
+        if len(T) >= 4 and _varies(act) and _varies(fc):
             from scipy.stats import spearmanr
 
             out["erase"][unit]["spearman_forecast"] = float(spearmanr(fc, act).statistic)
@@ -1062,7 +1068,7 @@ def early_curve(tables: list[dict], yon: str = "ters") -> dict:
     keys = sorted(common)
     from scipy.stats import spearmanr
 
-    r2 = lambda p, a: float(1 - ((p - a) ** 2).sum() / ((a - a.mean()) ** 2).sum()) if np.std(a) > 0 else None
+    r2 = lambda p, a: float(1 - ((p - a) ** 2).sum() / ((a - a.mean()) ** 2).sum()) if _varies(a) else None
     any_rows = [next(iter(R.values()))[k] for k in keys]
     act_r, act_w = np.array([r["erase_received"] for r in any_rows]), np.array([r["erase_wrong"] for r in any_rows])
     steps_of = lambda k: (lambda v: float(np.mean(v)) if v else None)([t["rehearsal_steps"].get(k.split("@")[1]) for t in tables if t["yon"] == yon and t.get("rehearsal_steps", {}).get(k.split("@")[1]) is not None]) if k.startswith("prova@") else (float(k[4:]) if k.startswith("adim") else 1.0)
@@ -1072,7 +1078,7 @@ def early_curve(tables: list[dict], yon: str = "ters") -> dict:
             continue
         fr, fw = np.array([R[k][q]["f_received"] for q in keys]), np.array([R[k][q]["f_wrong"] for q in keys])
         rows.append({"source": fkey(k), "label": label, "steps": steps_of(k), "n": len(keys), "n_cells": len({q[0] for q in keys}), "mae_received": _mae(fr, act_r), "r2_received": r2(fr, act_r),
-                     "spearman_received": float(spearmanr(fr, act_r).statistic) if np.std(fr) > 0 and np.std(act_r) > 0 else None, "mae_wrong": _mae(fw, act_w), "r2_wrong": r2(fw, act_w)})
+                     "spearman_received": float(spearmanr(fr, act_r).statistic) if _varies(fr) and _varies(act_r) else None, "mae_wrong": _mae(fw, act_w), "r2_wrong": r2(fw, act_w)})
     pri_r, pri_w = np.zeros(len(keys)), np.zeros(len(keys))
     for i, r in enumerate(any_rows):
         same = [j for j, q in enumerate(any_rows) if q["family"] != r["family"] and q["kind"] == r["kind"]] or [j for j, q in enumerate(any_rows) if q["family"] != r["family"]]
@@ -1115,10 +1121,10 @@ def landmark_skill(tables: list[dict], target: str = "at_end", source: str = "lo
             cal[i] = prior[i]
     out = {"target": target, "source": source, "dose": D, "n": len(rows), "n_cells": len({r["cell"] for r in rows}), "n_families": len({r["family"] for r in rows}),
            "mae_raw": _mae(fc, act), "mae_calibrated": _mae(cal, act), "mae_prior": _mae(prior, act), "mae_nochange": _mae(np.zeros(len(rows)), act)}
-    if len(rows) >= 4 and np.std(act) > 0 and np.std(fc) > 0:
+    if len(rows) >= 4 and _varies(act) and _varies(fc):
         from scipy.stats import spearmanr
 
-        out |= {"spearman_raw": float(spearmanr(fc, act).statistic), "spearman_prior": float(spearmanr(prior, act).statistic) if np.std(prior) > 0 else None}
+        out |= {"spearman_raw": float(spearmanr(fc, act).statistic), "spearman_prior": float(spearmanr(prior, act).statistic) if _varies(prior) else None}
     return out
 
 

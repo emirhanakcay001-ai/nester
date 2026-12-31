@@ -57,7 +57,8 @@ def lock(tool, cfg: dict) -> dict:
     if rec:
         files = kk.check(rec)
         return {"etiket": rec["kilit"]["etiket"], "etiket_kaydi": rec["kilit"]["kayit"][:7], "kod_ozeti": rec["kod_ozeti"], "degisen_kilitli_dosya": len(files["sorun"]),
-                "metni_duzenlenen": sum(v in (kk.DOCS, kk.TEXT) for v in files["dosyalar"].values()), "kura_yazildi": drawn}
+                "metni_duzenlenen": sum(v in (kk.DOCS, kk.TEXT) for v in files["dosyalar"].values()),
+                "sonradan_duzeltilen": sum(v == kk.REVISED for v in files["dosyalar"].values()), "kura_yazildi": drawn}
     tagged = bool(tool.git("tag", "--list", tool.TAG))
     paths = [*tool.LOCKED, str(cfg.get("karar", {}).get("hipotez_dosyasi", ""))]  # deney kodu, veri ve ön kayıt belgesi (ayar dosyasını resmî araç ayrıca denetler: yalnız kura satırı değişebilir)
     changed = len(git("diff", "--name-only", tool.TAG, "HEAD", "--", *[x for x in paths if x]).splitlines()) if tagged else None
@@ -220,7 +221,9 @@ def text(s: dict) -> str:
                 f"  kaydedilmemiş dosya: {D['kaydedilmemis']} · uzak depoya gönderilmemiş sürüm: {'bilinmiyor' if D['gonderilmemis'] is None else D['gonderilmemis']}", ""]
     out += ["Kilit (ön kayıt, ayarlar, deney kodu)",
             f"  kilit: {L['etiket'] or 'yok'}" + (f" = {L['etiket_kaydi']}" if L["etiket"] else "") + f" · kura değeri yazıldı: {yes(L['kura_yazildi'])}",
-            f"  kilitli dosyaların içeriği değişmedi: {yes(L['degisen_kilitli_dosya'] == 0) if L['etiket'] else '-'}" + (f" · yalnız metni düzenlenen: {L['metni_duzenlenen']}" if L.get("metni_duzenlenen") else ""),
+            (f"  kayıtsız değişiklik yok: {yes(L['degisen_kilitli_dosya'] == 0)} · deney sonrası düzeltme: {L['sonradan_duzeltilen']} (kilitli sürüm arşivde)"
+             if L.get("sonradan_duzeltilen") else f"  kilitli dosyaların içeriği değişmedi: {yes(L['degisen_kilitli_dosya'] == 0) if L['etiket'] else '-'}")
+            + (f" · yalnız metni düzenlenen: {L['metni_duzenlenen']}" if L.get("metni_duzenlenen") else ""),
             f"  kod özeti: {s['kod_ozeti']}" + (f" (kilit anında {L['kod_ozeti']})" if L.get("kod_ozeti") and L["kod_ozeti"] != s["kod_ozeti"] else ""), "",
             "Doğrulayıcı (asıl) deney",
             f"  aşama: {E['asama']}",
