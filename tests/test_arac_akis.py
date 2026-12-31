@@ -7,7 +7,7 @@ import pytest
 torch = pytest.importorskip("torch")
 pytest.importorskip("transformers")
 
-from nester.arac import __main__ as cli, akis, duzeltme as dz, enerji, olcum as o, rapor, teshis as th  # noqa: E402
+from nester.tool import __main__ as cli, akis, duzeltme as dz, enerji, olcum as o, rapor, teshis as th  # noqa: E402
 from nester.bench.tasks import Task  # noqa: E402
 from test_bench import toy  # noqa: E402, F401
 
@@ -50,7 +50,7 @@ def test_forecast_is_on_disk_before_the_edit_and_the_model_is_left_clean(kur, tm
     assert {"yoklama_ozgun", "prova_egitim", "prova_olcum", "egitim", "sinama_sonra"} <= set(e["evreler"])
     if not torch.cuda.is_available():
         assert e["toplam"]["ongoru_prova"]["joule"] is None  # sayaç yoksa sayı uydurulmaz
-    assert (tmp_path / "k_uyarlayici" / "adapter_model.safetensors").exists()
+    assert (tmp_path / "k_adapter" / "adapter_model.safetensors").exists()
 
 
 def test_zero_step_forecast_is_written_before_any_training_and_bad_requests_leave_no_adapter(kur, tmp_path, monkeypatch):
@@ -209,7 +209,7 @@ def test_report_says_what_the_record_says(tmp_path):
 
 def test_overflow_restarts_at_the_next_precision(kur, tmp_path, monkeypatch, capsys):
     """Model 16 bitte taşarsa araç kendiliğinden bir üst duyarlıkta baştan başlar; 32 bitte de taşıyorsa hata saklanmaz."""
-    from nester.arac import yukle as yk
+    from nester.tool import yukle as yk
 
     lm, _ = kur
     lm.n_parametre, acilan, asil = 1000, [], o.puanla

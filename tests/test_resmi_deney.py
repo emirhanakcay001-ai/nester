@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-SRC = Path(__file__).resolve().parent.parent / "araclar" / "resmi_deney.py"
+SRC = Path(__file__).resolve().parent.parent / "tools" / "resmi_deney.py"
 
 
 @pytest.fixture
@@ -14,14 +14,14 @@ def repo(tmp_path, monkeypatch):
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
     monkeypatch.setattr(m, "ROOT", tmp_path)
-    monkeypatch.setattr(m, "CFG", tmp_path / "resmi" / "resmi_deney.toml")
-    for d in ("resmi", "nester", "data", "araclar", "experiments", "analysis"):
+    monkeypatch.setattr(m, "CFG", tmp_path / "preregistration" / "resmi_deney.toml")
+    for d in ("preregistration", "nester", "data", "tools", "experiments", "analysis"):
         (tmp_path / d).mkdir()
     (tmp_path / "nester" / "a.py").write_text("x = 1\n")
-    (tmp_path / "resmi" / "on_kayit.md").write_text("kelime " * 200)
+    (tmp_path / "preregistration" / "on_kayit.md").write_text("kelime " * 200)
     run = lambda *a: subprocess.run(["git", *a], cwd=tmp_path, check=True, capture_output=True)
     run("init", "-q"), run("config", "user.email", "t@t"), run("config", "user.name", "t")
-    cfg = {"karar": {"hipotez_dosyasi": "resmi/on_kayit.md", "birincil_olcut": "x"}, "deney": {"modeller": ["m"], "gorevler": ["g"], "takim": "core", "tohum_sayisi": 5}, "kura": {"kaynak": "k", "deger": ""}}
+    cfg = {"karar": {"hipotez_dosyasi": "preregistration/on_kayit.md", "birincil_olcut": "x"}, "deney": {"modeller": ["m"], "gorevler": ["g"], "takim": "core", "tohum_sayisi": 5}, "kura": {"kaynak": "k", "deger": ""}}
 
     def write(c):
         t = "\n".join(f"[{s}]\n" + "\n".join(f"{k} = {v if isinstance(v, int) else str(v).replace(chr(39), chr(34)) if isinstance(v, list) else chr(34) + v + chr(34)}" for k, v in b.items()) for s, b in c.items())
@@ -51,7 +51,7 @@ def test_blank_template_is_rejected(repo):
     import tomllib
 
     m, *_ = repo
-    blank = tomllib.loads((SRC.parent.parent / "resmi" / "sablonlar" / "resmi_deney.toml").read_text())
+    blank = tomllib.loads((SRC.parent.parent / "preregistration" / "templates" / "resmi_deney.toml").read_text())
     assert len(m.problems(blank, "kilitle")) >= 6
 
 
@@ -61,7 +61,7 @@ def test_template_lines_do_not_count_as_the_written_text(repo):
     real = (SRC.parent.parent / m.TEMPLATE).read_text(encoding="utf-8")
     (m.ROOT / m.TEMPLATE).parent.mkdir(parents=True)
     (m.ROOT / m.TEMPLATE).write_text(real, encoding="utf-8")
-    f = m.ROOT / "resmi" / "on_kayit.md"
+    f = m.ROOT / "preregistration" / "on_kayit.md"
     must = [x for x in real.splitlines() if x.startswith("## ") and "kullanacaksan" not in x]
     assert len(must) == 9 and len(real.split()) > m.MIN_WORDS  # şablon tek başına eşiği aşıyor: yalnız kelime sayan denetim onu dolu sayardı
     f.write_text(real, encoding="utf-8")
@@ -107,17 +107,17 @@ def test_two_stages_predictions_must_be_committed_before_training(repo):
     ready = {**full, "kura": {"kaynak": "k", "deger": "42"}}
     assert m.problems(ready, "baslat") == []
     assert any("öngörü dosyası yok" in p for p in m.problems(ready, "egit"))
-    d = m.ROOT / m.OUT / "_ongoru"
+    d = m.ROOT / m.OUT / "_forecast"
     d.mkdir(parents=True)
     (d / "ongoruler.json").write_text("{}")
     assert any("kaydedilmemiş" in p for p in m.problems(ready, "egit"))
     run("add", "-A"), run("commit", "-qm", "öngörü")
     assert m.problems(ready, "egit") == []
     c = m.commands(ready, "ab12")
-    assert c["ongoru"] == ["python analysis/radar.py gram --models m --tasks g --out results/bench-confirm/_ongoru --data-seed ab12 --half", "python analysis/radar.py ongoru results/bench-confirm/_ongoru"]
+    assert c["ongoru"] == ["python analysis/radar.py gram --models m --tasks g --out results/bench-confirm/_forecast --data-seed ab12 --half", "python analysis/radar.py ongoru results/bench-confirm/_forecast"]
     assert c["egitim"][0] == "python -m nester.bench.run --models m --tasks g --suite core --seeds 100-104 --data-seed ab12 --status confirmatory --out results/bench-confirm --full-precision"
-    assert c["egitim"][1].endswith("--model m --task g --seeds 100-102 --data-seed ab12 --out results/bench-confirm/harita --panel-tasks h,k --yon onar")
-    assert c["egitim"][2].endswith("--model m2 --task g --seeds 100-102 --data-seed ab12 --out results/bench-confirm/harita --half")
+    assert c["egitim"][1].endswith("--model m --task g --seeds 100-102 --data-seed ab12 --out results/bench-confirm/map --panel-tasks h,k --yon onar")
+    assert c["egitim"][2].endswith("--model m2 --task g --seeds 100-102 --data-seed ab12 --out results/bench-confirm/map --half")
 
 
 def test_bad_optional_sections_are_reported(repo):
@@ -150,11 +150,11 @@ def test_dose_cells_forecast_first_then_path(repo):
     ready = {**full, "kura": {"kaynak": "k", "deger": "42"}}
     assert m.problems(ready, "baslat") == []
     c = m.commands(ready, "ab12")
-    assert c["ongoru"] == ["python experiments/k7_doz.py --model org/m --task g --seeds 100-102 --data-seed ab12 --out results/bench-confirm/doz --panel-tasks h,k --evre ongoru --prova 0.75",
-                           "python experiments/k7_doz.py --model org/m2 --task g --seeds 100-102 --data-seed ab12 --out results/bench-confirm/doz --yon onar --half --evre ongoru --prova 0.75"]
+    assert c["ongoru"] == ["python experiments/k7_doz.py --model org/m --task g --seeds 100-102 --data-seed ab12 --out results/bench-confirm/dose --panel-tasks h,k --evre ongoru --prova 0.75",
+                           "python experiments/k7_doz.py --model org/m2 --task g --seeds 100-102 --data-seed ab12 --out results/bench-confirm/dose --yon onar --half --evre ongoru --prova 0.75"]
     assert c["egitim"][1:] == [x.replace("--evre ongoru --prova 0.75", "--evre yol") for x in c["ongoru"]]
     assert any("doz öngörüleri yok" in p for p in m.problems(ready, "egit"))
-    d = m.ROOT / m.OUT / "doz"
+    d = m.ROOT / m.OUT / "dose"
     d.mkdir(parents=True)
     import json as js
 
@@ -194,7 +194,7 @@ def test_rehearsal_dose_is_the_same_everywhere():
     import doz
 
     load = lambda name, path: (lambda sp: (lambda mod: (sp.loader.exec_module(mod), mod)[1])(importlib.util.module_from_spec(sp)))(importlib.util.spec_from_file_location(name, path))
-    dn, m = load("denetim_arac", root / "araclar" / "denetim.py"), load("resmi_arac", SRC)
+    dn, m = load("denetim_arac", root / "tools" / "denetim.py"), load("resmi_arac", SRC)
     assert f"prova@{m.REHEARSAL}" in doz.PRIMARY and dn.REHEARSAL == m.REHEARSAL and m.REHEARSAL in doz.REHEARSAL_DOSES
 
 
@@ -220,12 +220,12 @@ def test_doz_cell_may_name_another_recipe_and_gets_its_own_folder(repo):
     full = {**cfg, "doz": {"hucreler": ["org/m | g | h | ters", "org/m | g | h | ters | lora:beta=0", "org/m | g | | onar | lora:rank=16,beta=0"], "tohum_sayisi": 3}}
     x = m.cells(full, "doz")
     assert [c["ok"] for c in x] == [True, True, True] and [c["spec"] for c in x] == ["", "lora:beta=0", "lora:rank=16,beta=0"]
-    assert [m.doz_dir(c) for c in x] == ["results/bench-confirm/doz", "results/bench-confirm/doz_beta0", "results/bench-confirm/doz_rank16beta0"]
-    assert m.doz_dirs(full) == ["results/bench-confirm/doz", "results/bench-confirm/doz_beta0", "results/bench-confirm/doz_rank16beta0"]
-    assert m.doz_files(x[1]) == ["results/bench-confirm/doz_beta0/m_g_ters.json", "results/bench-confirm/doz_beta0/m_g_ters.npz"]
+    assert [m.doz_dir(c) for c in x] == ["results/bench-confirm/dose", "results/bench-confirm/dose_beta0", "results/bench-confirm/dose_rank16beta0"]
+    assert m.doz_dirs(full) == ["results/bench-confirm/dose", "results/bench-confirm/dose_beta0", "results/bench-confirm/dose_rank16beta0"]
+    assert m.doz_files(x[1]) == ["results/bench-confirm/dose_beta0/m_g_ters.json", "results/bench-confirm/dose_beta0/m_g_ters.npz"]
     c = m.commands(full, "ab12")
-    assert c["ongoru"][1] == "python experiments/k7_doz.py --model org/m --task g --seeds 100-102 --data-seed ab12 --out results/bench-confirm/doz_beta0 --panel-tasks h --spec lora:beta=0 --evre ongoru --prova 0.75"
-    assert c["egitim"][-1].endswith("--out results/bench-confirm/doz_rank16beta0 --yon onar --spec lora:rank=16,beta=0 --evre yol") and "--spec" not in c["ongoru"][0]
+    assert c["ongoru"][1] == "python experiments/k7_doz.py --model org/m --task g --seeds 100-102 --data-seed ab12 --out results/bench-confirm/dose_beta0 --panel-tasks h --spec lora:beta=0 --evre ongoru --prova 0.75"
+    assert c["egitim"][-1].endswith("--out results/bench-confirm/dose_rank16beta0 --yon onar --spec lora:rank=16,beta=0 --evre yol") and "--spec" not in c["ongoru"][0]
     for bad in ("org/m | g | h | ters | beta=0", "org/m | g | h | ters | lora:beta=0; rm -rf x", "org/m | g | h | ters | lora:beta=0 | fazla"):
         assert any("doz.hucreler: anlaşılmadı" in p for p in m.problems({**cfg, "doz": {"hucreler": [bad], "tohum_sayisi": 3}}, "kilitle"))
     assert not m.cells({**cfg, "harita": {"hucreler": ["org/m | g | h | ters | lora:beta=0"]}})[0]["ok"]  # harita satırında tarif alanı yok
@@ -236,7 +236,7 @@ def test_locked_list_covers_the_scripts_that_produce_and_read_the_results():
     spec = importlib.util.spec_from_file_location("resmi_kilit", SRC)
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
-    for path in ("nester", "experiments/k7_doz.py", "analysis/doz.py", "analysis/k9_tablo.py", "analysis/on_kayit_karar.py", "data", "araclar/resmi_deney.py"):
+    for path in ("nester", "experiments/k7_doz.py", "analysis/doz.py", "analysis/k9_tablo.py", "analysis/on_kayit_karar.py", "data", "tools/resmi_deney.py"):
         assert path in m.LOCKED, path
     assert all((SRC.parent.parent / path).exists() for path in m.LOCKED)
 
@@ -252,7 +252,7 @@ def test_who_ran_each_step_is_required_and_recorded(repo, capsys):
         assert "--kim gerekli" in str(e.value)
     m.main(["denetle"])
     assert "Sıradaki adım" in capsys.readouterr().out
-    (m.ROOT / "resmi" / "on_kayit.md").write_text("kelime " * 201)  # kaydedilmemiş bir değişiklik: kilit onu kendi kaydıyla depoya alır
+    (m.ROOT / "preregistration" / "on_kayit.md").write_text("kelime " * 201)  # kaydedilmemiş bir değişiklik: kilit onu kendi kaydıyla depoya alır
     m.main(["kilitle", "--kim", "otomatik"])
     msg = subprocess.run(["git", "tag", "-l", "-n3", m.TAG], cwd=m.ROOT, capture_output=True, text=True).stdout
     assert m.WHO["otomatik"] in msg
@@ -278,7 +278,7 @@ def test_lock_refuses_uncommitted_locked_code_and_freezes_the_hypothesis_file(re
     run("tag", "-a", m.TAG, "-m", "x")
     ready = {**cfg, "kura": {"kaynak": "k", "deger": "42"}}
     assert m.problems(ready, "baslat") == []
-    (m.ROOT / "resmi" / "on_kayit.md").write_text("kelime " * 200 + "sonradan eklendi")
+    (m.ROOT / "preregistration" / "on_kayit.md").write_text("kelime " * 200 + "sonradan eklendi")
     assert any("değişen dosyalar" in p and "on_kayit.md" in p for p in m.problems(ready, "baslat"))
 
 
@@ -294,7 +294,7 @@ def test_a_cell_that_left_no_record_in_stage_one_can_be_declared_and_is_skipped(
     ready = {**full, "kura": {"kaynak": "k", "deger": "42"}}
     write(ready)
     m.main(["baslat", "--kim", "otomatik"])
-    d = m.ROOT / m.OUT / "doz"
+    d = m.ROOT / m.OUT / "dose"
     d.mkdir(parents=True, exist_ok=True)
     (d / "m_g_ters.json").write_text(js.dumps({"stages": [{"evre": "ongoru"}]}))
     (d / "m_g_ters.npz").write_text("x")
@@ -308,7 +308,7 @@ def test_a_cell_that_left_no_record_in_stage_one_can_be_declared_and_is_skipped(
     assert not (m.ROOT / m.SKIP).exists()
     m.main(["kosamadi", "--kim", "otomatik", "--hucre", "org/m2|g", "--neden", "model açılamadı: OSError"])
     rec = js.loads((m.ROOT / m.SKIP).read_text(encoding="utf-8"))
-    assert list(rec) == ["results/bench-confirm/doz/m2_g_ters.json"] and rec[list(rec)[0]]["bildiren"] == m.WHO["otomatik"] and "OSError" in rec[list(rec)[0]]["neden"]
+    assert list(rec) == ["results/bench-confirm/dose/m2_g_ters.json"] and rec[list(rec)[0]]["bildiren"] == m.WHO["otomatik"] and "OSError" in rec[list(rec)[0]]["neden"]
     assert any("bildirimi depoya kaydedilmemiş" in p for p in m.problems(ready, "egit"))
     run("add", "-A"), run("commit", "-qm", "koşamayan hücre")
     assert m.problems(ready, "egit") == []

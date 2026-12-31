@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-spec = importlib.util.spec_from_file_location("colab_arac", Path(__file__).parents[1] / "araclar" / "colab.py")
+spec = importlib.util.spec_from_file_location("colab_arac", Path(__file__).parents[1] / "tools" / "colab.py")
 cb = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cb)
 

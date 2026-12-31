@@ -11,7 +11,7 @@ ROOT = Path(__file__).parents[1]
 
 
 def load(name: str):
-    spec = importlib.util.spec_from_file_location(name, ROOT / "araclar" / f"{name}.py")
+    spec = importlib.util.spec_from_file_location(name, ROOT / "tools" / f"{name}.py")
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
     return m
@@ -31,13 +31,13 @@ def test_rehearsal_config_passes_the_gate_checks_except_the_real_files():
 
 def test_the_copy_is_a_fresh_repository_without_the_official_results(tmp_path):
     root = tmp_path / "proje"
-    for f in ("nester/a.py", "resmi/on_kayit.md", "resmi/kilit_kaydi.json", "results/dev/x.json", "results/bench-confirm/karar.md", ".venv/kitaplik.py", "modeller/agirlik.bin"):
+    for f in ("nester/a.py", "preregistration/on_kayit.md", "preregistration/kilit_kaydi.json", "results/dev/x.json", "results/bench-confirm/karar.md", ".venv/kitaplik.py", "models/agirlik.bin"):
         (root / f).parent.mkdir(parents=True, exist_ok=True)
         (root / f).write_text("x")
     names = lambda c: sorted(p.relative_to(c).as_posix() for p in c.rglob("*") if p.is_file() and ".git" not in p.relative_to(c).parts)  # noqa: E731
-    want = ["nester/a.py", "resmi/on_kayit.md", "results/dev/x.json"]
+    want = ["nester/a.py", "preregistration/on_kayit.md", "results/dev/x.json"]
     assert hp.make_copy(tmp_path / "k1", root) == "" and names(tmp_path / "k1") == want and (tmp_path / "k1" / ".git").is_dir()  # sürüm geçmişi olmayan klasör
-    (root / ".gitignore").write_text(".venv/\nmodeller/\n")
+    (root / ".gitignore").write_text(".venv/\nmodels/\n")
     git = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=root, check=True, capture_output=True, text=True).stdout.strip()  # noqa: E731
     git("init", "-q"), git("add", "-A"), git("commit", "-qm", "x"), git("tag", "on-kayit-1")
     assert hp.make_copy(tmp_path / "k2", root) == git("rev-parse", "HEAD") and names(tmp_path / "k2") == sorted([*want, ".gitignore"])

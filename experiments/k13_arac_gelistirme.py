@@ -1,9 +1,9 @@
 """K13: aracın yeni sürümü için geliştirme koşuları (keşif). Aynı hücrede birkaç tarif, aynı kelimeler ve aynı tohumlarla yan yana koşar.
 
-Hücre: model × kural × biçim × yön. Tarif: ``nester/arac/duzeltme.py`` (yalın tarif kilitli deneyin tarifidir; ötekiler ona hedefli koruma ekler).
+Hücre: model × kural × biçim × yön. Tarif: ``nester/tool/duzeltme.py`` (yalın tarif kilitli deneyin tarifidir; ötekiler ona hedefli koruma ekler).
 Her tarifin kaydı ayrı klasöre, kilitli deneyin kayıt biçiminde yazılır; ``analysis/doz.py`` bu kayıtları da okur.
 
-  python experiments/k13_arac_gelistirme.py --model Qwen/Qwen3-0.6B-Base --hucre en_number:be_present:ters --tarif yalin --tarif "kl4:koru_kl=4" --tohum 0-1 --out results/dev/k13_koruma
+  python experiments/k13_arac_gelistirme.py --model Qwen/Qwen3-0.6B-Base --hucre en_number:be_present:ters --tarif yalin --tarif "kl4:koru_kl=4" --tohum 0-1 --out results/dev/k13_protection
 
 ``--hucre`` birden çok kez verilebilir (model bir kez yüklenir). ``--kapsam``: kural (öteki biçimler serbest; yalnız başka kurallar korunur) ya da bicim
 (aynı kuralın öteki biçimleri de korunur). ``--koru``: hepsi (modelin bildiği bütün izlenen kurallar) ya da ``+`` ile kural adları.
@@ -43,7 +43,7 @@ def yaz(yol: Path, kayit: dict, dizi: dict[str, np.ndarray]) -> None:
 
 
 def main(argv: list[str] | None = None) -> None:
-    from nester.arac import SURUM, duzeltme as dz, olcum as o, yukle as yk
+    from nester.tool import SURUM, duzeltme as dz, olcum as o, yukle as yk
     from nester.manifest import manifest
 
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -66,7 +66,8 @@ def main(argv: list[str] | None = None) -> None:
     for h in a.hucre:
         kural, bicim, yon = (h.split(":") + ["", ""])[:3]
         for t in tarifler:
-            p = Path(a.out) / t.ad / f"{kisa}_{kural}_{yon or 'ters'}{'_' + bicim if bicim else ''}.json"
+            folder = {'yalin': 'plain', 'asim': 'overshoot', 'dar10': 'narrow10', 'doz4': 'dose4', 'doz4z': 'dose4z', 'ikisi': 'both', 'karma': 'mixed', 'kisa': 'short', 'tek4': 'single4', 'tek4p': 'single4p', 'tek4z': 'single4z'}.get(t.ad, t.ad)
+            p = Path(a.out) / folder / f"{kisa}_{kural}_{yon or 'ters'}{'_' + bicim if bicim else ''}.json"
             eski = json.loads(p.read_text()) if p.exists() else None
             eksik = [s for s in ts if not eski or str(s) not in eski["seeds"]]
             if eksik:

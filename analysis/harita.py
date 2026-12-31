@@ -6,7 +6,7 @@ Her çift için (dokunulan biçime oranla):
 Kuralın üyelerinde değişim, çiftin kendi özgün ayrımına bölünür (göreli); denetim çiftlerinde özgün ayrım sıfıra yakın olduğundan
 ham (logit) değişim dokunulan biçimin ham değişimine bölünür. İkisi de kaydedilir.
 
-Kullanım: python analysis/harita.py results/dev/k3_harita   → <kök>/ozet.json
+Kullanım: python analysis/harita.py results/dev/k3_map   → <kök>/ozet.json
 """
 from __future__ import annotations
 
@@ -233,4 +233,4 @@ def main(root: Path) -> None:
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1] if len(sys.argv) > 1 else "results/dev/k3_harita"))
+    main(Path(sys.argv[1] if len(sys.argv) > 1 else "results/dev/k3_map"))

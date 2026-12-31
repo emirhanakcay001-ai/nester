@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).parents[1]
-spec = importlib.util.spec_from_file_location("sayi_denetimi", ROOT / "araclar" / "sayi_denetimi.py")
+spec = importlib.util.spec_from_file_location("sayi_denetimi", ROOT / "tools" / "sayi_denetimi.py")
 sd = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(sd)
 

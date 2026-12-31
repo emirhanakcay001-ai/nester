@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-spec = importlib.util.spec_from_file_location("ekran_karti_provasi", Path(__file__).parents[1] / "araclar" / "ekran_karti_provasi.py")
+spec = importlib.util.spec_from_file_location("ekran_karti_provasi", Path(__file__).parents[1] / "tools" / "ekran_karti_provasi.py")
 ep = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ep)
 
@@ -28,7 +28,7 @@ def test_smoke_commands_mirror_the_official_ones_except_four_things():
         model = re.search(r"--models? (\S+)", o).group(1)
         back = re.sub(r"(--models?) \S+", lambda m: f"{m.group(1)} {model}", s)  # dört değişikliği geri al: resmî komutun kendisi çıkmalı
         back = back.replace("--seeds 100", re.search(r"--seeds 100-\d+", o).group(0)).replace(ep.SEED, seed)
-        back = back.replace(f"--out {ep.REMOTE}/doz", "--out results/bench-confirm/doz").replace(f"--out {ep.REMOTE}", "--out results/bench-confirm")
+        back = back.replace(f"--out {ep.REMOTE}/dose", "--out results/bench-confirm/dose").replace(f"--out {ep.REMOTE}", "--out results/bench-confirm")
         assert back == o
     joined = " ".join(smoke)
     assert seed not in joined and "results/" not in joined and ep.SEED != seed and joined.count(ep.SEED) == 3
@@ -39,7 +39,7 @@ def test_smoke_commands_mirror_the_official_ones_except_four_things():
 
 def test_adapt_refuses_a_command_it_does_not_understand():
     with pytest.raises(SystemExit, match="beklenen biçimde değil"):
-        ep.adapt("python x.py --model a --seeds 100-102 --out results/bench-confirm/doz", "m", ep.SEED, "results/bench-confirm/doz", "/content/prova/doz")  # kelime tohumu yok
+        ep.adapt("python x.py --model a --seeds 100-102 --out results/bench-confirm/dose", "m", ep.SEED, "results/bench-confirm/dose", "/content/prova/dose")  # kelime tohumu yok
     with pytest.raises(SystemExit, match="aynı olamaz"):
         ep.smoke_commands({"ongoru": [], "egitim": []}, ep.SEED)
 

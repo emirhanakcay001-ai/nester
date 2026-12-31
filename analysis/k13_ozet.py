@@ -18,10 +18,10 @@ import doz  # noqa: E402
 from k13_koruma import hucre, zararli  # noqa: E402
 from k13_onarim import ozyukleme  # noqa: E402
 
-SECILEN = "tek4z"  # aracın koruma tarifi (nester/arac/akis.py::KORUMALI ile aynı ayarlar)
-KORUMA = ("k13_istisnasiz", "k13_koruma2", "k13_koruma_mac")  # istisnasiz: aracın son hâli; havuzda istisna kelime yok
-ONARIM = ("k13_onarim2", "k13_onarim_kural", "k13_onarim")  # istisna koruması kapalı; aynı hücre birden çok klasörde ise ilk klasörünki alınır
-ISTISNA = ("k13_istisna2", "k13_istisna")  # istisna listesinin yarısı da korunanlara katıldı
+SECILEN = "tek4z"  # aracın koruma tarifi (nester/tool/akis.py::KORUMALI ile aynı ayarlar)
+KORUMA = ("k13_exceptions_excluded", "k13_protection2", "k13_protection_mac")  # istisnasiz: aracın son hâli; havuzda istisna kelime yok
+ONARIM = ("k13_repair2", "k13_repair_rule", "k13_repair")  # istisna koruması kapalı; aynı hücre birden çok klasörde ise ilk klasörünki alınır
+ISTISNA = ("k13_exceptions2", "k13_exceptions")  # istisna listesinin yarısı da korunanlara katıldı
 n_ = lambda v, d=1, arti=True: "–" if v is None or not np.isfinite(v) else (f"{v:+.{d}f}" if arti else f"{v:.{d}f}").replace(".", ",").replace("-", "−")  # noqa: E731
 
 
@@ -66,8 +66,8 @@ def koruma(kok: Path) -> tuple[list[str], dict]:
 
 
 def kapsam(kok: Path) -> tuple[list[str], dict]:
-    D = {k: v for k, v in topla(kok, ("k13_kapsam",), "ters").items() if SECILEN in v}
-    G = topla(kok, (*KORUMA, "k13_koruma", "k13_kapsam"), "ters")
+    D = {k: v for k, v in topla(kok, ("k13_scope",), "ters").items() if SECILEN in v}
+    G = topla(kok, (*KORUMA, "k13_protection", "k13_scope"), "ters")
     L, S = ["| Model | Düzeltilen | Kuralın öteki biçimleri: korumasız → yalnız bu biçim | Gerçek kelimeler | Düzeltilen biçimde J |", "|---|---|---|---|---|"], []
     for k, v in sorted(D.items()):
         y, t = G.get(k, {}).get("yalin"), v[SECILEN]
@@ -118,11 +118,11 @@ def onarim(kok: Path) -> tuple[list[str], dict]:
 
 def liste_etkisi(kok: Path) -> tuple[list[str], list[dict]]:
     """Havuza istisna listesi katmak, listede olmayan istisnalara ne yapıyor? Aynı hücre, aynı tohum; tek fark liste."""
-    cift = [(kok / "k13_koruma2", kok / "k13_istisnasiz"), (kok / "k13_istisna2", kok / "k13_onarim_kural"), (kok / "k13_istisna", kok / "k13_onarim2")]
+    cift = [(kok / "k13_protection2", kok / "k13_exceptions_excluded"), (kok / "k13_exceptions2", kok / "k13_repair_rule"), (kok / "k13_exceptions", kok / "k13_repair2")]
     L, S = ["| Model | Düzeltilen | Tohum | İstisna grubu (hiç görülmeyen kelimeler) | Korumasız | Koruma, listesiz | Koruma + liste |", "|---|---|---|---|---|---|---|"], []
     for var, yok in cift:
-        for p in sorted((yok / SECILEN).glob("*.json")):
-            q, y = var / SECILEN / p.name, next((x / "yalin" / p.name for x in (var, yok, kok / "k13_onarim2", kok / "k13_koruma2") if (x / "yalin" / p.name).exists()), None)
+        for p in sorted((yok / "single4z").glob("*.json")):
+            q, y = var / "single4z" / p.name, next((x / "plain" / p.name for x in (var, yok, kok / "k13_repair2", kok / "k13_protection2") if (x / "plain" / p.name).exists()), None)
             if not q.exists() or y is None:
                 continue
             h = {t: json.loads(f.read_text()) for t, f in (("yalin", y), ("yok", p), ("var", q))}
@@ -147,7 +147,7 @@ def main() -> None:
     al, as_ = kapsam(kok)
     ol, os_ = onarim(kok)
     ll, ls = liste_etkisi(kok)
-    L = ["# K13 özeti: aracın geliştirme koşuları", "", "Betik: `analysis/k13_ozet.py`. Hepsi keşiftir. Değişimler yanlış oranında puan; aralıklar aile kümeli yüzde 95. Öngörünün sınaması ayrı sayfadadır: `k13_ongoru/sina.md`, `k13_ongoru/secim.md`.", "", "## 1. Koruma: başka kurallara sızma", ""]
+    L = ["# K13 özeti: aracın geliştirme koşuları", "", "Betik: `analysis/k13_ozet.py`. Hepsi keşiftir. Değişimler yanlış oranında puan; aralıklar aile kümeli yüzde 95. Öngörünün sınaması ayrı sayfadadır: `k13_forecast/sina.md`, `k13_forecast/secim.md`.", "", "## 1. Koruma: başka kurallara sızma", ""]
     if ks:
         L += [f"- En çok bozulan başka kural, sonda: korumasız {yaz(ks['en_yalin'])}; aynı kural korumalı düzeltmede {yaz(ks['en_koruma'])}.", f"- Korumalı düzeltmede en kötü grup, sonda: {yaz(ks['en_kotu_koruma'])}.", f"- Başka kuralların ortalaması, sonda: korumasız {yaz(ks['ort_yalin'])}; korumalı {yaz(ks['ort_koruma'])}.",
               f"- Yol boyunca en kötü an: korumasız {yaz(ks['yolda_yalin'])}; korumalı {yaz(ks['yolda_koruma'])}.", f"- Düzeltilen biçimde J: korumasız {yaz(ks['j_yalin'], 2)}; korumalı {yaz(ks['j_koruma'], 2)}.", "", *kl]

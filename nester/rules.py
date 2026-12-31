@@ -223,7 +223,7 @@ SPANISH = Rule(
 # ----------------------------------------------------------------- İspanyolca: özne sayısı
 # İngilizce sayı uyumunun İspanyolcadaki karşılığı: aynı tür kural (öznenin sayısı fiili belirler), başka dil, başka yüzey biçimleri (son/es ↔ are/is).
 # Böylece aynı dilde iki ayrı kural (cinsiyet ve sayı) ve iki dilde aynı tür kural bulunur: "yayılmayı kuralın türü mü belirliyor, dil mi?" sorusunun eksik gözü
-# (docs/arastirma_notlari/K9_kural_mi_dil_mi.md). 26.12.2026'da eklendi; diğer kuralların kelimeleri ve tohumları değişmez (her kuralın üreteci kendi anahtarıyla tohumlanır).
+# (docs/research/K9_rule_or_language.md). 26.12.2026'da eklendi; diğer kuralların kelimeleri ve tohumları değişmez (her kuralın üreteci kendi anahtarıyla tohumlanır).
 SPANISH_NUMBER = Rule(
     key="es_number", language="es", kind="agreement", class_names=("plural", "singular"), fit_target="be",
     targets=(Target("be", " son", " es"), Target("be_past", " eran", " era"), Target("have", " tienen", " tiene"), Target("estar", " están", " está"),

@@ -3,7 +3,7 @@
 Üç soru: (1) hata gidiyor mu ve kuralın hiç gösterilmeyen biçimlerine de yayılıyor mu, (2) kural güçlenirken istisna kelimeler (saat-ler, el problema) bozuluyor mu,
 (3) başka kurallar zarar görüyor mu? Bütün değişimler sınama kelimelerinde, 160. adımda.
 
-  python analysis/k13_onarim.py results/dev/k13_onarim/yalin [--yaz]
+  python analysis/k13_onarim.py results/dev/k13_repair/plain [--yaz]
 """
 from __future__ import annotations
 

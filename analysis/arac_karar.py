@@ -1,9 +1,9 @@
-"""Araç sınamasının hükümleri (resmi/arac/on_kayit.md). Eşikler ve kurallar burada, kilitten önce yazılmıştır; sonuç görülünce değişmez.
+"""Araç sınamasının hükümleri (preregistration/tool/on_kayit.md). Eşikler ve kurallar burada, kilitten önce yazılmıştır; sonuç görülünce değişmez.
 
 Her sayı ``experiments/k14_arac_sinamasi.py`` kayıtlarından hesaplanır. Birim: model ailesi. Önce hücre içinde tohumlar, sonra aile içinde hücreler ortalanır;
 aralık, aile ortalamalarının t aralığıdır (yüzde 95). Aileler birbirinden bağımsız eğitilmiş modellerdir; tohumlar ve gruplar değildir.
 
-  python analysis/arac_karar.py results/arac-sinama --yaz      hükümler: karar.json, karar.md
+  python analysis/arac_karar.py results/tool-evaluation --yaz      hükümler: karar.json, karar.md
   python analysis/arac_karar.py --benzet 10                     geliştirme verisinden örneklenmiş sahte sınamalarda kuralların tutma sıklığı (güç)
 """
 from __future__ import annotations
@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "analysis")]
 
 from nester.stats import holm  # noqa: E402
+from tools.layout import current_path  # noqa: E402
 
 EN_AZ_AILE = 4  # bir hüküm için en az bu kadar aile; yoksa "ölçülemedi"
 BILIYOR = 0.5
@@ -270,7 +271,7 @@ def md(h: dict, h2: dict | None = None, h3: dict | None = None, yok: list[str] |
         return f"sıfır adım %{ara(x['sifir_orani'], 1, 100, False)}; prova %{ara(x['prova_orani'], 1, 100, False)} (yalın düzeltme ve sınamanın enerjisine oranla)"
 
     k = h["kapsam"]
-    L = ["# Araç sınaması: hükümler", "", "Betik: `analysis/arac_karar.py`; kurallar `resmi/arac/on_kayit.md`. Aralıklar yüzde 95, birim model ailesi.", "", "| | Hipotez | Hüküm | Sayılar |", "|---|---|---|---|"]
+    L = ["# Araç sınaması: hükümler", "", "Betik: `analysis/arac_karar.py`; kurallar `preregistration/tool/on_kayit.md`. Aralıklar yüzde 95, birim model ailesi.", "", "| | Hipotez | Hüküm | Sayılar |", "|---|---|---|---|"]
     holm_p = lambda a: "" if "p_holm" not in h[a] or h[a]["hukum"] == "ölçülemedi" else f"; Holm düzeltmeli p {'< 0,001' if h[a]['p_holm'] < 0.001 else '= ' + say(h[a]['p_holm'], 3)}"  # noqa: E731
     L += [f"| {a}{' (birincil)' if a in BIRINCIL else ''} | {ADLAR[a]} | **{h[a]['hukum']}** | {ayrinti(a)}{holm_p(a)} |" for a in ADLAR]
     L += ["", f"Kayıt: {k['kayit']}; giriş koşulunu geçen: {k['gecerli']}; aile: {len(k['aile'])} ({', '.join(k['aile'])}).", f"Giriş koşulunu geçemeyen hücreler: {'; '.join(k['gecemeyen']) or 'yok'}.", f"Kart: {', '.join(k['kart'])}." + (f" 16 bitten başka duyarlıkta koşanlar: {'; '.join(k['duyarlik'])}." if k["duyarlik"] else "")]
@@ -294,7 +295,7 @@ def md(h: dict, h2: dict | None = None, h3: dict | None = None, yok: list[str] |
 
 def benzet(n_aile: int, tekrar: int = 400) -> dict[str, float]:
     """Öngörü hipotezlerinin gücü: geliştirme ailelerinden (aile-dışı hatalarıyla) yerine koyarak ``n_aile`` aile çekilir, A1–A3 kuralları uygulanır."""
-    from nester.arac import ongoru as g
+    from nester.tool import ongoru as g
 
     t = g.Tablo.oku()
     o = {d: t.ongorucu(d, "son", "ters") for d in g.DUZEYLER}
@@ -327,8 +328,8 @@ def main(argv: list[str] | None = None) -> None:
         return
     R = oku(a.kok)
     h, h2, h3 = hukumler(R), hukumler(R, birlesik_aile), hukumler([r for r in R if aile(r["model"]) not in YAKIN])
-    ayar = tomllib.loads((ROOT / "resmi/arac/arac_sinamasi.toml").read_text(encoding="utf-8"))
-    yok = kayitsiz(R, ayar["hucre"]) if (ROOT / ayar["cikti"]).resolve() == a.kok.resolve() else None  # yalnız asıl sınamanın klasöründe sorulur
+    ayar = tomllib.loads((ROOT / "preregistration/tool/arac_sinamasi.toml").read_text(encoding="utf-8"))
+    yok = kayitsiz(R, ayar["hucre"]) if (ROOT / current_path(ayar["cikti"])).resolve() == a.kok.resolve() else None  # yalnız asıl sınamanın klasöründe sorulur
     m = md(h, h2, h3, yok)
     print(m)
     if a.yaz:

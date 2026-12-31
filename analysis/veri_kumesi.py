@@ -29,10 +29,10 @@ sys.path[:0] = [str(ROOT), str(ROOT / "analysis")]
 
 import arac_karar as K  # noqa: E402
 import doz  # noqa: E402
-from nester.arac import olcum as o  # noqa: E402
+from nester.tool import olcum as o  # noqa: E402
 from nester.rules import RULES  # noqa: E402
 
-SINAMA, DENEY, TABLO = ROOT / "results/arac-sinama", ROOT / "results/bench-confirm", ROOT / "nester/arac/ongoru_tablosu.npz"
+SINAMA, DENEY, TABLO = ROOT / "results/tool-evaluation", ROOT / "results/bench-confirm", ROOT / "nester/tool/ongoru_tablosu.npz"
 KURAL = {"tr_harmony": "Turkish vowel harmony", "hu_harmony": "Hungarian vowel harmony", "fi_harmony": "Finnish vowel harmony", "en_number": "English number agreement",
          "es_gender": "Spanish gender agreement", "es_number": "Spanish number agreement"}
 YON, KAPSAM = {"onar": "repair", "ters": "reverse"}, {"kural": "rule", "bicim": "form only"}
@@ -118,7 +118,7 @@ def bolucu(model: str) -> SimpleNamespace:
     """Yalnız kelime bölücü: önce proje arşivinden, yoksa Hugging Face'ten."""
     from transformers import AutoTokenizer
 
-    yer = ROOT / "modeller" / model
+    yer = ROOT / "models" / model
     t = AutoTokenizer.from_pretrained(str(yer) if (yer / "config.json").is_file() else model)
     return SimpleNamespace(encode_continuation=lambda s: t(s, add_special_tokens=False).input_ids)
 
@@ -161,7 +161,7 @@ def butun_ogeler(kok: Path = SINAMA) -> pd.DataFrame:
 def ilk_deney(kok: Path = DENEY) -> pd.DataFrame:
     """İlk deneyin yolları: grubun yanlışı düzeltmenin dört anında ne kadar arttı? J: ayırt etme gücü (1 tam, 0 yok)."""
     out = []
-    for p in sorted((kok / "doz").glob("*_ters.json")):
+    for p in sorted((kok / "dose").glob("*_ters.json")):
         r, Z = doz.load(p)
         for t in doz.landmarks([doz.cell_table(r, Z)]):
             bas = {"cell": f"{t['model']}|{t['task']}|{t['dokun']}", "model": t["model"], "family": t["family"], "edited_rule": t["task"], "edited_form": bicim(t["task"], t["dokun"]), "direction": "reverse", "seeds": t["n_seeds"]}

@@ -2,7 +2,7 @@
 
 Sınama takımının oturum kaydındaki ``n_params``, bellekteki bütün ağırlıkları sayar. 16 bitlik oturumlarda çıkış katmanı 32 bite kopyalandığı için
 (``nester/model.py``), giriş ve çıkış matrisi ortak olan modellerde bu matris iki kez sayılmış olur (ör. gpt2: 124 yerine 163 milyon). Gösterimde
-kayıttaki sayı yerine buradaki tablo kullanılır; kayıtlar değiştirilmez. Tablo, ``modeller/`` altındaki ağırlık dosyalarından sayılarak doğrulandı.
+kayıttaki sayı yerine buradaki tablo kullanılır; kayıtlar değiştirilmez. Tablo, ``models/`` altındaki ağırlık dosyalarından sayılarak doğrulandı.
 """
 from __future__ import annotations
 

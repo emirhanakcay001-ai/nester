@@ -2,7 +2,7 @@
 import importlib.util
 from pathlib import Path
 
-spec = importlib.util.spec_from_file_location("belge_denetimi", Path(__file__).parents[1] / "araclar" / "belge_denetimi.py")
+spec = importlib.util.spec_from_file_location("belge_denetimi", Path(__file__).parents[1] / "tools" / "belge_denetimi.py")
 bd = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(bd)
 
@@ -13,9 +13,9 @@ def test_only_local_links_are_taken_and_suffixes_are_dropped():
 
 
 def test_ticked_paths_need_a_project_folder_and_no_placeholder():
-    text = ("`results/dev/k7_ozet.md` ve `python analysis/doz.py karsilastir results/dev/a results/dev/b` ile `araclar/resmi_deney.py::LOCKED`; "
-            "`<kök>/karar.md`, `results/dev/k7_doz_*`, `nester.bench.run`, `--out results/x…`, `a/b`, `docs/09_SPREADBENCH.md.` `resmi/on_kayit.md:75`")
-    assert bd.tick_paths(text) == ["results/dev/k7_ozet.md", "analysis/doz.py", "results/dev/a", "results/dev/b", "araclar/resmi_deney.py", "docs/09_SPREADBENCH.md", "resmi/on_kayit.md"]
+    text = ("`results/dev/k7_ozet.md` ve `python analysis/doz.py karsilastir results/dev/a results/dev/b` ile `tools/resmi_deney.py::LOCKED`; "
+            "`<kök>/karar.md`, `results/dev/k7_dose_*`, `nester.bench.run`, `--out results/x…`, `a/b`, `docs/09_spreadbench.md.` `preregistration/on_kayit.md:75`")
+    assert bd.tick_paths(text) == ["results/dev/k7_ozet.md", "analysis/doz.py", "results/dev/a", "results/dev/b", "tools/resmi_deney.py", "docs/09_spreadbench.md", "preregistration/on_kayit.md"]
 
 
 def _tree(tmp_path) -> list[Path]:
@@ -29,10 +29,10 @@ def _tree(tmp_path) -> list[Path]:
 
 
 def test_documents_are_the_markdown_files_of_the_project(tmp_path):
-    for f in ("README.md", "docs/a.md", "docs/a.txt", "docs/calisma_gunlugu.md", "results/dev/ozet.md", "modeller/org/m/README.md", ".venv/lib/x.md", "nester.egg-info/y.md", "resmi/on_kayit.md"):
+    for f in ("README.md", "docs/a.md", "docs/a.txt", "docs/lab_log.md", "results/dev/ozet.md", "models/org/m/README.md", ".venv/lib/x.md", "nester.egg-info/y.md", "preregistration/on_kayit.md"):
         (tmp_path / f).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / f).write_text("x")
-    assert [d.relative_to(tmp_path).as_posix() for d in bd.documents(tmp_path)] == ["README.md", "docs/a.md", "resmi/on_kayit.md"]  # sürüm geçmişi istemez
+    assert [d.relative_to(tmp_path).as_posix() for d in bd.documents(tmp_path)] == ["README.md", "docs/a.md", "preregistration/on_kayit.md"]  # sürüm geçmişi istemez
 
 
 def test_missing_references_are_found_once_each(tmp_path):
@@ -68,4 +68,4 @@ def test_a_table_split_by_a_blank_line_is_found(tmp_path):
 def test_this_repository_has_no_dangling_reference():
     a = bd.audit(bd.documents(), bd.ROOT, bd.exceptions())
     assert a["eksik"] == [] and a["gereksiz_istisna"] == [] and a["bolunmus_tablo"] == [], a
-    assert a["belge_sayisi"] >= 20 and not any(str(d).endswith("calisma_gunlugu.md") for d in bd.documents())
+    assert a["belge_sayisi"] >= 20 and not any(str(d).endswith("lab_log.md") for d in bd.documents())

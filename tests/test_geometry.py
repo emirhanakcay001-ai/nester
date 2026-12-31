@@ -1,4 +1,4 @@
-"""docs/05_MATEMATIK.md içindeki önermelerin sayısal denetimi."""
+"""docs/05_math.md içindeki önermelerin sayısal denetimi."""
 import numpy as np
 import pytest
 

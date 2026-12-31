@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
-spec = importlib.util.spec_from_file_location("sonuc_gezgini", ROOT / "araclar" / "sonuc_gezgini.py")
+spec = importlib.util.spec_from_file_location("sonuc_gezgini", ROOT / "tools" / "sonuc_gezgini.py")
 sg = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(sg)
 
@@ -69,7 +69,7 @@ def test_quadrants_come_from_the_file_unchanged(tmp_path):
 
 def test_run_kind_is_read_from_the_folder(tmp_path):
     assert sg.quad_set(quad_file(tmp_path / "dev" / "k9"))["tur"] == "geliştirme koşuları"
-    assert sg.quad_set(quad_file(tmp_path / "bench-confirm" / "doz"))["tur"] == "doğrulayıcı koşu"
+    assert sg.quad_set(quad_file(tmp_path / "bench-confirm" / "dose"))["tur"] == "doğrulayıcı koşu"
     assert sg.payload([], [], [], verdict=tmp_path / "yok.md")["durum"] == sg.NO_RUN
     (tmp_path / "karar.md").write_text("x", encoding="utf-8")
     assert sg.payload([], [], [], verdict=tmp_path / "karar.md")["durum"] == sg.RUN

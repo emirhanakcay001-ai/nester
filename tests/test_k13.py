@@ -46,7 +46,7 @@ def kayit(klasor, model, yon="ters", tarif="yalin", kural="en_number", bicim="be
                 Z[f"s{s}|t{t}|{g}"] = S.astype(np.float32)
     rec = {"model": f"x/{model}", "task": kural, "yon": yon, "dokun": bicim, "direction": 1.0 if yon == "onar" else -1.0, "steps": list(ST), "tarif": {"ad": tarif}, "koru": [], "manifest": {}, "seeds": {str(s): {"text": {str(t): {"own": {"free": 0.1 * t / 160}} for t in ST}, "seconds_total": 1.0} for s in tohumlar},
            "panels": {g: {"pairs": [bicim] + [f"b{i}" for i in range(1, c)] if g != "dil:es_number" else [f"e{i}" for i in range(c)], "kind": ["uye"] * c, "n": n[g], "y": Y[g].astype(int).tolist()} | ({"istisna": [1] * n[g]} if "istisna" in g else {}) for g, c in P.items()}}
-    p = klasor / tarif / f"{model}_{kural}_{yon}_{bicim}.json"
+    p = klasor / {"yalin": "plain", "tek4z": "single4z"}.get(tarif, tarif) / f"{model}_{kural}_{yon}_{bicim}.json"
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(rec))
     np.savez_compressed(p.with_suffix(".npz"), **Z)
@@ -61,14 +61,14 @@ def test_cell_summary_reads_back_the_built_in_effect(tmp_path):
 
 def test_summary_pairs_recipes_and_separates_seen_from_unseen_exceptions(tmp_path):
     for m in ("gpt2", "SmolLM2-360M", "mGPT"):
-        kayit(tmp_path / "k13_koruma2", m, baska=2.0)
-        kayit(tmp_path / "k13_koruma2", m, tarif=OZ.SECILEN, baska=0.1)
-        kayit(tmp_path / "k13_kapsam", m, tarif=OZ.SECILEN, kardes=0.1, baska=0.0)
+        kayit(tmp_path / "k13_protection2", m, baska=2.0)
+        kayit(tmp_path / "k13_protection2", m, tarif=OZ.SECILEN, baska=0.1)
+        kayit(tmp_path / "k13_scope", m, tarif=OZ.SECILEN, kardes=0.1, baska=0.0)
         o = dict(kural="es_gender", bicim="low", hata=4.0, kardes=1.0, baska=0.0)
-        kayit(tmp_path / "k13_istisna2", m, "onar", **o, istisna=0.3, korunan=0.3)
-        kayit(tmp_path / "k13_istisna2", m, "onar", OZ.SECILEN, **o, istisna=0.6, korunan=0.0)
-        kayit(tmp_path / "k13_onarim_kural", m, "onar", OZ.SECILEN, **o, istisna=0.3)
-    kayit(tmp_path / "k13_koruma2", "Qwen3-0.6B-Base", baska=2.0)  # eşi olmayan hücre karşılaştırmaya girmez
+        kayit(tmp_path / "k13_exceptions2", m, "onar", **o, istisna=0.3, korunan=0.3)
+        kayit(tmp_path / "k13_exceptions2", m, "onar", OZ.SECILEN, **o, istisna=0.6, korunan=0.0)
+        kayit(tmp_path / "k13_repair_rule", m, "onar", OZ.SECILEN, **o, istisna=0.3)
+    kayit(tmp_path / "k13_protection2", "Qwen3-0.6B-Base", baska=2.0)  # eşi olmayan hücre karşılaştırmaya girmez
     _, k = OZ.koruma(tmp_path)
     assert k["en_yalin"]["hucre"] == 3 and k["en_yalin"]["aile"] == 3 and k["en_yalin"]["ort"] > 90 and abs(k["en_koruma"]["ort"]) < 2
     _, d = OZ.kapsam(tmp_path)
@@ -90,7 +90,7 @@ def test_summary_pairs_recipes_and_separates_seen_from_unseen_exceptions(tmp_pat
 def test_repair_page_and_interval(tmp_path, capsys):
     for m in ("gpt2", "SmolLM2-360M"):
         kayit(tmp_path / "yalin_kok", m, "onar", kural="es_gender", bicim="low", hata=4.0, kardes=1.0, baska=0.0, istisna=0.6)
-    ON.main([str(tmp_path / "yalin_kok" / "yalin"), "--yaz"])
+    ON.main([str(tmp_path / "yalin_kok" / "plain"), "--yaz"])
     m = (tmp_path / "yalin_kok" / "onarim.md").read_text()
     assert "Öteki biçimlerde giderilen hata oranı" in m and "İstisna kelimelerde" in m and "2 hücre, 2 aile" in m and "gpt2" in capsys.readouterr().out
     o, a, u = ON.ozyukleme([1.0, 1.0, 5.0], ["a", "a", "b"])
@@ -127,7 +127,7 @@ def test_choosing_the_form_reports_regret(tmp_path, monkeypatch):
     SE.main(["--yaz"])
     r = json.loads((tmp_path / "secim.json").read_text())
     assert len(r) == 1 and r[0]["bicim"] == 3 and 0 <= r[0]["pismanlik"] and r[0]["rastgele"] > 0
-    once, son, kendi = SE.kalan(tmp_path / "yalin" / "gpt2-small-spanish_es_gender_onar_low.json")
+    once, son, kendi = SE.kalan(tmp_path / "plain" / "gpt2-small-spanish_es_gender_onar_low.json")
     assert once > 20 and son < 5 and kendi > 20 and r[0]["en_yanlis"] >= 0 and r[0]["yayilma"] >= r[0]["rastgele"]
     m = (tmp_path / "secim.md").read_text()
     assert "Kural hangi biçimden öğretilirse öğretilsin düzeldi" in m and "En çok yanlış yapılanı seçmenin pişmanlığı" in m

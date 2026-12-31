@@ -683,7 +683,7 @@ def test_forecasts_of_two_recipes_are_compared_cell_by_cell(tmp_path):
     assert r["mae"][1] > r["mae"][0] + 1.0 and r["forecast_gap"] > 1.0 and r["actual_gap"] > 1.0  # sapan ışın ikinci tarifte daha çok yanılıyor
     assert abs(q["actual_gap"] - r["actual_gap"]) < 1e-9 and abs(q["mae"][0] - q["mae"][1]) < 1.0  # gerçekleşenler kaynağa bağlı değil; kısa prova iki tarifte de yolun kendisinden okunur
     assert doz.forecast_compare(a, [], ("ray",)) == {} and doz.forecast_compare(a, [doz.cell_table(*record(model="org/mGPT"))], ("ray",)) == {}  # ortak hücre yoksa boş
-    da, db = tmp_path / "olagan", tmp_path / "obur"
+    da, db = tmp_path / "standard", tmp_path / "obur"
     da.mkdir(), db.mkdir()
     for root, hu in ((da, 0.3), (db, 0.6)):
         rec, Z = record(sib=0.6, hu=hu)
@@ -693,7 +693,7 @@ def test_forecasts_of_two_recipes_are_compared_cell_by_cell(tmp_path):
     G = js.loads((db / "tarif_ongoru.json").read_text())
     assert list(G) == ["prova@0.75"] and G["prova@0.75"][cell]["n"] == 2  # birincil öngörülerden yalnız kaydı olan girer (yapay kayıtta tek adımlık ön izleme yok)
     md = (db / "tarif_karsilastirma.md").read_text()
-    assert "## Öngörüler: olagan ↔ obur" in md and f"| `prova@0.75` | {cell} | 2 |" in md
+    assert "## Öngörüler: standard ↔ obur" in md and f"| `prova@0.75` | {cell} | 2 |" in md
 
 
 def test_cluster_intervals_for_a_mean_and_for_the_difference_of_two_group_kinds():

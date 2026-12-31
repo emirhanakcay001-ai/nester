@@ -1,6 +1,6 @@
 """Aracın öngörüsü, daha güçlü basit tahminlerle karşılaştırılınca ne oluyor? Betimleyicidir: sonuçlar görüldükten sonra yazıldı, hüküm değiştirmez.
 
-  python analysis/arac_taban.py results/arac-sinama --yaz     →  taban.md, taban.json
+  python analysis/arac_taban.py results/tool-evaluation --yaz     →  taban.md, taban.json
 
 Ön kayıttaki karşılaştırma tahmini ("öncelik"), aynı tür grupların geliştirme tablosundaki ortalamasıdır. Bir hakem haklı olarak sorar: daha ince bir tablo ya da
 sıradan bir doğrusal model de aynı işi görmez miydi? Burada aynı tablodan üç rakip kurulur ve A1 ile A2'nin baktığı aynı satırlarda sınanır:
@@ -28,9 +28,9 @@ sys.path[:0] = [str(ROOT), str(ROOT / "analysis")]
 import arac_capraz as C  # noqa: E402
 import arac_karar as K  # noqa: E402
 
-from nester.arac import olcum as o  # noqa: E402
-from nester.arac import ongoru as og  # noqa: E402
-from nester.arac.akis import Istek  # noqa: E402
+from nester.tool import olcum as o  # noqa: E402
+from nester.tool import ongoru as og  # noqa: E402
+from nester.tool.akis import Istek  # noqa: E402
 from nester.bench.tasks import load_task  # noqa: E402
 
 CEZA = (0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0, 300.0)

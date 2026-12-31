@@ -75,7 +75,7 @@ def markdown(path: Path) -> str:
     other = sorted({t for _, t in cells} - set(TASKS))
     if other:
         L += ["Tabloda adı tanımlı olmayan görevler: " + ", ".join(f"`{t}`" for t in other) + ".", ""]
-    L += ["Ayrıntı (yöntem yöntem J tabloları, cetvelin geçerliliği, plasebo): `python -m nester.bench.report` çıktısı; tanımlar: `docs/09_SPREADBENCH.md`."]
+    L += ["Ayrıntı (yöntem yöntem J tabloları, cetvelin geçerliliği, plasebo): `python -m nester.bench.report` çıktısı; tanımlar: `docs/09_spreadbench.md`."]
     return "\n".join(L) + "\n"
 
 

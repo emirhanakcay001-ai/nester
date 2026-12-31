@@ -9,7 +9,7 @@ Bütün düzenlemeler tek bir biçimdedir (rütbe-1 afin dönüşüm):
 * ``fold_into_head``      : dönüşümü çıkış matrisine BİREBİR yazar (logitler aynı kalır).
 * ``ridge_functional`` + ``rank1_mlp_update`` : dönüşümü bir MLP çıkış matrisine rütbe-1 ek olarak yaklaşıklar.
 
-Matematiğin açıklaması ve ispat ipuçları: docs/05_MATEMATIK.md.
+Matematiğin açıklaması ve ispat ipuçları: docs/05_math.md.
 """
 from __future__ import annotations
 

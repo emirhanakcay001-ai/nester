@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-spec = importlib.util.spec_from_file_location("denetim", Path(__file__).parents[1] / "araclar" / "denetim.py")
+spec = importlib.util.spec_from_file_location("denetim", Path(__file__).parents[1] / "tools" / "denetim.py")
 dn = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(dn)
 
@@ -69,7 +69,7 @@ def test_report_files_and_text(tmp_path):
     rec.write_text(json.dumps(_rec()))
     page = dn.write_report(rec)
     text = page.read_text()
-    assert page.parent == tmp_path / "raporlar" and (page.parent / "m_tr_harmony_ters.md").exists()
+    assert page.parent == tmp_path / "reports" and (page.parent / "m_tr_harmony_ters.md").exists()
     assert json.loads((page.parent / "m_tr_harmony_ters.denetim.json").read_text())["touched"]["label"] == "-lar/-ler"
     for want in ("Yan etki denetimi", "-lar/-ler", "Başka kural: Macarca ünlü uyumu", "bozuldu", "Sıra verir, büyüklük vermez", "yeni bir eğitim yöntemi değildir"):
         assert want in text

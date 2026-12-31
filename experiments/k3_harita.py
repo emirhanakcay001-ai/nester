@@ -8,7 +8,7 @@ Bir hücrede (model × düzeltme görevi):
   --yon onar: ters yerine DOĞRU kural öğretilir (kuralı eksik bilen modelde düzeltmenin kendisi).
   --dokun BİÇİM: görevin olağan dokunulan biçimi yerine başka bir biçimi düzeltir (ör. Macarcada a/e yerine ó/ő'lü ek).
 
-Geliştirme koşusudur; sonuçlar results/dev/k3_harita altına yazılır. Sınama takımının kodu (nester/) değiştirilmez.
+Geliştirme koşusudur; sonuçlar results/dev/k3_map altına yazılır. Sınama takımının kodu (nester/) değiştirilmez.
 
   python experiments/k3_harita.py --model openai-community/gpt2 --task en_number --seeds 0-2
   python experiments/k3_harita.py --model Qwen/Qwen3-0.6B-Base --task tr_harmony --panel-tasks hu_harmony --seeds 0-2
@@ -220,7 +220,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--spec", default="lora:check=10")
     ap.add_argument("--data-seed", default="bench-v1")
     ap.add_argument("--n-test", type=int, default=400)
-    ap.add_argument("--out", default="results/dev/k3_harita")
+    ap.add_argument("--out", default="results/dev/k3_map")
     ap.add_argument("--half", action="store_true", help="16 bit: büyük modeller için; yoklama yapılmaz")
     ap.add_argument("--dokun", default="", help="olağan dokunulan biçim yerine düzeltilecek biçimin adı")
     a = ap.parse_args(argv)

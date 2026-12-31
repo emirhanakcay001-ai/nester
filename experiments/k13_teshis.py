@@ -2,8 +2,8 @@
 
 Bu tarama hücreleri SEÇMEK içindir ve ön kayıttan önce yapılır: bir düzeltmenin sonucuna dair hiçbir şey ölçmez.
 
-  python experiments/k13_teshis.py --model stabilityai/stablelm-2-1_6b --out results/dev/k13_teshis
-  python experiments/k13_teshis.py --tablo --out results/dev/k13_teshis        kayıtların özet tablosu: teshis.md (model gerekmez)
+  python experiments/k13_teshis.py --model stabilityai/stablelm-2-1_6b --out results/dev/k13_diagnosis
+  python experiments/k13_teshis.py --tablo --out results/dev/k13_diagnosis        kayıtların özet tablosu: teshis.md (model gerekmez)
 """
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ BASLIK = {"tr_harmony": "Türkçe uyum", "hu_harmony": "Macarca uyum", "fi_harmo
 
 def tablo(kok: Path) -> str:
     """Kayıtların özeti: her kuralda biçimlerin ortalama yanlış oranı; model kuralı bilmiyorsa ayraç içinde."""
-    from nester.arac.rapor import KURAL, bicim_adi, sayi
+    from nester.tool.rapor import KURAL, bicim_adi, sayi
 
     L = ["# K13: aday modellerin teşhisi", "", "Betik: `experiments/k13_teshis.py`. Eğitim yok; özgün modelin yanlış oranı (%), kuralın biçimlerinin ortalaması. Ayraç içi: model o kuralı bilmiyor (en az iki biçimde J ≥ 0,5 değil). Çizgi: kural o modelin kelime bölücüsüyle kurulamadı.", "",
          "| Model | Parametre (milyar) | " + " | ".join(BASLIK.values()) + " | En çok yanlış yapılan biçim |", "|" + "---|" * (len(BASLIK) + 3)]
@@ -38,7 +38,7 @@ def tablo(kok: Path) -> str:
 
 
 def main(argv: list[str] | None = None) -> None:
-    from nester.arac import teshis as th, yukle as yk
+    from nester.tool import teshis as th, yukle as yk
     from nester.baselines import target_modules
     from nester.manifest import manifest
 

@@ -3,7 +3,7 @@
 Çözümleme betikleri hücre adlarını ``model|kural|biçim`` diye yazar; dikey çizgi, tablo satırını fazladan sütuna böler. Bu betik o çizgiyi orta noktaya
 çevirir (``model · kural · biçim``), eksi sayıları eksi işaretiyle yazar (−4,1) ve proje klasörünün tam yolunu kısaltır. Sayıların değerine ve cümlelere
 dokunmaz; ikinci kez çalışınca hiçbir şey değiştirmez.
-Sonuç zincirlerinin son adımıdır (``araclar/resmi_sonuc.py``, ``analysis/k7_ozet.py yenile``).
+Sonuç zincirlerinin son adımıdır (``tools/resmi_sonuc.py``, ``analysis/k7_ozet.py yenile``).
 
   python analysis/sayfa_duzeni.py results/bench-confirm results/dev      →  klasörlerin altındaki bütün .md sayfaları (tek sayfa da verilebilir)
 """

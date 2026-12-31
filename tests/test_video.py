@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-V = Path(__file__).resolve().parents[1] / "anlatim/video"
+V = Path(__file__).resolve().parents[1] / "guide/video"
 sys.path.insert(0, str(V))
 
 import metin  # noqa: E402
@@ -69,7 +69,7 @@ def test_enerji_ve_sinirlar():
     soylenir("k2", "altı", "en çok beş milyar", "tek bir")
     assert len(D["kelime"]) == 6
     soylenir("c6", "beş dilde altı kural")
-    npz = V.parents[1] / "nester/arac/ongoru_tablosu.npz"
+    npz = V.parents[1] / "nester/tool/ongoru_tablosu.npz"
     np = pytest.importorskip("numpy")
     with np.load(npz, allow_pickle=False) as t:
         assert len(set(t["hucre"].tolist())) == len(D["gecmis"]) == 123 and len(set(t["aile"].tolist())) == 13

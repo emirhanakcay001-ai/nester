@@ -9,7 +9,7 @@ from types import SimpleNamespace
 import pytest
 
 ROOT = Path(__file__).parents[1]
-spec = importlib.util.spec_from_file_location("model_arsivi", ROOT / "araclar" / "model_arsivi.py")
+spec = importlib.util.spec_from_file_location("model_arsivi", ROOT / "tools" / "model_arsivi.py")
 ma = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ma)
 
@@ -50,8 +50,8 @@ def test_every_model_and_revision_in_the_records_is_listed(tmp_path, monkeypatch
     assert u == {"org/m1": {"surumler": {A: 2, B: 1}, "klasorler": ["results/dev/k1", "results/dev/k2"]}, "org/m2": {"surumler": {B: 1}, "klasorler": ["results/bench-dev"]}}
     monkeypatch.setattr(ma, "planned", lambda root=None: {"org/m2": B[:10], "yeni/model": "c" * 10})
     e = ma.entries(root)
-    assert [(x["model"], x["klasor"], x["tur"]) for x in e] == [("org/m1", "modeller/org/m1", "kayıtlarda"), ("org/m1", f"modeller/org/m1@{B[:10]}", "kayıtlarda"),
-                                                               ("org/m2", "modeller/org/m2", "kayıtlarda"), ("yeni/model", "modeller/yeni/model", "doğrulayıcı deney")]
+    assert [(x["model"], x["klasor"], x["tur"]) for x in e] == [("org/m1", "models/org/m1", "kayıtlarda"), ("org/m1", f"models/org/m1@{B[:10]}", "kayıtlarda"),
+                                                               ("org/m2", "models/org/m2", "kayıtlarda"), ("yeni/model", "models/yeni/model", "doğrulayıcı deney")]
 
 
 def test_models_of_the_confirmatory_experiment_wait_until_it_is_finished(tmp_path, monkeypatch):
@@ -94,26 +94,26 @@ def test_fetch_takes_big_files_from_the_local_cache_and_checks_every_digest(tmp_
             if not p.exists():
                 p.write_bytes(files[n][0])
 
-    entry = {"model": "org/m1", "surum": A, "klasor": "modeller/org/m1", "kayit": 2, "kullanim": ["results/dev/k1"], "tur": "kayıtlarda"}
+    entry = {"model": "org/m1", "surum": A, "klasor": "models/org/m1", "kayit": 2, "kullanim": ["results/dev/k1"], "tur": "kayıtlarda"}
     rec = ma.fetch(entry, _Api(files), download, root=tmp_path, say=lambda *a, **k: None)
     assert asked == {"repo": "org/m1", "rev": A, "names": ["config.json", "model.safetensors"], "token": False}
     assert [(f["ad"], f["kaynakla_karsilastirildi"]) for f in rec["dosyalar"]] == [("config.json", False), ("model.safetensors", True)] and rec["lisans"] == "apache-2.0"
-    assert (tmp_path / "modeller/org/m1/model.safetensors").read_bytes() == files["model.safetensors"][0] and not (tmp_path / "modeller/org/m1/tf_model.h5").exists()
+    assert (tmp_path / "models/org/m1/model.safetensors").read_bytes() == files["model.safetensors"][0] and not (tmp_path / "models/org/m1/tf_model.h5").exists()
     inv = {"modeller": [rec]}
     assert ma.verify(inv, tmp_path) == []
-    (tmp_path / "modeller/org/m1/config.json").write_bytes(b"{degisti}")
-    assert ma.verify(inv, tmp_path) == ["modeller/org/m1/config.json: özet ya da boyut dökümdekinden farklı"]
-    (tmp_path / "modeller/org/m1/model.safetensors").unlink()
-    assert "modeller/org/m1/model.safetensors: dosya yok" in ma.verify(inv, tmp_path)
+    (tmp_path / "models/org/m1/config.json").write_bytes(b"{degisti}")
+    assert ma.verify(inv, tmp_path) == ["models/org/m1/config.json: özet ya da boyut dökümdekinden farklı"]
+    (tmp_path / "models/org/m1/model.safetensors").unlink()
+    assert "models/org/m1/model.safetensors: dosya yok" in ma.verify(inv, tmp_path)
 
     def corrupt(repo_id, revision, local_dir, allow_patterns, token):
         for n in allow_patterns:
             (Path(local_dir) / n).write_bytes(b"bozuk")
 
     with pytest.raises(SystemExit, match="özeti açık depodakiyle uyuşmuyor"):
-        ma.fetch(entry | {"klasor": "modeller/org/bozuk"}, _Api({"model.safetensors": (b"asil", True)}), corrupt, root=tmp_path, say=lambda *a, **k: None)
+        ma.fetch(entry | {"klasor": "models/org/bozuk"}, _Api({"model.safetensors": (b"asil", True)}), corrupt, root=tmp_path, say=lambda *a, **k: None)
     with pytest.raises(SystemExit, match="inmedi"):
-        ma.fetch(entry | {"klasor": "modeller/org/eksik"}, _Api({"config.json": (b"{}", False)}), lambda **k: None, root=tmp_path, say=lambda *a, **k: None)
+        ma.fetch(entry | {"klasor": "models/org/eksik"}, _Api({"config.json": (b"{}", False)}), lambda **k: None, root=tmp_path, say=lambda *a, **k: None)
 
 
 def test_seed_copies_a_file_with_the_same_digest_from_the_cache(tmp_path):
@@ -127,26 +127,26 @@ def test_seed_copies_a_file_with_the_same_digest_from_the_cache(tmp_path):
 def test_inventory_page_lists_models_and_says_what_is_held_back(tmp_path, monkeypatch):
     root = _results(tmp_path)
     monkeypatch.setattr(ma, "planned", lambda root=None: {"yeni/model": "c" * 10})
-    inv = {"modeller": [{"model": "org/m1", "surum": A, "klasor": "modeller/org/m1", "kayit": 2, "kullanim": ["results/dev/k1", "results/dev/k2", "results/dev/k3", "results/dev/k4"], "tur": "kayıtlarda",
+    inv = {"modeller": [{"model": "org/m1", "surum": A, "klasor": "models/org/m1", "kayit": 2, "kullanim": ["results/dev/k1", "results/dev/k2", "results/dev/k3", "results/dev/k4"], "tur": "kayıtlarda",
                          "lisans": None, "kapili": False, "an_utc": "2026-12-28T00:00:00+00:00", "dosyalar": [{"ad": "model.safetensors", "boyut": 1_500_000_000, "sha256": "x", "kaynakla_karsilastirildi": True}]}]}
     md = ma.markdown(inv, root)
-    assert "| `org/m1` | `aaaaaaaaaa` | kartta yazmıyor | 1 | 1,50 | `modeller/org/m1/` | `results/dev/k1`, `results/dev/k2`, `results/dev/k3` ve 1 klasör daha |" in md
+    assert "| `org/m1` | `aaaaaaaaaa` | kartta yazmıyor | 1 | 1,50 | `models/org/m1/` | `results/dev/k1`, `results/dev/k2`, `results/dev/k3` ve 1 klasör daha |" in md
     assert "Doğrulayıcı deneyin modelleri deney bitmeden indirilmez" in md and "`yeni/model`" in md and "henüz arşive alınmayanlar:** `org/m2`" in md
     ma.write_inventory(inv, root)
-    assert json.loads((root / "modeller" / "envanter.json").read_text())["modeller"][0]["model"] == "org/m1" and (root / "modeller" / "ENVANTER.md").is_file()
+    assert json.loads((root / "models" / "inventory.json").read_text())["modeller"][0]["model"] == "org/m1" and (root / "models" / "INVENTORY.md").is_file()
     assert any("org/m1" in line and "dosyaları burada yok" in line for line in ma.listing(root)) and any("yeni/model" in line and "deney bitince indirilecek" in line for line in ma.listing(root))
 
 
 def test_usage_is_refreshed_and_the_tools_records_count(tmp_path):
     """Aracın kayıtları bildirimi ``bildirim`` adıyla yazar; döküm, indirmeden sonra yapılan koşuları da gösterir."""
-    for yer, alan in (("results/dev/k1", "manifest"), ("results/arac-sinama", "bildirim")):
+    for yer, alan in (("results/dev/k1", "manifest"), ("results/tool-evaluation", "bildirim")):
         (tmp_path / yer).mkdir(parents=True)
         (tmp_path / yer / "x.json").write_text(json.dumps({alan: {"model": "o/m", "model_revision": A}}), encoding="utf-8")
     now = ma.entries(tmp_path)
-    assert [(e["model"], e["kayit"], e["kullanim"]) for e in now] == [("o/m", 2, ["results/arac-sinama", "results/dev/k1"])]
-    eski = [{"model": "o/m", "surum": A, "klasor": "modeller/o/m", "kayit": 1, "kullanim": ["results/dev/k1"], "tur": "kayıtlarda", "dosyalar": [_f("a")]}, {"model": "o/yok", "surum": B, "kayit": 3, "kullanim": ["eski"], "dosyalar": []}]
+    assert [(e["model"], e["kayit"], e["kullanim"]) for e in now] == [("o/m", 2, ["results/dev/k1", "results/tool-evaluation"])]
+    eski = [{"model": "o/m", "surum": A, "klasor": "models/o/m", "kayit": 1, "kullanim": ["results/dev/k1"], "tur": "kayıtlarda", "dosyalar": [_f("a")]}, {"model": "o/yok", "surum": B, "kayit": 3, "kullanim": ["eski"], "dosyalar": []}]
     r = ma.refreshed(eski, now)
-    assert r[0]["kullanim"] == ["results/arac-sinama", "results/dev/k1"] and r[0]["dosyalar"] == eski[0]["dosyalar"] and r[1] == eski[1]
+    assert r[0]["kullanim"] == ["results/dev/k1", "results/tool-evaluation"] and r[0]["dosyalar"] == eski[0]["dosyalar"] and r[1] == eski[1]
 
 
 def test_a_copy_without_the_weights_gets_them_back_and_checks_them_against_the_list(tmp_path, monkeypatch, capsys):
@@ -154,7 +154,7 @@ def test_a_copy_without_the_weights_gets_them_back_and_checks_them_against_the_l
     files = {"config.json": (b"{}", False), "model.safetensors": (b"agirlik" * 100, True)}
     (tmp_path / "results/dev/k1").mkdir(parents=True)
     (tmp_path / "results/dev/k1/x.json").write_text(json.dumps({"manifest": {"model": "org/m1", "model_revision": A}}), encoding="utf-8")
-    row = {"model": "org/m1", "surum": A, "klasor": "modeller/org/m1", "kayit": 1, "kullanim": ["results/dev/k1"], "tur": "kayıtlarda", "lisans": "apache-2.0", "kapili": False, "an_utc": "x",
+    row = {"model": "org/m1", "surum": A, "klasor": "models/org/m1", "kayit": 1, "kullanim": ["results/dev/k1"], "tur": "kayıtlarda", "lisans": "apache-2.0", "kapili": False, "an_utc": "x",
            "dosyalar": [{"ad": n, "boyut": len(c), "sha256": hashlib.sha256(c).hexdigest(), "kaynakla_karsilastirildi": big} for n, (c, big) in files.items()]}
     ma.write_inventory({"modeller": [row]}, tmp_path)
     asked = []
@@ -172,7 +172,7 @@ def test_a_copy_without_the_weights_gets_them_back_and_checks_them_against_the_l
     assert ma.main(["indir"], tmp_path) == 0 and len(asked) == 1 and "dosyaları burada olan 1 / 1" in capsys.readouterr().out
 
     files["config.json"] = (b"{ }", False)  # açık depodaki küçük dosya deneylerde kullanılandan farklı olsaydı
-    (tmp_path / "modeller/org/m1/config.json").unlink()
+    (tmp_path / "models/org/m1/config.json").unlink()
     with pytest.raises(SystemExit, match="dökümde yazılı olanla uyuşmuyor"):
         ma.main(["indir"], tmp_path)
     assert ma.load_inventory(tmp_path)["modeller"][0]["dosyalar"] == row["dosyalar"]

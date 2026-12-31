@@ -338,7 +338,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--spec", default="lora")
     ap.add_argument("--data-seed", default="bench-v1")
     ap.add_argument("--n-test", type=int, default=400)
-    ap.add_argument("--out", default="results/dev/k7_doz_tam")
+    ap.add_argument("--out", default="results/dev/k7_dose_full")
     ap.add_argument("--dokun", default="")
     ap.add_argument("--adimlar", type=int, default=160, help="eğitim adımı (olağan 160). Daha uzunu için yola 240, 320, 480, 640 adımları eklenir; kayıt ayrı bir --out klasörüne yazılmalı")
     ap.add_argument("--prova", type=float, default=0.0, help="öngörü evresine kısa prova ekler: gerçek düzeltmenin ilk adımları, dokunulan biçim bu doza (ör. 0.75) varana dek ölçülür")

@@ -18,7 +18,7 @@ def test_the_duplicated_output_matrix_is_not_counted():
 
 @pytest.mark.parametrize("name", sorted(PUBLISHED))
 def test_sizes_match_the_weight_files_when_they_are_here(name):
-    folders = [p.parent for p in (ROOT / "modeller").glob(f"*/{name}/*.safetensors")]
+    folders = [p.parent for p in (ROOT / "models").glob(f"*/{name}/*.safetensors")]
     if not folders:
         pytest.skip("model arşivi bu bilgisayarda yok")
     shapes = {}

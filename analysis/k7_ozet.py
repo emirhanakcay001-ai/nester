@@ -4,9 +4,9 @@
   python analysis/k7_ozet.py yenile [results/dev] [--gorsel]  →  önce bütün zinciri sırayla yeniden çalıştırır (aşağıdaki komutlar), sonra bu sayfayı yazar
 
 Hiçbir şeyi yeniden hesaplamaz: diğer betiklerin yazdığı özet dosyalarını okur ve yan yana koyar. Önce onlar çalıştırılmalıdır:
-  analysis/doz.py <kök>/k7_doz_tam · analysis/doz.py <kök>/k7_doz_kilitli · analysis/kilit_denetim.py … · analysis/doz.py kilitli … · analysis/capraz_denetim.py kilitli … ·
-  analysis/doz.py karsilastir <kök>/k7_doz_tam <kök>/k7_doz_<tarif> · analysis/doz.py onarim <kök>/k7_doz_onar <kök>/k7_doz_tam
-  analysis/doz.py <kök>/k9_kural_dil · analysis/k9_tablo.py <kök>/k9_kural_dil · analysis/capraz_denetim.py <kök>/k9_kural_dil   (dört göz: kuralın türü × dil; bölüm K)
+  analysis/doz.py <kök>/k7_dose_full · analysis/doz.py <kök>/k7_dose_locked · analysis/kilit_denetim.py … · analysis/doz.py kilitli … · analysis/capraz_denetim.py kilitli … ·
+  analysis/doz.py karsilastir <kök>/k7_dose_full <kök>/k7_dose_<tarif> · analysis/doz.py onarim <kök>/k7_dose_repair <kök>/k7_dose_full
+  analysis/doz.py <kök>/k9_rule_language · analysis/k9_tablo.py <kök>/k9_rule_language · analysis/capraz_denetim.py <kök>/k9_rule_language   (dört göz: kuralın türü × dil; bölüm K)
 Eksik dosyanın bölümü "yok" diye yazılır. Notlara sayı taşırken bu sayfa kullanılır (elle kopyalama hatası olmasın diye).
 Yorum içermez.
 """
@@ -19,19 +19,19 @@ from pathlib import Path
 
 import numpy as np
 
-DEV, HELD, REPAIR = "k7_doz_tam", "k7_doz_kilitli", "k7_doz_onar"
-RECIPES = (("k7_doz_korumasiz", "metin koruması kapalı (beta=0)"), ("k7_doz_yavas", "yavaş öğrenme (0,0003; 480 adım)"), ("k7_doz_uzun", "uzun eğitim (480 adım)"), ("k7_doz_rutbe16", "rütbe 16"),
-           ("k7_doz_tumkatman", "uyarlayıcı bütün doğrusal katmanlarda"), ("k7_doz_tekkatman", "uyarlayıcı tek katmanda"), ("k7_doz_veri2", "başka uydurma kelimeler (veri tohumu bench-v2)"), ("k7_doz_tohum10", "on tohum (olağan tarif; ilk üç tohum aynı)"),
-           ("k7_doz_yarim", "16 bit (olağan: 32 bit; gradyan ışını yok)"), ("k7_doz_donanim", "başka ekran kartı (olağan: T4; aynı kod, tohum ve tarif)"),
-           ("k7_doz_phi32", "Phi-4-mini 32 bit, A100 (olağan: aynı hücrelerin kilitli sınama kayıtları; 16 bit, T4)"))
-BASE = {"k7_doz_phi32": HELD}  # bir tarifin karşılaştırıldığı "olağan" klasör; yazılmamışsa geliştirme kümesi
-SEEDS = "k7_doz_tohum10"  # tohumdan tohuma yayılımın ölçüldüğü klasör (aynı hücre, çok tohum)
+DEV, HELD, REPAIR = "k7_dose_full", "k7_dose_locked", "k7_dose_repair"
+RECIPES = (("k7_dose_unprotected", "metin koruması kapalı (beta=0)"), ("k7_dose_slow", "yavaş öğrenme (0,0003; 480 adım)"), ("k7_dose_long", "uzun eğitim (480 adım)"), ("k7_dose_rank16", "rütbe 16"),
+           ("k7_dose_all_layers", "uyarlayıcı bütün doğrusal katmanlarda"), ("k7_dose_single_layer", "uyarlayıcı tek katmanda"), ("k7_dose_data2", "başka uydurma kelimeler (veri tohumu bench-v2)"), ("k7_dose_seeds10", "on tohum (olağan tarif; ilk üç tohum aynı)"),
+           ("k7_dose_half", "16 bit (olağan: 32 bit; gradyan ışını yok)"), ("k7_dose_hardware", "başka ekran kartı (olağan: T4; aynı kod, tohum ve tarif)"),
+           ("k7_dose_phi32", "Phi-4-mini 32 bit, A100 (olağan: aynı hücrelerin kilitli sınama kayıtları; 16 bit, T4)"))
+BASE = {"k7_dose_phi32": HELD}  # bir tarifin karşılaştırıldığı "olağan" klasör; yazılmamışsa geliştirme kümesi
+SEEDS = "k7_dose_seeds10"  # tohumdan tohuma yayılımın ölçüldüğü klasör (aynı hücre, çok tohum)
 KINDS = ("kardes", "havuz", "gercek", "dil:benzer", "dil-gercek:benzer", "dil:ilgisiz", "dil-gercek:ilgisiz")
 NAME = {"kardes": "aynı kuralın diğer biçimleri", "havuz": "listede olmayan fiiller", "gercek": "gerçek kelimeler (aynı kural)", "dil:benzer": "başka dilde benzer kural",
         "dil-gercek:benzer": "başka dilde benzer kural, gerçek kelimeler", "dil:ilgisiz": "başka dilde ilgisiz kural", "dil-gercek:ilgisiz": "başka dilde ilgisiz kural, gerçek kelimeler",
         "ayni-dil:ilgisiz": "aynı dilde ilgisiz kural", "ayni-dil-gercek:ilgisiz": "aynı dilde ilgisiz kural, gerçek kelimeler"}
-QUAD = "k9_kural_dil"  # dört göz hücreleri (kuralın türü × dil); çözümlemesi analysis/k9_tablo.py
-SOLO = "k9_esdeger/_esdeger_yanyana_tek.json"  # aynı hücre yan yana ve tek başına koştu: ham puanlar aynı mı (analysis/esdeger.py npz)
+QUAD = "k9_rule_language"  # dört göz hücreleri (kuralın türü × dil); çözümlemesi analysis/k9_tablo.py
+SOLO = "k9_equivalence/_esdeger_yanyana_tek.json"  # aynı hücre yan yana ve tek başına koştu: ham puanlar aynı mı (analysis/esdeger.py npz)
 QUAD_NAME = {"kardes": "aynı tür · aynı dil (aynı kuralın diğer biçimleri)", "dil:benzer": "aynı tür · başka dil", "ayni-dil:ilgisiz": "başka tür · aynı dil", "dil:ilgisiz": "başka tür · başka dil"}
 CONTRAST_NAME = {"tür": "kuralın türü (dil sabit): aynı tür · başka dil − başka tür · başka dil", "tür-içi": "kuralın türü, diğer dilin iki kuralı arasında (ör. İspanyolca sayı − İspanyolca cinsiyet)",
                  "dil": "dil (tür sabit): başka tür · aynı dil − başka tür · başka dil", "tür-dil": "aynı tür · başka dil − başka tür · aynı dil"}
@@ -211,7 +211,7 @@ def recipe_label_rows(root: Path) -> list[dict]:
 def text_rows(root: Path) -> list[dict]:
     """Sıradan metindeki değişim (KL, nat; kendi dili, kuralın geçmediği konumlar): tepe ve son; hücrelerin ortancası ve aralığı."""
     out = []
-    for folder, name in ((DEV, "geliştirme, ters öğretme"), (HELD, "görülmemiş modeller, ters öğretme"), ("k7_doz_korumasiz", "metin koruması kapalı")):
+    for folder, name in ((DEV, "geliştirme, ters öğretme"), (HELD, "görülmemiş modeller, ters öğretme"), ("k7_dose_unprotected", "metin koruması kapalı")):
         X = [x for x in ((read(root / folder / "doz_beceri.json") or {}).get("text") or []) if x.get("yon") == "ters" and x.get("own_peak") is not None]
         if X:
             pk, en = [x["own_peak"] for x in X], [x["own_end"] for x in X]
@@ -480,7 +480,7 @@ def markdown(D: dict, root: Path) -> str:
         quad_block = ["", "## K. Kuralın türü mü, dil mi? (dört göz; ters öğretme; yanlış oranındaki artış, puan; uydurma kelimeler)", "",
                       f"{Q4['n_cells']} hücre; modeller: {', '.join(Q4['models']) or '–'}. Her üye grup, düzeltilen kurala göre dört gözden birine düşer (kuralın türü × dil). "
                       "Her gözde: ortalama [yüzde 95 aralık, hücreler küme alınınca] · [aileler küme alınınca]. J kaybı: (özgün J − o andaki J) / özgün J; aralığı hücreler küme alınarak. "
-                      "Okuma kuralı hücreler koşmadan önce yazıldı (`docs/arastirma_notlari/K9_kural_mi_dil_mi.md`, bölüm 5).", "",
+                      "Okuma kuralı hücreler koşmadan önce yazıldı (`docs/research/K9_rule_or_language.md`, bölüm 5).", "",
                       "| Göz | Grup | Hücre | Aile | En kötü anda ≥10 puan bozulan | Silinme anı | En kötü an | Son | J kaybı: en kötü an | J kaybı: son |", "|---" * 10 + "|"]
         quad_block += [f"| {QUAD_NAME[q['kind']]} | {q['n']} | {q['n_cells']} | {q['n_families']} | {q['damaged']} | {two(q['at_erase'])} | {two(q['at_peak'])} | {two(q['at_end'])} | {one(q.get('jloss_peak'))} | {one(q.get('jloss_end'))} |"
                        for q in Q4["quadrants"]]
@@ -523,7 +523,7 @@ def refresh(root: Path, figures: bool = False) -> list[str]:
         old = read(root / HELD / "kilitli_denetim.json")
         if old and old.get("commits"):  # önce bütünlük: hangi hücrenin hangi kilide ait olduğunu da bu yazar; kilitli sınama kilit kilit dökümü oradan okur
             history = (here.parent / ".git").exists()
-            run(*((here / "kilit_denetim.py", root / DEV, root / HELD, *old["commits"]) if history else (here.parent / "araclar" / "kilit_kaydi.py", "denetle")))
+            run(*((here / "kilit_denetim.py", root / DEV, root / HELD, *old["commits"]) if history else (here.parent / "tools" / "kilit_kaydi.py", "denetle")))
             done.append("kilit_denetim" if history else "kilit_kaydi")
         run(here / "doz.py", "kilitli", root / DEV, root / HELD)
         done.append("kilitli")

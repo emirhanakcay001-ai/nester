@@ -161,3 +161,19 @@ def test_descriptive_breakdown_uses_the_same_rows_as_the_verdicts(tmp_path, caps
     assert d["prova_iyi"] == d["model"] == 5 and [x["model"] for x in d["modeller"]] == [f"m{i}" for i in range(5)]
     assert np.mean([x["hata_prova"] for x in d["modeller"]]) == pytest.approx(h["A1"]["hata"]) and np.mean([x["dar_arac"] for x in d["modeller"]]) == pytest.approx(h["A8"]["arac_yayilma"])
     assert len(d["kacan"]) == 1 and d["kacan"][0]["yalin"] == pytest.approx(70.0) and d["yuksek"]["adet"] == 1 and "hüküm vermez" in m and "are/is" in m
+
+
+def test_the_moved_evaluation_is_checked_against_the_original_plan(tmp_path, monkeypatch, capsys):
+    """The recorded output path has its original name in the timestamped TOML."""
+    import json
+
+    cfg = tmp_path / "preregistration/tool/arac_sinamasi.toml"
+    cfg.parent.mkdir(parents=True)
+    cfg.write_text('cikti = "results/arac-sinama"\n[[hucre]]\nmodel = "x/missing"\nkural = "fi_harmony"\nbicim = "inessive"\nyon = "onar"\n', encoding="utf-8")
+    root = tmp_path / "results/tool-evaluation"
+    root.mkdir(parents=True)
+    monkeypatch.setattr(K, "ROOT", tmp_path)
+    monkeypatch.setattr(K, "oku", lambda path: takim())
+    K.main([str(root), "--yaz"])
+    result = json.loads((root / "karar.json").read_text(encoding="utf-8"))
+    assert result["kayitsiz"] == ["missing · fi_harmony[inessive] onar"]

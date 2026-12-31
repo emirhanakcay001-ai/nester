@@ -7,18 +7,18 @@ aynıdır (yani ek hesap yoktur), ölçüm kilitli ``experiments/k7_doz.py`` ile
 doz betiği aynen çağrılır.
 
     python experiments/k12_cok_dilli_koruma.py --model Qwen/Qwen3-0.6B-Base --task en_number --panel-tasks es_number,es_gender,tr_harmony \
-        --seeds 0-2 --prova 0.75 --out results/dev/k12_cok_dilli/cd --spec lora_cd:langs=es+tr
+        --seeds 0-2 --prova 0.75 --out results/dev/k12_multilingual/cd --spec lora_cd:langs=es+tr
 
 ``langs``: havuza katılacak diller, ``+`` ile (verilmezse sıradan metni bulunan diğer dillerin hepsi). ``share``: havuzda diğer dillerin payı
 (olağan 0,5: adım başına okunan dört cümlenin ortalama ikisi diğer dillerden). Tasarım ve önceden yazılmış okuma kuralı:
-``docs/arastirma_notlari/K12_cok_dilli_koruma.md``.
+``docs/research/K12_multilingual_protection.md``.
 
 İkinci tarif (``lora_hk``, hedefli koruma): metin havuzuna dokunmaz; her adımda, korunması istenen KURALIN birkaç örneğinde modelin özgün
 tercihini tutan bir koruma kaybı ekler (``koru=es_number``; birden çok kural ``+`` ile). Örnekler o kuralın ölçülen kelimelerinden ayrıdır
 (ölçüm panelinin yüklediği görevin eğitim parçaları). Bu da kilitli döngüye dokunmadan yapılır: döngünün her adımda çağırdığı metin kaybı
 işlevi düzeltme süresince sarılır ve koruma kaybı ona eklenir.
 
-    python experiments/k12_cok_dilli_koruma.py ... --out results/dev/k12_cok_dilli/hk --spec lora_hk:koru=es_number
+    python experiments/k12_cok_dilli_koruma.py ... --out results/dev/k12_multilingual/hk --spec lora_hk:koru=es_number
 """
 from __future__ import annotations
 

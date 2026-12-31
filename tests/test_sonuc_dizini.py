@@ -3,13 +3,13 @@ import importlib.util
 import json
 from pathlib import Path
 
-spec = importlib.util.spec_from_file_location("sonuc_dizini", Path(__file__).parents[1] / "araclar" / "sonuc_dizini.py")
+spec = importlib.util.spec_from_file_location("sonuc_dizini", Path(__file__).parents[1] / "tools" / "sonuc_dizini.py")
 sd = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(sd)
 
 ENTRIES = [("1. İlk", "results/dev/g_*", "tek tek dosyalar", "experiments/a.py", "docs/a.md"),
            ("2. Ana", "results/dev/k1", "bir klasör", "experiments/a.py --x · python -m paket.modul", "docs/a.md"),
-           ("3. Asıl", "results/bench-confirm", "asıl deney", "araclar/yok.py", "docs/a.md")]
+           ("3. Asıl", "results/bench-confirm", "asıl deney", "tools/yok.py", "docs/a.md")]
 
 
 def _tree(tmp_path) -> Path:
@@ -46,7 +46,7 @@ def test_an_undescribed_folder_and_a_cited_missing_script_are_reported(tmp_path,
     assert sd.uncovered(root) == ["results/kosu.log", "results/dev/yeni_klasor"]
     md, miss = sd.markdown(root)
     assert miss == ["results/kosu.log", "results/dev/yeni_klasor"] and "## Dizinde açıklaması olmayanlar" in md and "- `results/dev/yeni_klasor`" in md
-    assert sd.cited(root) == ["araclar/yok.py"]
+    assert sd.cited(root) == ["tools/yok.py"]
     (root / "results" / "bench-confirm").mkdir()  # asıl deneyin klasörü oluşunca kendi satırıyla dökülür
     assert "| `results/bench-confirm/` | asıl deney |" in sd.markdown(root)[0]
 

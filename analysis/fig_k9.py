@@ -1,4 +1,4 @@
-"""Dört göz görseli.  python analysis/fig_k9.py results/dev/k9_kural_dil   →  <kök>/figures/k9_dort_goz.png
+"""Dört göz görseli.  python analysis/fig_k9.py results/dev/k9_rule_language   →  <kök>/figures/k9_dort_goz.png
 
 Önce ``python analysis/k9_tablo.py <kök>`` çalışmış olmalıdır; bu betik yalnız onun yazdığı ``k9_tablo.json`` dosyasını okur, yeni bir şey hesaplamaz.
 
@@ -89,4 +89,4 @@ def main(root: Path) -> None:
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1] if len(sys.argv) > 1 else "results/dev/k9_kural_dil"))
+    main(Path(sys.argv[1] if len(sys.argv) > 1 else "results/dev/k9_rule_language"))

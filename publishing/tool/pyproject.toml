@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nester"
+version = "2.0.1"
+description = "NEŞTER forecasts and measures side effects of language model edits across five languages."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "scipy>=1.11"]
+
+[project.optional-dependencies]
+llm = ["torch>=2.8", "transformers>=5.24", "accelerate", "safetensors", "sentencepiece", "protobuf", "nvidia-ml-py"]
+
+[project.urls]
+Homepage = "https://github.com/emirhanakcay001-ai/nester"
+Demo = "https://huggingface.co/spaces/emirhanakcay/nester"
+
+[tool.setuptools.packages.find]
+include = ["nester*", "data.neutral"]
+
+[tool.setuptools.package-data]
+"nester.tool" = ["*.npz"]
+"data.neutral" = ["*.json"]

@@ -8,7 +8,7 @@ ROOT = Path(__file__).parents[1]
 sys.path.insert(0, str(ROOT / "analysis"))
 import gorsel_notu as gn  # noqa: E402
 
-spec = importlib.util.spec_from_file_location("anlatim_gorselleri", ROOT / "araclar" / "anlatim_gorselleri.py")
+spec = importlib.util.spec_from_file_location("anlatim_gorselleri", ROOT / "tools" / "anlatim_gorselleri.py")
 m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)
 
@@ -20,11 +20,11 @@ SKILL = {"landmarks": [{"model": "m", "task": "tr_harmony", "dokun": None,
 
 def test_figures_are_drawn_from_the_table_files_and_sources_are_listed(tmp_path):
     (tmp_path / "results" / "dev" / "k9").mkdir(parents=True)
-    (tmp_path / "results" / "bench-confirm" / "doz").mkdir(parents=True)
+    (tmp_path / "results" / "bench-confirm" / "dose").mkdir(parents=True)
     (tmp_path / "results" / "dev" / "k9" / "k9_tablo.json").write_text(json.dumps(TABLE))
-    (tmp_path / "results" / "bench-confirm" / "doz" / "doz_beceri.json").write_text(json.dumps(SKILL))
+    (tmp_path / "results" / "bench-confirm" / "dose" / "doz_beceri.json").write_text(json.dumps(SKILL))
     (tmp_path / "results" / "dev" / "k9" / "bos.json").write_text(json.dumps({"landmarks": []}))
-    figs = {"goz.png": ("dort_goz", "results/dev/k9/k9_tablo.json", "birinci"), "durak.png": ("duraklar", "results/bench-confirm/doz/doz_beceri.json", "ikinci"),
+    figs = {"goz.png": ("dort_goz", "results/dev/k9/k9_tablo.json", "birinci"), "durak.png": ("duraklar", "results/bench-confirm/dose/doz_beceri.json", "ikinci"),
             "yok.png": ("dort_goz", "results/dev/k9/yok.json", "üçüncü"), "bos.png": ("duraklar", "results/dev/k9/bos.json", "dördüncü")}
     done, missing = m.draw(figs, root=tmp_path, out=tmp_path / "cikti")
     assert done == ["goz.png", "durak.png"] and missing == ["yok.png", "bos.png"]  # kaynağı olmayan ve çizilecek verisi olmayan atlanır
@@ -38,7 +38,7 @@ def test_every_text_of_the_two_figures_has_a_turkish_form():
     for text in ("Worst moment during the edit", "Rise in wrong answers (percentage points)", "before the edit", "Spanish", gn.DEV, gn.CONFIRM):
         assert gn.tr(text, "tr") != text and gn.tr(text, "en") == text and gn.tr(text) == text
     assert gn.tr("çevirisi olmayan metin", "tr") == "çevirisi olmayan metin"
-    assert gn.note("results/bench-confirm/doz", "tr").startswith("Doğrulayıcı koşu") and gn.note("results/dev/x", "tr").startswith("Geliştirme koşuları")
+    assert gn.note("results/bench-confirm/dose", "tr").startswith("Doğrulayıcı koşu") and gn.note("results/dev/x", "tr").startswith("Geliştirme koşuları")
     for name in ("fig_k9.py", "fig_doz.py"):  # betiklerde tr("...") ile sarılan her metnin karşılığı sözlükte olmalı
         src = (ROOT / "analysis" / name).read_text(encoding="utf-8")
         import re
@@ -50,7 +50,7 @@ def test_every_text_of_the_two_figures_has_a_turkish_form():
 def test_the_tools_figures_come_from_the_run_records(tmp_path):
     from test_fig_arac import takim
 
-    k = tmp_path / "results" / "arac-sinama"
+    k = tmp_path / "results" / "tool-evaluation"
     k.mkdir(parents=True)
     for i, r in enumerate(takim(5)):
         (k / f"m{i}_t0.json").write_text(json.dumps(r), encoding="utf-8")

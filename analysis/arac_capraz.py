@@ -1,6 +1,6 @@
 """Aracın sınamasının BAĞIMSIZ yeniden hesabı: hükümlerin dayandığı sayılar, ham puanlardan ayrı bir kodla.
 
-  python analysis/arac_capraz.py results/arac-sinama --yaz        →  capraz_denetim.json, capraz_denetim.md  (tek sayı farklıysa çıkış kodu 1)
+  python analysis/arac_capraz.py results/tool-evaluation --yaz        →  capraz_denetim.json, capraz_denetim.md  (tek sayı farklıysa çıkış kodu 1)
 
 Neden: bütün hükümler tek bir betikten (``analysis/arac_karar.py``) ve aracın kayda yazdığı grup özetlerinden geçiyor. Bu betik ikisinden de hiçbir şey kullanmaz:
 
@@ -11,7 +11,7 @@ Neden: bütün hükümler tek bir betikten (``analysis/arac_karar.py``) ve arac�
   hüküm sayıları   önce hücre, sonra model ailesi ortalaması ve t aralığı; pandas ile
 
 Kayıttan alınan: öngörülerin kendisi (düzeltmeden önce yazıldılar), korunan kuralların listesi, enerji sayaçları. Model ağırlığı gerekmez; kelime bölücü gerekir
-(``modeller/`` arşivi ya da Hugging Face önbelleği). Hüküm kurallarının metni karşılaştırılmaz: karşılaştırılan, kuralların baktığı sayılardır.
+(``models/`` arşivi ya da Hugging Face önbelleği). Hüküm kurallarının metni karşılaştırılmaz: karşılaştırılan, kuralların baktığı sayılardır.
 """
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ def tokenizer(model: str) -> Callable[[str], list[int]]:
     """Modelin kelime bölücüsü: önce proje arşivinden, yoksa önbellekten."""
     from transformers import AutoTokenizer
 
-    yer = ROOT / "modeller" / model
+    yer = ROOT / "models" / model
     t = AutoTokenizer.from_pretrained(str(yer) if (yer / "config.json").is_file() else model)
     return lambda s: t(s, add_special_tokens=False).input_ids
 
@@ -129,7 +129,7 @@ def rows(folder: Path, encoder=tokenizer) -> tuple[pd.DataFrame, pd.DataFrame, l
 
 def model_rows(paths: list[Path], encoder=tokenizer) -> tuple[list[dict], list[dict], list[str]]:
     """Tek modelin kayıtları."""
-    z = np.load(ROOT / "nester" / "arac" / "ongoru_tablosu.npz")
+    z = np.load(ROOT / "nester" / "tool" / "ongoru_tablosu.npz")
     table = pd.DataFrame({k: z[k] for k in ("yon", "tarif", "tur", "son")})
     G, C, trouble, enc = [], [], [], {}
     for p in paths:

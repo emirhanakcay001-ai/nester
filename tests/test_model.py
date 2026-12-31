@@ -10,7 +10,7 @@ from nester.model import LM  # noqa: E402
 
 
 class CharTok:
-    """Her karakter bir belirteç; 'AB' tek belirteçtir (çok/tek belirteçli yolu sınamak için)."""
+    """Her karakter bir belirteç; 'AB' tek belirteçtir (çok/single belirteçli yolu sınamak için)."""
 
     pad_token_id = 0
     eos_token_id = 0

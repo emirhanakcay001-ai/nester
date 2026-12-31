@@ -1,6 +1,6 @@
 """K13: öngörücünün tablosu ve sınaması.
 
-``tablo``   Sonuna kadar izlenmiş düzeltmelerin ham kayıtlarından öngörücünün tablosunu kurar (nester/arac/ongoru_tablosu.npz). Her panelin cümleleri ikiye
+``tablo``   Sonuna kadar izlenmiş düzeltmelerin ham kayıtlarından öngörücünün tablosunu kurar (nester/tool/ongoru_tablosu.npz). Her panelin cümleleri ikiye
             bölünür: öznitelikler bir yarıdan, sonuç öteki yarıdan hesaplanır. Aynı cümlenin şansı iki tarafa birden girmez.
 ``sina``    Her model ailesini sırayla dışarıda bırakarak öngörür ve taban çizgileriyle karşılaştırır (geliştirme verisi; keşif).
 ``secim``   Tasarım kararlarının dayanağı: hangi öznitelikler, kaç adım, sabit ayar mı kendi kendine ayar mı?
@@ -27,12 +27,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "analysis")]
 
 import doz  # noqa: E402
-from nester.arac import olcum as o, ongoru as g  # noqa: E402
+from nester.tool import olcum as o, ongoru as g  # noqa: E402
 
 # Tabloya giren klasörler: yalın tarif, 160 adım. Doğrulayıcı deneyin kayıtları da GİRDİDİR (yalnız okunur; o deneyin hükümleri değişmez).
-KOKLER = ("dev/k7_doz_tam", "dev/k7_doz_kilitli", "dev/k9_kural_dil", "bench-confirm/doz", "dev/k7_doz_onar",
-          *(f"dev/{k}/yalin" for k in ("k13_koruma", "k13_koruma2", "k13_koruma_mac", "k13_kapsam", "k13_onarim", "k13_onarim2", "k13_istisna", "k13_istisna2", "k13_onarim_kural")))
-# results/dev/k13_secim tabloda yoktur: o koşular öngörücüyü SINAMAK içindir (hangi biçim öğretilmeli?) ve tablo dondurulduktan sonra bitti.
+KOKLER = ("dev/k7_dose_full", "dev/k7_dose_locked", "dev/k9_rule_language", "bench-confirm/dose", "dev/k7_dose_repair",
+          *(f"dev/{k}/plain" for k in ("k13_protection", "k13_protection2", "k13_protection_mac", "k13_scope", "k13_repair", "k13_repair2", "k13_exceptions", "k13_exceptions2", "k13_repair_rule")))
+# results/dev/k13_selection tabloda yoktur: o koşular öngörücüyü SINAMAK içindir (hangi biçim öğretilmeli?) ve tablo dondurulduktan sonra bitti.
 YOKLAMA = 48  # her sınıftan en çok bu kadar cümle öznitelik tarafına ayrılır (kısa listelerde yarısı)
 EN_AZ_J = 0.5  # ters yönde grup ve düzeltilen biçim için: model bilmediği kuralı yitiremez
 EN_AZ_J_ONAR = 0.2  # onarımda düzeltilen biçim için: ayrımın izi varsa onarılacak bir kural vardır
@@ -83,7 +83,7 @@ def satirlar(yol: Path) -> list[dict]:
             pr = [(c.Z[f"s{s}|t{t}|{n}"][a], c.Z[f"s{s}|t{t}|kardes"][ka]) for t in g.PROVA]
             m = g.olc(B[a], y[a], uye, c.base["kardes"][ka], c.y["kardes"][ka], isaret, pr)
             out.append({"aile": doz.family(rec["model"]), "model": rec["model"].split("/")[-1], "kural": rec["task"], "bicim": rec.get("dokun") or rec["panels"]["kardes"]["pairs"][0], "yon": rec["yon"],
-                        "tarif": "yalin", "grup": n, "tur": o.grup_turu(n, rec["task"]), "tohum": int(s), "hucre": f"{yol.parent.parent.name + '/' if yol.parent.name == 'yalin' else ''}{yol.parent.name}/{yol.stem}",
+                        "tarif": "yalin", "grup": n, "tur": o.grup_turu(n, rec["task"]), "tohum": int(s), "hucre": f"{yol.parent.parent.name + '/' if yol.parent.name == 'plain' else ''}{yol.parent.name}/{yol.stem}",
                         "ham": m["ham"], "erken": m["erken"], "once": once, "son": yol_w[i, -1], "enkotu": kotu[i]})
     return out
 
@@ -265,7 +265,7 @@ def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("is_", metavar="iş", choices=["tablo", "sina", "secim"])
     ap.add_argument("--yaz", action="store_true", help="tablo: aracın tablosunu yeniler; sina, secim: sonucu --out klasörüne yazar")
-    ap.add_argument("--out", type=Path, default=ROOT / "results/dev/k13_ongoru")
+    ap.add_argument("--out", type=Path, default=ROOT / "results/dev/k13_forecast")
     a = ap.parse_args(argv)
     if a.is_ == "tablo":
         t = kur()

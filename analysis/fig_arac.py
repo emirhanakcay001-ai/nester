@@ -1,4 +1,4 @@
-"""Araç sınamasının görselleri, model model.  python analysis/fig_arac.py results/arac-sinama [--dil tr]
+"""Araç sınamasının görselleri, model model.  python analysis/fig_arac.py results/tool-evaluation [--dil tr]
 
   ongoru.png    solda: prova öngörüsü ve gerçekleşen; sağda: her modelde öngörünün hatası (modele bakmadan, sıfır adım, prova)
   koruma.png    solda: korunan kurallarda zarar; sağda: "yalnız bu biçim değişsin" denince kuralın öteki biçimleri (ikisinde de korumasız ve araçla)
@@ -98,7 +98,7 @@ def ongoru(R: list[dict], out: Path, dil: str) -> None:
 
     ust = header(fig, baslik(R, "A1", sec(dil, "The outcome of an edit can be forecast in models the tool has never seen", "Araç, hiç görmediği modellerde düzeltmenin sonucunu öngörebiliyor"), sec(dil, "Forecast and outcome in models the tool has never seen", "Aracın hiç görmediği modellerde öngörü ve gerçekleşen")),
                  sec(dil, "Reverse-teaching edits. Forecasts were written to disk before the edit; words came from a public random draw made after the code was locked.", "Tersini öğreten düzeltmeler. Öngörüler düzeltmeden önce diske yazıldı; kelimeleri, kod kilitlendikten sonra yapılan açık bir kura belirledi."))
-    dip = footer(fig, sec(dil, f"Pre-registered test: {len(M)} models, {len({s['hucre'] for s in S})} edits, {len(S)} groups. Verdicts and intervals: results/arac-sinama/karar.md.", f"Ön kayıtlı sınama: {len(M)} model, {len({s['hucre'] for s in S})} düzeltme, {len(S)} grup. Hükümler ve aralıklar: results/arac-sinama/karar.md."))
+    dip = footer(fig, sec(dil, f"Pre-registered test: {len(M)} models, {len({s['hucre'] for s in S})} edits, {len(S)} groups. Verdicts and intervals: results/tool-evaluation/karar.md.", f"Ön kayıtlı sınama: {len(M)} model, {len({s['hucre'] for s in S})} düzeltme, {len(S)} grup. Hükümler ve aralıklar: results/tool-evaluation/karar.md."))
     el = [Line2D([], [], marker="o", ls="", mfc=SURFACE, mec=GRAY, mew=1.6, ms=6, label=sec(dil, "average of similar groups (no look at the model)", "benzer grupların ortalaması (modele bakmadan)")), Line2D([], [], marker="D", ls="", color=AQUA, ms=5.5, label=sec(dil, "tool, zero training steps", "araç, sıfır eğitim adımı")),
           Line2D([], [], marker="o", ls="", color=BLUE, ms=6.5, label=sec(dil, "tool, 20-step rehearsal", "araç, 20 adımlık prova"))]
     alt = legend_below(fig, el, bottom=dip, ncol=3)
@@ -127,7 +127,7 @@ def koruma(R: list[dict], out: Path, dil: str) -> None:
     from matplotlib.lines import Line2D
 
     ust = header(fig, baslik(R, "A5+A8", sec(dil, "The tool does the edit and keeps it from leaking", "Araç düzeltmeyi yapıyor, sızmasını önlüyor"), sec(dil, "Leakage of an edit, with and without the tool", "Düzeltmenin sızması, araçla ve araçsız")), sec(dil, "Same edit, same words, same seed, with and without the tool. Positive: the model got worse there.", "Aynı düzeltme, aynı kelimeler, aynı tohum; araçla ve araçsız. Artı: model orada bozuldu."))
-    dip = footer(fig, sec(dil, "Pre-registered test, held-out words. Verdicts: results/arac-sinama/karar.md (A5, A8).", "Ön kayıtlı sınama, hiç görülmemiş kelimeler. Hükümler: results/arac-sinama/karar.md (A5, A8)."))
+    dip = footer(fig, sec(dil, "Pre-registered test, held-out words. Verdicts: results/tool-evaluation/karar.md (A5, A8).", "Ön kayıtlı sınama, hiç görülmemiş kelimeler. Hükümler: results/tool-evaluation/karar.md (A5, A8)."))
     el = [Line2D([], [], marker="o", ls="", mfc=SURFACE, mec=GRAY, mew=1.6, ms=6, label=sec(dil, "plain edit", "korumasız düzeltme")), Line2D([], [], marker="o", ls="", color=BLUE, ms=6.5, label=sec(dil, "with the tool", "araçla")), Line2D([], [], marker="o", ls="", color=ORANGE, ms=6.5, label=sec(dil, "with the tool, still more than 3 points worse", "araçla, yine de 3 puandan çok bozulan"))]
     alt = legend_below(fig, el, bottom=dip, ncol=3)
     h = fig.get_figheight()
@@ -154,7 +154,7 @@ def onarim(R: list[dict], out: Path, dil: str) -> None:
     from matplotlib.lines import Line2D
 
     ust = header(fig, baslik(R, "A4", sec(dil, "Teaching one form repairs the whole rule", "Tek biçimi öğretmek bütün kuralı onarıyor"), sec(dil, "Teaching one form: the rule before and after", "Tek biçim öğretilince kural: önce ve sonra")), sec(dil, "Real mistakes of the original models on made-up words, repaired by the tool. Average of each model's repairs.", "Özgün modellerin uydurma kelimelerdeki gerçek hataları, aracın onarımıyla. Her modelin onarımlarının ortalaması."))
-    dip = footer(fig, sec(dil, "Pre-registered test, held-out words. Verdict: results/arac-sinama/karar.md (A4).", "Ön kayıtlı sınama, hiç görülmemiş kelimeler. Hüküm: results/arac-sinama/karar.md (A4)."))
+    dip = footer(fig, sec(dil, "Pre-registered test, held-out words. Verdict: results/tool-evaluation/karar.md (A4).", "Ön kayıtlı sınama, hiç görülmemiş kelimeler. Hüküm: results/tool-evaluation/karar.md (A4)."))
     el = [Line2D([], [], marker="o", ls="", mfc=SURFACE, mec=GRAY, mew=1.6, ms=6, label=sec(dil, "before", "önce")), Line2D([], [], marker="o", ls="", color=BLUE, ms=6.5, label=sec(dil, "after", "sonra")), Line2D([], [], marker="o", ls="", color=ORANGE, ms=6.5, label=sec(dil, "after, worse than before", "sonra, öncekinden kötü"))]
     alt = legend_below(fig, el, bottom=dip, ncol=3)
     h = fig.get_figheight()

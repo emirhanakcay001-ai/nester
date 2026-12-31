@@ -33,7 +33,7 @@ def test_empty_root_gives_a_page_that_says_missing(tmp_path):
 
 
 def test_page_collects_numbers_from_the_other_scripts(tmp_path):
-    dev, held, slow, rep = (tmp_path / n for n in (oz.DEV, oz.HELD, "k7_doz_yavas", oz.REPAIR))
+    dev, held, slow, rep = (tmp_path / n for n in (oz.DEV, oz.HELD, "k7_dose_slow", oz.REPAIR))
     for m, sib, hu in (("org/Qwen3-0.6B-Base", 0.6, 0.3), ("org/mGPT", 0.9, 0.5), ("org/gpt2", 0.7, 0.2)):
         put(dev, m, sib, hu)
     put(held, "org/Phi-4-mini", 0.5, 0.45)
@@ -72,7 +72,7 @@ def test_page_collects_numbers_from_the_other_scripts(tmp_path):
                                                           "locked": {"sources": {"lora1@0.5": {"parts": [{"max_abs_diff": 3e-15}, {"max_abs_diff": 1e-15}]}}}}))
     X = oz.digest(tmp_path)["cross_check"]
     assert X["ok"] and X["numbers"] == 512 and X["groups"] == 128 and X["locked_parts"] == 2 and X["max_abs_diff"] == 2e-14 and X["folders"] == [oz.HELD]
-    assert "Çapraz denetim (çözümleme betiğini kullanmayan bağımsız bir kodla" in oz.markdown(oz.digest(tmp_path), tmp_path) and "iki hesap her sayıda aynı; `k7_doz_kilitli` klasörlerinde 128 grup satırı, 512 sayı" in oz.markdown(oz.digest(tmp_path), tmp_path)
+    assert "Çapraz denetim (çözümleme betiğini kullanmayan bağımsız bir kodla" in oz.markdown(oz.digest(tmp_path), tmp_path) and "iki hesap her sayıda aynı; `k7_dose_locked` klasörlerinde 128 grup satırı, 512 sayı" in oz.markdown(oz.digest(tmp_path), tmp_path)
     st = {r["set"]: r for r in D["steps"]}
     T = json.loads((dev / "doz_ozet.json").read_text())
     assert st["geliştirme"]["n_cells"] == 3 and st["geliştirme"]["n_seeds"] == 6 and st["görülmemiş modeller"]["n_cells"] == 1
@@ -105,7 +105,7 @@ def test_page_collects_numbers_from_the_other_scripts(tmp_path):
 
 
 def test_refresh_runs_the_whole_chain_in_order(tmp_path):
-    dev, slow, rep = (tmp_path / n for n in (oz.DEV, "k7_doz_yavas", oz.REPAIR))
+    dev, slow, rep = (tmp_path / n for n in (oz.DEV, "k7_dose_slow", oz.REPAIR))
     put(dev, "org/Qwen3-0.6B-Base", 0.6, 0.3), put(dev, "org/mGPT", 0.9, 0.5), put(slow, "org/mGPT", 0.9, 0.25), put(rep, "org/gpt2", 0.7, 0.2, "onar")
     for sd_fix in (dev, slow, rep):  # 'onarim' ve tamlık kuralı üç tohum ister: yapay kayıtlardaki iki tohuma üçüncüsü eklenir
         for f in sd_fix.glob("*.json"):
@@ -116,7 +116,7 @@ def test_refresh_runs_the_whole_chain_in_order(tmp_path):
             f.write_text(json.dumps(rec))
             np.savez(f.with_suffix(".npz"), **Z)
     done = oz.refresh(tmp_path)
-    assert done == ["doz.py k7_doz_tam", "doz.py k7_doz_onar", "doz.py k7_doz_yavas", "karsilastir k7_doz_yavas", "onarim"]  # kilitli sınama ve görseller: dosyası/isteği yoksa atlanır
+    assert done == ["doz.py k7_dose_full", "doz.py k7_dose_repair", "doz.py k7_dose_slow", "karsilastir k7_dose_slow", "onarim"]  # kilitli sınama ve görseller: dosyası/isteği yoksa atlanır
     assert (dev / "doz.md").is_file() and (slow / "tarif_karsilastirma.md").is_file() and (rep / "onarim_ozet.md").is_file() and (tmp_path / "k7_ozet.md").is_file()
     D = json.loads((tmp_path / "k7_ozet.json").read_text())
     assert D["repair"]["summary"]["n_cells"] == 1 and any(r["recipe"].startswith("yavaş") for r in D["recipes"])
@@ -204,11 +204,11 @@ def test_unfinished_cells_are_named_at_the_top_of_the_page(tmp_path):
 
 def test_a_recipe_can_be_compared_against_another_base_folder(tmp_path):
     """Phi-4-mini 32 bit denetimi geliştirme kümesiyle değil, aynı hücrelerin kilitli sınama kayıtlarıyla karşılaştırılır (BASE)."""
-    dev, held, phi = (tmp_path / n for n in (oz.DEV, oz.HELD, "k7_doz_phi32"))
+    dev, held, phi = (tmp_path / n for n in (oz.DEV, oz.HELD, "k7_dose_phi32"))
     put(dev, "org/mGPT", 0.9, 0.5), put(held, "org/Phi-4-mini", 0.5, 0.45), put(phi, "org/Phi-4-mini", 0.5, 0.25)
-    assert oz.BASE["k7_doz_phi32"] == oz.HELD and "k7_doz_phi32" in dict(oz.RECIPES)
+    assert oz.BASE["k7_dose_phi32"] == oz.HELD and "k7_dose_phi32" in dict(oz.RECIPES)
     done = oz.refresh(tmp_path)
-    assert "karsilastir k7_doz_phi32" in done and "kilitli" not in done  # ayar eğrisi yok: kilitli sınama atlanır, karşılaştırma yine yapılır
+    assert "karsilastir k7_dose_phi32" in done and "kilitli" not in done  # ayar eğrisi yok: kilitli sınama atlanır, karşılaştırma yine yapılır
     C = json.loads((phi / "tarif_karsilastirma.json").read_text())
     assert len(C) == 1 and C[0]["model"] == "Phi-4-mini"  # ortak hücre kilitli sınama klasöründen geldi (geliştirme kümesinde bu model yok)
     row = next(r for r in oz.digest(tmp_path)["recipes"] if r["recipe"].startswith("Phi-4-mini 32 bit") and r["kind"] == "dil:benzer")

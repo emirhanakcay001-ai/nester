@@ -68,7 +68,7 @@ def test_the_other_tables_are_complete():
 
 def test_sentences_are_rebuilt_from_the_seed_and_match_the_recorded_error():
     yol = sorted(V.SINAMA.glob("gpt-2-spanish_*_t*.json"))
-    if not yol or not (ROOT / "modeller" / json.loads(yol[0].read_text(encoding="utf-8"))["model"] / "config.json").is_file():
+    if not yol or not (ROOT / "models" / json.loads(yol[0].read_text(encoding="utf-8"))["model"] / "config.json").is_file():
         pytest.skip("model arşivi bu bilgisayarda yok (kelime bölücü gerekir)")
     t = V.modelin_ogeleri(yol[:1])  # ham puanlardan hesaplanan yanlış oranı kayıttakinden farklı olsaydı dururdu
     r = json.loads(yol[0].read_text(encoding="utf-8"))

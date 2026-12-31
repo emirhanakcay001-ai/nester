@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).parents[1]
-spec = importlib.util.spec_from_file_location("kilit_kaydi", ROOT / "araclar" / "kilit_kaydi.py")
+spec = importlib.util.spec_from_file_location("kilit_kaydi", ROOT / "tools" / "kilit_kaydi.py")
 kk = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(kk)
 

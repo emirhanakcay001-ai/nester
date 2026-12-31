@@ -4,7 +4,7 @@ import pytest
 torch = pytest.importorskip("torch")
 transformers = pytest.importorskip("transformers")
 
-from nester.arac import yukle as yk  # noqa: E402
+from nester.tool import yukle as yk  # noqa: E402
 from test_model import tiny  # noqa: E402
 
 
@@ -39,7 +39,7 @@ def test_logit_division_is_folded_into_the_head(sahte):
 
 def test_merged_model_is_saved_with_its_own_head_and_reproduces_the_edit(sahte, tmp_path, monkeypatch):
     """Düzeltilmiş modelin dosyası: ölçüm için değiştirilen çıkış katmanı değil, modelin kendi katmanı yazılır; düzeltme ağırlıklardadır."""
-    from nester.arac import __main__ as cli, duzeltme as dz
+    from nester.tool import __main__ as cli, duzeltme as dz
     from nester.baselines import LoRA
 
     lm = yk.yukle("bolen", "32", "cpu")

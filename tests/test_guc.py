@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-SH = Path(__file__).resolve().parent.parent / "araclar" / "guc" / "nester_guc.sh"
+SH = Path(__file__).resolve().parent.parent / "tools" / "power" / "nester_guc.sh"
 pytestmark = pytest.mark.skipif(shutil.which("sh") is None, reason="sh yok")
 
 

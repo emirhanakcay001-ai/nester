@@ -1,4 +1,4 @@
-"""Doz–yanıt görselleri.  python analysis/fig_doz.py results/dev/k7_doz_tam   → <kök>/figures/
+"""Doz–yanıt görselleri.  python analysis/fig_doz.py results/dev/k7_dose_full   → <kök>/figures/
 
   yol_<hücre>.png       : adım adım gerçek düzeltme. Yatay eksen eğitim adımı (logaritmik), dikey eksen yanlış cevap yüzdesi: dokunulan biçim,
                           aynı kuralın diğer biçimleri, başka dilde benzer kural, başka dilde ilgisiz kural. Bant: tohum aralığı.
@@ -502,4 +502,4 @@ def main(root: Path) -> None:
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1] if len(sys.argv) > 1 else "results/dev/k7_doz_tam"))
+    main(Path(sys.argv[1] if len(sys.argv) > 1 else "results/dev/k7_dose_full"))

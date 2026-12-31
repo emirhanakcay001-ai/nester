@@ -702,4 +702,4 @@ if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "kilitli":  # python analysis/capraz_denetim.py kilitli <geliştirme> <sınama>
         main(Path(sys.argv[3]), Path(sys.argv[2]), locked=(Path(sys.argv[2]), Path(sys.argv[3])))
     else:
-        main(*[Path(a) for a in sys.argv[1:]] or [Path("results/dev/k7_doz_kilitli")])
+        main(*[Path(a) for a in sys.argv[1:]] or [Path("results/dev/k7_dose_locked")])

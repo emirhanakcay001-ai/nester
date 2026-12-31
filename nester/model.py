@@ -30,7 +30,7 @@ def deterministic_from_env() -> bool:
     """``NESTER_BELIRLI=1`` ise katı belirli kipi açar: aynı komut aynı sayıyı verir. Grafik işlemcide ``CUBLAS_WORKSPACE_CONFIG=:4096:8`` de gerekir.
 
     Olağan kipte grafik işlemcideki dikkat çekirdeklerinin geri yayılımı sıra garantisi vermez; aynı kod ve tohumla iki eğitim birebir aynı
-    çıkmaz. "Yalnız uyarı" kipi bunu değiştirmez; katı kipte iki koşu birebir aynıdır (25.12.2026'da ölçüldü: results/dev/k6_tekrar).
+    çıkmaz. "Yalnız uyarı" kipi bunu değiştirmez; katı kipte iki koşu birebir aynıdır (25.12.2026'da ölçüldü: results/dev/k6_repeatability).
     Katı kipte belirli sürümü olmayan bir işlem kalırsa PyTorch hata verir (sessizce belirsiz kalmaz).
     """
     on = os.environ.get("NESTER_BELIRLI") == "1"

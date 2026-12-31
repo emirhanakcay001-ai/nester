@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-spec = importlib.util.spec_from_file_location("anlatim_sonuc", Path(__file__).parents[1] / "araclar" / "anlatim_sonuc.py")
+spec = importlib.util.spec_from_file_location("anlatim_sonuc", Path(__file__).parents[1] / "tools" / "anlatim_sonuc.py")
 an = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(an)
 
@@ -43,12 +43,12 @@ DOC = "# Belge\n\n## 7. Deney\n\nönce\n\n<!-- DOĞRULAYICI-SONUÇ -->\n\n## 8. 
 
 def _root(tmp_path, with_checks=True) -> Path:
     r = tmp_path / "bench-confirm"
-    (r / "doz").mkdir(parents=True)
+    (r / "dose").mkdir(parents=True)
     (r / "karar.md").write_text(KARAR, encoding="utf-8")
     if with_checks:
         (r / "_zincir.json").write_text(json.dumps({"planned": 11, "steps": [{"exit": 0}] * 11, "ok": True, "nonfinite": {}, "lock_commits": ["abcdef0123456789"]}))
-        (r / "doz" / "capraz_denetim.json").write_text(json.dumps({"ok": True}))
-        (r / "doz" / "kilitli_denetim.json").write_text(json.dumps({"ok": True}))
+        (r / "dose" / "capraz_denetim.json").write_text(json.dumps({"ok": True}))
+        (r / "dose" / "kilitli_denetim.json").write_text(json.dumps({"ok": True}))
         (r / "kosul_denetim.json").write_text(json.dumps({"kayit_sayisi": 31, "farklar": [], "beklenen": {"sapma_kart": None}}))
     return r
 
@@ -70,11 +70,11 @@ def test_checks_come_from_their_own_files(tmp_path):
     bare = "\n".join(an.checks(r))
     assert bare.count("kaydı yok") == 4  # zincir, yeniden hesap, bütünlük, koşul: hiçbiri yapılmış sayılmaz
     (r / "_zincir.json").write_text(json.dumps({"planned": 11, "steps": [{"exit": 0}] * 6 + [{"exit": 1}], "ok": False, "nonfinite": {"a.npz": 3}}))
-    (r / "doz" / "capraz_denetim.json").write_text(json.dumps({"ok": False}))
+    (r / "dose" / "capraz_denetim.json").write_text(json.dumps({"ok": False}))
     (r / "kosul_denetim.json").write_text(json.dumps({"kayit_sayisi": 31, "farklar": [{}, {}], "beklenen": {"sapma_kart": {"sapma": "1", "kart": "H100", "bellek": "80GB"}}}))
     bad = "\n".join(an.checks(r))
     assert "6 / 11 adım çalıştı; **zincir durdu**." in bad and "Sonlu olmayan sayı bulunan dosya: 1." in bad and "**en az bir sayı farklı ya da eksik**" in bad
-    assert "31 kayıt, fark 2; ekran kartı, koşudan önce bildirilen sapmayla H100 80 GB (sapma 1, `resmi/sapmalar.md`)." in bad
+    assert "31 kayıt, fark 2; ekran kartı, koşudan önce bildirilen sapmayla H100 80 GB (sapma 1, `preregistration/sapmalar.md`)." in bad
 
 
 def test_placeholder_is_filled_then_the_block_is_replaced_in_place(tmp_path):

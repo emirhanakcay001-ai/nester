@@ -1,0 +1,79 @@
+.ns { --ns-ink: #191919; --ns-ink2: #5c5c5c; --ns-grid: #e4e4e4; --ns-zero: #9a9a9a; --ns-fore: #257de0; --ns-tool: #e8601c; --ns-heat: #e8601c; --ns-line: #e4e4e4; --ns-card: #ffffff; color: var(--ns-ink); }
+.dark .ns { --ns-ink: #f1f1f1; --ns-ink2: #b4b4b4; --ns-grid: #3a3a3a; --ns-zero: #8a8a8a; --ns-fore: #3f8ff0; --ns-tool: #e8702f; --ns-heat: #f07a3c; --ns-line: #3a3a3a; --ns-card: #18181b; }
+.gradio-container { max-width: 1080px !important; margin: 0 auto !important; }
+.ns-top { align-items: flex-start; }
+.ns-lang .wrap { flex-wrap: nowrap; justify-content: flex-end; }
+.ns-lang label { padding: 4px 10px !important; }
+.ns-links { margin-top: -6px; }
+.ns-small { align-self: center; }
+.ns-cap { margin: 0 0 6px; font-size: 13px; color: var(--ns-ink2); }
+.ns small { display: block; font-size: 12px; font-weight: 400; color: var(--ns-ink2); }
+
+/* examination table */
+.ns-table { width: 100%; border-collapse: collapse; }
+.ns-table, .ns-table tr { border: 0 !important; background: none !important; }
+.ns-table th, .ns-table td { border: 0 !important; border-top: 1px solid var(--ns-line) !important; padding: 8px 8px 8px 0 !important; text-align: left; vertical-align: middle; background: none !important; }
+.ns-table th { width: 200px; font-size: 14px; font-weight: 600; }
+.ns-table tr:last-child > * { border-bottom: 1px solid var(--ns-line) !important; }
+.ns-cells { display: flex; flex-wrap: wrap; gap: 4px; }
+.ns-cell { display: inline-flex; flex-direction: column; min-width: 92px; padding: 5px 9px; border-radius: 6px; background: color-mix(in srgb, var(--ns-heat) calc(var(--p) * 0.75%), color-mix(in srgb, var(--ns-ink) 5%, transparent)); }
+.ns-cell b { font-size: 16px; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.ns-cell i { font-size: 12px; font-style: normal; opacity: .85; white-space: nowrap; }
+.ns-real { outline: 1px dashed var(--ns-zero); outline-offset: -1px; }
+.ns-off .ns-cells { opacity: .5; }
+.ns-note { color: var(--ns-ink2); font-size: 13px; }
+
+/* forecast and outcome */
+.ns-legend { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 2px 0 10px; font-size: 13px; }
+.ns-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.ns-row { display: grid; grid-template-columns: minmax(170px, 31%) 1fr 128px; column-gap: 14px; align-items: center; min-height: 40px; border-top: 1px solid var(--ns-line); }
+.ns-lab { font-size: 14px; line-height: 1.3; padding: 6px 0; }
+.ns-lab em { display: inline-block; margin: 0 4px 0 0; padding: 0 7px; border: 1px solid var(--ns-zero); border-radius: 9px; font-size: 11px; font-style: normal; line-height: 17px; }
+.ns-track { position: relative; height: 40px; }
+.ns-grid { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--ns-grid); }
+.ns-zero { width: 2px; margin-left: -1px; background: var(--ns-zero); }
+.ns-r95, .ns-r80 { position: absolute; top: 50%; border-radius: 4px; background: var(--ns-fore); }
+.ns-r95 { height: 3px; margin-top: -1.5px; opacity: .45; min-width: 3px; }
+.ns-r80 { height: 9px; margin-top: -4.5px; opacity: .3; min-width: 3px; }
+.ns-dot { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; box-sizing: border-box; }
+.ns-legend .ns-dot { position: static; margin: 0; flex: none; }
+.ns-f { border-radius: 50%; background: var(--ns-fore); box-shadow: 0 0 0 2px var(--ns-card); }
+.ns-t { background: var(--ns-tool); transform: rotate(45deg) scale(.92); box-shadow: 0 0 0 2px var(--ns-card); }
+.ns-p { border-radius: 50%; border: 2.5px solid var(--ns-ink); background: var(--ns-card); box-shadow: 0 0 0 2px var(--ns-card); }
+.ns-val { display: flex; justify-content: flex-end; gap: 12px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.ns-val span { display: inline-flex; align-items: center; gap: 5px; min-width: 30px; }
+.ns-val span::before { content: ""; width: 8px; height: 8px; box-sizing: border-box; flex: none; }
+.ns-kf::before { border-radius: 50%; background: var(--ns-fore); }
+.ns-kt::before { background: var(--ns-tool); transform: rotate(45deg); }
+.ns-kp::before { border-radius: 50%; border: 2px solid var(--ns-ink); }
+.ns-axis { min-height: 24px; }
+.ns-axis .ns-lab, .ns-axis .ns-track, .ns-ends { font-size: 12px; color: var(--ns-ink2); }
+.ns-axis .ns-track { height: 20px; }
+.ns-axis .ns-track span { position: absolute; top: 2px; transform: translateX(-50%); font-variant-numeric: tabular-nums; }
+.ns-ends { border-top: 0; min-height: 18px; }
+.ns-ends .ns-track { height: 18px; display: flex; justify-content: space-between; }
+.ns-frame { width: 100%; height: 1500px; border: 1px solid #ddd; border-radius: 8px; background: #fff; }
+
+@media (max-width: 720px) {
+  .ns-top { flex-direction: column-reverse; gap: 4px; }
+  .ns-top > * { width: 100%; }
+  .ns-row { grid-template-columns: 1fr auto; row-gap: 0; }
+  .ns-lab { grid-column: 1; }
+  .ns-val { grid-column: 2; grid-row: 1; gap: 8px; }
+  .ns-track { grid-column: 1 / -1; height: 30px; }
+  .ns-axis .ns-lab { grid-column: 1 / -1; grid-row: 2; padding: 0; }
+  .ns-table th { width: auto; display: block; }
+  .ns-table td { display: block; border-top: 0 !important; padding-top: 0 !important; }
+  .ns-cell { min-width: 78px; }
+}
+
+.ns-intro h1 { letter-spacing: .02em; font-size: clamp(30px, 5vw, 46px) !important; line-height: 1.1; }
+.ns-intro h3 { margin: 8px 0 !important; line-height: 1.3; }
+.ns-intro p { max-width: 72ch; line-height: 1.55; }
+.ns-links { line-height: 1.9; padding-bottom: 6px; }
+.ns-links a { text-underline-offset: 3px; }
+@media (max-width: 680px) {
+  .ns-top { flex-direction: column-reverse !important; gap: 8px !important; }
+  .ns-top > * { min-width: 0 !important; width: 100%; }
+  .ns-lang .wrap { justify-content: flex-start; }
+}

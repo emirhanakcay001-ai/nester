@@ -9,7 +9,7 @@ import pytest
 pytest.importorskip("torch")
 pytest.importorskip("transformers")
 
-from nester.arac import akis, olcum as o, yukle as yk  # noqa: E402
+from nester.tool import akis, olcum as o, yukle as yk  # noqa: E402
 from test_arac_akis import kur  # noqa: E402, F401
 from test_bench import toy  # noqa: E402, F401
 

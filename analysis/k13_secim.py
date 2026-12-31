@@ -4,7 +4,7 @@ Bir kuralın yanlış yapılan her biçimi ayrı ayrı onarıldı ve kuralın b�
 öngörüsü en düşük olan biçim, bugün en çok yanlış yapılan biçim, rastgele biçim. Öngörücüden, sorulan modelin bütün ailesi çıkarılır. Pişmanlık: seçilen biçimin
 bıraktığı yanlış − en iyi biçimin bıraktığı yanlış (puan).
 
-  python analysis/k13_secim.py [--yaz]   →  results/dev/k13_secim/secim.md, secim.json
+  python analysis/k13_secim.py [--yaz]   →  results/dev/k13_selection/secim.md, secim.json
 """
 from __future__ import annotations
 
@@ -21,9 +21,9 @@ sys.path[:0] = [str(ROOT), str(ROOT / "analysis")]
 
 import doz  # noqa: E402
 from k13_ongoru import satirlar  # noqa: E402
-from nester.arac import ongoru as g  # noqa: E402
+from nester.tool import ongoru as g  # noqa: E402
 
-KOK = ROOT / "results" / "dev" / "k13_secim"
+KOK = ROOT / "results" / "dev" / "k13_selection"
 v = lambda x, d=1, a=False: (f"{x:+.{d}f}" if a else f"{x:.{d}f}").replace(".", ",").replace("-", "−")  # noqa: E731
 
 
@@ -41,7 +41,7 @@ def main(argv: list[str] | None = None) -> None:
     a = ap.parse_args(argv)
     T = g.Tablo.oku()
     gr: dict[tuple, list[dict]] = defaultdict(list)
-    for p in sorted((KOK / "yalin").glob("*_onar_*.json")):
+    for p in sorted((KOK / "plain").glob("*_onar_*.json")):
         L = satirlar(p)
         if not L:
             continue

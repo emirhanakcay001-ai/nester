@@ -29,18 +29,18 @@ Hepsi komut satırından çalışır, parça parça kaydeder (kesilirse kaldığ
 | 2 | `g1_feature_vs_output.py` | Kural tek biçim üzerinden değişince, dokunulmamış diğer biçimler de değişiyor mu? (ayna türleri ve LoRA yan yana) | `results/dev/g1_*` (kayıtlı çıktısı yok) | geliştirme; sınama takımından önce |
 | 3 | `g2_what_you_preserve.py` | Koruma metni neyi içeriyorsa düzeltme oraya yayılmıyor mu? | `results/dev/g2_*` | geliştirme; sınama takımından önce |
 | 4 | `g3_shield.py` | Kalkan: koruma tek bir kardeş biçime verilince yayılma nasıl değişiyor? | `results/dev/g3_*`, `results/dev/fig_g3_*` | geliştirme; sınama takımından önce |
-| 5 | (kitaplıkta) `python -m nester.bench.run` | Ana sınama takımı (SpreadBench): yöntemler, plasebo, eşleştirilmiş karşıtlıklar | `results/bench-dev/`, `results/bench-dev2/`; doğrulayıcı koşuda `results/bench-confirm/` | geliştirme + doğrulayıcı; `docs/09_SPREADBENCH.md` |
-| 6 | `k3_harita.py` | Harita: tek biçimin düzeltilmesi başka nereleri değiştiriyor (fiil havuzu, ilgisiz çiftler, başka dilin kuralı, gerçek kelimeler, onarım yönü)? Yalnız eğitimin sonuna bakar | `results/dev/k3_harita/`, `results/dev/k5_harita/` | geliştirme (keşif) |
-| 7 | `k6_belirli.py` | Aynı kod ve tohumla iki koşu birebir aynı sayıyı veriyor mu (katı belirli kip)? | `results/dev/k6_tekrar/` | geliştirme (denetim) |
-| 8 | `k7_doz.py` | Doz–yanıt: düzeltme ilerledikçe her grup ne kadar değişiyor; bu, düzeltmeden önce (tek adımlık ön izleme, kısa prova) görülebiliyor mu? | `results/dev/k7_doz_*`, `results/dev/k9_*`; doğrulayıcı koşuda `results/bench-confirm/doz/` | geliştirme + doğrulayıcı |
-| 9 | `k12_cok_dilli_koruma.py` | Koruma verisiyle başka dildeki kurala sızma azaltılabilir mi (çok dilli metin; riskli kuralın örnekleri)? | `results/dev/k12_cok_dilli/` | doğrulayıcı deneyden sonra (keşif) |
-| 10 | `k13_arac_gelistirme.py` | Aracın geliştirilmesi: hangi koruma tarifi sızmayı düzeltmeyi bozmadan önlüyor; gerçek bir hata onarılınca kuralın geri kalanı ne yapıyor; istisnalar, dar kapsam, hangi biçimi öğretmeli? | `results/dev/k13_*` | aracın geliştirilmesi (keşif); `docs/arastirma_notlari/K13_arac.md` |
-| 11 | `k13_teshis.py` | Sınama için aday modeller hangi kuralı biliyor, hangi biçimde yanlış yapıyor? (eğitim yok) | `results/dev/k13_teshis/` | sınamanın hazırlığı |
-| 12 | `k14_arac_sinamasi.py` | Araç, hiç görmediği modellerde sonucu öngörebiliyor, hatayı düzeltebiliyor, zararı önleyebiliyor mu; bu kaça mal oluyor? | `results/arac-sinama/`; provaları `results/dev/k14_prova*/` | ön kayıtlı sınama; `resmi/arac/on_kayit.md` |
+| 5 | (kitaplıkta) `python -m nester.bench.run` | Ana sınama takımı (SpreadBench): yöntemler, plasebo, eşleştirilmiş karşıtlıklar | `results/bench-dev/`, `results/bench-dev2/`; doğrulayıcı koşuda `results/bench-confirm/` | geliştirme + doğrulayıcı; `docs/09_spreadbench.md` |
+| 6 | `k3_harita.py` | Harita: tek biçimin düzeltilmesi başka nereleri değiştiriyor (fiil havuzu, ilgisiz çiftler, başka dilin kuralı, gerçek kelimeler, onarım yönü)? Yalnız eğitimin sonuna bakar | `results/dev/k3_map/`, `results/dev/k5_map/` | geliştirme (keşif) |
+| 7 | `k6_belirli.py` | Aynı kod ve tohumla iki koşu birebir aynı sayıyı veriyor mu (katı belirli kip)? | `results/dev/k6_repeatability/` | geliştirme (denetim) |
+| 8 | `k7_doz.py` | Doz–yanıt: düzeltme ilerledikçe her grup ne kadar değişiyor; bu, düzeltmeden önce (tek adımlık ön izleme, kısa prova) görülebiliyor mu? | `results/dev/k7_dose_*`, `results/dev/k9_*`; doğrulayıcı koşuda `results/bench-confirm/dose/` | geliştirme + doğrulayıcı |
+| 9 | `k12_cok_dilli_koruma.py` | Koruma verisiyle başka dildeki kurala sızma azaltılabilir mi (çok dilli metin; riskli kuralın örnekleri)? | `results/dev/k12_multilingual/` | doğrulayıcı deneyden sonra (keşif) |
+| 10 | `k13_arac_gelistirme.py` | Aracın geliştirilmesi: hangi koruma tarifi sızmayı düzeltmeyi bozmadan önlüyor; gerçek bir hata onarılınca kuralın geri kalanı ne yapıyor; istisnalar, dar kapsam, hangi biçimi öğretmeli? | `results/dev/k13_*` | aracın geliştirilmesi (keşif); `docs/research/K13_tool.md` |
+| 11 | `k13_teshis.py` | Sınama için aday modeller hangi kuralı biliyor, hangi biçimde yanlış yapıyor? (eğitim yok) | `results/dev/k13_diagnosis/` | sınamanın hazırlığı |
+| 12 | `k14_arac_sinamasi.py` | Araç, hiç görmediği modellerde sonucu öngörebiliyor, hatayı düzeltebiliyor, zararı önleyebiliyor mu; bu kaça mal oluyor? | `results/tool-evaluation/`; provaları `results/dev/k14_rehearsal*/` | ön kayıtlı sınama; `preregistration/tool/on_kayit.md` |
 
 Notlar:
 
-- Doğrulayıcı deney yeni bir betikle değil, 5. ve 8. satırdaki kodla koştu; komutlarını `araclar/resmi_deney.py` üretti. Bu iki betik, `k3_harita.py` ve `nester/` ön kayıtla birlikte kilitlendi (`resmi/kilit_kaydi.md`).
-- Aracın sınaması ayrı bir ön kayıtla koştu; komutlarını `araclar/arac_sinamasi.py` üretti. 12. satırdaki betik, `nester/arac/` ve hüküm betiği birlikte kilitlendi (`resmi/arac/kilit.json`).
-- Dört göz deneyi (K9: kuralın türü × dil) ayrı bir betik değildir; `k7_doz.py` hücrelerinin `--panel-tasks` ile kurulmuş bir dizilişidir (`docs/arastirma_notlari/K9_kural_mi_dil_mi.md`).
-- Her betiğin sonuçlarını hangi çözümleme betiğinin okuduğu `README.md` ve `results/DIZIN.md` içindeki tablolarda yazılıdır.
+- Doğrulayıcı deney yeni bir betikle değil, 5. ve 8. satırdaki kodla koştu; komutlarını `tools/resmi_deney.py` üretti. Bu iki betik, `k3_harita.py` ve `nester/` ön kayıtla birlikte kilitlendi (`preregistration/kilit_kaydi.md`).
+- Aracın sınaması ayrı bir ön kayıtla koştu; komutlarını `tools/arac_sinamasi.py` üretti. 12. satırdaki betik, `nester/tool/` ve hüküm betiği birlikte kilitlendi (`preregistration/tool/kilit.json`).
+- Dört göz deneyi (K9: kuralın türü × dil) ayrı bir betik değildir; `k7_doz.py` hücrelerinin `--panel-tasks` ile kurulmuş bir dizilişidir (`docs/research/K9_rule_or_language.md`).
+- Her betiğin sonuçlarını hangi çözümleme betiğinin okuduğu `README.md` ve `results/INDEX.md` içindeki tablolarda yazılıdır.

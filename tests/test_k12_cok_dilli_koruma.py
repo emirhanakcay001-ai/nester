@@ -115,12 +115,12 @@ def test_reading_rule_is_applied_as_written(tmp_path):
     assert k.decide([good, good, small])["hukum"].startswith("geliştirmede işe yaradı") and k.decide([good, good, small])["k1_gecerli_hucre"] == 2
     assert k.decide([good, not_half])["k1"] == k.MIXED and k.decide([not_half, not_half, good])["k1"] == k.NO and k.decide([good, small])["k1"] == k.NONE
     assert "K3 sağlanmadı" in k.decide([good, slow])["hukum"] and "K4 sağlanmadı" in k.decide([good, worse])["hukum"]
-    for name, rows in (("olagan", [row("m1", 50.0, 5.0, 20.0), row("m3", 5.0, 5.0, 20.0), row("yalniz", 50.0, 5.0, 20.0)]), ("cd", [row("m1", 10.0, 6.0, 25.0), row("m3", 1.0, 5.0, 20.0)])):
+    for name, rows in (("standard", [row("m1", 50.0, 5.0, 20.0), row("m3", 5.0, 5.0, 20.0), row("yalniz", 50.0, 5.0, 20.0)]), ("cd", [row("m1", 10.0, 6.0, 25.0), row("m3", 1.0, 5.0, 20.0)])):
         (tmp_path / "k12" / name).mkdir(parents=True)
         (tmp_path / "k12" / name / "doz_beceri.json").write_text(json.dumps({"landmarks": rows}), encoding="utf-8")
-    assert k.main([str(tmp_path / "k12" / "olagan"), str(tmp_path / "k12" / "cd")]) == 0
+    assert k.main([str(tmp_path / "k12" / "standard"), str(tmp_path / "k12" / "cd")]) == 0
     page = (tmp_path / "k12" / "k12_koruma.md").read_text(encoding="utf-8")
     assert "ölçülemedi" in page and "sayılmaz" in page and "yalniz" in page and "(geliştirme koşuları)" in page
     (tmp_path / "k12" / "hk").mkdir()
     (tmp_path / "k12" / "hk" / "doz_beceri.json").write_text(json.dumps({"landmarks": [row("m1", 10.0, 6.0, 25.0)]}), encoding="utf-8")
-    assert k.main([str(tmp_path / "k12" / "olagan"), str(tmp_path / "k12" / "hk")]) == 0 and (tmp_path / "k12" / "k12_koruma_hk.md").exists()  # ikinci tarifin sayfası ilkinin üstüne yazmaz
+    assert k.main([str(tmp_path / "k12" / "standard"), str(tmp_path / "k12" / "hk")]) == 0 and (tmp_path / "k12" / "k12_koruma_hk.md").exists()  # ikinci tarifin sayfası ilkinin üstüne yazmaz

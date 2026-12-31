@@ -5,17 +5,17 @@ from pathlib import Path
 from types import SimpleNamespace
 
 ROOT = Path(__file__).parents[1]
-spec = importlib.util.spec_from_file_location("durum", ROOT / "araclar" / "durum.py")
+spec = importlib.util.spec_from_file_location("durum", ROOT / "tools" / "durum.py")
 du = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(du)
 
 CELLS = [{"model": "org/m1", "task": "en_number", "yon": "ters"}, {"model": "org/m2", "task": "es_number", "yon": "ters"}]
-TOOL = SimpleNamespace(cells=lambda cfg, section="doz": CELLS, doz_files=lambda x: [f"results/bench-confirm/doz/{x['model'].split('/')[-1]}_{x['task']}_ters.json"], SKIP="results/bench-confirm/_kosamadi.json",
+TOOL = SimpleNamespace(cells=lambda cfg, section="doz": CELLS, doz_files=lambda x: [f"results/bench-confirm/dose/{x['model'].split('/')[-1]}_{x['task']}_ters.json"], SKIP="results/bench-confirm/_kosamadi.json",
                        stages_of=lambda text: [s["evre"] for s in json.loads(text).get("stages", [])])
 
 
 def _write(root, name, stages):
-    p = root / "results" / "bench-confirm" / "doz" / name
+    p = root / "results" / "bench-confirm" / "dose" / name
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps({"stages": [{"evre": e} for e in stages]}))
 
@@ -29,7 +29,7 @@ def test_stage_of_the_experiment_is_read_from_the_files(tmp_path):
     assert E()["asama"] == "1. evre sürüyor (öngörüler)" and E()["baslatma_ani_utc"].startswith("2026-12-28T01:00")
     _write(tmp_path, "m1_en_number_ters.json", ["ongoru"])
     assert E()["asama"] == "1. evre sürüyor (öngörüler)" and E()["ongorusu_olan"] == 1
-    (base / "_kosamadi.json").write_text(json.dumps({"results/bench-confirm/doz/m2_es_number_ters.json": {"neden": "bellek"}}))  # ikinci hücre koşamadı diye bildirildi
+    (base / "_kosamadi.json").write_text(json.dumps({"results/bench-confirm/dose/m2_es_number_ters.json": {"neden": "bellek"}}))  # ikinci hücre koşamadı diye bildirildi
     assert E()["asama"] == "1. evre bitti; öngörüler kaydedilecek"
     (base / "_baslatma.json").write_text(json.dumps({"egitim": [{"an_utc": "2026-12-28T02:00:00+00:00"}]}))
     assert E()["asama"] == "2. evre sürüyor (düzeltmeler)"
@@ -89,8 +89,8 @@ def test_after_the_verdicts_the_next_step_follows_what_is_still_open(tmp_path):
     assert "boş bölümlerini doldur" in du.next_step(_state(deney=done, anlatim_bos=["ANLAM"]))
     assert du.next_step(_state(deney=done, anlatim_bos=[])).startswith("model arşivini tamamla") and "org/m9" in du.next_step(_state(deney=done, anlatim_bos=[]))
     assert du.next_step(_state(deney=done, anlatim_bos=[], modeller={"eksik": [], "bekletilen": []})).startswith("yapılacak iş kalmadı")
-    (tmp_path / "anlatim").mkdir()
-    (tmp_path / "anlatim" / "NESTER_nedir.md").write_text("giriş\n<!-- ANLAM -->\n<!-- DOĞRULAYICI-SONUÇ:BAŞ (betik yazar) -->\n", encoding="utf-8")
+    (tmp_path / "guide").mkdir()
+    (tmp_path / "guide" / "overview.md").write_text("giriş\n<!-- ANLAM -->\n<!-- DOĞRULAYICI-SONUÇ:BAŞ (betik yazar) -->\n", encoding="utf-8")
     assert du.narrative_gaps(tmp_path) == ["ANLAM"] and du.narrative_gaps(tmp_path / "yok") == []  # doldurulmuş bölümün işareti (":BAŞ") boş sayılmaz
 
 
@@ -100,7 +100,7 @@ def test_the_tools_test_is_reported_from_its_files(tmp_path):
     import hashlib
 
     assert du.tool_test(tmp_path) == {"asama": "kilitlenmedi"}
-    y, r = tmp_path / "resmi" / "arac", tmp_path / "results" / "s"
+    y, r = tmp_path / "preregistration" / "tool", tmp_path / "results" / "s"
     y.mkdir(parents=True)
     (tmp_path / "kod.py").write_text("x = 1\n")
     (y / "arac_sinamasi.toml").write_text('tohum = "0"\ncikti = "results/s"\n[[hucre]]\nmodel = "a"\n[[hucre]]\nmodel = "b"\n')

@@ -3,12 +3,12 @@
   python analysis/on_kayit_karar.py [<kök>]   →  <kök>/karar.json, <kök>/karar.md        (olağan kök: results/bench-confirm)
 
 Okuduğu dosyalar (hepsi başka betiklerin çıktısıdır; bu betik ham puanlara dokunmaz):
-  <kök>/doz/k9_tablo.json        hücre hücre grup değerleri, gözler, karşılaştırmalar ve aralıkları   (analysis/k9_tablo.py)
-  <kök>/doz/kilitli_sinama.json  öngörülerin hatası, modele bakmayan ortalamaya ("öncelik") karşı      (analysis/doz.py kilitli)
+  <kök>/dose/k9_tablo.json        hücre hücre grup değerleri, gözler, karşılaştırmalar ve aralıkları   (analysis/k9_tablo.py)
+  <kök>/dose/kilitli_sinama.json  öngörülerin hatası, modele bakmayan ortalamaya ("öncelik") karşı      (analysis/doz.py kilitli)
   <kök>/karsitlik.csv            ana sınama takımının karşıtlıkları                                    (python -m nester.bench.report)
 
-Kurallar ``resmi/on_kayit.md`` içinde, sonuçlardan önce yazıldı; buradaki sabitler onların sayıya dökülmüş hâlidir ve ön kayıt etiketinden sonra değişmez
-(``araclar/resmi_deney.py::LOCKED``). Birim: yanlış oranındaki artış (yüzde puanı; tohumların ortalaması). Birincil durak: en kötü an (tohum-dışı kestirim).
+Kurallar ``preregistration/on_kayit.md`` içinde, sonuçlardan önce yazıldı; buradaki sabitler onların sayıya dökülmüş hâlidir ve ön kayıt etiketinden sonra değişmez
+(``tools/resmi_deney.py::LOCKED``). Birim: yanlış oranındaki artış (yüzde puanı; tohumların ortalaması). Birincil durak: en kötü an (tohum-dışı kestirim).
 
 Hükümler dört sözden biridir: "doğrulandı", "doğrulanmadı", "karışık", "ölçülemedi" (yeterli geçerli hücre ya da kayıt yok). Öngörü hipotezlerinde
 "tuttu", "tutmadı", "ayırt edilemedi". Bir hipotezin dayandığı tablo yoksa hükmü "ölçülemedi" olur; betik durmaz.
@@ -23,9 +23,9 @@ import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PLAN = ROOT / "resmi" / "resmi_deney.toml"  # planlanan hücreler (ayar dosyasının [doz] bölümü)
+PLAN = ROOT / "preregistration" / "resmi_deney.toml"  # planlanan hücreler (ayar dosyasının [doz] bölümü)
 
-BIG, SMALL = 10.0, 3.0  # "bozuldu" ve "değişti" eşikleri (yüzde puanı); analysis/doz.py ve araclar/denetim.py ile aynı
+BIG, SMALL = 10.0, 3.0  # "bozuldu" ve "değişti" eşikleri (yüzde puanı); analysis/doz.py ve tools/denetim.py ile aynı
 MIN_N = 2  # bir hüküm için en az bu kadar geçerli hücre (ya da model, grup) gerekir
 MIN_PRIMARY = 3  # birincil hipotezlerde (D3, D4) en az bu kadar hücre: iki hücreyle özyükleme aralığı yalnız o iki değerin arasıdır
 NUMBER = ("en_number", "es_number")  # sayı uyumu kuralları (aynı tür, iki dil)
@@ -177,8 +177,8 @@ def planned(root: Path, table: dict, plan: Path = PLAN) -> list[dict]:
         model, task, panels, yon, spec = q[0].split("/")[-1], q[1], [x.strip() for x in q[2].split(",") if x.strip()], q[3] or "ters", q[4]
         if spec:
             continue  # başka tarifli (denetim) hücreler ayrı klasördedir ve bu tabloya girmez
-        f = root / "doz" / f"{model}_{task}_{yon}.json"
-        note = next((v.get("neden", "") for k, v in gone.items() if k.endswith(f"/doz/{f.name}")), None)
+        f = root / "dose" / f"{model}_{task}_{yon}.json"
+        note = next((v.get("neden", "") for k, v in gone.items() if k.endswith(f"/dose/{f.name}")), None)
         if (model, task) in have:
             status = "tabloda"
         elif not f.is_file():
@@ -192,8 +192,8 @@ def planned(root: Path, table: dict, plan: Path = PLAN) -> list[dict]:
 
 def decide(root: Path, plan: Path = PLAN) -> dict:
     """Bütün hipotezlerin hükmü, ön kayıttaki kurallarla."""
-    table = read(root / "doz" / "k9_tablo.json") or {}
-    locked = read(root / "doz" / "kilitli_sinama.json")
+    table = read(root / "dose" / "k9_tablo.json") or {}
+    locked = read(root / "dose" / "kilitli_sinama.json")
     D = {"D1": siblings(table), "D2": cross_language(table), "D3": contrast_rule(table, "tür-içi", BIG, MIN_PRIMARY), "D4": contrast_rule(table, "dil", SMALL, MIN_PRIMARY),
          "D5": direction(table), "D6": recovery(table), "D7": unrelated(table), "D8a": forecast(locked, "prova@0.75"), "D8b": forecast(locked, "lora1@0.5"),
          "D9": cross_language(table, HARMONY, with_interval=False)}
@@ -232,7 +232,7 @@ def line(key: str, h: dict) -> str:
 
 def markdown(K: dict) -> str:
     L = ["# Ön kayıttaki hipotezlerin kararları", "",
-         f"Betik: `analysis/on_kayit_karar.py`. Kök: `{K['root']}`. Kurallar `resmi/on_kayit.md` içinde, sonuçlardan önce yazıldı; bu sayfa onları tablolara uygular ve hükmü yazar. "
+         f"Betik: `analysis/on_kayit_karar.py`. Kök: `{K['root']}`. Kurallar `preregistration/on_kayit.md` içinde, sonuçlardan önce yazıldı; bu sayfa onları tablolara uygular ve hükmü yazar. "
          "Birim: yanlış oranındaki artış (yüzde puanı); durak: en kötü an. Aralıklar hücre-küme özyüklemesidir (yüzde 95).", "",
          f"Tablodaki modeller: {', '.join(K['models']) or '–'}; hücre sayısı: {K['n_cells']}.", "",
          "| # | Hipotez | Hüküm | Kuralın baktığı sayılar |", "|---|---|---|---|"]

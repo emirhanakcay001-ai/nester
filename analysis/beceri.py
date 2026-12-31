@@ -13,7 +13,7 @@ Bir öngörünün "tuttuğunu" söylemek için, akla gelen en basit tahminleri g
   3. Doz: her hücrede eğitimin SONUNDA dokunulan biçim ne kadar itilmiş? (doz = 1 − ρ; 1 = silindi, 2 = tam ters). Hücreler aynı adım sayısıyla
      eğitildiği için doz hücreden hücreye değişir; paylar ve modeller arası karşılaştırmalar buna bağlıdır.
 
-Kullanım: python analysis/beceri.py results/dev/k5_harita   →  <kök>/beceri.json, beceri.md
+Kullanım: python analysis/beceri.py results/dev/k5_map   →  <kök>/beceri.json, beceri.md
 """
 from __future__ import annotations
 
@@ -187,4 +187,4 @@ def main(root: Path) -> None:
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1] if len(sys.argv) > 1 else "results/dev/k5_harita"))
+    main(Path(sys.argv[1] if len(sys.argv) > 1 else "results/dev/k5_map"))

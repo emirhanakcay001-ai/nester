@@ -7,14 +7,14 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).parents[1]
-spec = importlib.util.spec_from_file_location("kart_denetimi", ROOT / "araclar" / "kart_denetimi.py")
+spec = importlib.util.spec_from_file_location("kart_denetimi", ROOT / "tools" / "kart_denetimi.py")
 kd = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(kd)
 
 P = "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 "
-LOG = (">>> " + P + "python experiments/k7_doz.py --seeds 0-2 --out results/dev/k9_kural_dil --model Qwen/Qwen3-0.6B-Base --task en_number --panel-tasks es_number,es_gender,tr_harmony\nCIKIS 0\n"
-       ">>> " + P + "python experiments/k7_doz.py --seeds 0-2 --out results/dev/k9_kural_dil --model Qwen/Qwen3-0.6B-Base --task es_number --panel-tasks en_number,es_gender,tr_harmony\nCIKIS 0\n"
-       ">>> " + P + "python experiments/k7_doz.py --seeds 0-2 --out results/dev/k9_kural_dil --model ai-forever/mGPT --task en_number --panel-tasks es_number,es_gender,tr_harmony\nCIKIS 0\n")
+LOG = (">>> " + P + "python experiments/k7_doz.py --seeds 0-2 --out results/dev/k9_rule_language --model Qwen/Qwen3-0.6B-Base --task en_number --panel-tasks es_number,es_gender,tr_harmony\nCIKIS 0\n"
+       ">>> " + P + "python experiments/k7_doz.py --seeds 0-2 --out results/dev/k9_rule_language --model Qwen/Qwen3-0.6B-Base --task es_number --panel-tasks en_number,es_gender,tr_harmony\nCIKIS 0\n"
+       ">>> " + P + "python experiments/k7_doz.py --seeds 0-2 --out results/dev/k9_rule_language --model ai-forever/mGPT --task en_number --panel-tasks es_number,es_gender,tr_harmony\nCIKIS 0\n")
 KEYS = ("Qwen3-0.6B-Base|en_number|be_present", "mGPT|en_number|be_present")
 LABELS = {"cells": {k: {"n": 9, "mean_abs_diff_peak": 0.4, "mean_abs_diff_end": 1.1, "pattern": {"a": True, "b": True, "c": True, "c2": True}, "pattern_holds": True} for k in KEYS}}
 FORECASTS = {src: {k: {"n": 9, "mae": [5.3, 6.0]} for k in KEYS} for src in ("lora1@0.5", "prova@0.75")}
@@ -22,15 +22,15 @@ FORECASTS = {src: {k: {"n": 9, "mae": [5.3, 6.0]} for k in KEYS} for src in ("lo
 
 def test_commands_are_the_original_ones_with_only_the_folder_changed():
     cmds = kd.commands("h100", LOG)
-    assert len(cmds) == 2 and all("--out results/dev/k10_kart_denetimi_h100 " in c and "k9_kural_dil" not in c for c in cmds)
+    assert len(cmds) == 2 and all("--out results/dev/k10_gpu_check_h100 " in c and "k9_rule_language" not in c for c in cmds)
     originals = [x[4:] for x in LOG.splitlines() if x.startswith(">>> ")]
-    assert [c.replace("k10_kart_denetimi_h100", "k9_kural_dil") for c in cmds] == [originals[0], originals[2]]
+    assert [c.replace("k10_gpu_check_h100", "k9_rule_language") for c in cmds] == [originals[0], originals[2]]
     with pytest.raises(SystemExit, match="tek değil"):
         kd.commands("h100", LOG.replace("ai-forever/mGPT", "baska/model"))  # özgün komut günlükte yoksa uydurulmaz
     with pytest.raises(SystemExit, match="kart adı"):
         kd.out_dir("H100 80GB")
     real = kd.commands("g4")  # depodaki makine günlüğünde iki özgün komut da duruyor
-    assert len(real) == 2 and all(c.startswith(P + "python experiments/k7_doz.py --seeds 0-2 --out results/dev/k10_kart_denetimi_g4 ") for c in real)
+    assert len(real) == 2 and all(c.startswith(P + "python experiments/k7_doz.py --seeds 0-2 --out results/dev/k10_gpu_check_g4 ") for c in real)
 
 
 def test_rule_passes_when_all_three_conditions_hold_in_both_cells():
@@ -95,7 +95,7 @@ def test_report_states_the_decision_in_the_words_of_the_rule():
     rec = {"kart": "h100", "an_utc": "2026-12-28T01:00:00+00:00", "taban": kd.BASE, "klasor": kd.out_dir("h100"), "kartlar": ["NVIDIA H100 80GB HBM3"], "gecerlilik": [],
            "kosullar": kd.decide(LABELS, FORECASTS), "ham": {"path": {"numbers": 10, "max_abs_diff": 1.2}}, "gecti": True}
     md = kd.markdown(rec)
-    assert "GEÇTİ: bu iki hücrede kartın türü sonucu tohum farkından fazla oynatmadı" in md and "resmi/sapmalar.md" in md and "düzeltmenin yolu (kısa prova dahil): 10 sayı, en büyük mutlak fark 1,2" in md
+    assert "GEÇTİ: bu iki hücrede kartın türü sonucu tohum farkından fazla oynatmadı" in md and "preregistration/sapmalar.md" in md and "düzeltmenin yolu (kısa prova dahil): 10 sayı, en büyük mutlak fark 1,2" in md
     assert "**Karar: GEÇMEDİ: asıl deney bu kartta koşulmaz.**" in kd.markdown(rec | {"gecti": False})
-    text = (ROOT / "resmi" / "sapmalar.md").read_text(encoding="utf-8")  # eşik ve hücreler kayıttaki kuralla aynı
+    text = (ROOT / "preregistration" / "sapmalar.md").read_text(encoding="utf-8")  # eşik ve hücreler kayıttaki kuralla aynı
     assert "2,3 puan" in text and "Qwen/Qwen3-0.6B-Base · en_number" in text and "ai-forever/mGPT · en_number" in text and kd.LIMIT == 2.3

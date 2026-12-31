@@ -15,8 +15,8 @@ Silinme anı öngörüsü (``forecast``): bir ışının orta dozlarındaki (0,2
 Pay doz 1'e taşınır (tek dozdaki pay olduğu gibi, ya da payın dozla değişiminden doğruyla; bkz. MODES) ve grubun KENDİ özgün puanlarına uygulanır: her sınıfın
 ortalaması orta noktaya o oranda yaklaştırılır, sınıf içi sapmalar sabit tutulur; yanlış oranı buradan sayılır. Sonuca bakılarak ayarlanan hiçbir sayı yoktur.
 
-Kullanım: python analysis/doz.py results/dev/k7_doz_tam                 →  <kök>/doz_ozet.json, doz_beceri.json, doz.md
-          python analysis/doz.py dondur results/dev/k7_doz_tam          →  <kök>/doz_ayar.json (ayar eğrisi; görülmemiş hücreler koşulmadan önce kaydedilir)
+Kullanım: python analysis/doz.py results/dev/k7_dose_full                 →  <kök>/doz_ozet.json, doz_beceri.json, doz.md
+          python analysis/doz.py dondur results/dev/k7_dose_full          →  <kök>/doz_ayar.json (ayar eğrisi; görülmemiş hücreler koşulmadan önce kaydedilir)
           python analysis/doz.py kilitli <geliştirme kökü> <sınama kökü>  →  <sınama kökü>/kilitli_sinama.json, kilitli_sinama.md
           python analysis/doz.py sec <geliştirme kökü> <sürüm>             →  <kök>/doz_secim.json (birincil öngörüler hangi sürümde, hangi hücrelerle sabitlendi)
           python analysis/doz.py karsilastir <kök A> <kök B>              →  <kök B>/tarif_karsilastirma.md (aynı hücreler, iki tarif; ör. metin koruması açık ↔ kapalı)
@@ -1537,4 +1537,4 @@ if __name__ == "__main__":
     elif len(sys.argv) > 1 and sys.argv[1] == "dondur":  # python analysis/doz.py dondur <geliştirme kökü> [kaynak …]
         main_freeze(Path(sys.argv[2]), *sys.argv[3:])
     else:
-        main(Path(sys.argv[1] if len(sys.argv) > 1 else "results/dev/k7_doz_tam"))
+        main(Path(sys.argv[1] if len(sys.argv) > 1 else "results/dev/k7_dose_full"))

@@ -50,11 +50,11 @@ def table(models: int = 3, en_es: float = 60.0, es_en: float = 20.0, same_kind_g
 
 
 def root_with(tmp_path: Path, t: dict | None, locked: dict | None = None, bench: str | None = None) -> Path:
-    (tmp_path / "doz").mkdir(exist_ok=True)
+    (tmp_path / "dose").mkdir(exist_ok=True)
     if t is not None:
-        (tmp_path / "doz" / "k9_tablo.json").write_text(json.dumps(t))
+        (tmp_path / "dose" / "k9_tablo.json").write_text(json.dumps(t))
     if locked is not None:
-        (tmp_path / "doz" / "kilitli_sinama.json").write_text(json.dumps(locked))
+        (tmp_path / "dose" / "kilitli_sinama.json").write_text(json.dumps(locked))
     if bench is not None:
         (tmp_path / "karsitlik.csv").write_text(bench)
     return tmp_path
@@ -184,9 +184,9 @@ def test_planned_cells_are_listed_with_what_happened_to_them(tmp_path):
     plan.write_text('[doz]\nhucreler = ["org/m0 | en_number | es_number,es_gender,tr_harmony,hu_harmony | ters", "org/m0 | es_number | en_number | ters", "org/acilmadi | en_number | es_number | ters",\n'
                     ' "org/ongoru | en_number | es_number | ters", "org/giremedi | en_number | es_number | ters", "org/m0 | en_number | es_number | ters | lora:beta=0"]\ntohum_sayisi = 3\n', encoding="utf-8")
     root = root_with(tmp_path, table(models=1))
-    (root / "doz" / "ongoru_en_number_ters.json").write_text(json.dumps({"stages": [{"evre": "ongoru"}]}))
-    (root / "doz" / "giremedi_en_number_ters.json").write_text(json.dumps({"stages": [{"evre": "ongoru"}, {"evre": "yol"}]}))
-    (root / "_kosamadi.json").write_text(json.dumps({"results/bench-confirm/doz/acilmadi_en_number_ters.json": {"neden": "model açılamadı"}}))
+    (root / "dose" / "ongoru_en_number_ters.json").write_text(json.dumps({"stages": [{"evre": "ongoru"}]}))
+    (root / "dose" / "giremedi_en_number_ters.json").write_text(json.dumps({"stages": [{"evre": "ongoru"}, {"evre": "yol"}]}))
+    (root / "_kosamadi.json").write_text(json.dumps({"results/bench-confirm/dose/acilmadi_en_number_ters.json": {"neden": "model açılamadı"}}))
     K = decide(root, plan)
     got = {c["cell"]: c for c in K["plan"]}
     assert list(got) == ["m0|en_number", "m0|es_number", "acilmadi|en_number", "ongoru|en_number", "giremedi|en_number"]  # başka tarifli hücre bu dökümde yok

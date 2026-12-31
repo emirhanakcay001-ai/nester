@@ -12,7 +12,7 @@ Her üye grup, düzeltilen kurala göre dört gözden birine düşer (``analysis
 Sayılar yanlış oranındaki artıştır (yüzde puanı; tohumların ortalaması); duraklar ``doz.py`` ile aynıdır (silinme anı, en kötü an: tohum-dışı kestirim, son).
 Üyelik de aynıdır: özgün model hem düzeltilen biçimde hem o grupta kuralı biliyor (J ≥ 0,5). Yalnız yolu bütün tohumlarda bitmiş ters öğretme hücreleri girer.
 
-Karşılaştırmalar (okuma kuralı hücreler koşmadan önce yazıldı: docs/arastirma_notlari/K9_kural_mi_dil_mi.md):
+Karşılaştırmalar (okuma kuralı hücreler koşmadan önce yazıldı: docs/research/K9_rule_or_language.md):
   tür         aynı tür · başka dil  −  başka tür · başka dil   (kuralın türü, dil sabitken: ikisi de başka dilde)
   tür-içi     aynı karşılaştırma, ama ilgisiz kural da benzer kuralın dilinden (ör. İspanyolca sayı − İspanyolca cinsiyet, İngilizce düzeltilirken)
   dil         başka tür · aynı dil  −  başka tür · başka dil   (dil, tür sabitken: ikisi de ilgisiz kural)
@@ -226,4 +226,4 @@ def main(*roots: Path, min_seeds: int = 3) -> None:
 
 
 if __name__ == "__main__":
-    main(*[Path(a) for a in sys.argv[1:]] or [Path("results/dev/k9_kural_dil")])
+    main(*[Path(a) for a in sys.argv[1:]] or [Path("results/dev/k9_rule_language")])

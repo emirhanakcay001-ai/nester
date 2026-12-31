@@ -8,7 +8,7 @@ import pytest
 torch = pytest.importorskip("torch")
 pytest.importorskip("transformers")
 
-from nester.arac import olcum as o  # noqa: E402
+from nester.tool import olcum as o  # noqa: E402
 from nester.bench import tasks  # noqa: E402
 from test_bench import toy  # noqa: E402, F401
 

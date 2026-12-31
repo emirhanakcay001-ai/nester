@@ -1,6 +1,6 @@
 """Aracın sınamasının model model dökümü. Betimleyicidir: hükümler ``analysis/arac_karar.py`` çıktısındadır; buradaki hiçbir sayı hüküm değiştirmez.
 
-  python analysis/arac_ek.py results/arac-sinama --yaz     →  ek.md, ek.json
+  python analysis/arac_ek.py results/tool-evaluation --yaz     →  ek.md, ek.json
 
 Sonuçlar görüldükten sonra yazıldı. Hükümlerin baktığı satırları (aynı giriş koşulu, aynı gruplar) model model açar; ayrıca üç soruya bakar: öngörü kaç modelde
 ortalamayı geçti, aralıklar nerede dar kaldı, aracın uçtan uca enerjisi yalın düzeltmeye göre ne kadar?
@@ -19,7 +19,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "analysis")]
 
 import arac_karar as K  # noqa: E402
 
-from nester.arac.rapor import KURAL, bicim_adi, grup_adi  # noqa: E402
+from nester.tool.rapor import KURAL, bicim_adi, grup_adi  # noqa: E402
 
 say, ara = K.say, K.ara
 ONGORU = ("yoklama_ozgun", "hesap_sifir", "metin_hazirlik", "prova_egitim", "prova_olcum", "hesap_prova")

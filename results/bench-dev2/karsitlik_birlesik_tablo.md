@@ -67,4 +67,4 @@ Betik: `analysis/bench_tablo.py`. Kaynak: `karsitlik_birlesik.csv` (sınama tak�
 | OLMo-2-0425-1B | 1.485 | 5 | 0,65 [0,30; 1,00] (5 tohum) | 1,35 [0,96; 1,73] (5 tohum) | 0,54 [0,22; 0,87] (5 tohum) |
 | SmolLM2-1.7B | 1.711 | 1 | 0,83 [0,80; 0,87] (5 tohum) | 1,25 [0,95; 1,55] (5 tohum) | – |
 
-Ayrıntı (yöntem yöntem J tabloları, cetvelin geçerliliği, plasebo): `python -m nester.bench.report` çıktısı; tanımlar: `docs/09_SPREADBENCH.md`.
+Ayrıntı (yöntem yöntem J tabloları, cetvelin geçerliliği, plasebo): `python -m nester.bench.report` çıktısı; tanımlar: `docs/09_spreadbench.md`.

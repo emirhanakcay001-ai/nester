@@ -4,7 +4,7 @@
 
 ``<sürüm>``: öngörülerin kaydedildiği git kaydı (o sırada gerçek düzeltmelerin yolu koşulmamıştı). Hücreler iki ayrı seferde kilitlendiyse sürümler eskiden
 yeniye sıralanır; her hücrenin kilidi, dosyasının bulunduğu ilk sürümdür. Denetim eski sürümlerdeki dosyaları okur; bu yüzden sürüm geçmişi ister. Geçmişin
-bulunmadığı bir klasörde öngörü dizileri kilit kaydıyla denetlenir: ``python araclar/kilit_kaydi.py denetle``.
+bulunmadığı bir klasörde öngörü dizileri kilit kaydıyla denetlenir: ``python tools/kilit_kaydi.py denetle``.
 
 Dört denetim:
 
@@ -12,7 +12,7 @@ Dört denetim:
 2. Dondurulmuş dosyalar: ayar eğrisi ve seçim kaydı (``doz_ayar.json``, ``doz_secim.json``) o sürümdekiyle aynı mı?
 3. Sıra: (a) kilit sürümündeki dosyada hiç yol dizisi yok mu (yol o sırada koşmamıştı); (b) yol evresi, geçmişinde kilidi taşıyan bir sürümle mi koştu?
    Saate değil dosyanın içeriğine ve sürüm zincirine bakar; zamanlar yalnız bilgi içindir. Uzak makinede koşan işler sürümü ancak makineye bildirilmişse yazar
-   (``python araclar/colab.py kayit``); yazmamışsa (b) "bilinmiyor" olur, (a) yine aranır.
+   (``python tools/colab.py kayit``); yazmamışsa (b) "bilinmiyor" olur, (a) yine aranır.
 4. Kod: kilitli sınama, o sürümdeki ``analysis/doz.py`` ile yeniden hesaplanır; bugünkü kodun verdiği sayılarla aynı mı?
    Eski kod, sonradan bulunan bir çökme yüzünden çalışmıyorsa bilinen tek satırlık düzeltme uygulanır; uygulanan düzeltme çıktıya yazılır.
 """
@@ -236,7 +236,7 @@ def markdown(k: dict, kind: str = "geliştirme koşuları") -> str:
 
 def main(dev: Path, test: Path, *commits: str, cwd: Path = ROOT) -> None:
     if subprocess.run(["git", "rev-parse", "--git-dir"], cwd=cwd, capture_output=True).returncode:
-        raise SystemExit("bu denetim eski sürümleri okur; klasörde sürüm geçmişi (.git) yok. Öngörü dizileri için: python araclar/kilit_kaydi.py denetle")
+        raise SystemExit("bu denetim eski sürümleri okur; klasörde sürüm geçmişi (.git) yok. Öngörü dizileri için: python tools/kilit_kaydi.py denetle")
     k = check(dev, test, list(commits), cwd)
     (test / "kilitli_denetim.json").write_text(json.dumps(k, ensure_ascii=False, indent=1), encoding="utf-8")
     sys.path.insert(0, str(Path(__file__).resolve().parent))

@@ -8,7 +8,21 @@ __pycache__/
 hf_cache/
 *.safetensors
 *.bin
-!results/arac/*/adapter_model.safetensors
+!results/tool/*/adapter_model.safetensors
 .env
-# model dosyaları onlarca GB tutar; dökümleri: modeller/ENVANTER.md, modeller/envanter.json
-modeller/*/
+# model dosyaları onlarca GB tutar; dökümleri: models/INVENTORY.md, models/inventory.json
+models/*/
+
+# Local output and untracked media
+runs/
+guide/video/renders/
+guide/video/youtube/
+guide/video/raw_voice*/
+guide/video/ham*/
+guide/video/*.mp4
+guide/video/voice*/*.wav
+!guide/video/voice*/referans.wav
+.cache/
+.env.*
+build/
+dist/

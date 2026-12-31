@@ -7,7 +7,7 @@ import pytest
 torch = pytest.importorskip("torch")
 tf = pytest.importorskip("transformers")
 
-from nester.arac import duzeltme as dz, yukle as yk  # noqa: E402
+from nester.tool import duzeltme as dz, yukle as yk  # noqa: E402
 from nester.baselines import LoRA, target_modules  # noqa: E402
 from test_model import PROMPTS, CharTok  # noqa: E402
 

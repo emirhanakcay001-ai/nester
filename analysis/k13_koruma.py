@@ -3,7 +3,7 @@
 Sorular: (1) düzeltme yine yapılıyor mu, (2) korunan kurallarda zarar ne kadar azalıyor (sonda, yolda en kötü anda, erken durulsa), (3) sıradan metin ve
 aynı kuralın öteki biçimleri ne oluyor?
 
-  python analysis/k13_koruma.py results/dev/k13_koruma [--yaz]
+  python analysis/k13_koruma.py results/dev/k13_protection [--yaz]
 """
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "analysis")]
 
-from nester.arac import olcum as o  # noqa: E402
+from nester.tool import olcum as o  # noqa: E402
 
 ERKEN = (40, 60, 80)
 

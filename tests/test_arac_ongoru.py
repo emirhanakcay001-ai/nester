@@ -2,7 +2,7 @@
 import numpy as np
 import pytest
 
-from nester.arac import ongoru as g
+from nester.tool import ongoru as g
 
 
 def yapay(n_aile=8, n=14, tohum=0):

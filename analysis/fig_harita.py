@@ -1,4 +1,4 @@
-"""Harita deneyinin görselleri.  python analysis/fig_harita.py results/dev/k3_harita   → <kök>/figures/*.png
+"""Harita deneyinin görselleri.  python analysis/fig_harita.py results/dev/k3_map   → <kök>/figures/*.png
 
   harita_matris   : model başına ızgara: satır = ters öğretilen kural, sütun = bakılan kural; hücre = yanlış cevap %, önce → sonra
   harita_diller   : bir dilde yapılan düzeltme nerelere ulaştı? (aynı dilin diğer ekleri · başka dilin benzer kuralı · ilgisiz kural) yanlış cevap %, önce → sonra
@@ -261,4 +261,4 @@ def main(root: Path) -> None:
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1] if len(sys.argv) > 1 else "results/dev/k3_harita"))
+    main(Path(sys.argv[1] if len(sys.argv) > 1 else "results/dev/k3_map"))

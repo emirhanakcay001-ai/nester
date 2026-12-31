@@ -7,7 +7,7 @@ import pytest
 
 pytest.importorskip("markdown_it")
 ROOT = Path(__file__).parents[1]
-spec = importlib.util.spec_from_file_location("anlatim_sayfa", ROOT / "araclar" / "anlatim_sayfa.py")
+spec = importlib.util.spec_from_file_location("anlatim_sayfa", ROOT / "tools" / "anlatim_sayfa.py")
 sp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(sp)
 
@@ -24,9 +24,9 @@ Bir paragraf ve `kod`.
 |---|---|
 | 1 | 2 |
 
-![Görselin açıklaması](gorseller/a.png)
+![Görselin açıklaması](figures/a.png)
 
-![Olmayan](gorseller/yok.png)
+![Olmayan](figures/yok.png)
 
 ## 2. Sonuç
 
@@ -37,10 +37,10 @@ Bir paragraf ve `kod`.
 
 
 def test_page_is_a_single_file_with_embedded_figures(tmp_path):
-    (tmp_path / "gorseller").mkdir()
-    (tmp_path / "gorseller" / "a.png").write_bytes(PNG)
+    (tmp_path / "figures").mkdir()
+    (tmp_path / "figures" / "a.png").write_bytes(PNG)
     page, missing = sp.render(TEXT, tmp_path, "alt not")
-    assert missing == ["gorseller/yok.png"]  # gömülemeyen görsel adıyla bildirilir
+    assert missing == ["figures/yok.png"]  # gömülemeyen görsel adıyla bildirilir
     assert 'src="data:image/png;base64,' in page and "<figcaption>Görselin açıklaması</figcaption>" in page
     assert not re.search(r'(src|href)="https?://', page) and "<script" not in page  # dış kaynak ve betik yok
     assert '<html lang="tr">' in page and "<title>Başlık: Çığ gibi</title>" in page and "alt not" in page

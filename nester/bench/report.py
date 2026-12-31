@@ -216,7 +216,7 @@ def main() -> None:
     vers = code_versions(cells)
     print("Kod özetleri: " + "; ".join(f"`{k}` ({len(v)} hücre)" for k, v in vers.items()))
     if len(vers) > 1:
-        print("UYARI: bu klasörde birden çok kod özeti var. Hücreler kendi içinde tutarlıdır; hücreler arası karşılaştırmadan önce farkın nedenini oku (docs/09_SPREADBENCH.md, \"Kod özeti\").")
+        print("UYARI: bu klasörde birden çok kod özeti var. Hücreler kendi içinde tutarlıdır; hücreler arası karşılaştırmadan önce farkın nedenini oku (docs/09_spreadbench.md, \"Kod özeti\").")
     print(markdown(cells))
     rows = [r for c in cells for r in contrasts(c)]
     if rows:

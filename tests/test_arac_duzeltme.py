@@ -7,7 +7,7 @@ import pytest
 torch = pytest.importorskip("torch")
 pytest.importorskip("transformers")
 
-from nester.arac import duzeltme as dz  # noqa: E402
+from nester.tool import duzeltme as dz  # noqa: E402
 from nester.bench import editors  # noqa: E402
 from nester.bench.tasks import Split  # noqa: E402
 from test_bench import sess, toy  # noqa: E402, F401
@@ -89,7 +89,7 @@ def test_rule_tokens_are_searched_once_per_model_and_rule(sess, monkeypatch):
 
 def test_overflow_inside_training_is_an_explicit_error(sess):
     """Eğitimde sayı olmayan kayıp: sessizce sürmez, ağırlıklara da bulaşmaz."""
-    from nester.arac.olcum import Tasma
+    from nester.tool.olcum import Tasma
 
     d = dz.Duzeltme(sess.lm, sess.task, sess.text["fit"], dz.YALIN, 0)
     list(d.adimlar(2))

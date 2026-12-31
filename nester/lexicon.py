@@ -2,7 +2,7 @@
 
 Her giriş (kelime, sınıf 1 mi) biçimindedir; sınıf, kelimenin GERÇEK davranışıdır, yüzeydeki ünlüsü değil.
 
-Kaynaklar (23.12.2026'da açıldı; ayrıntı docs/07_KAYNAKLAR.md)
+Kaynaklar (23.12.2026'da açıldı; ayrıntı docs/07_references.md)
 * Macarca: Hayes & Londe 2006 veri dosyaları (-nak/-nek sayımları), UniMorph Hungarian, Wiktionary eki.
 * Fince: Iso suomen kielioppi §15–17, UniMorph Finnish. Bu eklerde gerçek istisna yoktur; yalnız yansız ünlülü kökler verilir.
   Çoğul hâl biçimleri (kelime + issa/issä …) en.wiktionary.org çekim tablolarından 24.12.2026'da tek tek okundu (Kotus tipleri 1, 2, 3, 32, 48);

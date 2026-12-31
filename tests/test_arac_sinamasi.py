@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-spec = importlib.util.spec_from_file_location("arac_sinamasi", Path(__file__).parents[1] / "araclar" / "arac_sinamasi.py")
+spec = importlib.util.spec_from_file_location("arac_sinamasi", Path(__file__).parents[1] / "tools" / "arac_sinamasi.py")
 A = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(A)
 BILGI = {"genesis_time": 1000, "period": 30, "hash": "zincir"}
@@ -15,7 +15,7 @@ BILGI = {"genesis_time": 1000, "period": 30, "hash": "zincir"}
 
 @pytest.fixture
 def yer(tmp_path, monkeypatch):
-    y = tmp_path / "resmi" / "arac"
+    y = tmp_path / "preregistration" / "tool"
     y.mkdir(parents=True)
     (tmp_path / "kod.py").write_text("x = 1\n")
     (y / "on_kayit.md").write_text("# tam belge\n")
@@ -23,7 +23,7 @@ def yer(tmp_path, monkeypatch):
     monkeypatch.setattr(A, "ROOT", tmp_path)
     for ad, d in (("YER", y), ("AYAR", y / "arac_sinamasi.toml"), ("KILIT", y / "kilit.json"), ("KURA", y / "kura.json")):
         monkeypatch.setattr(A, ad, d)
-    monkeypatch.setattr(A, "KILITLI", ("resmi/arac/on_kayit.md", "resmi/arac/arac_sinamasi.toml", "kod.py"))
+    monkeypatch.setattr(A, "KILITLI", ("preregistration/tool/on_kayit.md", "preregistration/tool/arac_sinamasi.toml", "kod.py"))
     monkeypatch.setattr(A, "damgala", lambda p: "Dec 28 10:00:00 2026 GMT")
     monkeypatch.setattr(A, "damga_oku", lambda p: "Dec 28 10:00:00 2026 GMT")
     imza = "ab" * 48

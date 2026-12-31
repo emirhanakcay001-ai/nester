@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 s = importlib.util.spec_from_file_location("arac_taban", ROOT / "analysis/arac_taban.py")
 T = importlib.util.module_from_spec(s)
 s.loader.exec_module(T)
-KAYIT = ROOT / "results/arac-sinama/taban.json"
+KAYIT = ROOT / "results/tool-evaluation/taban.json"
 
 
 def tablo(n: int = 240) -> dict[str, np.ndarray]:
@@ -45,8 +45,8 @@ def test_karsilastirma_hukumlerle_ve_belgelerle_ayni():
     v = lambda x: f"{x:.1f}".replace(".", ",")  # noqa: E731
     f = d["prova"]["dogrusal_prova"]["fark"]
     assert f[1] < 0 < f[2] and d["sifir"]["cift"]["fark"][1] < 0 < d["sifir"]["cift"]["fark"][2]  # belgelerdeki "ayırt edilemiyor"
-    for yol in ("docs/06_SORULAR.md", "docs/arastirma_notlari/K14_arac_sinamasi.md", "README.md", "yayin/arac/kart.tr.md"):
+    for yol in ("docs/06_faq.md", "docs/research/K14_tool_evaluation.md", "README.md", "publishing/tool/card.tr.md"):
         s = (ROOT / yol).read_text(encoding="utf-8")
         assert all(v(d["hata"][a]) in s for a in ("dogrusal_prova", "prova", "sifir", "cift")), yol
-    s = (ROOT / "docs/arastirma_notlari/K14_arac_sinamasi.md").read_text(encoding="utf-8")
+    s = (ROOT / "docs/research/K14_tool_evaluation.md").read_text(encoding="utf-8")
     assert v(d["gelistirme"]["arac"]["prova"]) in s and v(d["gelistirme"]["dogrusal"]["prova"]) in s

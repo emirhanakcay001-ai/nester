@@ -17,7 +17,7 @@ TEXT = """## 4. Modeller
 | `openai-community/gpt2-medium` | 0,38 milyar | gpt2 | MIT | G1 ve ana sınama takımı | `6dcaa7a952` |
 
 - **Donanım:** Colab A100 (40 GB). Küçük modellerin hücreleri üçer üçer yan yana koşar.
-Düz yazıda geçen `resmi/on_kayit.md` ve `abc1234` gibi sözcükler tabloya girmez.
+Düz yazıda geçen `preregistration/on_kayit.md` ve `abc1234` gibi sözcükler tabloya girmez.
 """
 EXP = {"surum": {"Qwen/Qwen2.5-0.5B": "060db6499f", "openai-community/gpt2-medium": "6dcaa7a952"}, "kart": "A100", "duyarlik": 32, "yarim": [],
        "belirli": True, "tohum": "282f708c", "kod": "47f1bc9bd64fea14", "etiket": "on-kayit-1"}
@@ -33,10 +33,10 @@ SESSION = {"key": {"bench": "1.1", "precision": "32", "status": "confirmatory", 
 
 
 def _root(tmp_path, cell=CELL, session=SESSION) -> Path:
-    (tmp_path / "doz").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "dose").mkdir(parents=True, exist_ok=True)
     (tmp_path / "gpt2-medium" / "en_number").mkdir(parents=True, exist_ok=True)
     if cell is not None:
-        (tmp_path / "doz" / "Qwen2.5-0.5B_en_number_ters.json").write_text(json.dumps(cell))
+        (tmp_path / "dose" / "Qwen2.5-0.5B_en_number_ters.json").write_text(json.dumps(cell))
     if session is not None:
         (tmp_path / "gpt2-medium" / "en_number" / "_session.json").write_text(json.dumps(session))
     (tmp_path / "gpt2-medium" / "en_number" / "lora__s100.json").write_text(json.dumps({"j": 0.5}))  # bildirimi olmayan dosya: kayıt sayılmaz
@@ -161,7 +161,7 @@ def test_declared_card_deviation_is_shown_and_checked_against_the_declared_card(
     c, s = _on(H100)
     c["stages"][1]["device"] = "NVIDIA L4"  # ikinci evre başka kartta
     a = kd.audit(_root(tmp_path, c, s), exp, [], lambda c: c == GOOD)
-    assert [(d["dosya"], d["olcut"]) for d in a["farklar"]] == [("doz/Qwen2.5-0.5B_en_number_ters.json", "ekran kartı")] and a["bildirilen_sapmayla"] == 1
+    assert [(d["dosya"], d["olcut"]) for d in a["farklar"]] == [("dose/Qwen2.5-0.5B_en_number_ters.json", "ekran kartı")] and a["bildirilen_sapmayla"] == 1
     assert "sapma 1 ile bildirilen: H100 80GB" in a["farklar"][0]["beklenen"]
 
 

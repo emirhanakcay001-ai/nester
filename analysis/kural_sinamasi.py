@@ -11,7 +11,7 @@ gerçek fark istenen değere getirilir (0, eşik kadar, geliştirmedekinin yarı
 
 Sınırları sayfaya da yazılır: gürültü örneği geliştirmedeki birkaç modelden gelir (kuyrukları eksik gösterir); asıl deneyin modelleri başkadır.
 
-    python analysis/kural_sinamasi.py            # results/dev/k11_kural_sinamasi/kural_sinamasi.{json,md}
+    python analysis/kural_sinamasi.py            # results/dev/k11_decision_simulation/kural_sinamasi.{json,md}
 """
 from __future__ import annotations
 
@@ -31,9 +31,9 @@ import k9_tablo  # noqa: E402
 import on_kayit_karar as karar  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-TABLE = ROOT / "results" / "dev" / "k9_kural_dil" / "k9_tablo.json"
-PLAN = ROOT / "resmi" / "resmi_deney.toml"
-OUT = ROOT / "results" / "dev" / "k11_kural_sinamasi"
+TABLE = ROOT / "results" / "dev" / "k9_rule_language" / "k9_tablo.json"
+PLAN = ROOT / "preregistration" / "resmi_deney.toml"
+OUT = ROOT / "results" / "dev" / "k11_decision_simulation"
 CONFIRM = ROOT / "results" / "bench-confirm"
 # hipotez → (tablodaki karşılaştırmanın adı, eşik, asıl deneyde o karşılaştırmaya giren hücrelerin düzeltilen kuralı); on_kayit_karar.decide ile aynı eşleme
 HYPOTHESES = {"D3": ("tür-içi", karar.BIG, ("en_number",)), "D4": ("dil", karar.SMALL, ("es_number", "es_gender"))}

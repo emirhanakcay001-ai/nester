@@ -1,7 +1,7 @@
 """K12 okuması: korumalı tarif yan etkiyi azalttı mı, düzeltmeyi bozdu mu? Önceden yazılmış kuralla (geliştirme; keşif).
 
 İki klasörü karşılaştırır: olağan tarif (A) ve korumalı tarif (B): çok dilli metin koruması (``cd``) ya da riskli kuralın örnekleriyle koruma (``hk``).
-İkisinde de ``python analysis/doz.py <klasör>`` çalışmış olmalıdır (``doz_beceri.json``). Kural ``docs/arastirma_notlari/K12_cok_dilli_koruma.md``
+İkisinde de ``python analysis/doz.py <klasör>`` çalışmış olmalıdır (``doz_beceri.json``). Kural ``docs/research/K12_multilingual_protection.md``
 içinde, sonuçlar görülmeden yazıldı; bu betik onu uygular:
 
   K1 (birincil) başka dildeki aynı tür kural, en kötü an: A'da en az 10 puan bozulan hücrelerde, B'de bozulma en az 10 puan azalmış VE yarıya
@@ -10,7 +10,7 @@ içinde, sonuçlar görülmeden yazıldı; bu betik onu uygular:
   K4 yan zarar yok mu: başka dilin ilgisiz kurallarında B − A, en kötü anda, hücre ortalaması en çok 2,3 puan mı (bütün hücrelerde)?
   Hüküm: K1 "azalttı", K3 ve K4 sağlanıyorsa "geliştirmede işe yaradı" (doğrulayıcı bir sınamaya değer); değilse tutmayan koşul yazılır.
 
-    python analysis/k12_koruma.py results/dev/k12_cok_dilli/olagan results/dev/k12_cok_dilli/cd     → <B'nin üst klasörü>/k12_koruma.{json,md} (B klasörünün adı cd değilse: k12_koruma_<ad>)
+    python analysis/k12_koruma.py results/dev/k12_multilingual/standard results/dev/k12_multilingual/cd     → <B'nin üst klasörü>/k12_koruma.{json,md} (B klasörünün adı cd değilse: k12_koruma_<ad>)
 """
 from __future__ import annotations
 
@@ -93,7 +93,7 @@ def markdown(R: dict) -> str:
     yes = lambda b: "evet" if b else "hayır" if b is not None else "–"  # noqa: E731
     recipe = RECIPE.get(Path(R["b"]).name, Path(R["b"]).name)
     L = [f"# K12: {recipe}, olağan tarifle karşılaştırma ({kind(Path(R['b']))})", "",
-         "Betik: `analysis/k12_koruma.py`. Okuma kuralı, sonuçlar görülmeden yazıldı (`docs/arastirma_notlari/K12_cok_dilli_koruma.md`). Keşif çalışmasıdır; doğrulayıcı deneyin parçası değildir. "
+         "Betik: `analysis/k12_koruma.py`. Okuma kuralı, sonuçlar görülmeden yazıldı (`docs/research/K12_multilingual_protection.md`). Keşif çalışmasıdır; doğrulayıcı deneyin parçası değildir. "
          f"Birim: yanlış cevap oranındaki artış (yüzde puanı). A = olağan tarif, B = {recipe}.", "",
          f"**Hüküm: {K['hukum']}.**", "",
          f"- K1 (başka dildeki aynı tür kural, en kötü an): **{K['k1']}** ({K['k1_saglayan']} / {K['k1_gecerli_hucre']} hücre; yalnız A'da en az {f(BIG, 0)} puan bozulan hücreler sayılır).",

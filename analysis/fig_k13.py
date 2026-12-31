@@ -35,7 +35,7 @@ def _virgul(ax, dil: str) -> None:
 
 def ongoru(out: Path, dil: str) -> None:
     """Öngörü ile gerçekleşen, ve hatanın bakılan şeye göre azalışı."""
-    from nester.arac import ongoru as g
+    from nester.tool import ongoru as g
 
     t = g.Tablo.oku()
     o = {d: t.ongorucu(d, "son", "ters") for d in g.DUZEYLER}
@@ -126,10 +126,10 @@ def onarim(kokler: list[Path], out: Path, dil: str) -> bool:
     import json
 
     def dok(k, h):  # düzeltilen biçimin yanlış oranı: ham kayıttan
-        from nester.arac import olcum as o
+        from nester.tool import olcum as o
 
         for kok in kokler:
-            p = next(iter(kok.glob(f"yalin/{k[0]}_{k[1]}_onar_{k[2]}.json")), None)
+            p = next(iter(kok.glob(f"plain/{k[0]}_{k[1]}_onar_{k[2]}.json")), None)
             if p:
                 r, Z = json.loads(p.read_text()), np.load(p.with_suffix(".npz"))
                 y = np.array(r["panels"]["kardes"]["y"], bool)
@@ -168,8 +168,8 @@ def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cikti", type=Path)
     ap.add_argument("--dil", default="en", choices=["en", "tr"])
-    ap.add_argument("--koruma", type=Path, nargs="*", default=[ROOT / "results/dev" / x for x in ("k13_istisnasiz", "k13_koruma2", "k13_koruma_mac")])
-    ap.add_argument("--onarim", type=Path, nargs="*", default=[ROOT / "results/dev" / x for x in ("k13_onarim2", "k13_onarim_kural", "k13_onarim")])
+    ap.add_argument("--koruma", type=Path, nargs="*", default=[ROOT / "results/dev" / x for x in ("k13_exceptions_excluded", "k13_protection2", "k13_protection_mac")])
+    ap.add_argument("--onarim", type=Path, nargs="*", default=[ROOT / "results/dev" / x for x in ("k13_repair2", "k13_repair_rule", "k13_repair")])
     ap.add_argument("--tarif", default="tek4z")
     a = ap.parse_args(argv)
     a.cikti.mkdir(parents=True, exist_ok=True)

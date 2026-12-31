@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).parents[1]
-spec = importlib.util.spec_from_file_location("resmi_kosu", ROOT / "araclar" / "resmi_kosu.py")
+spec = importlib.util.spec_from_file_location("resmi_kosu", ROOT / "tools" / "resmi_kosu.py")
 rk = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(rk)
 
@@ -15,8 +15,8 @@ P = "NESTER_BELIRLI=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 "
 
 
 def _official():
-    sys.path.insert(0, str(ROOT / "araclar"))
-    ep_spec = importlib.util.spec_from_file_location("ekran_karti_provasi", ROOT / "araclar" / "ekran_karti_provasi.py")
+    sys.path.insert(0, str(ROOT / "tools"))
+    ep_spec = importlib.util.spec_from_file_location("ekran_karti_provasi", ROOT / "tools" / "ekran_karti_provasi.py")
     ep = importlib.util.module_from_spec(ep_spec)
     ep_spec.loader.exec_module(ep)
     return ep.official()[0]
@@ -53,14 +53,14 @@ def test_blocks_follow_the_registered_parallelism_for_the_real_commands():
     assert rk.spec(rk.blocks(cmds["egitim"])) == "10:3,3:2,3:1"  # sınama takımı + 15 yol
     assert [rk.width(c) for c in cmds["egitim"][:1]] == [3] and "nester.bench.run" in cmds["egitim"][0]
     assert rk.width("python x.py --model BSC-LT/salamandra-2b --task a") == 2 and rk.width("python x.py --model Qwen/Qwen3-4B-Base") == 1 and rk.width("python x.py") == 3
-    text = (ROOT / "resmi" / "on_kayit.md").read_text(encoding="utf-8")  # düzen ön kayıttaki cümleyle aynı
+    text = (ROOT / "preregistration" / "on_kayit.md").read_text(encoding="utf-8")  # düzen ön kayıttaki cümleyle aynı
     assert "Küçük modellerin hücreleri üçer üçer yan yana, salamandra-2b ikişer, Qwen3-4B tek başına koşar" in text and "en az 8 birim" in text
     assert rk.MIN_UNITS == 8.0 and rk.DEFAULT_WIDTH == 3
 
 
 def test_command_lines_are_taken_from_the_tool_output_only():
     out = ("1. evre: eğitimden ÖNCEKİ öngörüler (yalnız özgün modele bakılır)\n\n" + P + "python experiments/k7_doz.py --model a/b --evre ongoru\npython analysis/radar.py ongoru x\n\n"
-           "Bitince: python araclar/colab.py al  →  git add x && git commit -m 'Öngörüler' && git push  →  python araclar/resmi_deney.py egit\n")
+           "Bitince: python tools/colab.py al  →  git add x && git commit -m 'Öngörüler' && git push  →  python tools/resmi_deney.py egit\n")
     assert rk.command_lines(out) == [P + "python experiments/k7_doz.py --model a/b --evre ongoru", "python analysis/radar.py ongoru x"]
 
 
@@ -90,7 +90,7 @@ def test_unit_rule_stops_only_the_largest_model_and_only_below_the_threshold():
 def test_records_report_and_failed_commands(tmp_path):
     ok, bad = rk.records_report("evre1", tmp_path)  # hiç kayıt yok: 15 hücrenin hepsi adıyla eksik
     assert ok == [] and len(bad) == 15 and all("kayıt yok" in b for b in bad)
-    d = tmp_path / "results" / "bench-confirm" / "doz"
+    d = tmp_path / "results" / "bench-confirm" / "dose"
     d.mkdir(parents=True)
     (d / "Qwen2.5-0.5B_en_number_ters.json").write_text(json.dumps({"stages": [{"evre": "ongoru"}]}))
     (d / "Qwen2.5-0.5B_es_number_ters.json").write_text(json.dumps({"stages": [{"evre": "ongoru"}, {"evre": "yol"}]}))

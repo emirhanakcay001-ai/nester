@@ -2,11 +2,11 @@
 
 Ön kayıt koşunun koşullarını yazar: modellerin yayımlanmış sürümü, ekran kartı, duyarlık, belirli kip, kilitli kod, kilitten sonraki bir sürüm ve
 kuradan türetilen kelime tohumu. Bu betik ``<kök>`` altındaki her kaydın bildirimini o koşullarla karşılaştırır ve sonucu ``<kök>/kosul_denetim.json`` ile
-``<kök>/kosul_denetim.md`` dosyalarına yazar. Fark varsa çıkış kodu 1'dir: fark silinmez ve düzeltilmez, ``resmi/sapmalar.md`` dosyasına yazılır.
+``<kök>/kosul_denetim.md`` dosyalarına yazar. Fark varsa çıkış kodu 1'dir: fark silinmez ve düzeltilmez, ``preregistration/sapmalar.md`` dosyasına yazılır.
 Planlanıp da henüz kaydı olmayan model fark sayılmaz; adıyla yazılır. Kilitli kodun özeti ve kilitten sonraki sürümler kilit kaydından okunur
-(``resmi/kilit_kaydi.json``); kayıt yoksa sürüm geçmişine ve bugünkü koda bakılır.
+(``preregistration/kilit_kaydi.json``); kayıt yoksa sürüm geçmişine ve bugünkü koda bakılır.
 
-Ekran kartı koşudan ÖNCE sapma olarak bildirildiyse (``resmi/sapmalar.md`` içinde ``**Donanım (sapma N):** Colab H100 (80 GB)`` satırı), kayıtlar
+Ekran kartı koşudan ÖNCE sapma olarak bildirildiyse (``preregistration/sapmalar.md`` içinde ``**Donanım (sapma N):** Colab H100 (80 GB)`` satırı), kayıtlar
 bildirilen karta göre denetlenir ve sayfa bunun ön kayıttan bir sapma olduğunu başta söyler; bildirilen karttan da ayrılan kayıt yine farktır
 (ör. koşunun bir kısmı başka kartta).
 
@@ -25,7 +25,7 @@ import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path[:0] = [str(ROOT / "analysis"), str(ROOT / "araclar")]
+sys.path[:0] = [str(ROOT / "analysis"), str(ROOT / "tools")]
 import kilit_kaydi  # noqa: E402
 from gorsel_notu import shown  # noqa: E402
 
@@ -151,17 +151,17 @@ def markdown(a: dict) -> str:
         ok, n_all = a["olcutler"][n]
         out.append(f"| {n} | {want[n]} | {ok} / {n_all} |")
     if dec:
-        out += ["", f"**Sapma {dec['sapma']} (ekran kartı).** Ön kayıtta yazılı kart {reg}. Sapma, koşudan önce `resmi/sapmalar.md` dosyasına yazıldı ve deney "
+        out += ["", f"**Sapma {dec['sapma']} (ekran kartı).** Ön kayıtta yazılı kart {reg}. Sapma, koşudan önce `preregistration/sapmalar.md` dosyasına yazıldı ve deney "
                 f"{dec['kart']} {size(dec['bellek'])}".strip() + f" kartında koştu. Yukarıdaki \"ekran kartı\" satırı bildirilen karta göre sayılmıştır ({a.get('bildirilen_sapmayla', 0)} kayıt bildirilen kartta); "
                 "gerekçesi o dosyadadır."]
     out += ["", "## Model sürümleri", "", "| Model | Ön kayıttaki sürüm | Kayıtlardaki sürüm | Kayıt |", "|---|---|---|---|"]
     for m, v in a["modeller"].items():
         out.append(f"| `{m}` | `{v['beklenen_surum']}` | {', '.join(f'`{x}`' for x in v['kayittaki_surumler']) or 'kayıt yok'} | {v['kayit']} |")
     if a["kaydi_olmayan"]:
-        out += ["", "Planlanıp da bu klasörde henüz kaydı olmayan modeller: " + ", ".join(f"`{m}`" for m in a["kaydi_olmayan"]) + ". Bu bir fark değildir; koşmadıysa nedeni `_kosamadi.json` ya da `resmi/sapmalar.md` içindedir."]
+        out += ["", "Planlanıp da bu klasörde henüz kaydı olmayan modeller: " + ", ".join(f"`{m}`" for m in a["kaydi_olmayan"]) + ". Bu bir fark değildir; koşmadıysa nedeni `_kosamadi.json` ya da `preregistration/sapmalar.md` içindedir."]
     out += ["", "## Farklar", ""]
     if a["farklar"]:
-        out += ["Aşağıdaki kayıtlar ön kayıttaki koşuldan ayrılıyor. Silinmez ve düzeltilmez; `resmi/sapmalar.md` dosyasına yazılır.", "",
+        out += ["Aşağıdaki kayıtlar ön kayıttaki koşuldan ayrılıyor. Silinmez ve düzeltilmez; `preregistration/sapmalar.md` dosyasına yazılır.", "",
                 "| Kayıt | Ölçüt | Beklenen | Kayıttaki |", "|---|---|---|---|"]
         out += [f"| `{d['dosya']}` | {d['olcut']} | {d['beklenen']} | {d['kayittaki']} |" for d in a["farklar"]]
     else:
@@ -171,7 +171,7 @@ def markdown(a: dict) -> str:
 
 def expected() -> tuple[dict, list[str]]:
     """Beklenen koşullar: ön kayıt metni, ayar dosyası ve kilit kaydı (kelime tohumu ve kilitli kodun özeti; kayıt yoksa resmî araç ve bugünkü kod)."""
-    spec = importlib.util.spec_from_file_location("resmi_deney", ROOT / "araclar" / "resmi_deney.py")
+    spec = importlib.util.spec_from_file_location("resmi_deney", ROOT / "tools" / "resmi_deney.py")
     tool = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(tool)
     sys.path.insert(0, str(ROOT))
@@ -180,7 +180,7 @@ def expected() -> tuple[dict, list[str]]:
     cfg, rec = tomllib.loads(tool.CFG.read_text(encoding="utf-8")), kilit_kaydi.read()
     text = (ROOT / cfg["karar"]["hipotez_dosyasi"]).read_text(encoding="utf-8")
     planned = [x["model"] for x in tool.cells(cfg, "doz")] + list(cfg["deney"]["modeller"])
-    dev = ROOT / "resmi" / "sapmalar.md"
+    dev = ROOT / "preregistration" / "sapmalar.md"
     exp = {"surum": revisions(text), "kart": card(text), "bellek": card_memory(text), "sapma_kart": declared_card(dev.read_text(encoding="utf-8")) if dev.is_file() else None, "duyarlik": int(cfg["deney"].get("duyarlik", 32)), "yarim": list(cfg.get("doz", {}).get("yarim", [])),
            "belirli": bool(cfg["deney"].get("belirli")), "tohum": rec["kura"]["kelime_tohumu"] if rec else tool.seed_of(cfg)[1], "kod": rec["kod_ozeti"] if rec else code_hash(), "etiket": tool.TAG}
     return exp, planned

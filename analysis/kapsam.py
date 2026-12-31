@@ -12,10 +12,10 @@ Her model × görev çifti şu durumlardan birindedir:
 J değerleri koşucunun yazdığı ``_session.json`` dosyalarından okunur; elle girilmez. Eşik bir geliştirme kabulüdür (olağan 0,5).
 
 Kullanım:
-  python analysis/kapsam.py kur --models A,B,… --out results/dev/k5_kapsam           yalnız belirteçleyici; ağırlık indirmez
-  python analysis/kapsam.py tablo results/dev/k5_kapsam --roots KÖK1,KÖK2 [--tarama KÖK] [--esik 0.5]
-  python analysis/kapsam.py komut results/dev/k5_kapsam --roots KÖK1,KÖK2 [--tarama KÖK]   eksik tarama komutlarını yazar
-  python analysis/kapsam.py harita-komut results/dev/k5_kapsam --roots … --tarama … [--yarim MODEL]   harita deneyinin tam matrisinin komutları
+  python analysis/kapsam.py kur --models A,B,… --out results/dev/k5_coverage           yalnız belirteçleyici; ağırlık indirmez
+  python analysis/kapsam.py tablo results/dev/k5_coverage --roots KÖK1,KÖK2 [--tarama KÖK] [--esik 0.5]
+  python analysis/kapsam.py komut results/dev/k5_coverage --roots KÖK1,KÖK2 [--tarama KÖK]   eksik tarama komutlarını yazar
+  python analysis/kapsam.py harita-komut results/dev/k5_coverage --roots … --tarama … [--yarim MODEL]   harita deneyinin tam matrisinin komutları
 """
 from __future__ import annotations
 
@@ -197,7 +197,7 @@ def main(argv: list[str] | None = None) -> None:
         t.add_argument("--roots", default="results/bench-dev")
         t.add_argument("--tarama", default="")
         t.add_argument("--esik", type=float, default=0.5)
-        t.add_argument("--out", default="results/dev/k5_harita", help="harita-komut: sonuç klasörü")
+        t.add_argument("--out", default="results/dev/k5_map", help="harita-komut: sonuç klasörü")
         t.add_argument("--yarim", default="", help="harita-komut: 16 bitte koşacak modeller, virgülle")
         t.add_argument("--harita", default="", help="tablo: harita kayıtlarının klasörü; verilirse matrisin durumu da yazılır")
     a = ap.parse_args(argv)
@@ -226,7 +226,7 @@ def main(argv: list[str] | None = None) -> None:
         print("\n".join(harita_commands(tab, a.out, tuple(x for x in a.yarim.split(",") if x))))
         return
     if a.cmd == "komut":
-        print("\n".join(screening_commands(tab, a.tarama.split(",")[0] if a.tarama else str(a.dir / "tarama"))))
+        print("\n".join(screening_commands(tab, a.tarama.split(",")[0] if a.tarama else str(a.dir / "scan"))))
         return
     (a.dir / "kapsam.json").write_text(json.dumps({"threshold": a.esik, "roots": a.roots.split(","), "screening": a.tarama, "table": tab}, ensure_ascii=False, indent=1))
     md = markdown(tab, a.esik) + ("\n" + harita_coverage(tab, Path(a.harita)) if a.harita else "")

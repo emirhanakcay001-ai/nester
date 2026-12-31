@@ -31,8 +31,8 @@ SIRADAKI = {"16": "b16", "b16": "32"}  # model bir duyarlıkta taşarsa hücre b
 
 def yalin_kos(lm, istek, k: dict, dizi: dict, sayac) -> dict:
     """Yalın düzeltme: aynı tohum, korumasız, kesintisiz 160 adım; aracın düzeltmesinden bağımsız olarak baştan koşar. Sonucu kayda ekler."""
-    from nester.arac import akis, olcum as o
-    from nester.arac.duzeltme import YALIN, Duzeltme, metin_kaymasi
+    from nester.tool import akis, olcum as o
+    from nester.tool.duzeltme import YALIN, Duzeltme, metin_kaymasi
 
     s = akis.Oturum.__new__(akis.Oturum)
     s.lm, s.istek, s.sayac = lm, istek, sayac
@@ -60,7 +60,7 @@ def yalin_kos(lm, istek, k: dict, dizi: dict, sayac) -> dict:
 def hucre_kos(lm, istek, ad: str, model: str, bilgi: dict, sayac, tablo, out: Path) -> dict:
     """Bir hücre: araç uçtan uca, ardından yalın düzeltme. Kapsam yalnız aracın düzeltmesini değiştirir; aynı biçimin yalın düzeltmesi öteki kapsamda
     koşulduysa oradan alınır (aynı tohum, aynı kelimeler)."""
-    from nester.arac import akis
+    from nester.tool import akis
 
     k = akis.kos(lm, istek, out, ad, model, bilgi, sayac, tablo, uyarlayici=False)
     dizi = dict(np.load(out / f"{ad}.npz"))
@@ -77,8 +77,8 @@ def hucre_kos(lm, istek, ad: str, model: str, bilgi: dict, sayac, tablo, out: Pa
 def main(argv: list[str] | None = None) -> None:
     import torch
 
-    from nester.arac import akis, olcum as o, ongoru as og, yukle as yk
-    from nester.arac.enerji import Sayac
+    from nester.tool import akis, olcum as o, ongoru as og, yukle as yk
+    from nester.tool.enerji import Sayac
     from nester.manifest import manifest
 
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
